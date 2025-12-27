@@ -5,11 +5,11 @@
 
 ## 1. Scientific Motivation
 
-Ionizing radiation fields play a central role in shaping the physical and chemical properties of astrophysical environments such as H II regions, diffuse ionized gas, and narrow-line regions of active galactic nuclei. The spectral imprint of these radiation fields is encoded in emission-line spectra, which act as compressed summaries of complex radiative, thermal, and chemical processes.
+Ionizing radiation fields play a central role in shaping the physical and chemical properties of astrophysical environments, such as H II regions and active galactic nuclei. The spectral imprint of these fields is encoded in emission-line spectra, which act as compressed summaries of complex radiative, thermal, and chemical processes.
 
-Recovering physical parameters of the ionizing radiation field from observed spectra constitutes a non-trivial inverse problem. The mapping between physical conditions and observables is highly non-linear, degenerate, and sensitive to modeling assumptions. Classical approaches based on deterministic fitting or $\chi^2$ minimization often fail to capture the true structure of uncertainties and parameter correlations.
+Recovering the physical parameters of the ionizing source (e.g., intensity, spectral hardness) from these spectra is a challenging inverse problem. The mapping between physical conditions and observables is non-linear and highly degenerate. Classical approaches, such as diagnostic line ratios (e.g., BPT diagrams) or deterministic $\chi^2$ minimization, often lack the statistical rigor to quantify parameter correlations or handle non-detections (censored data) consistently.
 
-This project adopts a Bayesian inverse modeling framework to infer ionizing radiation field properties while explicitly quantifying uncertainties, degeneracies, and model limitations.
+This Project aim to emulate physical codes to bridge the computational divide between highly accurate yet computationally intensive photoionization simulations (e.g., Cloudy) and data-driven inference facilitated by machine learning-based emulators. Uncertainty is quantified by replacing single-point estimates with complete posterior probability distributions via Hamiltonian Monte Carlo (HMC), allowing for the explicit propagation of observational noise and emulator-induced errors. Furthermore, real-world data are rigorously addressed by incorporating non-detections (upper limits) through censored likelihoods, ensuring that weak spectral features provide meaningful contributions to the inference process.
 
 ---
 
