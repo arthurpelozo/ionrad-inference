@@ -65,9 +65,7 @@ A central objective of this work is to avoid conflating radiation intensity with
 Depending on the astrophysical context, the spectral energy distribution (SED) may be modeled as:
 
 - A power-law spectrum:
-  $$
-  J_\\nu \\propto \\nu^{-\\alpha}
-  $$
+  $$J_\\nu \\propto \\nu^{-\\alpha}$$
 - A blackbody characterized by an effective temperature $T_{\\mathrm{eff}}$, or
 - A discrete library of stellar population synthesis models.
 
