@@ -85,6 +85,8 @@ For detections, the likelihood is Gaussian:
 
 $$
 P(F_i \mid \boldsymbol{\theta}) = \frac{1}{\sqrt{2\pi \Sigma_i^2}}
+$$
+$$
 \exp\left[ -\frac{\left(F_i - \mathcal{F}_{\mathrm{emu}, i}(\boldsymbol{\theta})\right)^2}{2\Sigma_i^2} \right]
 $$
 
@@ -114,14 +116,12 @@ where $\Phi(x)$ is the standard normal CDF.
 The full log-likelihood is
 
 $$
-\log \mathcal{L}(\boldsymbol{\theta}) =
-\sum_{i \in \mathcal{D}}
-\left[
--\frac{1}{2}\log(2\pi \Sigma_i^2)
+\log \mathcal{L}(\boldsymbol{\theta}) = \sum_{i \in \mathcal{D}} \left[-\frac{1}{2}\log(2\pi \Sigma_i^2)
 -\frac{(F_i - \mathcal{F}_{\mathrm{emu}, i}(\boldsymbol{\theta}))^2}{2\Sigma_i^2}
 \right]
+$$
 
-* \sum_{j \in \mathcal{U}}
+$$\sum_{j \in \mathcal{U}}
   \log \Phi\left( \frac{F_{\mathrm{lim}, j} - \mathcal{F}_{\mathrm{emu}, j}(\boldsymbol{\theta})}{\Sigma_j} \right)
   $$
 
