@@ -1,0 +1,123 @@
+# Unified Scientific Documentation
+
+## Inference of Ionizing Radiation Fields from Astronomical Spectral Diagnostics
+
+---
+
+## 1. Scope and Philosophy of the Project
+
+This document defines the complete scientific and methodological foundation of the *ionrad‑inference* project. Its purpose is to provide a single, coherent reference that justifies the physical assumptions, statistical modeling choices, and inferential strategy adopted throughout the repository.
+
+The guiding principle of this project is that inference in astrophysics must be physically constrained, statistically explicit, and epistemically honest about its limits. The goal is not to produce visually compelling predictions, but to extract physically meaningful information from indirect observables while quantifying uncertainty and degeneracy.
+
+---
+
+## 2. Scientific Motivation
+
+Ionizing radiation fields regulate the thermodynamic, chemical, and ionization structure of the interstellar medium (ISM). They influence star formation rates, molecular cloud evolution, feedback processes, and the large‑scale evolution of galaxies. Despite their importance, local radiation fields—particularly in the ultraviolet and high‑energy regimes—are rarely measured directly.
+
+Observational astronomy therefore relies on indirect diagnostics: the spectral signatures imprinted on gas and dust by radiation–matter interactions. This project formalizes the inverse problem: inferring properties of the radiation field from these signatures in a statistically principled way.
+
+---
+
+## 3. Physical Basis: Radiation–Matter Interaction
+
+The interaction between radiation and astrophysical gas is governed by atomic and molecular physics. Ionizing photons modify the population of electronic states, altering both ionization balance and excitation conditions. These changes manifest as emission and absorption lines at well‑defined wavelengths.
+
+The theoretical framework describing these processes is well established. Photoionization equilibrium, collisional excitation, and radiative recombination determine line intensities as functions of radiation intensity, gas density, temperature, and chemical composition (Osterbrock & Ferland, 2006).
+
+Crucially, different spectral lines respond differently to variations in the radiation field. Ratios of lines originating from different ionization states therefore act as physically motivated probes of ionizing radiation.
+
+---
+
+## 4. Spectral Diagnostics as Proxies for Radiation Fields
+
+Spectral diagnostics have a long history in astrophysics as tools for inferring physical conditions in nebulae and the ISM. Strong‑line ratios and fine‑structure transitions are particularly sensitive to the ionization parameter and the spectral hardness of the radiation field (Kewley & Dopita, 2002).
+
+Modern photoionization codes, such as *Cloudy*, compute self‑consistent predictions for emission line intensities by solving radiative transfer, ionization balance, and thermal equilibrium simultaneously (Ferland et al., 2017). These models establish a causal mapping between radiation fields and observable spectra.
+
+Traditional applications of these models often rely on grid matching or best‑fit approaches, which obscure uncertainty and parameter degeneracy. This project explicitly addresses these shortcomings.
+
+---
+
+## 5. The Inverse Problem and the Need for Bayesian Inference
+
+Inferring radiation fields from spectral data constitutes an ill‑posed inverse problem. Multiple combinations of radiation intensity, density, and composition can reproduce similar spectra. Deterministic fitting procedures are therefore insufficient.
+
+Bayesian inference provides the appropriate framework for addressing this problem. By treating physical parameters as random variables conditioned on observed data, Bayesian methods yield full posterior distributions that encode uncertainty, degeneracy, and sensitivity to assumptions (Gelman et al., 2013).
+
+In this project, Bayesian inference is not a stylistic choice but a structural requirement imposed by the physics of the problem.
+
+---
+
+## 6. Statistical Model Formulation
+
+### 6.1 Model Parameters
+
+The core parameters inferred in this framework include:
+
+* The local intensity of the ionizing radiation field.
+* Secondary physical parameters controlling spectral response (e.g., effective ionization parameter).
+* Observation‑level noise and uncertainty terms.
+
+These parameters are explicitly linked to physical quantities and are not abstract fitting coefficients.
+
+### 6.2 Likelihood Construction
+
+The likelihood function quantifies the probability of observing a given set of spectral line intensities given a proposed radiation field and associated physical parameters.
+
+Under standard observational assumptions, measurement uncertainties are approximated as Gaussian, leading to a likelihood of the form:
+
+[ P(D | \theta) = \prod_i \mathcal{N}(F_i^{\mathrm{obs}} \mid F_i^{\mathrm{model}}(\theta), \sigma_i^2) ]
+
+where model predictions are generated by physically motivated emission models.
+
+This formulation parallels Bayesian approaches to spectral energy distribution and emission‑line fitting widely used in astrophysics.
+
+---
+
+## 7. Prior Distributions and Physical Constraints
+
+Prior distributions encode existing physical knowledge and enforce realism. Priors in this project are informed by:
+
+* Theoretical bounds on radiation field intensities.
+* Empirical constraints from previous observational studies.
+* Dimensional and energetic consistency.
+
+Prior sensitivity analyses are a mandatory component of the workflow to ensure that inference is data‑driven rather than prior‑dominated.
+
+---
+
+## 8. Computational Inference Strategy
+
+Posterior distributions are explored using Markov Chain Monte Carlo or Hamiltonian Monte Carlo sampling. These methods are well suited to the correlated, high‑dimensional parameter spaces characteristic of astrophysical inference.
+
+Model diagnostics include convergence checks, effective sample size estimation, and posterior predictive checks. These steps are essential to ensure numerical reliability.
+
+---
+
+## 9. Validity Regimes and Limitations
+
+The inference framework is valid only within regimes where photoionization dominates over collisional ionization and where the adopted emission models are applicable. Environments that violate these assumptions fall outside the scope of the model.
+
+Explicitly documenting failure modes is treated as a scientific result rather than a weakness.
+
+---
+
+## 10. Scientific Contribution
+
+The primary contribution of this project is the construction of a physically grounded, statistically rigorous framework for inferring ionizing radiation fields from indirect observables. The emphasis is placed on uncertainty quantification, interpretability, and methodological transparency.
+
+The framework is designed to be extensible to different environments and datasets, provided that underlying physical assumptions are respected.
+
+---
+
+## 11. References
+
+Osterbrock, D. E., & Ferland, G. J. (2006). *Astrophysics of Gaseous Nebulae and Active Galactic Nuclei*. University Science Books.
+
+Ferland, G. J., et al. (2017). The 2017 Release of Cloudy. *Revista Mexicana de Astronomía y Astrofísica*, 53, 385–438.
+
+Gelman, A., et al. (2013). *Bayesian Data Analysis* (3rd ed.). CRC Press.
+
+Kewley, L. J., & Dopita, M. A. (2002). Using strong lines to estimate abundances in extragalactic H II regions and starburst galaxies. *The Astrophysical Journal Supplement Series*, 142, 35–52.
