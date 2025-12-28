@@ -43,11 +43,16 @@ All fluxes are corrected for interstellar dust extinction **before** any ratio c
 
 Where **E(B-V)** is derived individually for each galaxy.
 
+Methodological Note (Negative Extinction): Any object presenting an observed Balmer decrement Hα/Hβ < 2.86 (due to measurement noise or calibration errors) had its color excess E(B-V) truncated to 0. This avoids unphysical negative extinction corrections, assuming the intrinsic ratio cannot be steeper than Case B.
+
 ### 2.3 Sample Selection (BPT Diagram)
 
 * **Criterion:** Pure Star-Forming Regions.
 * **Boundary:** Kauffmann et al. (2003) curve.
 > log([O III]/Hβ) < 0.61 / (log([N II]/Hα) - 0.05) + 1.3
+
+
+Methodological Note (Flux Usage): The classification was performed using extinction-corrected fluxes (_corr). While differential extinction between BPT lines is small, using corrected fluxes ensures the ionization structure is evaluated based on intrinsic physical conditions rather than observed reddened ratios.
 
 
 * **Excluded:** AGNs, LINERs, and Composite galaxies.
