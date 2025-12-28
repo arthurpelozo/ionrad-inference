@@ -22,13 +22,26 @@ class GalaxyLoader:
         }
         
     def load_raw(self):
-        """Carrega FITS e seleciona colunas."""
+        """Carrega FITS, corrige Big-Endian e seleciona colunas."""
         print(f"Loading FITS from {self.filepath}...")
         with fits.open(self.filepath) as hdul:
             data = hdul[1].data
             # Verifica colunas disponíveis
             available = {k:v for k,v in self.cols_map.items() if k in data.columns.names}
-            self.df = pd.DataFrame({target: data[source] for source, target in available.items()})
+            
+            # --- CORREÇÃO DE BIG-ENDIAN (CRÍTICO PARA WINDOWS/INTEL) ---
+            # O FITS é Big-Endian (>), mas Pandas/Numpy no PC preferem Little-Endian (<).
+            # Precisamos converter array por array.
+            cleaned_data = {}
+            for source, target in available.items():
+                arr = data[source]
+                # Se o array estiver em Big-Endian (>), convertemos para nativo
+                if arr.dtype.byteorder == '>':
+                    arr = arr.byteswap().newbyteorder()
+                cleaned_data[target] = arr
+            
+            self.df = pd.DataFrame(cleaned_data)
+            
         return self.df
 
     def clean_and_deredden(self, sn_threshold=5):
