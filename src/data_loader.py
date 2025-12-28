@@ -29,15 +29,18 @@ class GalaxyLoader:
             # Verifica colunas disponíveis
             available = {k:v for k,v in self.cols_map.items() if k in data.columns.names}
             
-            # --- CORREÇÃO DE BIG-ENDIAN (CRÍTICO PARA WINDOWS/INTEL) ---
-            # O FITS é Big-Endian (>), mas Pandas/Numpy no PC preferem Little-Endian (<).
-            # Precisamos converter array por array.
+            # --- CORREÇÃO DE BIG-ENDIAN (ATUALIZADA PARA NUMPY 2.0+) ---
+            # O FITS é Big-Endian (>), mas Pandas/Numpy modernos exigem Little-Endian (<).
             cleaned_data = {}
             for source, target in available.items():
                 arr = data[source]
-                # Se o array estiver em Big-Endian (>), convertemos para nativo
+                
+                # Verifica se está em Big-Endian (>)
                 if arr.dtype.byteorder == '>':
-                    arr = arr.byteswap().newbyteorder()
+                    # A correcao antiga (.byteswap().newbyteorder()) falha no Numpy 2.0
+                    # Usamos .astype para forçar a conversão segura de memória
+                    arr = arr.astype(arr.dtype.newbyteorder('<'))
+                
                 cleaned_data[target] = arr
             
             self.df = pd.DataFrame(cleaned_data)
@@ -51,34 +54,45 @@ class GalaxyLoader:
             
         print("Cleaning data and correcting for extinction...")
         
-        # 1. Limpeza básica
+        # 1. Limpeza básica (Fluxos positivos nas linhas de Balmer)
         self.df = self.df[(self.df['Ha_flux'] > 0) & (self.df['Hb_flux'] > 0)].copy()
         
         # 2. Filtro S/N
         for line in ['Ha', 'Hb', 'OIII5007', 'NII6584']:
-            self.df[f'SN_{line}'] = self.df[f'{line}_flux'] / self.df[f'{line}_err']
-            
-        mask_sn = (self.df['SN_Ha'] > sn_threshold) & (self.df['SN_Hb'] > sn_threshold) & \
-                  (self.df['SN_OIII5007'] > sn_threshold) & (self.df['SN_NII6584'] > sn_threshold)
-        self.df = self.df[mask_sn].copy()
+            # Verifica se as colunas existem antes de calcular
+            if f'{line}_flux' in self.df.columns and f'{line}_err' in self.df.columns:
+                self.df[f'SN_{line}'] = self.df[f'{line}_flux'] / self.df[f'{line}_err']
+        
+        # Aplica o filtro apenas se todas as colunas de SN necessárias existirem
+        required_sn = ['SN_Ha', 'SN_Hb', 'SN_OIII5007', 'SN_NII6584']
+        if all(col in self.df.columns for col in required_sn):
+            mask_sn = (self.df['SN_Ha'] > sn_threshold) & (self.df['SN_Hb'] > sn_threshold) & \
+                      (self.df['SN_OIII5007'] > sn_threshold) & (self.df['SN_NII6584'] > sn_threshold)
+            self.df = self.df[mask_sn].copy()
         
         # 3. Correção de Extinção
         waves = {'Ha': 6562.8, 'Hb': 4861.3, 'OIII5007': 5006.8, 'NII6584': 6583.4,
                  'SII6717': 6716.4, 'SII6731': 6730.8, 'OII3726': 3726.0, 
                  'OII3729': 3728.8, 'OIII4363': 4363.2}
         
+        # Cálculo do excesso de cor E(B-V)
         balmer_obs = self.df['Ha_flux'] / self.df['Hb_flux']
         k_Ha = get_extinction_curve(waves['Ha'])
         k_Hb = get_extinction_curve(waves['Hb'])
         
+        # np.maximum garante que não tiremos log de números < 1 (extinção negativa artificial)
         ebv = (2.5 / (k_Hb - k_Ha)) * np.log10(np.maximum(balmer_obs / 2.86, 1.0))
         self.df['E(B-V)'] = ebv
         
+        # Aplica a correção para cada linha
         for line, wav in waves.items():
             if f'{line}_flux' in self.df.columns:
                 k_lambda = get_extinction_curve(wav)
                 factor = 10**(0.4 * ebv * k_lambda)
+                
                 self.df[f'{line}_flux_corr'] = self.df[f'{line}_flux'] * factor
-                self.df[f'{line}_err_corr'] = self.df[f'{line}_err'] * factor
+                
+                if f'{line}_err' in self.df.columns:
+                    self.df[f'{line}_err_corr'] = self.df[f'{line}_err'] * factor
                 
         return self.df
