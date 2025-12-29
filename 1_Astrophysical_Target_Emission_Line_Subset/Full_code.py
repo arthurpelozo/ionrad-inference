@@ -150,7 +150,6 @@ project_root = os.path.abspath(os.path.join(os.getcwd(), '..'))
 if project_root not in sys.path:
     sys.path.append(project_root)
 
-# Now the import should work
 try:
     from src.data_loader import GalaxyLoader
     from src.bpt_selection import select_star_forming
@@ -160,7 +159,7 @@ except ImportError as e:
     print(f"Python is searching in: {sys.path}")
     raise
 
-# --- 2. PATH RESOLUTION (THE FIX FOR THE ERROR) ---
+# --- 2. PATH RESOLUTION  ---
 print(f"Current working directory: {os.getcwd()}")
 
 # List of possible locations for the file
@@ -199,7 +198,6 @@ print(f"Total galaxies in original catalog: {len(loader.df)}")
 # Step B: Clean and Correct Extinction
 # We use S/N > 5 to ensure high-quality diagnostic lines
 print("\n--- STEP 2: EXTINCTION CORRECTION AND CLEANING (S/N > 5) ---")
-# Warning: This may take ~10–20 seconds
 df_clean = loader.clean_and_deredden(sn_threshold=5)
 print(f"Galaxies remaining after quality cut: {len(df_clean)}")
 
@@ -224,12 +222,10 @@ df_clean['log_NII_Ha'] = np.log10(df_clean['NII6584_flux_corr'] / df_clean['Ha_f
 df_clean['log_OIII_Hb'] = np.log10(df_clean['OIII5007_flux_corr'] / df_clean['Hb_flux_corr'])
 
 # Ensure df_science (only star-forming) also has the columns
-# (In case it was created as a copy before these calculations)
 if 'log_NII_Ha' not in df_science.columns:
     df_science['log_NII_Ha'] = np.log10(df_science['NII6584_flux_corr'] / df_science['Ha_flux_corr'])
     df_science['log_OIII_Hb'] = np.log10(df_science['OIII5007_flux_corr'] / df_science['Hb_flux_corr'])
 
-# --- NOW THE PLOTTING CODE WILL WORK ---
 plt.figure(figsize=(10, 8))
 
 # Rejected galaxies (background)
