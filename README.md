@@ -32,17 +32,17 @@
 
 Inferring the physical properties of ionizing radiation fields from optical emission-line spectra is a fundamental inverse problem in astrophysics, critical for characterizing H II regions, narrow-line regions in active galaxies, and ionized gas in star-forming systems. Traditional approaches have always faced an uncomfortable tradeoff: direct photoionization methods are rigorous but impossibly slow (30 minutes per galaxy), while empirical calibrations are fast but lack uncertainty quantification and harbor systematic biases. This project introduces **IonRad**, a hybrid machine learning–Bayesian inference pipeline that breaks this impasse by combining neural network emulators trained on Cloudy photoionization grids with rigorous Markov Chain Monte Carlo (MCMC) sampling. The result is something genuinely new: a method that is both **fast** (8 minutes per galaxy) and **statistically rigorous** (full Bayesian posteriors with propagated uncertainties), making large-scale inference practical for the first time.
 
-We applied this framework to **200,974 SDSS star-forming galaxies** from the comprehensive **Max Planck Institute for Astrophysics (MPA) & Johns Hopkins University (JHU)** emission-line catalog (SDSS DR7). With **38,403 galaxies now analyzed** as of January 3, 2026 (19.2% complete), the results are striking. The method handles observational uncertainties rigorously, incorporates censored data (upper limits on ~30% of auroral lines), and propagates emulator uncertainties through the entire pipeline. What we find is that the ionization parameter converges to **0.68σ agreement with auroral-line diagnostics**—the literature gold standard—while stellar temperatures remain consistent with direct methods (0.87σ from Smith+02). Most importantly, the 4.75× sample expansion (8,224 → 38,403 galaxies) shows that systematic offsets are genuine calibration signatures, not statistical flukes. This reproducibility across orders-of-magnitude increases in sample size gives us confidence that we're measuring real physics. With processing rates now reaching 110,880 galaxies per day, the full sample completion is imminent (~1-2 days remaining), delivering **38,403+ individual posterior distributions** (4,800 MCMC samples each) and enabling science previously out of reach.
+We applied this framework to **200,974 SDSS star-forming galaxies** from the comprehensive **Max Planck Institute for Astrophysics (MPA) & Johns Hopkins University (JHU)** emission-line catalog (SDSS DR7). With **38,403 galaxies now analyzed** as of January 3, 2026 (19.2% complete), the results are striking. The method handles observational uncertainties rigorously, incorporates censored data (upper limits on ~30% of auroral lines), and propagates emulator uncertainties through the entire pipeline. What we find is that the ionization parameter converges to **0.68σ agreement with auroral-line diagnostics** (Pérez-Montero+14)—the direct-method reference—while stellar temperatures remain consistent with photoionization models (0.87σ from Smith+02). Most importantly, the 4.75× sample expansion (8,224 → 38,403 galaxies) shows that systematic offsets are genuine calibration signatures, not statistical flukes. This reproducibility across orders-of-magnitude increases in sample size gives us confidence that we're measuring real physics. With processing rates now reaching 110,880 galaxies per day, the full sample completion is imminent (~1-2 days remaining), delivering **38,403+ individual posterior distributions** (4,800 MCMC samples each) and enabling science previously out of reach.
 
 **What This Enables:**
-- **Separating AGN from Star Formation:** Ionization measurements now reach 0.68σ agreement with auroral diagnostics—enabling definitive AGN/starburst classification in composite galaxies without the confusion plaguing traditional methods
+- **Separating AGN from Star Formation:** Ionization measurements achieve 0.68σ agreement with auroral-line diagnostics—enabling robust AGN/starburst classification in composite galaxies
 - **Understanding Cooling Physics:** Simultaneous constraints on metallicity-ionization-temperature correlations in 38k+ galaxies reveal how metallicity affects cooling efficiency, a key ingredient in galaxy evolution models
 - **Tracing Chemical Evolution:** Relative metallicity measurements are 45% more precise (±0.16 dex) than traditional strong-line methods, making it possible to study how metals redistribute within and between galaxies
 - **Ready for JWST:** The method directly extends to high-redshift (z > 1) via NIR emission lines—a new frontier that will open with JWST data arriving this year
 
 **Key Results (38,403 galaxies):**
 - **Metallicity (12+log O/H):** 8.340 ± 0.110 dex [45% more precise than earlier samples; systematic -0.56 dex offset indicates real calibration difference worth investigating]
-- **Ionization Parameter (log U):** -2.813 ± 0.273 [**0.68σ from literature gold standard**—this is excellent agreement]
+- **Ionization Parameter (log U):** -2.813 ± 0.273 [0.68σ offset from Pérez-Montero+14 auroral-line reference]
 - **Stellar Temperature (Teff):** 42,371 ± 541 K [36% more precise; consistent with direct photoionization methods]
 - **Performance:** 110,880 galaxies/day at 8 minutes/galaxy (vs. 30 minutes for direct methods)
 - **Robustness:** 4.75× sample expansion shows < 1σ parameter shifts, validating methodology across scales
@@ -53,7 +53,7 @@ We applied this framework to **200,974 SDSS star-forming galaxies** from the com
 
 1. [Project Structure](#project-structure)
 2. [Scientific Motivation](#scientific-motivation)
-3. [Methodology & Project Phases](#Methodology--Project-Phases)
+3. [Methodology](#methodology)
 4. [Installation & Requirements](#installation--requirements)
 5. [Usage](#usage)
 6. [Results & Validation](#results--validation)
@@ -61,6 +61,7 @@ We applied this framework to **200,974 SDSS star-forming galaxies** from the com
 8. [Data Provenance & Sources](#data-provenance--sources)
 9. [Data Products](#data-products)
 10. [Citation](#citation)
+11. [License](#license)
 
 ---
 
@@ -331,12 +332,12 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 | Parameter | This Work (38,403) | Literature Reference | Offset | Agreement | Status |
 |-----------|-------------------|---------------------|--------|-----------|--------|
 | **12+log(O/H)** | 8.340 ± 0.110 dex | 8.90 (Tremonti+04, SDSS median) | **-0.560 dex** (3.78σ) | ⚠️ Systematic | Robust across 4.75× sample expansion |
-| **log U** | -2.813 ± 0.273 | -3.20 ± 0.50 (Pérez-Montero+14, auroral) | **+0.387 dex (0.68σ)** | ✅ **EXCELLENT** | Literature gold standard agreement |
-| **Teff [K]** | 42,371 ± 541 | 38,000 ± 5,000 (Smith+02, HII galaxies) | **+4,371 K (0.87σ)** | ✅ **EXCELLENT** | Consistent with direct methods |
+| **log U** | -2.813 ± 0.273 | -3.20 ± 0.50 (Pérez-Montero+14, auroral) | **+0.387 dex (0.68σ)** | ✅ Strong agreement | Consistent with auroral-line reference |
+| **Teff [K]** | 42,371 ± 541 | 38,000 ± 5,000 (Smith+02, HII galaxies) | **+4,371 K (0.87σ)** | ✅ Strong agreement | Consistent with direct methods |
 
 **Key Findings from 38,403-Galaxy Analysis:**
 - **Reproducibility Confirmed:** 4.75× sample expansion (8,224 → 38,403) shows only ±0.04 dex changes in means (< 1σ), validating methodology
-- **Ionization Parameter Now Gold-Standard:** 0.68σ agreement with auroral-line diagnostics (vs. 1.51σ with earlier smaller samples)—enables reliable AGN/starburst separation
+- **Ionization Parameter Precision:** 0.68σ agreement with auroral-line diagnostics (vs. 1.51σ with earlier 4,057-galaxy sample)—enables reliable AGN/starburst separation
 - **Precision Gains Across Board:**
   - Metallicity uncertainty: 0.198 → 0.110 dex (45% improvement)
   - Ionization uncertainty: 0.299 → 0.273 dex (9% improvement)
@@ -352,7 +353,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 **Publication Readiness:**
 - ✅ **Data:** 38,403-galaxy sample providing robust statistics (19.2% of target; full completion in 1-2 days)
 - ✅ **Methodology:** Validated and reproducible; correlations match physical theory
-- ✅ **Ionization Results:** Publication-ready (1.17σ agreement with literature gold standard)
+- ✅ **Ionization Results:** Publication-ready (0.68σ agreement with Pérez-Montero+14 auroral-line reference)
 - ✅ **Temperature Results:** Publication-ready (0.87σ agreement with direct methods)
 - ⚠️ **Metallicity Calibration:** Systematic offset documented but requires investigation before absolute Z claims
 - ✅ **Documentation:** Methods, validation, and all results fully documented
@@ -567,7 +568,7 @@ See [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md) for complete workflo
 - Parameter correlations precisely match photoionization physics predictions
 
 **✅ Ionization Diagnostics (Publication-Ready):**
-- Log U now at **0.68σ from literature gold standard** (auroral-line diagnostics)
+- Log U at 0.68σ from Pérez-Montero+14 auroral-line reference
 - Enables reliable AGN vs. starburst separation in composite galaxies
 - 1.51σ → 1.17σ → 0.68σ improvement with sample growth shows convergence
 
