@@ -51,24 +51,24 @@ We applied this framework to **200,974 SDSS star-forming galaxies** from the com
 ## Figure Gallery
 
 **Phase 1: Sample Selection & Data Quality**
-- [BPT Diagram](docs/figures/phase1/bpt_diagram_sample_selection.png) – 38,403 star-forming galaxies with Kauffmann+03 classification
-- [Flux Distributions](docs/figures/phase1/flux_distributions.png) – Emission line S/N validation (Ha, Hb, [OIII], [NII])
-- [Balmer Decrement](docs/figures/phase1/balmer_decrement_extinction.png) – Extinction correction (E(B-V)=0.939±0.047)
+- [BPT Diagram](figures/phase1/bpt_diagram_sample_selection.png) – 38,403 star-forming galaxies with Kauffmann+03 classification
+- [Flux Distributions](figures/phase1/flux_distributions.png) – Emission line S/N validation (Ha, Hb, [OIII], [NII])
+- [Balmer Decrement](figures/phase1/balmer_decrement_extinction.png) – Extinction correction (E(B-V)=0.939±0.047)
 
 **Phase 2: Cloudy Grid Validation**
-- [BPT Grid Coverage](docs/figures/phase2/bpt_grid_coverage.png) – 396 photoionization models vs SDSS observations
-- [Line Ratio Monotonicity](docs/figures/phase2/line_ratio_monotonicity.png) – Physical validation of diagnostic line ratios
+- [BPT Grid Coverage](figures/phase2/bpt_grid_coverage.png) – 396 photoionization models vs SDSS observations
+- [Line Ratio Monotonicity](figures/phase2/line_ratio_monotonicity.png) – Physical validation of diagnostic line ratios
 
 **Phase 3: Emulator & MCMC**
-- [Emulator Validation](docs/figures/phase3/emulator_validation_scatter.png) – 9 line ratios, RMSE < 0.015 dex
-- [MCMC Convergence](docs/figures/phase3/mcmc_convergence_diagnostics.png) – Trace plots & posteriors (16 walkers, 800 steps)
-- [Parameter Correlations](docs/figures/phase3/parameter_degeneracies_corner.png) – Corner plot showing weak degeneracies
+- [Emulator Validation](figures/phase3/emulator_validation_scatter.png) – 9 line ratios, RMSE < 0.015 dex
+- [MCMC Convergence](figures/phase3/mcmc_convergence_diagnostics.png) – Trace plots & posteriors (16 walkers, 800 steps)
+- [Parameter Correlations](figures/phase3/parameter_degeneracies_corner.png) – Corner plot showing weak degeneracies
 
 **Phase 4: Final Results (38,403 Galaxies)**
-- [Parameter Distributions](docs/figures/phase4/parameter_distributions_38k.png) – logZ, logU, Teff with literature overlays
-- [Literature Comparison](docs/figures/phase4/literature_comparison_38k.png) – σ-offset validation vs 3 independent references
-- [Sample Expansion](docs/figures/phase4/sample_expansion_validation.png) – Robustness across 4,057→8,224→38,403
-- [Correlation Matrix](docs/figures/phase4/correlation_matrix_38k.png) – Parameter covariance structure
+- [Parameter Distributions](figures/phase4/parameter_distributions_38k.png) – logZ, logU, Teff with literature overlays
+- [Literature Comparison](figures/phase4/literature_comparison_38k.png) – σ-offset validation vs 3 independent references
+- [Sample Expansion](figures/phase4/sample_expansion_validation.png) – Robustness across 4,057→8,224→38,403
+- [Correlation Matrix](figures/phase4/correlation_matrix_38k.png) – Parameter covariance structure
 
 ---
 
