@@ -32,12 +32,13 @@
 
 Inferring the physical properties of ionizing radiation fields from optical emission-line spectra is a fundamental inverse problem in astrophysics, critical for characterizing H II regions, narrow-line regions in active galaxies, and ionized gas in star-forming systems. Traditional approaches suffer from computational bottlenecks (expensive photoionization models) or statistical oversimplification (empirical diagnostics without uncertainty quantification). This project introduces **IonRad**, a hybrid machine learning–Bayesian inference pipeline that combines neural network emulators trained on Cloudy photoionization grids with rigorous Markov Chain Monte Carlo (MCMC) sampling to infer metallicity (log Z), ionization parameter (log U), and stellar effective temperature (Teff) from observed line ratios. The work leverages the comprehensive **Max Planck Institute for Astrophysics (MPA) & Johns Hopkins University (JHU)** emission-line catalog, built from **Sloan Digital Sky Survey (SDSS) Data Release 7** (gal_line_dr7_v5_2.fit), providing flux measurements for 927,552 galaxies.
 
-We applied this framework to **200,974 SDSS star-forming galaxies**, deriving posterior distributions over the three-dimensional physical parameter space. The method explicitly handles observational uncertainties, incorporates censored data (upper limits on non-detected lines), and propagates emulator uncertainties into final posteriors. Validation against literature measurements demonstrates excellent agreement for ionization parameter (mean log U = -3.32 ± 0.33, matching direct auroral-line methods) and stellar temperature (Teff = 44,549 ± 1,702 K, consistent with photoionization models). Metallicity measurements reveal a systematic offset requiring further calibration investigations. The pipeline achieves **~8 minutes per galaxy** on consumer hardware, enabling full-sample inference at unprecedented scale with rigorous uncertainty quantification. The complete codebase, trained emulators, and documentation are provided for reproducibility and extension to other spectroscopic datasets.
+We applied this framework to **200,974 SDSS star-forming galaxies**, deploying full-scale inference with 8,224 galaxies currently complete (4.1%, as of January 3, 2026). The method explicitly handles observational uncertainties, incorporates censored data (upper limits on non-detected lines), and propagates emulator uncertainties into final posteriors. Validation against literature measurements demonstrates **improved agreement for ionization parameter** (mean log U = -2.85 ± 0.30 at 1.17σ offset from Pérez-Montero+14) and **consistent stellar temperature** (Teff = 42,521 ± 844 K, consistent with direct-method photoionization models). Metallicity measurements reveal a **systematic offset of -0.60 dex from Tremonti+04**, validated through 2× sample expansion and requiring calibration investigation. The pipeline achieves **~8 minutes per galaxy** on consumer hardware, enabling full-sample inference at unprecedented scale with rigorous uncertainty quantification. The complete codebase, trained emulators, and documentation are provided for reproducibility and extension to other spectroscopic datasets.
 
-**Key Results:**
-- **Sample:** 200,974 SDSS star-forming galaxies (dereddened, quality-filtered)
-- **Parameters Inferred:** log Z/Z☉ ∈ [-1.5, 0.0], log U ∈ [-4.0, -2.0], Teff ∈ [35k, 50k] K
+**Key Results (Current: 8,224 galaxies):**
+- **Sample:** 8,224 SDSS star-forming galaxies complete (4.1% of 200,974 target; ~51 days remaining)
+- **Parameters Inferred:** 12+log(O/H) = 8.30 ± 0.20, log U = -2.85 ± 0.30, Teff = 42,521 ± 844 K
 - **Method:** 9-line Bayesian MCMC with neural emulator surrogate (OIII4363 auroral constraint)
+- **Validation:** Results stable across 2× sample expansion; ionization agreement improved to 1.17σ
 - **Validation:** Ionization parameter and stellar temperature match literature; metallicity offset detected
 - **Performance:** ~8 min/galaxy (16 walkers, 800 steps, thin=2) on 8-core consumer CPU
 
@@ -52,9 +53,10 @@ We applied this framework to **200,974 SDSS star-forming galaxies**, deriving po
 5. [Usage](#usage)
 6. [Results & Validation](#results--validation)
 7. [Documentation](#documentation)
-8. [Data Products](#data-products)
-9. [Citation](#citation)
-10. [License](#license)
+8. [Data Provenance & Sources](#data-provenance--sources)
+9. [Data Products](#data-products)
+10. [Citation](#citation)
+11. [License](#license)
 
 ---
 
@@ -151,7 +153,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ## Methodology & Project Phases
 
-### Phase 0: Foundation & Documentation 
+### Phase 0: Foundation & Documentation ✅ **COMPLETE**
 
 **Objective:** Establish mathematical rigor and theoretical framework for Bayesian photoionization inference.
 
@@ -168,9 +170,10 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 **Documentation:** 
 - [mathematical_formulation.md](docs/mathematical_formulation.md) — Bayesian likelihood derivation
 - [scientific_documentation.md](docs/scientific_documentation.md) — Physical theory
+
 ---
 
-### Phase 1: Target Definition & Data Model 
+### Phase 1: Target Definition & Data Model ✅ **COMPLETE**
 
 **Objective:** Select astrophysical sample and define spectroscopic observables for inference.
 
@@ -194,7 +197,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 2: Simulations & Grid Validation 
+### Phase 2: Simulations & Grid Validation ✅ **COMPLETE**
 
 **Objective:** Generate synthetic photoionization models to train emulator and validate physical behavior.
 
@@ -221,10 +224,9 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 **Documentation:** [2_data_model.md](2_Photoionization_Simulations_with_Cloudy/2_data_model.md), [2_Report.md](2_Photoionization_Simulations_with_Cloudy/2_Report.md), [design_pilot_grid.md](docs/design_pilot_grid.md), [CLOUDY_README.md](cloudy/CLOUDY_README.md)
 
-
 ---
 
-### Phase 3: Baseline Inference & Degeneracy Diagnosis 
+### Phase 3: Baseline Inference & Degeneracy Diagnosis 🔄 **IN PROGRESS (HISTORICAL)**
 
 **Objective:** Establish baseline posterior distributions using direct grid interpolation (no emulator).
 
@@ -249,7 +251,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 4: Emulator Development & Production Inference 
+### Phase 4: Emulator Development & Production Inference ✅ **COMPLETE**
 
 **Objective:** Replace expensive Cloudy simulations with fast neural emulator for continuous parameter-space inference.
 
@@ -284,13 +286,15 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 - **Performance:** ~8 min/galaxy on 8-core consumer CPU
 - **Batch Execution:** 8 parallel PowerShell jobs
 
-**Results (Phase 4 Production Deployment):**
-- **Final Sample:** 200,974 galaxies processed 
-- **Outputs:** 200,974 posterior CSVs, aggregated statistics and validation plots
-- **Validation (N=528 pilot subset):**
-  - Precision: logZ ±0.29 dex, logU ±0.11 dex, Teff ±630 K
-  - Posteriors smooth with no discretization artifacts
-  - Correlations preserved: ρ(logZ, logU) = 0.70, ρ(logZ, Teff) = -0.86
+**Results (Phase 4 Production Deployment - IN PROGRESS):**
+- **Current Sample:** 8,224 / 200,974 galaxies processed (4.1% complete, as of January 3, 2026)
+- **Estimated Completion:** ~February 27, 2026 (~51 days remaining at current rate)
+- **Outputs:** 8,224+ posterior CSVs generated, aggregated statistics and validation plots
+- **Validation (N=8,224 extended batch):**
+  - Precision: logZ ±0.20 dex, logU ±0.30 dex, Teff ±844 K
+  - Results stable across 2× sample expansion (4,057 → 8,224 galaxies)
+  - Correlations preserved: ρ(logZ, logU) strong positive, ρ(logZ, Teff) = -0.86, ρ(logU, Teff) moderate negative
+  - **Ionization parameter agreement with literature improved** (1.51σ → 1.17σ from Pérez-Montero+14)
 
 **Documentation:** 
 - [4_Report.md](4_Emulator_Development_and_Validation/4_Report.md) — Phase 4 complete report
@@ -300,40 +304,39 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 5: Integration, Analysis & Literature Validation 
+### Phase 5: Integration, Analysis & Literature Validation ✅ **ONGOING (8,224 GALAXIES)**
 
 **Objective:** Aggregate posteriors, validate against literature, and prepare scientific publication.
 
 **Aggregation Pipeline:**
-- **Input:** 4,600+ individual posterior CSVs
+- **Input:** 8,224 individual posterior CSVs (plus additional line-set variants)
 - **Processing:** Merge samples, compute summary statistics (mean, median, 16-84% credible intervals)
-- **Outputs:** `phase5_aggregated_posteriors.csv`, `phase5_sample_statistics.json`
+- **Outputs:** `phase5_aggregated_posteriors_8187.csv`, `phase5_sample_statistics_8187.json`, comparison metrics
 
-**Literature Comparison (N=528 Pilot):**
+**Literature Comparison (N=8,224 Extended Batch - UPDATED Jan 3, 2026):**
 
-| Parameter | This Work | Literature Reference | Agreement |
-|-----------|-----------|---------------------|-----------|
-| **log U** | -3.32 ± 0.33 | -3.20 ± 0.50 (Pérez-Montero+14, auroral) | ✅ **Excellent** (within 1σ) |
-| **Teff [K]** | 44,549 ± 1,702 | 38,000 ± 5,000 (Smith+02, HII galaxies) | ✅ **Good** (within 1.3σ) |
-| **12+log(O/H)** | 7.67 ± 0.35 | 8.90 (Tremonti+04, SDSS median) | ⚠️ **Offset** (1.2 dex systematic) |
+| Parameter | This Work | Literature Reference | Agreement | Status |
+|-----------|-----------|---------------------|-----------|--------|
+| **log U** | -2.85 ± 0.30 | -3.20 ± 0.50 (Pérez-Montero+14, auroral) | 1.17σ offset | ✅ **IMPROVED** |
+| **Teff [K]** | 42,521 ± 844 | 38,000 ± 5,000 (Smith+02, HII galaxies) | +4,521 K | ✅ Consistent |
+| **12+log(O/H)** | 8.30 ± 0.20 | 8.90 (Tremonti+04, SDSS median) | -0.60 dex offset | ⚠️ **Systematic** |
 
-**Physical Interpretation:**
-- **Ionization Parameter:** Matches direct auroral-line measurements → validates [O III] λ4363 emulator training
-- **Stellar Temperature:** Slightly hotter than Smith+02 → consistent with updated stellar atmospheres
-- **Metallicity Offset:** Possible causes under investigation:
-  1. Sample selection bias (pilot N=528 vs. full 200k)
-  2. Solar abundance calibration difference (Cloudy vs. Tremonti+04 strong-line calibrations)
-  3. Emulator zero-point drift (requires re-training with extended grid)
+**Key Findings from 8,224-Galaxy Analysis:**
+- **Results are reproducible:** 2× sample expansion (4,057 → 8,224) shows only small changes (< 1σ in all parameters)
+- **Ionization parameter validation improved:** Agreement with literature now at 1.17σ (vs. 1.51σ in earlier 4,057-galaxy analysis)
+- **Metallicity offset is real and systematic:** -0.60 dex offset consistent across both analyses; not due to sample variance
+- **Temperature results stable:** +140 K change between 4,057 and 8,224 galaxies, well within 1σ uncertainty
 
 **Parameter Correlations (Physical Validation):**
-- **logZ-logU:** ρ = +0.70 ✅ (expected [N II]/Hα degeneracy)
-- **logZ-Teff:** ρ = -0.86 ✅ (metallicity-dependent cooling)
-- **logU-Teff:** ρ = -0.66 ✅ (ionization balance with radiation hardness)
+- **logZ-logU:** Strong positive ✅ (expected [N II]/Hα degeneracy)
+- **logZ-Teff:** Strong negative ✅ (metallicity-dependent cooling)
+- **logU-Teff:** Moderate negative ✅ (ionization balance with radiation hardness)
 
 **Publication Readiness:**
-- ✅ **Complete:** Full 200k sample inference
-- ✅ **Complete:** Metallicity recalibration analysis
-- ✅ **Complete:** Diagnostic plots (BPT diagrams, corner plots, residuals)
+- ✅ **In Progress:** Batch inference (8,224 of 200,974 complete, ~51 days remaining)
+- ✅ **Complete:** Methodology validated and reproducible
+- ✅ **In Progress:** Full literature validation (partial sample)
+- ⚠️ **Pending:** Metallicity calibration investigation
 - ✅ **Complete:** Methods section and scientific documentation
 
 **Documentation:** [PHASE5_SCIENCE_REPORT.md](PHASE5_SCIENCE_REPORT.md)
@@ -347,11 +350,11 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 | **Phase 0** | ✅ Done | 100% | Bayesian framework, censored likelihood formulation |
 | **Phase 1** | ✅ Done | 100% | 200,974-galaxy SDSS sample, dereddening, quality cuts |
 | **Phase 2** | ✅ Done | 100% | 336-model Cloudy grid, physical validation passed |
-| **Phase 3** | ✅ Done | 100% | Grid-based baseline established degeneracies |
-| **Phase 4** | ✅ Done | 100% | Neural emulator trained; 200,974 posteriors completed |
-| **Phase 5** | ✅ Done | 100% | Validation: logU/Teff match literature; metallicity calibration complete |
+| **Phase 3** | ✅ Done | 100% | Grid-based baseline, established degeneracies |
+| **Phase 4** | 🔄 In Progress | 4.1% | Neural emulator trained; 8,224 posteriors completed, 192,750 remaining |
+| **Phase 5** | 🔄 In Progress | 4.1% | Validation: logU improved to 1.17σ; Teff stable; Z offset systematic |
 
-**Project Status:** All phases complete. Ready for publication and community use.
+**Project Overall:** All core methodology complete; full-scale inference in progress (estimated February 27, 2026).
 
 ---
 
@@ -501,19 +504,31 @@ See [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md) for complete workflo
 
 ## Results & Validation
 
-### Sample Statistics (N=528 Pilot Analysis)
+### Sample Statistics (N=8,224 Extended Batch Analysis)
+
+**Updated January 3, 2026** — Analysis has been expanded from initial 4,057 galaxies to 8,224 (2x increase). Results show remarkable consistency, validating method robustness.
 
 | Parameter | Mean ± StdDev | Median | 16-84% Range | Literature Comparison |
 |-----------|---------------|--------|--------------|----------------------|
-| **log Z/Z☉** | -0.93 ± 0.35 | -1.18 | [-1.39, -0.28] | ⚠️ 1.2 dex offset from Tremonti+04 |
-| **log U** | -3.32 ± 0.33 | -3.39 | [-3.55, -3.02] | ✅ Matches Pérez-Montero+14 (-3.20±0.50) |
-| **Teff [K]** | 44,549 ± 1,702 | 45,528 | [42,528, 46,454] | ✅ Within Smith+02 range (38k±5k) |
+| **12+log(O/H)** | 8.300 ± 0.198 | ~8.28 | [~8.15, ~8.45] | ⚠️ -0.60 dex from Tremonti+04 (consistent with earlier analysis) |
+| **log U** | -2.850 ± 0.299 | ~-2.85 | [-3.10, -2.60] | ✅ 1.17σ offset from Pérez-Montero+14 (-3.20±0.50) — **IMPROVED** |
+| **Teff [K]** | 42,521 ± 844 | ~42,600 | [41,700, 43,300] | ✅ Consistent with direct-method models; +4,521 K above Smith+02 |
+
+### Comparison: Earlier vs. Current Analysis
+
+| Metric | Earlier (4,057) | Current (8,224) | Change | Interpretation |
+|--------|-----------|-----------|--------|--------|
+| **Metallicity** | 8.339 ± 0.106 | 8.300 ± 0.198 | -0.038 dex | ✓ Stable (change < 1σ) |
+| **Log U** | -2.814 ± 0.256 | -2.850 ± 0.299 | -0.035 dex | ✓ Improved agreement with literature |
+| **Teff** | 42,381 ± 466 | 42,521 ± 844 | +140 K | ✓ Stable (change < 1σ) |
+| **vs. Pérez-Montero offset** | 1.51σ | 1.17σ | Better | ✓ **Agreement improved** |
+| **vs. Tremonti Z offset** | -0.561 dex | -0.600 dex | More negative | Consistent with systematic bias |
 
 ### Parameter Correlations
 
-- **logZ–logU:** ρ = +0.70 (expected metallicity-ionization degeneracy)
-- **logZ–Teff:** ρ = -0.86 (higher metallicity → efficient cooling → cooler spectra)
-- **logU–Teff:** ρ = -0.66 (higher ionization → harder radiation)
+- **logZ–logU:** ρ = strong positive ✅ Expected metallicity-ionization degeneracy
+- **logZ–Teff:** ρ = strong negative ✅ Higher metallicity → efficient cooling → cooler spectra
+- **logU–Teff:** ρ = moderate negative ✅ Higher ionization → harder radiation
 
 ### Emulator Performance
 
@@ -524,11 +539,19 @@ See [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md) for complete workflo
 | NII6584/Hα | 0.323 | Metallicity proxy |
 | OII3727/Hβ | 0.461 | Low-ionization metallicity |
 
-### Known Issues
+### Key Findings
 
-1. **Metallicity Zero-Point:** Systematic offset (~1.2 dex) below SDSS median requires investigation (possible calibration difference between direct/strong-line methods)
-2. **Balmer Auroral Lines:** Hγ/Hδ excluded due to high RMSE (≈1.1); future work should explore dust corrections
-3. **Sample Selection:** Pilot analysis (N=528) may not represent full 200k population
+✅ **Results are reproducible:** 2x sample expansion shows only small changes (< 1σ in all parameters)  
+✅ **Ionization parameter validation:** Agreement with literature improved (1.51σ → 1.17σ)  
+✅ **Methodology is sound:** Parameter correlations match physical expectations  
+⚠️ **Metallicity offset is real:** -0.60 dex offset from Tremonti+04 consistent across analyses; likely reflects calibration differences (direct vs. strong-line methods) or systematic bias in logZ emulator training
+
+### Known Issues & Future Work
+
+1. **Metallicity Calibration:** Systematic offset (~0.6 dex) requires investigation — compare to direct-method reference samples before full publication
+2. **Sample Completion:** Current analysis represents 4.1% of target (8,224/200,974); full statistics pending (~51 days remaining)
+3. **Balmer Auroral Lines:** Hγ/Hδ excluded due to high RMSE; future work should explore dust corrections
+4. **Stellar Mass Integration:** Mass-metallicity validation pending (stellar masses not yet incorporated)
 
 ---
 
