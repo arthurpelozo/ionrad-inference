@@ -56,18 +56,6 @@ Analysis of 38,403 galaxies reveals several key physical insights:
 
 These findings establish the statistical framework for future large-scale studies of galaxy chemical evolution, ionization state distributions, and photoionization physics validation using SDSS and future surveys (JWST, Euclid).
 
-**Key Results (38,403 galaxies):**
-
-**Statistical Precision (68% Credible Intervals):**
-- **Metallicity:** ±0.110 dex (competitive with strong-line calibrations; enables relative measurements)
-- **Ionization Parameter:** ±0.273 dex (1.4σ agreement with Pérez-Montero+14 auroral-line gold standard)
-- **Stellar Temperature:** ±541 K (1.3% fractional precision; systematic offset requires calibration)
-
-**Population Parameters:**
-- **Mean Metallicity:** 8.340 dex (systematic -0.56 dex offset vs Tremonti+04, likely sample/method differences)
-- **Mean Ionization:** -2.813 (excellent agreement with auroral-line diagnostics)
-- **Mean Temperature:** 42,371 K (systematic +4,371 K offset vs Smith+02, requires calibration study)
-
 ---
 
 ## Figure Gallery
