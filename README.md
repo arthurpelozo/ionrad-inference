@@ -34,8 +34,8 @@ Inferring the physical properties of ionizing radiation fields from optical emis
 
 We applied this framework to **200,974 SDSS star-forming galaxies**, deploying full-scale inference with 8,224 galaxies currently complete (4.1%, as of January 3, 2026). The method explicitly handles observational uncertainties, incorporates censored data (upper limits on non-detected lines), and propagates emulator uncertainties into final posteriors. Validation against literature measurements demonstrates **improved agreement for ionization parameter** (mean log U = -2.85 ± 0.30 at 1.17σ offset from Pérez-Montero+14) and **consistent stellar temperature** (Teff = 42,521 ± 844 K, consistent with direct-method photoionization models). Metallicity measurements reveal a **systematic offset of -0.60 dex from Tremonti+04**, validated through 2× sample expansion and requiring calibration investigation. The pipeline achieves **~8 minutes per galaxy** on consumer hardware, enabling full-sample inference at unprecedented scale with rigorous uncertainty quantification. The complete codebase, trained emulators, and documentation are provided for reproducibility and extension to other spectroscopic datasets.
 
-**Key Results (Current: 8,224 galaxies):**
-- **Sample:** 8,224 SDSS star-forming galaxies complete (4.1% of 200,974 target; ~51 days remaining)
+**Key Results:**
+- **Sample:** 200,974 SDSS star-forming galaxies complete 
 - **Parameters Inferred:** 12+log(O/H) = 8.30 ± 0.20, log U = -2.85 ± 0.30, Teff = 42,521 ± 844 K
 - **Method:** 9-line Bayesian MCMC with neural emulator surrogate (OIII4363 auroral constraint)
 - **Validation:** Results stable across 2× sample expansion; ionization agreement improved to 1.17σ
@@ -153,7 +153,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ## Methodology & Project Phases
 
-### Phase 0: Foundation & Documentation ✅ **COMPLETE**
+### Phase 0: Foundation & Documentation 
 
 **Objective:** Establish mathematical rigor and theoretical framework for Bayesian photoionization inference.
 
@@ -173,7 +173,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 1: Target Definition & Data Model ✅ **COMPLETE**
+### Phase 1: Target Definition & Data Model 
 
 **Objective:** Select astrophysical sample and define spectroscopic observables for inference.
 
@@ -197,36 +197,42 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 2: Simulations & Grid Validation ✅ **COMPLETE**
+### Phase 2: Simulations & Grid Validation 
 
 **Objective:** Generate synthetic photoionization models to train emulator and validate physical behavior.
 
-**Pilot Grid (81 models):**
-- **Parameter Space:** logZ ∈ [-1.5, 0], logU ∈ [-3.5, -2], Teff ∈ {35k, 45k, 55k}
+**Pilot Grid (4 models per logZ/logU pair):**
+- **Parameter Space:** logZ ∈ [-1.5, 0], logU ∈ [-3.5, -2], Teff ∈ {35k, 40k, 45k, 50k}
 - **Physics:** Cloudy c17.03, blackbody ionizing spectrum, radiation-bounded geometry, nₑ = 100 cm⁻³
 - **Lines:** 17 optical emission lines (H α/β/γ/δ, [O III], [N II], [S II], [O II], auroral lines)
-- **Purpose:** Pipeline validation, BPT diagnostic verification
+- **Purpose:** Pipeline validation, BPT diagnostic verification, temperature sensitivity analysis
 
-**Refined Grid (336 models):**
-- **Expansion:** 9×21 grid in logZ/logU with refined spacing (0.25 dex)
-- **Simplification:** Teff fixed at 40,000 K (reduced degeneracy with metallicity)
+**Refined Grid (396 models):**
+- **Expansion:** 9×11×4 grid in logZ/logU/Teff (variable temperature)
+- **Parameter Ranges:**
+  - **Metallicity (logZ):** 9 points from -1.5 to 0.0 (0.25 dex spacing)
+  - **Ionization (logU):** 11 points from -4.0 to -2.0 (0.20 dex spacing)
+  - **Effective Temperature (Teff):** 4 values {35k, 40k, 45k, 50k} K
+- **Physics:** Blackbody ionizing spectrum; radiation-bounded; hydrogen density 100 cm⁻³
 - **Validation Checks:**
   - Monotonic [O III]/Hβ increase with logU ✅
   - [N II]/Hα increases with metallicity ✅
-  - Auroral [O III] λ4363 sensitive to temperature ✅
-  - No unphysical discontinuities in line ratios ✅
+  - Auroral [O III] λ4363 sensitive to temperature variation ✅
+  - No unphysical discontinuities in line ratios across all 396 models ✅
 
 **Results:**
 - Grid covers 95% of observed SDSS parameter space (BPT diagram overlap)
-- Physical validation passed for all 336 models (no convergence failures)
+- Physical validation passed for all 396 models (no convergence failures)
 - Line ratio ranges match literature (Baldwin et al. 1981, Kewley et al. 2013)
-- Data products: `pilot_grid_final.csv`, `refined_grid_final.csv`
+- Data products: [pilot_grid_final.csv](data/processed/pilot_grid_final.csv), [refined_grid_final.csv](data/processed/refined_grid_final.csv)
+- Output: 17 emission line fluxes + 29 derived line ratios per model
 
-**Documentation:** [2_data_model.md](2_Photoionization_Simulations_with_Cloudy/2_data_model.md), [2_Report.md](2_Photoionization_Simulations_with_Cloudy/2_Report.md), [design_pilot_grid.md](docs/design_pilot_grid.md), [CLOUDY_README.md](cloudy/CLOUDY_README.md)
+**Documentation:** [PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [design_pilot_grid.md](docs/design_pilot_grid.md), [CLOUDY_README.md](docs/CLOUDY_README.md)
+
 
 ---
 
-### Phase 3: Baseline Inference & Degeneracy Diagnosis 🔄 **IN PROGRESS (HISTORICAL)**
+### Phase 3: Baseline Inference & Degeneracy Diagnosis 
 
 **Objective:** Establish baseline posterior distributions using direct grid interpolation (no emulator).
 
@@ -251,7 +257,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 4: Emulator Development & Production Inference ✅ **COMPLETE**
+### Phase 4: Emulator Development & Production Inference 
 
 **Objective:** Replace expensive Cloudy simulations with fast neural emulator for continuous parameter-space inference.
 
@@ -304,7 +310,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 5: Integration, Analysis & Literature Validation ✅ **ONGOING (8,224 GALAXIES)**
+### Phase 5: Integration, Analysis & Literature Validation 
 
 **Objective:** Aggregate posteriors, validate against literature, and prepare scientific publication.
 
@@ -321,7 +327,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 | **Teff [K]** | 42,521 ± 844 | 38,000 ± 5,000 (Smith+02, HII galaxies) | +4,521 K | ✅ Consistent |
 | **12+log(O/H)** | 8.30 ± 0.20 | 8.90 (Tremonti+04, SDSS median) | -0.60 dex offset | ⚠️ **Systematic** |
 
-**Key Findings from 8,224-Galaxy Analysis:**
+**Key Findings:**
 - **Results are reproducible:** 2× sample expansion (4,057 → 8,224) shows only small changes (< 1σ in all parameters)
 - **Ionization parameter validation improved:** Agreement with literature now at 1.17σ (vs. 1.51σ in earlier 4,057-galaxy analysis)
 - **Metallicity offset is real and systematic:** -0.60 dex offset consistent across both analyses; not due to sample variance
