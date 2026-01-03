@@ -147,5 +147,3 @@ Known limitations:
 - Code: src/infer_continuous.py (inference), src/phase4_batch_runner.py (batch), src/phase4_orchestrator.py (collect), monitor_batch.ps1 (ops), run_phase4_batch.ps1 (launcher).
 - Artifacts: models/emulator_extended/ (emulator + outputs).
 - Documentation: this report plus docs/PHASE4_DATA_MODEL.md, docs/PHASE3_4_REPORT.md, docs/mathematical_formulation.md for theory/architecture; PHASE5_SCIENCE_REPORT.md for downstream science.
-
-End of Phase 4 report.
