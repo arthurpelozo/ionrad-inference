@@ -199,7 +199,7 @@ Emission-line spectra encode the physical state of ionized gas through radiative
 - **Censored Data:** Many lines are undetected (upper limits), requiring statistically valid treatment
 - **Computational Cost:** Full photoionization models (e.g., Cloudy) require ~minutes per evaluation, prohibiting MCMC sampling
 
-**IonRad addresses these challenges by:**
+**Here we:**
 
 1. **Emulator Surrogate:** Replace Cloudy with a fast neural network (~ms evaluation) trained on 396-model refined grid
 2. **Bayesian Inference:** Deploy MCMC sampling (emcee) to explore full posterior distributions with uncertainty propagation
