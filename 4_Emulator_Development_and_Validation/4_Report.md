@@ -3,8 +3,6 @@
 
 Date: January 2, 2026
 
-Provenance: All prior Phase 4 docs were deleted. This file now embeds their content: PHASE4_SUMMARY, PHASE4_EXECUTION_REPORT, PHASE4_IMPLEMENTATION_SUMMARY, PHASE4_FINAL_DECISION, PHASE4_READY_CHECKLIST, PHASE4_FINAL_STATUS, SYSTEMATIC_TESTING_SUMMARY, VARIANT_TEST_RESULTS, PHASE4_5_COMPLETE, BATCH_STATUS, HOW_TO_LAUNCH_BATCH, plus surviving theory docs (docs/PHASE3_4_REPORT.md, docs/PHASE4_DATA_MODEL.md, docs/mathematical_formulation.md, docs/design_pilot_grid.md) and code/artifacts.
-
 ---
 
 ## 1) Executive Outcome
