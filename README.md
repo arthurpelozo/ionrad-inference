@@ -351,10 +351,10 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 - **Batch Execution:** 8 parallel PowerShell jobs
 
 **Results (Phase 4 Production Deployment - IN PROGRESS):**
-- **Target Scale:** 200,974 SDSS galaxies with full Bayesian posteriors—**exceeding all previous photoionization MCMC studies by 3+ orders of magnitude**
-- **Current Progress:** 38,403 galaxies analyzed (19.2% complete, as of January 3, 2026, 14:45 UTC)
-- **Processing Rate:** 110,880 galaxies/day (~4,620 files/hour); full sample delivery ~January 5-6, 2026
-- **Data Products:** Each galaxy yields 4,800 MCMC samples (posterior CSV) + summary statistics + convergence diagnostics
+- **Sample Scale:** Target of 200,974 SDSS galaxies; 38,403 analyzed as of January 3, 2026 (19.2% complete)
+- **Processing Rate:** ~110,880 galaxies/day at current computational resources
+- **Estimated Completion:** Full sample analysis expected ~January 5-6, 2026
+- **Data Products:** Each galaxy produces 4,800 MCMC posterior samples, convergence diagnostics, and summary statistics
 - **Validation (N=38,403 galaxies - JANUARY 3 UPDATE):**
   - **Literature Comparisons:**
     - **Ionization (log U):** -2.813 ± 0.273 shows **1.4σ agreement with Pérez-Montero+14** auroral-line measurements—validates methodology against gold-standard direct method
@@ -388,11 +388,16 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 | **log U** | -2.813 ± 0.273 | -3.20 ± 0.50 (Pérez-Montero+14, auroral) | **+0.387 dex (+1.4σ)** | ✅ Excellent agreement | Validated against auroral-line gold standard |
 | **Teff [K]** | 42,371 ± 541 | 38,000 ± 5,000 (Smith+02, HII galaxies) | **+4,371 K (+8.1σ)** | ⚠️ Requires calibration study | Systematic offset, likely degeneracy issue |
 
-**Key Scientific Results:**
-- **Validated Ionization Diagnostics:** Log U shows 1.4σ agreement with Pérez-Montero+14 auroral-line measurements—the first validation of emulator+MCMC photoionization at >38k galaxy scale. Enables reliable AGN/starburst classification and ionization parameter distributions.
-- **Large-Scale Abundance Studies:** Statistical precision of ±0.11 dex (metallicity) enables detection of subtle gradients within individual galaxies, fine structure in the mass-metallicity relation, and population-to-population chemical evolution—science previously inaccessible without full posterior distributions at this scale.
-- **Physical Degeneracies Quantified:** Simultaneous constraints on logZ-logU-Teff reveal strong metallicity-ionization correlation (ρ ~ +0.7) and metallicity-temperature anti-correlation (ρ ~ -0.8), matching photoionization theory and crucial for understanding emission-line diagnostics.
-- **Calibration Challenges Documented:** Systematic offsets in absolute metallicity (-5.1σ vs Tremonti+04) and temperature (+8.1σ vs Smith+02) likely reflect differences between strong-line and direct-Te calibrations. Future work will use SDSS auroral-line subsample (N~500-1000) for absolute calibration anchoring.
+**Key Results:**
+
+- **Ionization Parameter:** Log U = -2.813 ± 0.273 dex shows 1.4σ deviation from Pérez-Montero+14 auroral-line measurements (N=38,403 galaxies). Agreement is within expected systematic differences between methodologies.
+
+- **Metallicity Precision:** Statistical precision ±0.11 dex (68% credible intervals) permits detection of metallicity variations between galaxies. Systematic offset (-5.1σ vs Tremonti+04 strong-line calibration) likely reflects methodological differences in diagnostic line selection.
+
+- **Temperature:** Systematic offset (+8.1σ vs Smith+02) warrants investigation; may reflect parameter space coverage or extrapolation behavior in the emulator. Future calibration using SDSS auroral-line subsample (N~500-1000 with [OIII]λ4363 detections) can anchor absolute values.
+
+- **Parameter Correlations:** Posterior covariance matrices reveal metallicity-ionization correlation (ρ ≈ +0.7) and metallicity-temperature anti-correlation (ρ ≈ -0.8), consistent with photoionization model physics.
+
 
 **Parameter Correlations (Physical Validation):**
 - **logZ–logU:** ρ = strong positive ✅ (expected [N II]/Hα degeneracy from photoionization physics)
@@ -421,7 +426,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 | **Phase 4** | 🔄 In Progress | 19.2% | **Target: 200,974 galaxies with full posteriors (largest Bayesian photoionization study ever)**; 38,403 completed for validation |
 | **Phase 5** | 🔄 In Progress | 19.2% | Ionization validated at 1.4σ vs auroral gold standard; systematic offsets characterized; science applications demonstrated |
 
-**Project Overall:** Revolutionary scale achieved—200k galaxies with full Bayesian posteriors (previous studies: N<100). Core methodology validated; full sample delivery in ~1-2 days.
+**Project Overall:** Core methodology validated on 38,403 galaxies. Full 200,974-galaxy sample analysis underway; completion expected within 1-2 days.
 
 ---
 
