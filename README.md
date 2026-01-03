@@ -45,9 +45,9 @@ We applied this framework to **200,974 SDSS star-forming galaxies**, deriving po
 
 ## Table of Contents
 
-1. [Scientific Motivation](#scientific-motivation)
-2. [Methodology](#methodology)
-3. [Project Structure](#project-structure)
+1. [Project Structure](#project-structure)
+2. [Scientific Motivation](#scientific-motivation)
+3. [Methodology](#methodology)
 4. [Installation & Requirements](#installation--requirements)
 5. [Usage](#usage)
 6. [Results & Validation](#results--validation)
@@ -55,6 +55,77 @@ We applied this framework to **200,974 SDSS star-forming galaxies**, deriving po
 8. [Data Products](#data-products)
 9. [Citation](#citation)
 10. [License](#license)
+
+---
+
+## Project Structure
+
+```
+IonRad Inference/
+├── README.md                          # This file
+├── DOCUMENTATION_INDEX.md             # Navigation guide for all docs
+│
+├── 1_Astrophysical_Target_Emission_Selection/
+│   ├── 1src/
+│   │   ├── Full_code.py               # Complete ETL pipeline
+│   │   ├── bpt_selection.py           # BPT diagram classification
+│   │   ├── data_loader.py             # SDSS data loading & dereddening
+│   │   └── utils.py                   # Shared utilities
+│   ├── 1_Report.md                    # Phase 1 analysis report
+│   └── 1_data_model.md                # Data schema & quality checks
+│
+├── 2_Photoionization_Simulations_with_Cloudy/
+│   ├── 2src/
+│   │   ├── grid_runner.py             # Cloudy grid execution interface
+│   │   ├── main.py                    # Grid generation orchestration
+│   │   └── process_refined_grid.py    # Post-processing Cloudy outputs
+│   ├── 2_Report.md                    # Phase 2 grid validation report
+│   └── 2_data_model.md                # Grid specifications & parameters
+│
+├── 3_Bayesian_Inference/
+│   ├── baseline_inference.py          # Grid-based baseline (Phase 3)
+│   ├── infer_continuous.py            # Main inference script (Phases 3-5) ⭐
+│   ├── inferring_processed_csv.py     # Batch processing utilities
+│   └── 3_Report.md                    # Phase 3 baseline results
+│
+├── 4_Emulator_Development_and_Validation/
+│   ├── batch/
+│   │   ├── compress_posteriors.ps1    # Post-processing compression script
+│   │   ├── phase4_batch_launcher.py   # Job submission interface
+│   │   ├── phase4_batch_runner.py     # Parallel execution handler
+│   │   ├── phase4_orchestrator.py     # Workflow orchestration
+│   │   └── run_phase4_batch.ps1       # PowerShell launch script
+│   ├── emulator/
+│   │   ├── emulator.joblib            # Trained neural emulator ⭐
+│   │   ├── x_scaler.joblib            # Input z-score normalization
+│   │   ├── y_scaler.joblib            # Output z-score normalization
+│   │   └── emulator_metrics.json      # Validation RMSE per line
+│   ├── 4_Report.md                    # Phase 4 complete report
+│   ├── PHASE4_DATA_MODEL.md           # Data formats & conventions
+│   ├── PHASE4_PHYSICS_NOTES.md        # Physics assumptions & limits
+│   └── PHASE4_REPRO_RUNBOOK.md        # Reproduction instructions ⭐
+│
+├── cloudy/
+│   ├── CLOUDY_README.md               # Photoionization workflow guide
+│   └── CLOUDY_CODE.md                 # Complete Cloudy script listings
+│
+├── data/
+│   ├── model/
+│   │   ├── emulator.joblib            # Trained neural emulator (symlink)
+│   │   └── emulator_metrics.json      # Validation metrics
+│   ├── processed/
+│   │   ├── line_sigma_summary_extended.csv  # Phase 5 aggregated statistics
+│   │   ├── pilot_grid_final.csv             # 81-model Phase 2 grid
+│   │   └── refined_grid_final.csv           # 336-model Phase 3 training grid ⭐
+│   └── raw/
+│       └── gal_line_dr7_v5_2.fit      # SDSS MPA-JHU catalog (not included)
+│
+└── docs/
+    ├── design_pilot_grid.md           # Phase 2 grid design rationale
+    ├── mathematical_formulation.md    # Bayesian likelihood derivation
+    ├── scientific_documentation.md    # Physical theory & motivation
+    └── PHASE5_SCIENCE_REPORT.md       # Phase 5 literature validation results
+```
 
 ---
 
@@ -80,7 +151,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ## Methodology & Project Phases
 
-### Phase 0: Foundation & Documentation ✅ **COMPLETE**
+### Phase 0: Foundation & Documentation 
 
 **Objective:** Establish mathematical rigor and theoretical framework for Bayesian photoionization inference.
 
@@ -98,7 +169,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 1: Target Definition & Data Model ✅ **COMPLETE**
+### Phase 1: Target Definition & Data Model 
 
 **Objective:** Select astrophysical sample and define spectroscopic observables for inference.
 
@@ -122,7 +193,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 2: Simulations & Grid Validation ✅ **COMPLETE**
+### Phase 2: Simulations & Grid Validation 
 
 **Objective:** Generate synthetic photoionization models to train emulator and validate physical behavior.
 
@@ -151,7 +222,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 3: Baseline Inference & Degeneracy Diagnosis 🔄 **IN PROGRESS (HISTORICAL)**
+### Phase 3: Baseline Inference & Degeneracy Diagnosis 
 
 **Objective:** Establish baseline posterior distributions using direct grid interpolation (no emulator).
 
@@ -176,7 +247,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 4: Emulator Development & Production Inference ✅ **COMPLETE**
+### Phase 4: Emulator Development & Production Inference 
 
 **Objective:** Replace expensive Cloudy simulations with fast neural emulator for continuous parameter-space inference.
 
@@ -212,7 +283,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 - **Batch Execution:** 8 parallel PowerShell jobs
 
 **Results (Phase 4 Production Deployment):**
-- **Final Sample:** 200,974 / 200,974 galaxies processed ✅
+- **Final Sample:** 200,974 galaxies processed 
 - **Outputs:** 200,974 posterior CSVs, aggregated statistics and validation plots
 - **Validation (N=528 pilot subset):**
   - Precision: logZ ±0.29 dex, logU ±0.11 dex, Teff ±630 K
@@ -223,7 +294,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 ---
 
-### Phase 5: Integration, Analysis & Literature Validation 🔄 **IN PROGRESS**
+### Phase 5: Integration, Analysis & Literature Validation 
 
 **Objective:** Aggregate posteriors, validate against literature, and prepare scientific publication.
 
@@ -314,77 +385,6 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 When using MPA-JHU data, please cite:
 - Brinchmann, J., Charlot, S., White, S. D. M., et al. 2004, MNRAS, 351, 1151
 - Tremonti, C. A., Heckman, T. M., Kauffmann, G., et al. 2004, ApJ, 613, 898
-
----
-
-## Project Structure
-
-```
-IonRad Inference/
-├── README.md                          # This file
-├── DOCUMENTATION_INDEX.md             # Navigation guide for all docs
-│
-├── 1_Astrophysical_Target_Emission_Selection/
-│   ├── 1src/
-│   │   ├── Full_code.py               # Complete ETL pipeline
-│   │   ├── bpt_selection.py           # BPT diagram classification
-│   │   ├── data_loader.py             # SDSS data loading & dereddening
-│   │   └── utils.py                   # Shared utilities
-│   ├── 1_Report.md                    # Phase 1 analysis report
-│   └── 1_data_model.md                # Data schema & quality checks
-│
-├── 2_Photoionization_Simulations_with_Cloudy/
-│   ├── 2src/
-│   │   ├── grid_runner.py             # Cloudy grid execution interface
-│   │   ├── main.py                    # Grid generation orchestration
-│   │   └── process_refined_grid.py    # Post-processing Cloudy outputs
-│   ├── 2_Report.md                    # Phase 2 grid validation report
-│   └── 2_data_model.md                # Grid specifications & parameters
-│
-├── 3_Bayesian_Inference/
-│   ├── baseline_inference.py          # Grid-based baseline (Phase 3)
-│   ├── infer_continuous.py            # Main inference script (Phases 3-5) ⭐
-│   ├── inferring_processed_csv.py     # Batch processing utilities
-│   └── 3_Report.md                    # Phase 3 baseline results
-│
-├── 4_Emulator_Development_and_Validation/
-│   ├── batch/
-│   │   ├── compress_posteriors.ps1    # Post-processing compression script
-│   │   ├── phase4_batch_launcher.py   # Job submission interface
-│   │   ├── phase4_batch_runner.py     # Parallel execution handler
-│   │   ├── phase4_orchestrator.py     # Workflow orchestration
-│   │   └── run_phase4_batch.ps1       # PowerShell launch script
-│   ├── emulator/
-│   │   ├── emulator.joblib            # Trained neural emulator ⭐
-│   │   ├── x_scaler.joblib            # Input z-score normalization
-│   │   ├── y_scaler.joblib            # Output z-score normalization
-│   │   └── emulator_metrics.json      # Validation RMSE per line
-│   ├── 4_Report.md                    # Phase 4 complete report
-│   ├── PHASE4_DATA_MODEL.md           # Data formats & conventions
-│   ├── PHASE4_PHYSICS_NOTES.md        # Physics assumptions & limits
-│   └── PHASE4_REPRO_RUNBOOK.md        # Reproduction instructions ⭐
-│
-├── cloudy/
-│   ├── CLOUDY_README.md               # Photoionization workflow guide
-│   └── CLOUDY_CODE.md                 # Complete Cloudy script listings
-│
-├── data/
-│   ├── model/
-│   │   ├── emulator.joblib            # Trained neural emulator (symlink)
-│   │   └── emulator_metrics.json      # Validation metrics
-│   ├── processed/
-│   │   ├── line_sigma_summary_extended.csv  # Phase 5 aggregated statistics
-│   │   ├── pilot_grid_final.csv             # 81-model Phase 2 grid
-│   │   └── refined_grid_final.csv           # 336-model Phase 3 training grid ⭐
-│   └── raw/
-│       └── gal_line_dr7_v5_2.fit      # SDSS MPA-JHU catalog (not included)
-│
-└── docs/
-    ├── design_pilot_grid.md           # Phase 2 grid design rationale
-    ├── mathematical_formulation.md    # Bayesian likelihood derivation
-    ├── scientific_documentation.md    # Physical theory & motivation
-    └── PHASE5_SCIENCE_REPORT.md       # Phase 5 literature validation results
-```
 
 ---
 
