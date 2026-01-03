@@ -30,36 +30,35 @@
 
 ## Abstract
 
-Inferring the physical properties of ionizing radiation fields from optical emission-line spectra is a fundamental inverse problem in astrophysics, critical for characterizing H II regions, narrow-line regions in active galaxies, and ionized gas in star-forming systems. **IonRad** represents the first application of rigorous Bayesian photoionization inference to survey-scale data: **200,974 SDSS galaxies**, each with **full posterior distributions** (4,800 MCMC samples per galaxy, 3 parameters). This has never been done before—previous studies either applied fast empirical calibrations without uncertainty quantification, or performed rigorous Bayesian inference on tiny samples (N<100 galaxies). We achieve this by combining neural network emulators trained on Cloudy photoionization grids with Markov Chain Monte Carlo (MCMC) sampling, delivering 3.75× speed improvement over direct methods while maintaining full statistical rigor. This is a **survey-scale photoionization analysis with proper uncertainties, parameter degeneracy quantification, and censored data treatment** for the first time.
+Inferring ionizing radiation field properties from optical emission-line spectra is a fundamental inverse problem in astrophysics. Traditional approaches presents direct photoionization methods (e.g., Cloudy) with rigorous physics requiring ~30 minutes per galaxy; empirical calibrations are fast but lack uncertainty quantification and parameter correlations. In this project we combines neural network emulators trained on Cloudy photoionization grids with Markov Chain Monte Carlo (MCMC) sampling. The approach reduces evaluation time to ~8 minutes per galaxy (3.75× improvement over direct methods) while maintaining full Bayesian inference: posterior distributions, propagated uncertainties, and parameter covariances. We apply this framework to 200,974 SDSS star-forming galaxies; 38,403 have been analyzed as of January 3, 2026. Key features include formal treatment of censored data (upper limits on ~30% of auroral lines), emulator uncertainty quantification, and simultaneous 3-parameter inference. Validation against auroral-line direct measurements (Pérez-Montero+14) shows 1.4σ agreement on the ionization parameter.
 
 We are applying this framework to the complete sample of **200,974 SDSS star-forming galaxies** from the **Max Planck Institute for Astrophysics (MPA) & Johns Hopkins University (JHU)** emission-line catalog (SDSS DR7)—representing the most comprehensive Bayesian photoionization analysis ever undertaken. As of January 3, 2026, **38,403 galaxies have been analyzed** (19.2% complete; full sample delivery in ~1-2 days at current processing rates), providing robust validation of methodology and early scientific results. Each galaxy receives full treatment: observational uncertainties rigorously propagated, censored data (upper limits on ~30% of auroral lines) formally integrated via Gaussian CDF, emulator uncertainties included in error budget, and parameter degeneracies quantified through full covariance matrices. 
 
-**Results:** Our analysis of 38,403 SDSS galaxies yields Bayesian posteriors with 68% credible intervals of ±0.11 dex (metallicity), ±0.27 dex (ionization parameter), and ±541 K (effective temperature)—representing statistical precision competitive with direct auroral-line methods but applied at unprecedented scale. Critically, the ionization parameter shows **1.4σ agreement with Pérez-Montero+14 auroral-line diagnostics**, validating our approach against the gold-standard direct method. 
+**Preliminary Results (38,403 galaxies):**
 
-**Calibration Status:** While statistical precision is excellent, we observe systematic offsets in absolute metallicity (-5.1σ vs Tremonti+04) and temperature (+8.1σ vs Smith+02) that likely reflect sample selection differences, calibration choices, or genuine population variations. These offsets do not affect relative measurements between galaxies—the primary science use case for metallicity gradients, population comparisons, and correlation studies. Future work will incorporate auroral-line subsamples for absolute calibration refinement.
+Analysis yields Bayesian posteriors with 68% credible intervals of ±0.11 dex (metallicity), ±0.27 dex (ionization parameter), and ±541 K (temperature). The ionization parameter shows 1.4σ agreement with Pérez-Montero+14 auroral-line measurements. Systematic offsets observed in absolute metallicity (-5.1σ vs Tremonti+04) and temperature (+8.1σ vs Smith+02), likely reflecting differences in sample selection or calibration method. These systematic differences do not affect relative measurements between galaxies.
 
-With processing rates now reaching 110,880 galaxies per day, the full sample completion is imminent (~1-2 days remaining), delivering **38,403+ individual posterior distributions** (4,800 MCMC samples each) and enabling science previously out of reach.
+Full sample processing continues at ~110,880 galaxies/day, with complete analysis expected within 1-2 days.
 
-**Contributions:**
+**Methodological Features:**
 
-1. **First Survey-Scale Bayesian Photoionization:** We will deliver **200,974 galaxies** with full posterior distributions (4,800 MCMC samples each)—the largest Bayesian photoionization analysis ever attempted, exceeding all previous work by 3+ orders of magnitude.
+1. **Emulator-Based Computation:** Neural network trained on 396 Cloudy photoionization models reduces evaluation time to ~8 min/galaxy, enabling MCMC sampling on survey-scale datasets.
 
-2. **Proper Uncertainty Quantification at Scale:** Full propagation of observational errors + emulator uncertainty + MCMC sampling uncertainty through the entire inference pipeline. Enables statistically rigorous population comparisons, gradient detection, and hypothesis testing—impossible with point-estimate calibrations.
+2. **Full Uncertainty Propagation:** Observational measurement errors, emulator approximation errors, and MCMC sampling uncertainty propagated through the complete inference pipeline, producing posterior distributions rather than point estimates.
 
-3. **Censored Data Treatment:** Formal Bayesian handling of upper limits (~30% of auroral lines) via Gaussian CDF integration. Most studies discard non-detections, losing critical information. We extract constraints from every observation.
+3. **Censored Data Treatment:** Upper limits (~30% of auroral lines) formally incorporated via Gaussian CDF integration, avoiding information loss from data rejection.
 
-4. **Parameter Degeneracy Quantification:** Simultaneous 3-parameter inference (metallicity-ionization-temperature) with full covariance matrices. Reveals physical correlations (ρ(logZ,logU)=+0.65) crucial for understanding emission-line diagnostics—typically ignored in sequential single-parameter methods.
+4. **Parameter Covariances:** Simultaneous 3-parameter inference (logZ, logU, Teff) yields full posterior covariance matrices, revealing physical correlations such as ρ(logZ,logU) ≈ +0.65.
 
-5. **Speed Breakthrough Enables Scale:** 3.75× faster than direct Cloudy calculations (8 min vs 30 min per galaxy) makes MCMC practical for 200k galaxies. Without this, rigorous Bayesian inference remains limited to small samples (N<100).
+5. **Methodological Validation:** Results compared against auroral-line direct-temperature measurements (Pérez-Montero+14), showing 1.4σ agreement on the ionization parameter across 38,403 galaxies.
 
-6. **Validated Against Gold Standard:** 1.4σ agreement with Pérez-Montero+14 auroral-line measurements at 38k+ galaxy scale—first validation of emulator+MCMC photoionization against direct-Te diagnostics at survey scale.
+**Science Applications:**
 
-**Science Enabled:**
-- Mass-metallicity relation structure with proper error bars (no literature calibration provides full posteriors at this scale)
+- Metallicity gradients within individual galaxies using full posterior distributions
+- Mass-metallicity relation structure with complete covariance information
 - Chemical evolution trends across galaxy populations with quantified uncertainties
-- Abundance gradient detection in individual galaxies (±0.11 dex precision)
-- AGN/starburst classification with validated ionization diagnostics
-- High-redshift extension ready for JWST NIR spectroscopy (z>1)
+- AGN/starburst classification using ionization diagnostics
+- Extension to high-redshift data (JWST NIR spectroscopy, z>1)
 
 **Key Results (38,403 galaxies):**
 
