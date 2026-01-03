@@ -165,8 +165,9 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 - Identified key degeneracies: logZ-logU correlation, metallicity-temperature anti-correlation
 - Defined convergence criteria: $\hat{R} < 1.1$, ESS > 200
 
-**Documentation:** [mathematical_formulation.md](docs/mathematical_formulation.md), [scientific_documentation.md](docs/scientific_documentation.md)
-
+**Documentation:** 
+- [mathematical_formulation.md](docs/mathematical_formulation.md) — Bayesian likelihood derivation
+- [scientific_documentation.md](docs/scientific_documentation.md) — Physical theory
 ---
 
 ### Phase 1: Target Definition & Data Model 
@@ -189,7 +190,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 - Upper limit fraction: ~30% for [O III] λ4363, ~50% for exotic lines (He I, [Ar III], [Ne III])
 - Data products: `galaxies_science_ready_dereddened.csv` (200,974 rows × 34 columns)
 
-**Documentation:** [PHASE4_DATA_MODEL.md](docs/PHASE4_DATA_MODEL.md)
+**Documentation:** [1_data_model.md](1_Astrophysical_Target_Emission_Selection/1_data_model.md), [1_Report.md](1_Astrophysical_Target_Emission_Selection/1_Report.md)
 
 ---
 
@@ -218,7 +219,8 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 - Line ratio ranges match literature (Baldwin et al. 1981, Kewley et al. 2013)
 - Data products: `pilot_grid_final.csv`, `refined_grid_final.csv`
 
-**Documentation:** [design_pilot_grid.md](docs/design_pilot_grid.md), [CLOUDY_README.md](docs/CLOUDY_README.md)
+**Documentation:** [2_data_model.md](2_Photoionization_Simulations_with_Cloudy/2_data_model.md), [2_Report.md](2_Photoionization_Simulations_with_Cloudy/2_Report.md), [design_pilot_grid.md](docs/design_pilot_grid.md), [CLOUDY_README.md](cloudy/CLOUDY_README.md)
+
 
 ---
 
@@ -243,7 +245,7 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 **Transition to Phase 4:** Grid discretization motivates continuous emulator development.
 
-**Documentation:** [PHASE2_REPORT.md](docs/PHASE2_REPORT.md) (historical; superseded by Phase 4)
+**Documentation:** [3_Report.md](3_Bayesian_Inference/3_Report.md) (historical; superseded by Phase 4)
 
 ---
 
@@ -290,7 +292,11 @@ This enables **rigorous statistical inference at scale** — full posteriors for
   - Posteriors smooth with no discretization artifacts
   - Correlations preserved: ρ(logZ, logU) = 0.70, ρ(logZ, Teff) = -0.86
 
-**Documentation:** [PHASE4_COMPLETE_REPORT.md](PHASE4_COMPLETE_REPORT.md), [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md)
+**Documentation:** 
+- [4_Report.md](4_Emulator_Development_and_Validation/4_Report.md) — Phase 4 complete report
+- [PHASE4_DATA_MODEL.md](4_Emulator_Development_and_Validation/PHASE4_DATA_MODEL.md) — Data formats & conventions
+- [PHASE4_PHYSICS_NOTES.md](4_Emulator_Development_and_Validation/PHASE4_PHYSICS_NOTES.md) — Physics assumptions & limits
+- [PHASE4_REPRO_RUNBOOK.md](4_Emulator_Development_and_Validation/PHASE4_REPRO_RUNBOOK.md) — Reproduction instructions
 
 ---
 
