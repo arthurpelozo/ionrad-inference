@@ -61,7 +61,7 @@ These findings establish the statistical framework for future large-scale studie
 ## Figure Gallery
 
 **Phase 1: Sample Selection & Data Quality**
-- [BPT Diagram](figures/phase1/bpt_diagram_sample_selection.png) – 38,403 star-forming galaxies with Kauffmann+03 classification
+- [BPT Diagram](figures/phase1/bpt_diagram_sample_selection.png) – Selection of 200,974 star-forming galaxies with Kauffmann+03 classification
 - [Flux Distributions](figures/phase1/flux_distributions.png) – Emission line S/N validation (Ha, Hb, [OIII], [NII])
 - [Balmer Decrement](figures/phase1/balmer_decrement_extinction.png) – Extinction correction (E(B-V)=0.939±0.047)
 
