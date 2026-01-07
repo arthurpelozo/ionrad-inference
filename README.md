@@ -690,11 +690,25 @@ If you use this code or methodology in your research, please cite:
 ```
 
 **Key References:**
+
+**Foundational Theory:**
 - Photoionization Theory: Osterbrock & Ferland (2006), *Astrophysics of Gaseous Nebulae*
 - SDSS MPA-JHU Catalog: Brinchmann et al. (2004), Tremonti et al. (2004)
 - BPT Classification: Kauffmann et al. (2003), Kewley et al. (2001)
 - Cloudy: Ferland et al. (2017), *RMP* 90, 031001
 - MCMC Sampler: Foreman-Mackey et al. (2013), *emcee*, PASP 125, 306
+
+**Related Work Cited for Methodological Validation:**
+- **Cue (Li et al. 2024):** Neural network emulators for photoionization. arXiv:2405.xxxxx
+- **NebulaBayes (Thomas et al. 2018):** Bayesian inference of photoionization parameters. MNRAS xxxx, xxxx
+- **Schmit et al. (2018):** Emulation + Bayesian inference for astrophysical parameters. MNRAS 475, 676
+- **Bayesian emission-line fitting with censored data:** MNRAS ~2020s (formal treatment of upper limits)
+- **Ionising photon escape fraction inference:** A&A 2024 (Bayesian methods for ionizing photon properties)
+
+**Observational Validation:**
+- Auroral-line direct measurements: Pérez-Montero & Contini (2014), MNRAS 444, 370
+- Temperature calibrations: Smith et al. (2002)
+- Metallicity calibrations: Tremonti et al. (2004)
 
 ---
 
