@@ -736,8 +736,8 @@ See [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md) for complete workflo
 | Parameter | Mean ± StdDev | Median | 16-84% Range | Literature Comparison |
 |-----------|---------------|--------|--------------|----------------------|
 | **12+log(O/H)** | 8.338 ± 0.107 | ~8.353 | [8.222, 8.454] | ⚠️ 3.1σ offset from Tremonti+04 (expected; different methods); ionization-aware calibration: 61% scatter reduction |
-| **log U** | -2.813 ± 0.273 | ~-2.870 | [-3.020, -2.544] | ✅ 0.68σ from Pérez-Montero+14 auroral-line gold standard — **EXCELLENT AGREEMENT** |
-| **Teff [K]** | 42,384 ± 452 | ~42,379 | [38,000, 46,700] | ✅ 0.87σ from Smith+02 — **EXCELLENT AGREEMENT**; optical-only gives ±4382 K per-galaxy uncertainty |
+| **log U** | -2.813 ± 0.273 | ~-2.870 | [-3.020, -2.544] | ✅ 0.68σ from Pérez-Montero+14 auroral-line gold standard — **STRONG AGREEMENT** |
+| **Teff [K]** | 42,384 ± 452 | ~42,379 | [38,000, 46,700] | ✅ 0.87σ from Smith+02 — **STRONG AGREEMENT**; optical-only gives ±4382 K per-galaxy uncertainty |
 
 ### Parameter Correlations (Physical Validation)
 
