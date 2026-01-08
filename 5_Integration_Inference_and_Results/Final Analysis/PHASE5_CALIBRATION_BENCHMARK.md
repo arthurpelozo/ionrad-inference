@@ -4,7 +4,7 @@
 
 **Analysis Date:** January 8, 2026
 
-**Sample:** 150,392 galaxies matched between dereddened emission-line data and aggregated Bayesian posterior catalog
+**Sample:** 200,972 galaxies matched between dereddened emission-line data and aggregated Bayesian posterior catalog
 
 ---
 
@@ -259,3 +259,4 @@ python src/phase5_calibration_benchmark.py \
 
 *Analysis Date: January 8, 2026*
 *Data Release: IonRad v1.0*
+
