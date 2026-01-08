@@ -1,4 +1,4 @@
-# Phase 5: Large-Scale Aggregation Report (200,974 Analyzed → 145,189 Catalog)
+# Phase 5: Large-Scale Aggregation Report (200,974 Analyzed)
 
 Analysis Completed: 2026-01-08
 
@@ -21,7 +21,6 @@ Produce a publication-grade, survey-scale catalog of Bayesian photoionization pa
 
 ## Key Achievements
 
-- 4.39× expansion from baseline 33,085 → 145,189 galaxies (quality-validated)
 - Stability: <0.35% mean parameter differences; all KS p-values > 0.96 (n=32,749 overlaps)
 - Physically consistent Teff: 99.9% within 40–45k K (O-star ionization); not a filtering artifact
 - Rare objects: 58 extremely metal-poor (log Z < -1.0), 11 extreme-ionization (|logU| > 3σ) candidates
@@ -51,12 +50,6 @@ Produce a publication-grade, survey-scale catalog of Bayesian photoionization pa
 - All parameters pass with p > 0.96; mean shift < 0.35%
 
 ---
-
-## Final Deliverables
-
-- Final catalog: results/aggregated_160k_full.csv (145,189 galaxies)
-- Baseline subset: batch_aggregated_results.csv (33,085 galaxies)
-- Summary JSON: results/aggregation_160k_summary.json (population stats)
 
 Columns in final catalog:
 - row
@@ -99,12 +92,12 @@ Key visual summaries generated from the final catalog:
 	- dist_mean_logU.png – mean logU density overlay
 	- dist_mean_Teff.png – mean Teff density overlay
 
-- Uncertainty (145k):
+- Uncertainty (200k):
 	- unc_logZ_std.png – std(logZ)
 	- unc_logU_std.png – std(logU)
 	- unc_Teff_std.png – std(Teff)
 
-- Correlations (145k hexbin):
+- Correlations (200k hexbin):
 	- corr_logZ_logU.png – r ≈ +0.678
 	- corr_logZ_Teff.png – r ≈ −0.498
 	- corr_logU_Teff.png – r ≈ −0.520
@@ -146,5 +139,6 @@ Strong-line metallicity calibrations (Pettini & Pagel 2004) tested against Bayes
   - [figures/phase5/cal_pp04_n2_logZ_residuals.png](figures/phase5/cal_pp04_n2_logZ_residuals.png) (residual distribution & vs IonRad)
 
 **Interpretation**: Both PP04 calibrations systematically overestimate metallicity (positive bias) compared to our Bayesian photoionization results. O3N2 has larger scatter; N2 is tighter but more biased. ~70% and ~64% of galaxies deviate by >0.2 dex, highlighting significant systematic differences between empirical line-ratio diagnostics and self-consistent nebular models. This validates IonRad as a calibration anchor for empirical method improvements.
+
 
 
