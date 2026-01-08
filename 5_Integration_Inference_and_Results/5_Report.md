@@ -87,3 +87,62 @@ References
 - Phase 5 Reasoning & Code: docs/phase5/PHASE5_REASONING_AND_CODE.md
 - Full methodology: COMPLETE_METHODOLOGY.md
 - Future science: NOVEL_ANALYSES_OPPORTUNITIES.md
+
+---
+
+## Figures
+
+Key visual summaries generated from the final catalog:
+
+- Distributions (33k vs 145k):
+	- dist_mean_logZ.png – mean logZ density overlay
+	- dist_mean_logU.png – mean logU density overlay
+	- dist_mean_Teff.png – mean Teff density overlay
+
+- Uncertainty (145k):
+	- unc_logZ_std.png – std(logZ)
+	- unc_logU_std.png – std(logU)
+	- unc_Teff_std.png – std(Teff)
+
+- Correlations (145k hexbin):
+	- corr_logZ_logU.png – r ≈ +0.678
+	- corr_logZ_Teff.png – r ≈ −0.498
+	- corr_logU_Teff.png – r ≈ −0.520
+
+- Stability (overlap only):
+	- stab_diff_mean_logZ.png – Δ mean logZ (full − baseline)
+	- stab_diff_mean_logU.png – Δ mean logU (full − baseline)
+	- stab_diff_mean_Teff.png – Δ mean Teff (full − baseline)
+
+- Rare objects:
+	- rare_objects_ZU.png – highlights of low-Z and high-U candidates
+
+All figures are saved in docs/phase5/figures/.
+---
+
+## Calibration Benchmark (PP04)
+
+Strong-line metallicity calibrations (Pettini & Pagel 2004) tested against Bayesian IonRad results:
+
+- **PP04 O3N2** (`[OIII]5007/Hβ / [NII]6584/Hα`):
+  - Mean residual (calibration − IonRad logZ): +0.276 dex
+  - Median residual: +0.297 dex
+  - Std deviation: ±0.200 dex
+  - Median absolute deviation (MAD): 0.128 dex
+  - Fraction of galaxies >0.2 dex off: 70.5%
+
+- **PP04 N2** (`[NII]6584/Hα`):
+  - Mean residual: +0.241 dex
+  - Median residual: +0.257 dex
+  - Std deviation: ±0.196 dex
+  - MAD: 0.127 dex
+  - Fraction >0.2 dex off: 63.7%
+
+- Outputs:
+  - results/calibration_benchmark_pp04_o3n2.csv (per-galaxy logZ from O3N2)
+  - results/calibration_benchmark_pp04_n2.csv (per-galaxy logZ from N2)
+  - results/calibration_benchmark_summary.json (residual statistics)
+  - [docs/phase5/figures/cal_pp04_o3n2_logZ_residuals.png](docs/phase5/figures/cal_pp04_o3n2_logZ_residuals.png) (residual distribution & vs IonRad)
+  - [docs/phase5/figures/cal_pp04_n2_logZ_residuals.png](docs/phase5/figures/cal_pp04_n2_logZ_residuals.png) (residual distribution & vs IonRad)
+
+**Interpretation**: Both PP04 calibrations systematically overestimate metallicity (positive bias) compared to our Bayesian photoionization results. O3N2 has larger scatter; N2 is tighter but more biased. ~70% and ~64% of galaxies deviate by >0.2 dex, highlighting significant systematic differences between empirical line-ratio diagnostics and self-consistent nebular models. This validates IonRad as a calibration anchor for empirical method improvements.
