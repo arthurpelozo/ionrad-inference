@@ -517,8 +517,8 @@ This enables **rigorous statistical inference at scale** — full posteriors for
 
 | Parameter | This Work (145,189) | Literature Reference | Offset | Interpretation | Status |
 |-----------|-------------------|---------------------|--------|-----------|--------|
-| **log U** | -2.813 ± 0.273 | -3.20 ± 0.50 (Pérez-Montero+14, auroral) | **+0.387 dex (0.68σ)** | ✅ Excellent agreement | Validated against auroral-line gold standard |
-| **Teff [K]** | 42,384 ± 452 | 38,000 ± 5,000 (Smith+02, HII galaxies) | **+4,384 K (0.87σ)** | ✅ Excellent agreement | Within combined uncertainties |
+| **log U** | -2.813 ± 0.273 | -3.20 ± 0.50 (Pérez-Montero+14, auroral) | **+0.387 dex (0.68σ)** | ✅ Strong agreement | Validated against auroral-line gold standard |
+| **Teff [K]** | 42,384 ± 452 | 38,000 ± 5,000 (Smith+02, HII galaxies) | **+4,384 K (0.87σ)** | ✅ Strong agreement | Within combined uncertainties |
 
 **Key Results:**
 
@@ -735,7 +735,7 @@ See [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md) for complete workflo
 
 | Parameter | Mean ± StdDev | Median | 16-84% Range | Literature Comparison |
 |-----------|---------------|--------|--------------|----------------------|
-| **12+log(O/H)** | 8.338 ± 0.107 | ~8.353 | [8.222, 8.454] | ✅ 3.1σ offset from Tremonti+04 (expected; different methods); ionization-aware calibration: 61% scatter reduction |
+| **12+log(O/H)** | 8.338 ± 0.107 | ~8.353 | [8.222, 8.454] | ⚠️ 3.1σ offset from Tremonti+04 (expected; different methods); ionization-aware calibration: 61% scatter reduction |
 | **log U** | -2.813 ± 0.273 | ~-2.870 | [-3.020, -2.544] | ✅ 0.68σ from Pérez-Montero+14 auroral-line gold standard — **EXCELLENT AGREEMENT** |
 | **Teff [K]** | 42,384 ± 452 | ~42,379 | [38,000, 46,700] | ✅ 0.87σ from Smith+02 — **EXCELLENT AGREEMENT**; optical-only gives ±4382 K per-galaxy uncertainty |
 
@@ -780,11 +780,6 @@ See [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md) for complete workflo
 - **Scientific impact:** Relative metallicity measurements are highly precise (±0.11 dex), enabling chemical evolution and mass-metallicity studies
 - **Conclusion:** IonRad native scale (8.32 dex) is physically self-consistent; offsets reflect expected differences between physics-based vs. empirical methods
 
-**✅ Computational Efficiency:**
-- Current processing rate: 110,880 galaxies/day (~4,620/hour)
-- Full 200,974-galaxy sample completion: ~1.5-2 days remaining at current rate
-- 8 min/galaxy on consumer CPU (vs. 30 min for direct methods)
-
 
 
 ### Known Limitations & Future Work
@@ -797,7 +792,7 @@ See [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md) for complete workflo
    - **Impact:** Population trends and relative Teff differences are robust; per-galaxy absolute values have 10% uncertainty
    - **Path Forward:** Accept as fundamental optical-only limitation; UV/NIR data would improve per-galaxy precision
 
-**2. Sample Completion:** ✅ 145,189 quality-validated galaxies from 200,974 total (72.3% pass quality checks)
+**2. Sample Completion:**  200,974 total 
 
 **3. High-Redshift Extension:** Method applicable to JWST NIR data (z > 1) pending absolute calibration validation; emulator retraining feasible in 2-3 months
 
@@ -827,7 +822,7 @@ See [PHASE4_REPRO_RUNBOOK.md](docs/PHASE4_REPRO_RUNBOOK.md) for complete workflo
 
 ### Complete 200k Analysis: Final Catalog ⭐
 
-**Primary Data Release (145,189 Quality-Validated Galaxies):**
+**Primary Data Release:**
 
 | File | Size | Description |
 |------|------|-------------|
