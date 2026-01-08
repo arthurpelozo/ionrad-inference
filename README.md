@@ -40,7 +40,7 @@ Analysis yields Bayesian posteriors with 68% credible intervals of ±0.11 dex (m
 
 The methodology combines several technical advances to enable survey-scale analysis. A neural network emulator trained on 396 Cloudy photoionization models reduces computational cost from ~30 minutes to ~8 minutes per galaxy, achieving 3.75× speedup while maintaining root-mean-square errors below 0.015 dex across nine diagnostic line ratios. Observational measurement uncertainties, emulator approximation errors, and MCMC sampling uncertainty are propagated through the complete inference pipeline, producing posterior distributions with full covariance matrices rather than point estimates. Upper limits on faint emission lines (~30% of auroral line measurements) are formally incorporated via Gaussian cumulative distribution function integration, avoiding information loss from data rejection. Simultaneous three-parameter inference (metallicity, ionization parameter, effective temperature) reveals physical correlations such as the metallicity-ionization degeneracy (ρ ≈ +0.65) inherent to strong-line diagnostics. This framework enables studies of metallicity gradients within galaxies, mass-metallicity relation structure across populations, chemical evolution trends with quantified uncertainties, AGN versus starburst classification using validated ionization diagnostics, and future extension to high-redshift data from JWST near-infrared spectroscopy.
 
-**Scientific Findings:**
+**Findings:**
 
 Analysis of 38,403 galaxies reveals several key physical insights:
 
