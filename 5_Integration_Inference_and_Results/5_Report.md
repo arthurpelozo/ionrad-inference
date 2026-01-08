@@ -142,7 +142,8 @@ Strong-line metallicity calibrations (Pettini & Pagel 2004) tested against Bayes
   - results/calibration_benchmark_pp04_o3n2.csv (per-galaxy logZ from O3N2)
   - results/calibration_benchmark_pp04_n2.csv (per-galaxy logZ from N2)
   - results/calibration_benchmark_summary.json (residual statistics)
-  - [docs/phase5/figures/cal_pp04_o3n2_logZ_residuals.png](docs/phase5/figures/cal_pp04_o3n2_logZ_residuals.png) (residual distribution & vs IonRad)
-  - [docs/phase5/figures/cal_pp04_n2_logZ_residuals.png](docs/phase5/figures/cal_pp04_n2_logZ_residuals.png) (residual distribution & vs IonRad)
+  - [docs/phase5/figures/cal_pp04_o3n2_logZ_residuals.png](figures/phase5/cal_pp04_o3n2_logZ_residuals.png) (residual distribution & vs IonRad)
+  - [docs/phase5/figures/cal_pp04_n2_logZ_residuals.png](figures/phase5/cal_pp04_n2_logZ_residuals.png) (residual distribution & vs IonRad)
 
 **Interpretation**: Both PP04 calibrations systematically overestimate metallicity (positive bias) compared to our Bayesian photoionization results. O3N2 has larger scatter; N2 is tighter but more biased. ~70% and ~64% of galaxies deviate by >0.2 dex, highlighting significant systematic differences between empirical line-ratio diagnostics and self-consistent nebular models. This validates IonRad as a calibration anchor for empirical method improvements.
+
