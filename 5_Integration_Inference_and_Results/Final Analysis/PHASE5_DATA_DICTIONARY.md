@@ -56,7 +56,7 @@
 - Higher logU → harder ionizing spectrum, lower gas density, or higher covering fraction
 - Mean population value: −2.813 ± 0.273 dex (90% within −3.87 to −2.05)
 - Physical meaning: 70× variation in radiation field intensity across SDSS sample
-- Validation: 1.4σ agreement with auroral-line direct measurements (Pérez-Montero+14)
+- Validation: 0.68σ agreement with auroral-line direct measurements (Pérez-Montero+14; 145k sample)
 
 ---
 
@@ -169,3 +169,4 @@ credible_interval <- cbind(df$q16_logZ, df$q84_logZ)
 ---
 
 *Last Updated: January 8, 2026*
+
