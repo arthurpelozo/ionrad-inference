@@ -6,7 +6,7 @@ The main quantities are the oxygen abundance (O/H), the nitrogen-to-oxygen ratio
 
 ## Status (December 2026, v4.2.4)
 
-**Population results and the full catalogue are on hold.** In October 2026 the O/H of 900 galaxies was compared with three published methods, and the galaxies came out in the reverse order. The cause is now mostly understood (next section), but there is no corrected O/H yet.
+**Population results and the full catalogue are on hold.** In October 2026 the O/H of 900 galaxies was compared with three published methods, and the galaxies came out in the reverse order. The most likely cause was found in December (next section). It is not proven yet, and there is no corrected O/H.
 
 **The first version was withdrawn.** It covered 145,189 galaxies (January 2026). An audit found problems in the model grid, the likelihood, the sample and the galaxy identifiers. Its files were removed from the current tree and remain in the git history up to commit `76c4aa4`. Please do not use those results (the reasons are in [PUBLICATION_READINESS_AUDIT](docs/decisions/PUBLICATION_READINESS_AUDIT.md)).
 
@@ -18,7 +18,7 @@ The main quantities are the oxygen abundance (O/H), the nitrogen-to-oxygen ratio
 
 **Most massive galaxies have two acceptable solutions.** One has low O/H (about 7.7) and a large nitrogen excess. The other has high O/H (close to 9.0). Both fit the lines about equally well.
 
-**The N/O prior decides between them.** With N/O free, most of the posterior goes to the low solution and O/H falls with stellar mass (Spearman −0.70). With N/O tied to O/H by a published relation, the same data give a rising trend (+0.57).
+**The result depends on the N/O prior.** With N/O free, most of the posterior goes to the low solution and O/H falls with stellar mass (Spearman −0.70). With N/O tied to O/H by a published relation, the same data give a rising trend (+0.57).
 
 **The middle panel is a diagnosis and has no final values.** The massive galaxies gather at the upper limit of the grid (9.0). Also, a prior that ties N/O to O/H cannot be used to study the N/O–O/H relation.
 
@@ -33,7 +33,7 @@ The full analysis is in [BRANCH_DIAGNOSIS_V424](docs/decisions/BRANCH_DIAGNOSIS_
 | E(B−V) in the same galaxies | Agrees, with RMSE of 0.03 mag |
 | O/H in massive or metal-rich galaxies | Not supported |
 | Distributions of O/H, and trends with mass or N/O | Withheld |
-| Ionization parameter and gas density | Not reported (they failed recovery tests with diffuse gas and with constant-pressure models) |
+| Ionization parameter and gas density | Not reported. In recovery tests, diffuse gas biased the ionization parameter by 0.33 dex. The density was biased by constant star formation over 100 Myr (0.62 dex) and by constant total pressure (0.40 dex) |
 | Hardness of the ionizing spectrum | Per galaxy only, and conditional on the BPASS model family |
 | Catalogue of the 168,211 selected galaxies | Not produced |
 
