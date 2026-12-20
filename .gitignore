@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Input and processed data (docs/DATA_AND_ARTIFACTS.md lists the files and hashes)
+/data/
+
+# Bulky or temporary run products
+runs/**/cases/
+runs/**/samples/
+runs/**/models/
+runs/**/logs/
+runs/**/*.log
+runs/**/*.sqlite
+runs/**/*.tmp
+runs/**/heartbeat*
+runs/**/run_log*
+runs/ionrad_v3_20260910/gate_a/sample_ledger_v3.csv.gz
+runs/ionrad_v3_20260910/gate_b/production_grid/manifest.csv
+runs/ionrad_v3_20260910/gate_f/survey_v39/unique_target_analysis_order.csv.gz
+runs/ionrad_v3_20260910/prebatch_v39/canonical_primary_spectra.csv.gz
+runs/ionrad_v3_20260910/validation/sample_context/selected_halpha_ew_context.csv.gz
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+
+# Editors and system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
