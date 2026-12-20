@@ -1,0 +1,704 @@
+\documentclass[twocolumn]{aastex631}
+% SCIENTIFIC RELEASE HOLD (v4.2.2, 2026-10-12): an external-scale benchmark
+% found a strong O/H rank inversion relative to MPA/JHU CL01, PP04 O3N2, and
+% PP04 N2. The identity join is valid, while the direct-Te subset is currently
+% too small to adjudicate the discrepancy. The abstract and population O/H
+% claims below remain a historical v4.2.1 draft and are not submission-ready.
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\newcommand{\cloudy}{\textsc{Cloudy}}
+
+\begin{document}
+
+\title{IonRad: A Validation-Gated Framework for Bayesian Photoionization
+Inference in Spectroscopic Surveys}
+\author{A. de M. Pelozo}
+
+\begin{abstract}
+Optical emission lines encode metallicity, ionization, abundance ratios,
+density, attenuation, and the ionizing spectrum, making survey inference
+vulnerable to degeneracy and model misspecification. We present IonRad, a
+validation-gated Bayesian framework for SDSS DR7 fluxes using neural emulators
+of \cloudy{} models. Its flux-space likelihood retains negative weak-line
+measurements and propagates observational, emulator, and correlated
+physical-model uncertainty. Gas O/H, $U$, N/O, input density, attenuation, and
+latent BPASS binary-burst coordinates are inferred jointly; the latter select
+a complete physical spectrum rather than two insufficient hardness ratios.
+Stellar generator age and metallicity are not galaxy measurements. The frozen
+selection yields 168,211 unique high-equivalent-width targets. Emulator
+validation, simulation-based calibration, and same- and out-of-family recovery
+restrict robust population reporting to O/H, N/O, and $E(B-V)$: $U$ and density
+fail robustness gates. All 1,000 reference fits are valid. A probability sample
+of 900 objects gives selected non-stress-population means
+$12+\log({\rm O/H})=8.004^{+0.031}_{-0.032}$,
+$\log({\rm N/O})=-0.747^{+0.025}_{-0.026}$, and
+$E(B-V)=0.308^{+0.011}_{-0.011}$, including posterior and sampling uncertainty.
+Four derived photon-hardness ratios pass object-specific information gates in
+only 24.9--47.8\% of objects and are released only as masked, BPASS-conditional
+estimates. We withhold the apparent O/H--N/O anticorrelation because forward
+simulation shows that the S/N, BPT, and equivalent-width selection creates a
+similar relation from independent parent variables. Accelerated methods fail
+frozen accuracy gates; no 168,211-object posterior catalog is released.
+\end{abstract}
+
+\keywords{galaxies: abundances --- galaxies: ISM --- H II regions ---
+methods: statistical}
+
+\section{Introduction}
+\label{sec:intro}
+
+Collisionally excited and recombination lines provide complementary
+constraints on ionized gas, but no line ratio isolates a single physical
+quantity. Oxygen abundance changes both coolant abundances and electron
+temperature; the ionization parameter and incident spectral shape redistribute
+ionic stages; density affects forbidden-line emissivities; and abundance
+patterns and dust depletion alter cooling. Strong-line metallicity scales can
+therefore disagree by several tenths of a dex \citep{KewleyEllison2008}.
+
+Bayesian photoionization-grid methods already infer metallicity and ionization
+conditions from heterogeneous line sets \citep{Blanc2015,Thomas2018}. Neural
+emulation makes richer forward models practical and can expose the ionizing
+spectrum directly \citep{Li2025}. IonRad's contribution is a reproducible,
+fail-closed route from a provenance-complete \cloudy{} design to survey-scale
+posteriors, with observational, emulator, and selected structural
+uncertainties carried through a single likelihood.
+
+An audit of an earlier IonRad run found an untraceable and physically
+insufficient grid, an inappropriate ratio likelihood, incomplete interrupted
+batches, and incorrect identifier attachment. Those population measurements
+and figures are withdrawn. This paper describes the rebuilt model and reports
+only completed validation results. Survey results are not inferred
+from the validation pilots.
+
+\section{Data, Selection, and Scope}
+\label{sec:data}
+
+We use the MPA/JHU value-added measurements for SDSS DR7
+\citep{Abazajian2009,Brinchmann2004}.\footnote{Release documentation and
+formal-error corrections: \url{https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/raw_data.html}.}
+The source FITS table contains 927,552
+rows. The v3 table is re-extracted from those immutable rows and retains the
+measured flux and formal error of H$\beta$ and 14 numerator lines, including
+finite negative weak-line fluxes. Plate--MJD--fiber is complete and unique for
+all selected spectra. The release reports that the line fluxes have already
+been corrected for Galactic foreground extinction with the
+\citet{ODonnell1994} curve.
+
+The historical selection uses the catalog's raw formal uncertainties:
+773,728 rows pass input quality, 412,450 also pass
+S/N$>5$ in H$\alpha$ and H$\beta$, 278,141 also pass the [O~III]
+$\lambda5007$ requirement, 273,116 pass all four primary-line requirements,
+and 200,974 remain below the \citet{Kauffmann2003} BPT boundary. Because the
+MPA/JHU release recommends multiplicative error corrections derived from
+repeat observations, the likelihood applies factors 2.473, 1.882, 1.566, and
+2.039 to H$\alpha$, H$\beta$, [O~III] $\lambda5007$, and [N~II]
+$\lambda6584$, respectively, together with the published factors for the
+other available lines. Reapplying these factors before selection would define
+a different sample: at effective S/N$>5$, 170,217 objects pass the four-line
+cut and 135,886 also pass the BPT cut. We preserve the historical selection
+for reproducibility but do not describe it as complete.
+
+Spatially resolved CALIFA results associate
+$W_{\mathrm{H}\alpha}>14$~\AA{} with star-forming complexes, while
+$3$--$14$~\AA{} is a mixed regime \citep{Lacerda2018}. Applying the former
+threshold leaves 179,858 primary spectra; the remaining 20,992 spectra in the
+mixed range and 124 at or below 3~\AA{} are sensitivity strata. The 14~\AA{}
+criterion is an empirical high-equivalent-width proxy, not proof that an
+integrated 3-arcsec fiber is a pure H~II region. All inferred quantities are
+therefore model-conditional, fiber-integrated effective parameters. Claims
+apply only to the explicitly selected population, not to all SDSS star-forming
+galaxies.
+
+The MPA/JHU repeat-observation table is a graph of spectra rather than a
+precomputed object identifier. We retain documented pairs separated by less
+than 100~km~s$^{-1}$, take connected components, and choose one canonical
+spectrum per component from within the selected sample. The canonical member
+maximizes the minimum raw S/N among H$\alpha$, H$\beta$,
+[O~III] $\lambda5007$, and [N~II] $\lambda6584$, with deterministic
+tie-breaking. This removes 11,647 repeat spectra and leaves 168,211 unique
+targets. Graph reciprocity and full pairwise closure were checked explicitly;
+no selected pair was missed. The inferential population is therefore unique
+targets having at least one spectrum that satisfies the frozen selection.
+
+\section{Physical Forward Model}
+\label{sec:forward}
+
+\subsection{Continuous coordinates}
+
+The production emulator has six physical inputs:
+\begin{equation}
+\boldsymbol{\theta}_{\rm phys} =
+\{12+\log({\rm O/H})_{\rm gas},\log U,\log({\rm N/O}),\log n_{\rm H},
+\log t_{\rm gen},\log Z_{\star,{\rm gen}}\}.
+\end{equation}
+The configured ranges are 7.3--9.0, $-4$--$-1$, $-2$--0, and
+1--3 for the first four coordinates. The density is the model input hydrogen
+density in cm$^{-3}$, not a direct measurement of a spatially uniform electron
+density. [S~II] and [O~II] density diagnostics arise in different ionization
+zones and depend on metallicity \citep{Kewley2019}; constant-pressure
+alternatives are consequently tested rather than ignored.
+
+The final two coordinates select a spectrum on the BPASS v2.3 binary
+instantaneous-burst library \citep{Byrne2022}. The labels ``age'' and
+``stellar metallicity'' describe how the library was generated; neither is
+reported as the age or metallicity of an integrated galaxy. Their configured
+ranges are $6.0\leq\log(t_{\rm gen}/{\rm yr})\leq6.9$ and
+$-3.7\leq\log Z_{\star,{\rm gen}}\leq-1.4$. Sampling these coordinates keeps
+every model on the physical support of the adopted BPASS family and preserves
+the complete interpolated SED supplied to \cloudy{}.
+
+For interpretation we derive the photon-counting ratios
+\begin{align}
+h_{\rm He} &= \log_{10}\frac{Q(E>24.587\,{\rm eV})}
+                              {Q(E>13.598\,{\rm eV})},\\
+h_{\rm O^+} &= \log_{10}\frac{Q(E>35.121\,{\rm eV})}
+                               {Q(E>13.598\,{\rm eV})},\\
+h_{\rm Ne^+} &= \log_{10}\frac{Q(E>40.962\,{\rm eV})}
+                               {Q(E>13.598\,{\rm eV})},\\
+h_{\rm He^+} &= \log_{10}\frac{Q(E>54.418\,{\rm eV})}
+                               {Q(E>13.598\,{\rm eV})}.
+\end{align}
+Binary evolution can sustain hard ionizing spectra after single-star
+populations soften \citep{Xiao2018}; a blackbody temperature is therefore not
+a unique physical interpretation.
+
+Across the four audited photon ratios, the first two principal components
+explain 99.22\% of their variance. This descriptive compression is not a
+sufficiency result for the full SED. We therefore searched for close neighbors
+in $(h_{\rm He},h_{\rm O^+})$ with different high-energy photon content and
+ran four such pairs at three matched nebular conditions. The pairs change
+[Ne~III] $\lambda3869$/H$\beta$ by as much as 0.264 dex,
+[O~III] $\lambda4363$/H$\beta$ by 0.156 dex, and
+[O~III] $\lambda5007$/H$\beta$ by 0.112 dex. Thus the raw two-hardness
+parameterization is rejected. Derived hardness values are published only when
+synthetic recovery, simulation-based calibration, posterior information gain,
+and variance shrinkage pass their prespecified gates.
+
+\subsection{Abundances, dust, and structure}
+
+The baseline uses \cloudy{} C25.00 \citep{Ferland2017}, the GASS10 abundance
+set, Jenkins depletion with $F_*=0.5$ \citep{Jenkins2009}, ISM grains, an open
+ionization-bounded geometry, and constant hydrogen density. Dust depletion
+changes both thermal balance and strong-line predictions
+\citep{Gunasekera2023}. We define the O/H coordinate as the realized
+post-depletion gas-phase abundance. Dedicated \cloudy{} calibrations require
+metal-scale corrections of $+0.0105$, $+0.1230$, and $+0.2355$ dex for
+$F_*=0$, 0.5, and 1, with corresponding nitrogen corrections of
+$+0.0985$, $-0.0140$, and $-0.1265$ dex. The maximum realized O/H and N/O
+errors among the 160 matched pilots are $8.7\times10^{-5}$ and
+$8.0\times10^{-5}$ dex.
+
+N/O remains a continuous galaxy coordinate. S/O and Ne/O are not inferred
+independently per galaxy; matched $\pm0.15$ dex perturbations contribute to the
+structural-sensitivity calculation. We also test C/O ($\pm0.30$ dex), He/H
+($\pm0.05$ dex), and Ar/O ($\pm0.20$ dex) at eight anchors. This is required
+because unobserved carbon affects nebular cooling, He~I $\lambda5876$ responds
+to helium abundance as well as hardness, and [Ar~III] $\lambda7135$ responds
+directly to Ar/O \citep{Amayo2021,Valerdi2021}. The largest shifts are 0.060 dex
+in [O~III] $\lambda4363$ for C/O, 0.052 dex in He~I $\lambda5876$ for He/H,
+and 0.200 dex in [Ar~III] $\lambda7135$ for Ar/O. Both signed directions of
+each family enter the abundance-pattern discrepancy group. This distinction
+prevents the phrase abundance patterns from implying more per-object
+information than the optical data and model provide.
+
+\section{Production Design and Emulator Gates}
+\label{sec:design}
+
+The six-dimensional generator design contains 4,096 scrambled-Sobol training
+points plus the center and 12 axis endpoints, 512 independently scrambled
+emulator-validation points, and 256 independently scrambled
+posterior-recovery points: 4,877 \cloudy{} calculations in total. The sets are
+generated with different fixed seeds and are checked for duplicate physical
+tuples. The recovery procedure uses all 256 independently generated models,
+one noise realization per model.
+
+Only successfully converged calculations with complete input/output hashes,
+realized abundances, finite positive line luminosities, and matching
+configuration provenance can enter an aggregate. The independent 512-model
+set is never used to fit scalers or network weights. It must pass per-line
+bias and RMSE thresholds in dex, boundary diagnostics, and heteroscedasticity
+checks. A five-member neural-network ensemble predicts 14 intrinsic
+$\log_{10}({\rm line}/{\rm H}\beta)$ ratios. Emulator residual covariance is
+estimated locally from neighboring independent-validation residuals and
+shrunk toward the global covariance.
+
+All 14 outputs pass their prespecified independent-validation RMSE limits;
+the measured values range from $2.5\times10^{-4}$ dex for H$\alpha$/H$\beta$
+to 0.030 dex for [O~III] $\lambda4363$/H$\beta$. An initial gate based only
+on the ratio of the largest to smallest local RMSE rejected the emulator even
+when both errors were negligible in absolute terms (for example, 0.00018 and
+0.00036 dex for H$\alpha$/H$\beta$). We retain those ratios as warnings rather
+than silently relaxing them. The fixed ensemble mean instead undergoes an
+additional five-fold validation following standardized-error and Mahalanobis
+diagnostics for computer emulators \citep{BastosOHagan2009}. Every line must
+also have its 95th-percentile absolute error and every feature/distance
+quartile RMSE below the original line-specific RMSE limit. Local covariance
+is estimated as the uncentered residual second moment, so local bias is not
+removed by centering, and is calibrated only on the training portion of each
+fold. Held-out multivariate 95\% coverage is 94.7\% in aggregate and
+91.3--98.1\% across folds. The final covariance uses the most conservative
+fold inflation, 2.001; network weights and predictions are unchanged. The
+original failed diagnostic and residual artifact remain archived by checksum.
+
+\section{Likelihood and Posterior Validation}
+\label{sec:likelihood}
+
+For a galaxy with measured flux vector $\boldsymbol f$, IonRad uses
+\begin{equation}
+\boldsymbol f \sim {\cal N}\left[
+\boldsymbol\mu(\boldsymbol{\theta}),
+\boldsymbol{\Sigma}_{\rm obs}+\boldsymbol{\Sigma}_{\rm mod,flux}
+\right],
+\end{equation}
+where $\boldsymbol\mu=A\,\boldsymbol r\odot
+10^{-0.4E(B-V)\boldsymbol k}$, $\boldsymbol r$ includes unity for intrinsic
+H$\beta$, and $A>0$ is its nuisance normalization. Emulator and structural
+residuals are calibrated in dex. For the line-flux subvector, their correlated
+mean-one lognormal moments are converted exactly as
+\begin{equation}
+(\Sigma_{\rm mod,flux})_{ij}=\mu_i\mu_j
+\left\{\exp[(\ln 10)^2(\Sigma_{\rm mod,dex})_{ij}]-1\right\}.
+\end{equation}
+Thus unlike covariance units are never added, and the earlier first-order
+Jacobian approximation is not used. Same-family recovery and formal
+simulation-based calibration test the remaining Gaussian moment-matching
+approximation. The CCM89 $R_V=3.1$ curve
+\citep{Cardelli1989} describes internal target-galaxy attenuation; a
+Calzetti-law run is prespecified as a sensitivity. \cloudy{} predicts the
+intrinsic Balmer ratios. The observational covariance includes the corrected
+formal errors and a 1\% calibration floor; 3\% and 5\% floors, a narrow
+wavelength-correlated calibration tilt, and a Calzetti curve are prespecified
+small-stage sensitivities.
+
+This construction does not divide by noisy H$\beta$. Ratios of Gaussian
+measurements need not be Gaussian, particularly when the denominator is noisy
+\citep{Wesson2016}. Every finite numerator with positive uncertainty is
+retained regardless of flux sign, and at least seven measured fluxes including
+H$\beta$ are required.
+
+The structural discrepancy is a conservative low-rank basis of spectral
+displacement directions measured at six matched-pilot anchors. Declared equal
+total weights are assigned to source family/SFH, dust, density/pressure
+structure, geometry, and abundance-pattern groups; the resulting second
+moment is used in the likelihood. Four correlated basis directions preserve
+96.18\% of the simulated physical variance, above the prespecified 95\%
+threshold; discarded marginal variance is retained as a diagonal residual.
+Generator-coordinate shifts are excluded to
+avoid counting modeled freedom twice. The extreme $\tau_{\rm Ly}=1$ case is
+also excluded from the nominal envelope and retained only as an adversarial
+stress test, because its 3.82-dex [O~I] excursion is not representative of the
+target population. A
+discrepancy term can protect predictions from simulator inadequacy but can also
+confound physical calibration \citep{KennedyOHagan2001}; it is therefore paired
+with two disjoint pilot anchors reserved for out-of-family recovery. It is not
+claimed to be an empirically measured population distribution of model
+families.
+
+The final reference stage uses \texttt{nautilus} importance nested sampling
+\citep{Lange2023}, selected prospectively after a two-method benchmark. Each
+fit uses 500 live points, batches of 500, a target weighted effective sample
+size of 2,000, $f_{\rm live}=0.01$, and a ceiling of 500,000 likelihood
+evaluations. A case is valid only if the declared nested-sampling stopping
+rule completes, the weighted effective sample size reaches 2,000, the
+vectorized and scalar likelihoods agree, and primary-parameter boundary mass
+and posterior-predictive diagnostics pass their frozen stage-level gates.
+
+Formal emulator-level simulation-based calibration draws parameters from the
+prior, simulates data from the likelihood, and tests posterior rank uniformity
+and interval coverage \citep{Talts2018}. Same-family recovery draws independent
+\cloudy{} models, measurement noise, missing lines, negative weak
+fluxes, internal attenuation, and the structural discrepancy. Bias and
+68\%/95\% coverage gates are prespecified. The separate out-of-family test
+generates spectra from each matched alternative, explicit DIG mixtures, and
+two-H~II-region mixtures and fits them with the single-zone baseline. These
+three validation layers are run only after the production grid and emulator
+exist.
+
+The completed emulator-level calibration retained 254/256 numerically valid
+posteriors and passed its rank and coverage tests. Same-family \cloudy{}
+recovery likewise retained 254/256 valid posteriors (99.22\%) and passed the
+prespecified numerical bias and coverage gates. The two nonconverged cases are
+retained as failures and never promoted to measurements. A predeclared
+minimum valid fraction of 99\% permits progression to observed-data stages,
+where every nonconverged object is similarly masked.
+
+\section{Matched Physical Pilots}
+\label{sec:pilots}
+
+We ran 20 one-factor configurations at each of eight space-filling physical
+anchors, for 160/160 successful \cloudy{} calculations. The baseline duplicate
+at $F_*=0.5$ agrees exactly. Table~\ref{tab:pilots} summarizes shifts in the
+14-dimensional intrinsic log-ratio vector relative to the matched baseline.
+
+\begin{deluxetable}{lcc}
+\tablecaption{Matched-pilot line-ratio shifts\label{tab:pilots}}
+\tablehead{\colhead{Alternative group} &
+\colhead{Median $|\Delta|$ range} & \colhead{Maximum $|\Delta|$}\\
+& \colhead{(dex)} & \colhead{(dex)}}
+\startdata
+Source family/SFH        & 0.0027--0.0113 & 0.610\\
+Stellar-metallicity move & 0.0145--0.0284 & 0.397\\
+Depletion $F_*=0,1$      & 0.0382--0.0445 & 0.326\\
+Gas/total pressure       & 0.0075--0.0093 & 0.262\\
+Closed geometry          & 0.0136          & 0.073\\
+Lyman optical depth 1    & 0.1239          & 3.819\\
+S/O or Ne/O $\pm0.15$    & 0.0019--0.0061 & 0.150\\
+\enddata
+\tablecomments{Medians combine all modeled lines and eight anchors. Maxima
+identify sensitivity, not parameter bias. The extreme optical-depth result is
+dominated by [O~I] $\lambda6300$/H$\beta$; it is an adversarial recovery case,
+not part of the nominal discrepancy envelope or a direct escape-fraction
+measurement.}
+\end{deluxetable}
+
+The source/SFH alternatives reach 0.61 dex, primarily in high-ionization
+diagnostics; dust alternatives reach 0.33 dex; and pressure laws affect
+individual low-ionization lines by up to 0.26 dex. The
+$\tau_{\rm Ly}=1$ alternative is qualitatively distinct, shifting
+[O~I] $\lambda6300$/H$\beta$ by as much as 3.82 dex. High
+[O~III]/[O~II] alone is not a unique escape-fraction diagnostic
+\citep{Bassett2019}; boundedness remains an adversarial stress test. [O~I] is
+also omitted in a prespecified sensitivity at the 100- and 1,000-object stages.
+
+An additional 120/120 supplemental calculations span eight anchors. They
+provide the C/O, He/H, and Ar/O sensitivities quoted above; eight DIG
+components; eight secondary H~II-region components; and 48 expanded physical
+alternatives. Combining the components in flux space produces 24 DIG and 16 multi-H~II
+out-of-family recovery spectra. These mixtures are not fitted with extra
+galaxy-level fractions: they quantify the bias caused when an integrated
+spectrum violates the single-zone model.
+
+Constant density is retained as the baseline because the reported coordinate
+is input $n_{\rm H}$ and the available doublets provide density leverage.
+Pressure alternatives remain in the correlated discrepancy and held-out
+recovery. The pilot results do not establish that constant density is a
+literal spatial description of a galaxy.
+
+\section{Fail-Closed Survey Sequence and Results}
+\label{sec:gates}
+
+The pipeline executes the following frozen sequence:
+\begin{enumerate}
+\item execute and aggregate all 4,877 provenance-complete \cloudy{} models;
+\item verify multivariate coverage of the observed flux-ratio domain and a
+noise-aware, flux-space support check before emulator training;
+\item train the emulator and pass the independent 512-model validation;
+\item test emulator error against distance from training points and stop for
+adaptive augmentation or support restriction if sparse regions fail;
+\item pass formal simulation-based calibration, independent same-family
+recovery, and out-of-family physical/DIG/multi-zone recovery;
+\item forward-simulate null, negative, and positive intrinsic O/H--$U$
+correlations through the exact four-line/BPT/EW selection;
+\item collapse selected repeat spectra to 168,211 canonical unique targets and
+prepare a nested 100-target deterministic stress panel plus a 1,000-target
+dual-panel design containing those 100 targets and a probability sample of
+900 additional targets;
+\item pass integrity, convergence, boundary, posterior-predictive, and
+per-line residual-trend checks in both observed stages;
+\item at 100 and 1,000 objects, pass weak-prior, 3\%/5\% calibration-floor,
+attenuation-law, and [O~I]-omission sensitivity checks; and
+\item validate any accelerated posterior method against the exact 100- and
+1,000-target reference posteriors before authorizing a larger catalog.
+\end{enumerate}
+
+The 100-target panel deliberately over-samples difficult regimes and is not
+used for population estimates. The 1,000-target panel retains those stress
+objects with unit diagnostic weight and adds a simple random sample of 900
+from the remaining 168,111 targets. Population summaries use only the latter
+with inclusion probability $900/168111$ and design weight 186.79. Before
+inference its weighted observables reproduce the target population with
+maximum standardized mean difference 0.044, weighted KS distance 0.034, and
+maximum weak-line detection-fraction difference 0.0083. After inference,
+probability-sample validity must be at least 98\%; valid respondents must pass
+the same balance checks, and invalid cases cannot simply be dropped and the
+weights renormalized.
+
+Per-line posterior residuals are tested for offsets and trends with both BPT
+coordinates, H$\alpha$ equivalent width, and minimum primary-line S/N.
+The post-grid support check compares every finite measured line flux,
+including non-detections, with the most permissive physically generated
+line/H$\beta$ interval after attenuation over the fitted $E(B-V)$ range.
+It uses the release-recommended repeat-observation error factors and the
+likelihood's calibration floor. This is a conservative reach check, not a
+posterior-predictive fit test: primary-sample selection can invalidate an
+unconditional Gaussian tail probability. We therefore retain the exact
+selection-forward experiment and require the previously discrepant Balmer,
+He~I, [O~III] $\lambda4363$, and [Ar~III] lines to pass their individual
+posterior-residual gates at both 100 and 1000 objects. We separately inspect
+H$\delta$/H$\gamma$ and repeat spectra because stellar-continuum fitting can
+bias Balmer fluxes \citep{Groves2012}; full-model criticism is deferred to
+posterior-predictive checks \citep{Gelman1996}.
+The residual and quadratic-discrepancy summaries integrate 128 posterior draws
+per object; replicated discrepancies provide a Bayesian predictive p-value,
+and a stage fails if too many objects have extreme values.
+Hardness prior dominance does not invalidate otherwise adequate gas-parameter
+inference, but it blocks population hardness claims and masks the affected
+per-object hardness values.
+
+\subsection{Completed exact reference stage and reporting scope}
+
+The expanded v4.0.6 out-of-family recovery contains 118 cases, of which 117
+are sampler-valid. The maximum absolute non-adversarial median biases are
+0.106 dex for O/H, 0.157 dex for N/O, and 0.058 mag for $E(B-V)$, all within
+their frozen limits. In contrast, the maximum biases in $\log U$ and input
+$\log n_{\rm H}$ are 0.325 and 0.621 dex. Explicit DIG-fraction candidates do
+not identify the DIG fraction or restore $U$ recovery, so adding an
+unidentifiable galaxy-level DIG parameter is rejected. Population reporting
+is consequently restricted to O/H, N/O, and attenuation.
+
+All 1,000 v4.0.6 reference fits---100 deterministic stress targets and 900
+probability-sampled targets---complete successfully and are valid. Every
+probability-sample posterior-predictive $p$-value lies within the frozen
+$[0.01,0.99]$ interval. The fractions with excessive boundary mass are
+0.0033, 0.0011, and 0.0089 for O/H, N/O, and $E(B-V)$, respectively. A
+separate numerical audit evaluates 64,000 predictive covariance matrices and
+finds no non-finite matrix, Cholesky failure, material negative eigenvalue, or
+asymmetry.
+
+Combining one posterior draw per object with the probability-sampling design
+in 1,000 bootstrap replicates gives selected non-stress-population means
+$12+\log({\rm O/H})=8.004$ (95\% interval 7.972--8.035),
+$\log({\rm N/O})=-0.747$ ($-0.773$ to $-0.722$), and
+$E(B-V)=0.308$ (0.297--0.319). These are model-conditional effective
+properties of the selected high-EW fiber population after excluding the 100
+deterministic stress targets, not of all SDSS galaxies. They do not authorize
+every pairwise parameter relation.
+
+The secondary-parameter audit illustrates the distinction between information
+and robustness. All probability-sample $U$ posteriors satisfy the minimal
+information-gain gate, and 84.1\% of density posteriors do, yet both remain
+non-reportable because of their out-of-family recovery failures. The four
+derived hardness summaries pass the information gate in only 24.9--47.8\% of
+objects; they may be supplied only as masked, per-object, BPASS-conditional
+outputs, not as an unconditional population distribution.
+
+\subsection{Conditional ionizing-hardness outputs}
+
+For each hardness coordinate we require both
+$D_{\rm KL}[p(h\mid D)\Vert p(h)]\geq0.10$ nat and posterior-variance
+shrinkage of at least 0.10. Of the 900 probability-sample objects, 397 pass for
+$h_{\rm He}$, 430 for $h_{\rm O^+}$, 397 for $h_{\rm Ne^+}$, and 224 for
+$h_{\rm He^+}$; 456 pass for at least one coordinate and only 203 pass for all
+four. The released table sets the three reported posterior quantiles to null
+whenever that coordinate fails its own gate. It excludes $U$, density, and
+population weights, which prevents the conditional product from being reused
+as an unauthorized population catalog.
+
+We additionally define an equivalent blackbody hardness temperature through
+\begin{equation}
+ \frac{Q_{\rm BB}(>35.121\,{\rm eV};T_{\rm eff}^{\rm eq})}
+      {Q_{\rm BB}(>13.598\,{\rm eV};T_{\rm eff}^{\rm eq})}
+ =10^{h_{\rm O^+}}.
+\end{equation}
+This is a monotonic relabeling of $h_{\rm O^+}$, not a stellar-temperature
+measurement. Among the 430 gated objects, the median of the individual
+posterior medians is 61.96~kK, the 16th--84th percentiles of those medians are
+55.85--63.71~kK, and the median individual 68\% interval width is 11.49~kK.
+These summaries characterize the informative subset only and cannot be
+interpreted as its parent-population temperature distribution.
+
+Weak high-excitation lines explain much of the object-to-object availability.
+For $h_{\rm O^+}$, the information-gate fraction is 88.6\% when [Ne~III]
+$\lambda3869$ has S/N$\geq3$ and 35.3\% otherwise; the corresponding pairs are
+82.1\% versus 46.7\% for [O~III] $\lambda4363$, 76.2\% versus 38.2\% for
+[Ar~III] $\lambda7135$, and 59.3\% versus 23.4\% for He~I $\lambda5876$.
+These are associations, not isolated causal line-ablation results. In
+particular, $h_{\rm He^+}$ is only indirectly constrained by correlations on
+the adopted BPASS manifold because He~II is absent from the observed line
+vector; it is not a direct detection of photons above 54.4~eV.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{runs/ionrad_v3_20260910/conditional_hardness_v421/conditional_hardness_information_v421.png}
+\caption{Conditional hardness product for the exact 900-object probability
+sample. Panel A gives the fraction passing the parameter-specific information
+mask. Panel B shows the two frozen components of the $h_{\rm O^+}$ gate.
+Panel C relates S/N$\geq3$ line detections to gate availability; the gray
+[O~III] $\lambda5007$ column has no non-detected comparison because that line
+is part of the sample selection. Panel D shows individual 68\% intervals for
+the gated equivalent-hardness temperature. The ordering and displayed
+temperature distribution are descriptive of the gated objects, not an
+unconditional population estimate.}
+\label{fig:conditional_hardness}
+\end{figure*}
+
+\subsection{Selection-induced O/H--N/O association}
+
+The objectwise posterior medians in the 900-object probability sample show a
+strong O/H--N/O rank anticorrelation, $\rho_{\rm S}=-0.946$. Posterior and
+sampling propagation gives a median $\rho_{\rm S}=-0.906$ with 95\% interval
+$[-0.922,-0.885]$. This numerical precision is not evidence that the relation
+is physical. Individual posteriors have median O/H--N/O correlation $-0.812$,
+and their mean within-object covariance supplies 22.8\% of the absolute
+covariance of the posterior population mixture.
+
+More decisively, we reanalyze the completed selection-forward experiment. Its
+parent generator draws N/O independently of O/H and $U$. Among exact-inference
+subsamples selected by the same four-line S/N, Kauffmann BPT, and
+$W_{\mathrm{H}\alpha}>14$~\AA{} waterfall, the true O/H--N/O rank
+correlations are $-0.667$, $-0.668$, and $-0.671$ for the three parent
+O/H--$U$ scenarios. Inference strengthens them to $-0.789$, $-0.802$, and
+$-0.745$. The BPT cut contains [N~II]/H$\alpha$ and therefore removes a
+tilted region of the O/H--N/O plane. By comparison, broad same-family recovery
+with nearly independent O/H and N/O gives true and recovered correlations
+$-0.064$ and $-0.043$, excluding a universal algorithmic artifact but not the
+selection effect.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{runs/ionrad_v3_20260910/exact_population_v4191/oh12_logNO_association_diagnostic_v4191.png}
+\caption{Audit of the apparent O/H--N/O association. Broad same-family
+recovery does not automatically create a population anticorrelation (panel
+A), whereas the exact survey selection creates a strong boundary even though
+the parent O/H and N/O draws are independent (panel B). The exact 900-object
+posterior medians occupy a still narrower locus (panel C). Bootstrap intervals
+summarize the correlation mapping (panel D). The selection-forward inferences
+precede the final [S~II] nuisance parameter and use uniform physical marginals;
+they are therefore a decisive warning against physical interpretation, not a
+selection-corrected measurement.}
+\label{fig:ohno_selection}
+\end{figure*}
+
+A physical chemical-evolution claim now requires final-model
+selection-forward validation plus a hierarchical population model that
+propagates the joint posteriors and selection function. We therefore retain
+the marginal distributions above but withdraw the objectwise O/H--N/O trend
+as a physical result.
+
+We also test whether a low-dimensional inverse-selection correction could
+recover the parent relation before spending additional exact-inference time.
+A propensity surface trained on one half of 300,000 forward simulations
+recovers negative and null Gaussian-copula relations in the independent half.
+For a positive parent relation, however, the inverse-weighted effective sample
+size falls to 372, below the frozen minimum of 500, because selection has
+near-zero support over part of the O/H--N/O plane. Applied diagnostically to
+the real posteriors, the corrected rank correlation ranges from $-0.642$ to
+$-0.753$ under reasonable weight truncations. These are not measurements;
+they demonstrate non-identifiability and regularization dependence. A larger
+exact posterior-recovery batch cannot restore support that the selection does
+not contain.
+
+\subsection{Accelerated full-catalog decision}
+
+Exact reference inference requires a median 287~s per object and cannot be
+extended directly to 168,211 targets on the available workstation. A frozen
+direct posterior-summary surrogate passes development gates for N/O and
+$E(B-V)$ but fails the O/H tails: its 90th-percentile median error is 0.253 dex
+against a 0.15-dex limit. MAP-assisted, branch-classification, and
+simulator-trained quantile variants do not repair this failure. In the sealed
+final holdout, N/O passes, but $E(B-V)$ narrowly fails its stress-tail gate
+(0.129 versus 0.12 mag). Because the prospective protocol requires every
+retained output to pass and does not permit post-hoc reuse of the holdout, the
+accelerated catalog remains closed. The exact weighted 900-object sample is
+the current population result.
+
+\section{Discussion and Conclusions}
+\label{sec:conclusion}
+
+The supplied optical lines motivate a compact continuous model, not an
+unrestricted parameter for every known source of nebular uncertainty. IonRad
+infers gas-phase O/H, $U$, N/O, input $n_{\rm H}$, and attenuation while latent
+BPASS generator coordinates select the full ionizing SED. Photon-hardness
+ratios are derived and subject to identifiability gates. Other source
+histories, depletion levels, pressure
+laws, geometry, boundedness, and S/O--Ne/O--C/O--He/H--Ar/O perturbations enter as explicit
+matched systematics and recovery challenges. In particular, S/O and Ne/O are
+not advertised as galaxy-by-galaxy measurements.
+
+The source-collision evidence rejects the raw two-hardness emulator
+parameterization and supports the full-SED generator-coordinate replacement.
+The 4,877-model grid, independent emulator validation, calibrated emulator
+covariance, simulation-based calibration, and same-family recovery are now
+complete. The selected spectra have traceable identities and have been
+collapsed to 168,211 unique targets; the source manifold is sampled only
+through physically generated BPASS spectra; the depletion convention
+reproduces gas-phase O/H and N/O; the low-rank envelope preserves 96.18\% of
+simulated correlated variance; and exact lognormal moment conversion is
+verified.
+
+The completed 1,000-target reference stage supports conditional marginal
+distributions of O/H, N/O, and $E(B-V)$ for the selected non-stress population. It does
+not support population $U$ or density distributions, an unconditional
+hardness distribution, or a physical O/H--N/O relation. The last restriction
+is empirical rather than rhetorical: the selection-forward experiment turns
+independent O/H and N/O draws into a correlation similar to the one observed.
+Within this restricted scope, 24.9--47.8\% of the exact probability sample has
+enough posterior information for each specified hardness coordinate. Those
+values and $T_{\rm eff}^{\rm eq}$ are useful conditional object-level products,
+but their explicit masks and model dependence are part of the result, not
+missing data to be imputed.
+
+The analysis is not authorized for a 168,211-object posterior catalog. Exact
+nested sampling requires a median 4.78 minutes per object, and all attempted
+accelerated replacements fail at least one frozen accuracy gate. Reporting the
+weighted exact sample while withholding the larger catalog and the confounded
+correlations is the central validation-gated result: computational scale does
+not supersede recoverability, robustness, or selection identifiability.
+
+\software{\cloudy{} \citep{Ferland2017}, nautilus
+\citep{Lange2023}, NumPy, pandas, SciPy, scikit-learn}
+
+\begin{thebibliography}{}
+\bibitem[Abazajian et al.(2009)]{Abazajian2009}
+Abazajian, K.~N., Adelman-McCarthy, J.~K., et al. 2009, \apjs, 182, 543
+\bibitem[Amayo et al.(2021)]{Amayo2021}
+Amayo, A., Delgado-Inglada, G., \& Stasi\'nska, G. 2021, \mnras, 505, 2361
+\bibitem[Bassett et al.(2019)]{Bassett2019}
+Bassett, R., Ryan-Weber, E.~V., Cooke, J., et al. 2019, \mnras, 483, 5223
+\bibitem[Bastos \& O'Hagan(2009)]{BastosOHagan2009}
+Bastos, L.~S., \& O'Hagan, A. 2009, Technometrics, 51, 425
+\bibitem[Blanc et al.(2015)]{Blanc2015}
+Blanc, G.~A., Kewley, L., Vogt, F.~P.~A., \& Dopita, M.~A. 2015, \apj, 798, 99
+\bibitem[Brinchmann et al.(2004)]{Brinchmann2004}
+Brinchmann, J., Charlot, S., White, S.~D.~M., et al. 2004, \mnras, 351, 1151
+\bibitem[Byrne et al.(2022)]{Byrne2022}
+Byrne, C.~M., Stanway, E.~R., Eldridge, J.~J., et al. 2022, \mnras, 512, 5329
+\bibitem[Cardelli et al.(1989)]{Cardelli1989}
+Cardelli, J.~A., Clayton, G.~C., \& Mathis, J.~S. 1989, \apj, 345, 245
+\bibitem[Ferland et al.(2017)]{Ferland2017}
+Ferland, G.~J., Chatzikos, M., Guzm\'an, F., et al. 2017, \rmxaa, 53, 385
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013}
+Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, \pasp, 125, 306
+\bibitem[Gelman et al.(1996)]{Gelman1996}
+Gelman, A., Meng, X.-L., \& Stern, H. 1996, Statistica Sinica, 6, 733
+\bibitem[Groves et al.(2012)]{Groves2012}
+Groves, B., Brinchmann, J., \& Walcher, C.~J. 2012, \mnras, 419, 1402
+\bibitem[Gunasekera et al.(2023)]{Gunasekera2023}
+Gunasekera, C.~M., Ji, X., Chatzikos, M., Yan, R., \& Ferland, G. 2023,
+\mnras, 520, 4345
+\bibitem[Jenkins(2009)]{Jenkins2009}
+Jenkins, E.~B. 2009, \apj, 700, 1299
+\bibitem[Kauffmann et al.(2003)]{Kauffmann2003}
+Kauffmann, G., Heckman, T.~M., Tremonti, C., et al. 2003, \mnras, 346, 1055
+\bibitem[Kennedy \& O'Hagan(2001)]{KennedyOHagan2001}
+Kennedy, M.~C., \& O'Hagan, A. 2001, Journal of the Royal Statistical
+Society Series B, 63, 425
+\bibitem[Kewley \& Ellison(2008)]{KewleyEllison2008}
+Kewley, L.~J., \& Ellison, S.~L. 2008, \apj, 681, 1183
+\bibitem[Kewley et al.(2019)]{Kewley2019}
+Kewley, L.~J., Nicholls, D.~C., Sutherland, R., et al. 2019, \apj, 880, 16
+\bibitem[Lacerda et al.(2018)]{Lacerda2018}
+Lacerda, E.~A.~D., Cid Fernandes, R., Couto, G.~S., et al. 2018,
+\mnras, 474, 3727
+\bibitem[Lange(2023)]{Lange2023}
+Lange, J.~U. 2023, \mnras, 525, 3181
+\bibitem[Li et al.(2025)]{Li2025}
+Li, Y., Leja, J., Johnson, B.~D., et al. 2025, \apj, 986, 9
+\bibitem[O'Donnell(1994)]{ODonnell1994}
+O'Donnell, J.~E. 1994, \apj, 422, 158
+\bibitem[Talts et al.(2018)]{Talts2018}
+Talts, S., Betancourt, M., Simpson, D., Vehtari, A., \& Gelman, A. 2018,
+arXiv:1804.06788
+\bibitem[Thomas et al.(2018)]{Thomas2018}
+Thomas, A.~D., Dopita, M.~A., Kewley, L.~J., et al. 2018, \apj, 856, 89
+\bibitem[Valerdi et al.(2021)]{Valerdi2021}
+Valerdi, M., Barrera-Ballesteros, J.~K., S\'anchez, S.~F., et al. 2021,
+\mnras, 505, 5460
+\bibitem[Wesson et al.(2016)]{Wesson2016}
+Wesson, R., Stock, D.~J., \& Scicluna, P. 2016, \mnras, 459, 3475
+\bibitem[Xiao et al.(2018)]{Xiao2018}
+Xiao, L., Stanway, E.~R., \& Eldridge, J.~J. 2018, \mnras, 477, 904
+\end{thebibliography}
+
+\end{document}
