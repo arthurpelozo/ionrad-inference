@@ -1,0 +1,50 @@
+schema_version: 1
+scientific_role: convergence-ceiling amendment after fail-closed SBC preflight
+base_config: config/galaxy_v3.yaml
+domain_amendment: config/observable_domain_v32.yaml
+sampler_manifest: runs/ionrad_v3_20260910/recovery/sbc/sampler_v32_code_manifest.json
+
+diagnostic_basis:
+  frozen_case: 0
+  frozen_maximum_steps: 8000
+  frozen_result_valid: false
+  frozen_minimum_ess: 1284.518700570952
+  frozen_acceptance_fraction: 0.3210286458333333
+  frozen_maximum_tau: 268.7886130786065
+  frozen_maximum_postburn_tau_multiples: 26.76080444845583
+  extended_steps_at_convergence: 14500
+  extended_result_valid: true
+  extended_minimum_ess: 2431.0508331559276
+  extended_acceptance_fraction: 0.32119827586206895
+  extended_maximum_tau: 270.28311832830167
+  artifacts:
+    - runs/ionrad_v3_20260910/recovery/sbc/diagnostics/sbc_0000_diagnostic.json
+    - runs/ionrad_v3_20260910/recovery/sbc/diagnostics/sbc_0000_extended_ceiling.json
+
+sampler_override:
+  maximum_steps: 20000
+
+explicitly_unchanged:
+  walkers: 48
+  check_interval_steps: 500
+  minimum_steps: 1500
+  burn_in_tau_multiplier: 3.0
+  minimum_postburn_tau_multiples: 50.0
+  minimum_ess_per_parameter: 400
+  minimum_acceptance_fraction: 0.15
+  maximum_acceptance_fraction: 0.65
+  saved_posterior_draws: 480
+  priors: unchanged
+  likelihood: unchanged
+  emulator_and_model_covariance: unchanged
+
+rationale:
+  - The original four-case SBC preflight produced posteriors without exceptions but 0/4 passed sampler validity.
+  - Exact reproduction of case 0 isolated the failure to the 50-autocorrelation-time rule; ESS and acceptance already passed.
+  - Increasing only the ceiling allowed the unchanged early-stopping rule to pass at 14500 steps with stable autocorrelation estimates.
+  - A 20000-step ceiling supplies margin across prior-predictive cases without weakening a convergence threshold.
+
+methodological_sources:
+  - https://emcee.readthedocs.io/en/stable/tutorials/autocorr/
+  - https://doi.org/10.1214/20-BA1221
+  - https://arxiv.org/abs/1804.06788

@@ -1,0 +1,54 @@
+schema_version: 1
+scientific_role: preregistered v4 likelihood candidates after the failed stage-100 stress gate
+status: candidate_models_not_yet_authorized
+base_config: config/galaxy_v3.yaml
+observation_audit: runs/ionrad_v3_20260910/observation_model_v40/repeat_observation_audit_v40.json
+stage_100_validation: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_100/stage_validation_v39.json
+
+observation_table:
+  input: data/processed/galaxies_selected_raw_v3.csv.gz
+  output: data/processed/galaxies_selected_observation_v40.csv.gz
+  metadata: runs/ionrad_v3_20260910/observation_model_v40/observation_table_v40.json
+  selection_columns_remain_based_on_original_fluxes: true
+
+common_amendments:
+  hbeta_equivalent_width_correction_angstrom: 0.35
+  propagate_hbeta_continuum_formal_error: true
+  diagnostic_only_lines: [Hd_Hb, OI6300_Hb]
+  combined_likelihood_lines:
+    OII3727sum_Hb:
+      members: [OII3726_Hb, OII3729_Hb]
+      wavelength_angstrom: 3727.42
+      formal_error_scale: 2.41
+      require_all_members: true
+  formal_error_scale_overrides:
+    Hg_Hb: 1.882
+    Hd_Hb: 1.882
+    ArIII7135_Hb: 1.30
+  calibration_log_wavelength_tilt_sigma: 0.084
+  retain_negative_fluxes: true
+
+candidates:
+  corrected_gaussian:
+    likelihood_family: gaussian
+  corrected_student_t5:
+    likelihood_family: student_t
+    degrees_of_freedom: 5.0
+    covariance_parameterization: preserve_configured_variance
+
+decision_rules:
+  no_threshold_relaxation_after_results: true
+  require_MAP_screen_on_stress_and_probability_panels: true
+  require_emulator_level_SBC: true
+  require_same_family_Cloudy_recovery: true
+  require_out_of_family_recovery: true
+  require_exact_MCMC_rerun_of_all_stage_100_targets: true
+  require_minimum_stage_100_valid_fraction: 0.90
+  require_posterior_predictive_and_line_residual_gates: true
+  require_parameter_stability_against_line_ablation: true
+
+literature_basis:
+  Hbeta_correction: https://academic.oup.com/mnras/article/419/2/1402/989087
+  MPA_JHU_formal_error_caveat: https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/raw_data.html
+  MPA_JHU_simultaneous_line_fit: https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/SDSS_line.html
+  SDSS_DR7_resolution: https://classic.sdss.org/dr7/products/spectra/

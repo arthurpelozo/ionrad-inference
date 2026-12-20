@@ -1,0 +1,51 @@
+schema_version: 1
+scientific_role: freeze the post-DIG reporting scope before the representative reference-posterior stage
+status: prospective_scope_for_observed_stage_not_full_catalog
+base_config: config/galaxy_v3.yaml
+selected_likelihood: config/likelihood_v406.yaml
+expanded_recovery: runs/ionrad_v3_20260910/observation_model_v406/expanded_recovery/expanded_recovery_summary_v406.json
+dig_exact_pilot: runs/ionrad_v3_20260910/observation_model_v409/dig_exact_pilot/dig_exact_pilot_summary_v409.json
+dig_prior_sensitivity: runs/ionrad_v3_20260910/observation_model_v409/dig_exact_pilot/dig_prior_sensitivity_v409.json
+output: runs/ionrad_v3_20260910/observation_model_v410/scientific_scope_v410.json
+
+reporting_scope:
+  robust_primary_parameters: [oh12, logNO, ebv]
+  inferred_but_not_population_reportable: [logU, lognH]
+  conditional_posterior_only_outputs: [h_He, h_Oplus, h_Neplus, h_Heplus]
+  latent_generator_coordinates_not_reported: [source_logAgeYr, stellar_logZ_absolute]
+  nuisance_parameters_not_reported: [delta_logSII, log_flux_scale]
+  prohibited_primary_claims:
+    - population O/H-logU relation
+    - robust gas-density distribution
+    - per-galaxy DIG fraction
+    - stellar age or stellar metallicity from latent BPASS generator coordinates
+    - unconditional population hardness distribution
+
+model_decision:
+  production_candidate: sii_amp_sigma0p25_v406
+  rejected_candidates: [dig_plus_sii_v407, dig_only_v408]
+  rationale: >-
+    The frozen v4.0.6 expanded recovery passed the predeclared O/H, N/O, and
+    E(B-V) bias gates.  logU failed under fDIG=0.40.  Explicit DIG candidates
+    did not identify fDIG or restore logU coverage in exact posterior tests,
+    including a broad and uniform fDIG-prior sensitivity.  Adding an
+    unidentifiable nuisance is therefore not justified for production.
+
+authorization:
+  representative_1000_reference_posterior_stage: true
+  scope_of_authorization: [oh12, logNO, ebv, posterior_predictive_checks]
+  full_168211_catalog: false
+  accelerated_full_catalog_method: false
+  manuscript_results_before_stage_completion: exploratory_only
+
+decision_checks:
+  require_expanded_recovery_completion_and_sampler_gate: true
+  require_oh12_gate_pass: true
+  require_logNO_gate_pass: true
+  require_ebv_gate_pass: true
+  require_logU_gate_fail_preserved: true
+  require_lognH_gate_fail_preserved: true
+  require_DIG_exact_pilot_complete: true
+  require_DIG_prior_nonrobust_logU_preserved: true
+  no_threshold_relaxation: true
+

@@ -1,0 +1,40 @@
+schema_version: 1
+scientific_role: BPASS-conditional per-object hardness catalog with information masks and equivalent blackbody temperature
+status: frozen_before_catalog_generation
+
+secondary_information_table: runs/ionrad_v3_20260910/secondary_parameters_v418/secondary_parameter_information_v418.csv.gz
+secondary_audit: runs/ionrad_v3_20260910/secondary_parameters_v418/secondary_parameter_audit_v418.json
+reference_settings: config/reference_stage1000_v410.yaml
+observation_table: data/processed/galaxies_selected_observation_v40.csv.gz
+source_hardness_table: runs/ionrad_v3_20260910/validation/source_hardness/bpass_burst_hardness.csv
+scientific_scope: runs/ionrad_v3_20260910/observation_model_v410/scientific_scope_v410.json
+output_root: runs/ionrad_v3_20260910/conditional_hardness_v421
+
+primary_panel: probability_sample
+hardness_names: [h_He, h_Oplus, h_Neplus, h_Heplus]
+hardness_definitions_ev:
+  h_He: 24.587
+  h_Oplus: 35.121
+  h_Neplus: 40.960
+  h_Heplus: 54.418
+denominator_threshold_ev: 13.598
+
+equivalent_temperature:
+  source_hardness_name: h_Oplus
+  output_name: Teff_eq_Oplus_K
+  minimum_temperature_k: 15000.0
+  maximum_temperature_k: 200000.0
+  grid_points: 5000
+  interpretation: blackbody temperature with the same Q(>35.121 eV)/Q(>13.598 eV); not a stellar effective temperature
+
+line_information_diagnostics:
+  signal_to_noise_threshold: 3.0
+  lines: [OIII5007, OII3727sum, HeI5876, NeIII3869, ArIII7135, OIII4363]
+
+reporting_policy:
+  retain_only_probability_panel: true
+  require_parameter_specific_information_mask: true
+  no_unconditional_hardness_population_distribution: true
+  no_stellar_age_or_stellar_metallicity_output: true
+  no_literal_stellar_temperature_claim: true
+

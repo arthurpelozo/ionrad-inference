@@ -1,0 +1,18 @@
+schema_version: 1
+scientific_role: Python-3.14-safe, provenance-preserving summary of completed v3.5 same-family recovery
+base_config: config/galaxy_v3.yaml
+runtime_v34_amendment: config/runtime_v34.yaml
+runtime_v35_amendment: config/runtime_v35.yaml
+summary_manifest: runs/ionrad_v3_20260910/recovery/recovery_summary_v36_code_manifest.json
+output: runs/ionrad_v3_20260910/gate_d/recovery/same_family_recovery_summary_v36.json
+
+frozen_files:
+  - config/recovery_summary_v36.yaml
+  - src/summarize_recovery_v36.py
+
+explicitly_unchanged:
+  - all posterior samples and summaries
+  - all parameter and derived-hardness bias thresholds
+  - 68 and 95 percent coverage intervals
+  - requirement that every same-family sampler diagnostic pass
+  - completed v3.5 database and case provenance

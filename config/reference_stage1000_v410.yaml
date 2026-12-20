@@ -1,0 +1,53 @@
+schema_version: 1
+scientific_role: high-fidelity v4.0.6 reference posteriors on the frozen representative 1000-object design
+status: authorized_for_narrowed_chemistry_scope_not_full_catalog
+base_config: config/galaxy_v3.yaml
+likelihood_amendment_v405: config/likelihood_v405.yaml
+likelihood_amendment_v406: config/likelihood_v406.yaml
+scientific_scope: runs/ionrad_v3_20260910/observation_model_v410/scientific_scope_v410.json
+stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+stage_metadata: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/stage_metadata.json
+output_root: runs/ionrad_v3_20260910/observation_model_v410/reference_stage1000
+
+candidate: sii_amp_sigma0p25
+seed: 20261010
+expected_cases: 1000
+expected_stress_cases: 100
+expected_probability_cases: 900
+workers: 6
+blas_threads_per_process: 1
+saved_equal_weight_samples: 2000
+posterior_predictive_draws: 64
+minimum_weighted_ess: 2000
+maximum_batch_scalar_log_probability_difference: 1.0e-5
+maximum_batch_scalar_log_probability_relative_difference: 1.0e-12
+
+reporting:
+  robust_primary_parameters: [oh12, logNO, ebv]
+  inferred_not_population_reportable: [logU, lognH]
+  latent_or_nuisance_not_reported: [source_logAgeYr, stellar_logZ_absolute, delta_logSII, log_flux_scale]
+  population_panel: probability_sample
+  stress_panel_is_diagnostic_only: true
+
+validity:
+  minimum_probability_panel_success_fraction: 0.98
+  require_declared_nested_stopping_rule: true
+  minimum_weighted_ess: 2000
+  maximum_primary_boundary_mass: 0.20
+  maximum_probability_fraction_exceeding_primary_boundary_mass: 0.10
+  posterior_predictive_reference_interval: [0.01, 0.99]
+  minimum_probability_fraction_inside_PPC_interval: 0.90
+  fail_closed: true
+
+benchmark:
+  selected_method_validation:
+    method: nautilus
+    nautilus:
+      version: 1.0.6
+      n_live: 500
+      n_batch: 500
+      n_eff: 2000
+      f_live: 0.01
+      n_like_max: 500000
+      timeout_seconds: 7200
+

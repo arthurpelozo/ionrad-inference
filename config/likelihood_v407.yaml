@@ -1,0 +1,43 @@
+schema_version: 1
+scientific_role: prospective HII-plus-DIG mixture likelihood screen
+status: screen_only_not_authorized_for_production
+base_config: config/galaxy_v3.yaml
+base_amendment: config/likelihood_v406.yaml
+
+candidate: dig_fraction_plus_sii
+
+dig_fraction_nuisance:
+  parameter_name: fDIG
+  bounds: [0.0, 0.5]
+  prior: truncated_half_normal
+  prior_sigma: 0.20
+  reported_as_physical_measurement: false
+  interpretation: nuisance Hbeta-flux fraction assigned to the DIG component
+
+dig_component_transform:
+  same_parameters: [oh12, logNO, stellar_logZ_absolute]
+  logU_offset_dex: -0.80
+  logU_clip_to_emulator_support: true
+  lognH: 1.0
+  source_logAgeYr_offset_dex: 0.20
+  source_logAgeYr_clip_to_emulator_support: true
+  rationale: exact continuation of the preregistered DIG recovery construction used in v3.1-v4.0.6
+
+sii_amplitude_nuisance:
+  inherited_candidate: sii_amp_sigma0p25
+  sigma_dex: 0.25
+  retained_because: independent real-data holdout favored the common-SII amplitude model and S/O remains distinct from DIG mixing
+
+scientific_constraints:
+  - Mixing is performed in linear line-to-Hbeta ratio space, with fDIG defined as the DIG fraction of total Hbeta.
+  - Both components share attenuation because the current data do not identify separate dust screens.
+  - fDIG is a nuisance and must not be published as a measured diffuse-gas fraction without independent calibration.
+  - The initial covariance approximation is allowed only for MAP screening; exact validation must calibrate mixture-emulator uncertainty.
+  - Existing 118 recovery cases may rank the candidate but cannot constitute an independent final validation after model selection.
+
+literature_basis:
+  lacerda_ew_regimes: https://doi.org/10.1093/mnras/stx3022
+  zhang_manga_DIG_line_ratios: https://doi.org/10.1093/mnras/stw3308
+  sanders_global_spectra: https://doi.org/10.3847/1538-4357/aa93e4
+  vale_asari_DIG_corrections: https://doi.org/10.1093/mnras/stz2470
+

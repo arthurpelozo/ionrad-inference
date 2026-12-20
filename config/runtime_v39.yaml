@@ -1,0 +1,51 @@
+schema_version: 1
+scientific_role: audited pre-batch validation and observed-stage runtime
+base_config: config/galaxy_v3.yaml
+survey_amendment: config/survey_v39.yaml
+inherited_runtime: config/runtime_v35.yaml
+runtime_manifest: runs/ionrad_v3_20260910/prebatch_v39/runtime_v39_manifest.json
+
+outputs:
+  out_of_family_root: runs/ionrad_v3_20260910/gate_d/recovery_v39/out_of_family
+  selection_forward_root: runs/ionrad_v3_20260910/recovery_v39/selection_forward
+  prebatch_summary: runs/ionrad_v3_20260910/prebatch_v39/PREBATCH_VALIDATION_V39.json
+
+sampler_override:
+  maximum_steps: 120000
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 2000
+  workers: 6
+  process_lifetime: one_case
+
+acceptance:
+  same_family_minimum_valid_fraction: 0.99
+  out_of_family_minimum_valid_fraction: 0.90
+  selection_forward_minimum_valid_fraction: 0.90
+
+full_catalog_policy:
+  exact_mcmc_launch_allowed: false
+  reason: measured exact-MCMC runtime is not computationally feasible for 168211 targets
+  accelerated_method_must_be_validated_against_exact_stage_posteriors: true
+
+frozen_files:
+  - config/runtime_v39.yaml
+  - config/survey_v39.yaml
+  - src/runtime_v39.py
+  - src/systematic_recovery_v39.py
+  - src/selection_forward_v39.py
+  - src/prebatch_gate_v39.py
+  - src/monitor_prebatch_v39.py
+  - src/freeze_runtime_v39.py
+  - src/prepare_survey_v39.py
+  - src/audit_prebatch_v39.py
+  - src/run_survey_worker_v39.py
+  - src/validate_stage_v39.py
+  - src/small_stage_sensitivity_v39.py
+  - src/monitor_survey_v39.py
+  - scripts/start_prebatch_v39.ps1
+  - scripts/run_prebatch_v39.ps1
+  - scripts/start_ionrad_v39.ps1
+  - scripts/stop_ionrad_v39.ps1
+  - tests/test_runtime_v39.py
+  - tests/test_survey_design_v39.py
+  - tests/test_prebatch_v39.py

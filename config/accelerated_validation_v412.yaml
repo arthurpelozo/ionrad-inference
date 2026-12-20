@@ -1,0 +1,81 @@
+schema_version: 1
+scientific_role: second-generation prospective posterior-summary surrogate after the v4.1.1 development-only failure
+status: preregistered_before_v412_training_or_final_holdout_access
+
+reference_config: config/reference_stage1000_v410.yaml
+reference_summary: runs/ionrad_v3_20260910/observation_model_v410/reference_stage1000/reference_stage1000_summary_v410.json
+reference_root: runs/ionrad_v3_20260910/observation_model_v410/reference_stage1000
+stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+observation_table: data/processed/galaxies_selected_observation_v40.csv.gz
+output_root: runs/ionrad_v3_20260910/accelerated_v412
+predecessor_development_result: runs/ionrad_v3_20260910/accelerated_v411/development_benchmark_v411.json
+
+seed: 20261009
+parameters: [oh12, logNO, ebv]
+posterior_quantiles: [q025, q16, q50, q84, q975]
+
+split:
+  method: identical panel-stratified SHA256 assignment frozen in v4.1.1
+  development_cases: 800
+  final_holdout_cases: 200
+  development_probability_cases: 720
+  development_stress_cases: 80
+  final_probability_cases: 180
+  final_stress_cases: 20
+  development_folds: 5
+  final_holdout_must_not_be_read_during_benchmark: true
+
+features:
+  inherited_v411_features: true
+  add_physical_diagnostic_coordinates: true
+  diagnostics: [Balmer_decrement, N2, O3N2, R23, O32, N2O2, N2S2, S2Ha, S2_doublet, O3_auroral, Ne3O2, He1Hb, Ar3Hb]
+  preserve_negative_weak_lines: true
+
+target_encoding:
+  method: median_plus_log_positive_quantile_spacings
+  rationale: enforces ordered posterior quantiles and stabilizes interval-width regression
+
+candidate_models:
+  - {name: extra_encoded_leaf1, family: extra_trees, n_estimators: 512, min_samples_leaf: 1, max_features: 0.8, tail_weighted: false}
+  - {name: extra_encoded_leaf1_tail, family: extra_trees, n_estimators: 512, min_samples_leaf: 1, max_features: 0.8, tail_weighted: true}
+  - {name: rf_encoded_leaf1_tail, family: random_forest, n_estimators: 512, min_samples_leaf: 1, max_features: 0.8, tail_weighted: true}
+  - {name: hist_encoded_leaf10_tail, family: hist_gradient, max_iter: 400, learning_rate: 0.04, max_leaf_nodes: 31, min_samples_leaf: 10, l2_regularization: 0.1, tail_weighted: true}
+  - {name: hist_encoded_leaf20, family: hist_gradient, max_iter: 400, learning_rate: 0.04, max_leaf_nodes: 31, min_samples_leaf: 20, l2_regularization: 0.1, tail_weighted: false}
+  - {name: gbr_encoded_huber_tail, family: gradient_boosting, n_estimators: 400, learning_rate: 0.03, max_depth: 2, loss: huber, tail_weighted: true}
+  - {name: mlp_encoded_128_64, family: mlp, hidden_layer_sizes: [128, 64], alpha: 0.01, learning_rate_init: 0.001, max_iter: 2000, tail_weighted: false}
+
+benchmark:
+  workers: 3
+  candidate_selection: minimum unchanged frozen normalized error score on five-fold out-of-fold development predictions
+  final_model_estimators: 1024
+  final_holdout_may_be_opened_only_if_development_gate_passes: true
+
+scientific_tolerance:
+  oh12: 0.20
+  logNO: 0.25
+  ebv: 0.12
+
+# Identical to v4.1.1: no threshold was relaxed after seeing its failure.
+gates:
+  maximum_absolute_median_bias: {oh12: 0.020, logNO: 0.025, ebv: 0.012}
+  maximum_median_absolute_q50_error: {oh12: 0.050, logNO: 0.0625, ebv: 0.030}
+  maximum_p90_absolute_q50_error: {oh12: 0.150, logNO: 0.1875, ebv: 0.090}
+  maximum_median_absolute_q16_q84_endpoint_error: {oh12: 0.080, logNO: 0.100, ebv: 0.048}
+  maximum_p90_absolute_q16_q84_endpoint_error: {oh12: 0.200, logNO: 0.250, ebv: 0.120}
+  minimum_median_68_interval_iou: 0.60
+  minimum_q50_spearman: 0.90
+  minimum_median_68_width_ratio: 0.75
+  maximum_median_68_width_ratio: 1.33
+  stress_maximum_p90_absolute_q50_error_in_scientific_tolerance_units: 1.0
+  require_all_predictions_finite: true
+  require_raw_quantile_monotonicity: true
+  maximum_final_probability_ood_fraction: 0.02
+  ood_development_nearest_neighbor_quantile: 0.99
+  maximum_prediction_seconds_per_galaxy: 0.02
+
+authorization:
+  development_benchmark_only_before_holdout: true
+  full_catalog_before_final_holdout_passes: false
+  reportable_parameters_if_final_gate_passes: [oh12, logNO, ebv]
+  other_parameters_remain_under_the_v410_scope_decision: true
+

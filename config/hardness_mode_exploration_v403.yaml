@@ -1,0 +1,17 @@
+schema_version: 1
+scientific_role: exploratory cross-fitted search for a recoverable linear hardness mode
+fold_a_root: runs/ionrad_v3_20260910/observation_model_v40/same_family_recovery/cases
+fold_b_root: runs/ionrad_v3_20260910/observation_model_v40/hardness_confirmation/cases
+output_root: runs/ionrad_v3_20260910/observation_model_v40/hardness_mode_exploration_v403
+hardness_names: [h_He, h_Oplus, h_Neplus, h_Heplus]
+method:
+  objective: minimize median-estimation mean-square error relative to true-mode variance
+  cross_fit: learn on fold A and evaluate only on B, then reverse
+  covariance_ridge_fraction: 1.0e-6
+  orient_positive_coefficient_for: h_Oplus
+  use_sampler_valid_cases_only: true
+interpretation:
+  exploratory_only: true
+  no_interval_calibration_for_mode: true
+  no_observed_galaxy_reporting_authorized: true
+  final_requirement: freeze weights and validate recovery, SBC, interval calibration, information gain, shrinkage, and prior sensitivity on independent simulations

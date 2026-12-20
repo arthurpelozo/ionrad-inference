@@ -1,0 +1,58 @@
+schema_version: 1
+scientific_role: prospective physically anchored SII-amplitude discrepancy screen
+status: screen_only_not_authorized_for_production
+base_config: config/galaxy_v3.yaml
+base_amendment: config/likelihood_v405.yaml
+observation_table:
+  input: data/processed/galaxies_selected_raw_v3.csv.gz
+  output: data/processed/galaxies_selected_observation_v40.csv.gz
+  metadata: runs/ionrad_v3_20260910/observation_model_v40/observation_table_v40.json
+observation_audit: runs/ionrad_v3_20260910/observation_model_v40/repeat_observation_audit_v40.json
+source_screen: runs/ionrad_v3_20260910/observation_model_v405/map_screen/map_screen_v405.json
+physical_diagnosis: runs/ionrad_v3_20260910/observation_model_v405/sii_oii_tension_diagnosis_v405.json
+
+candidates:
+  baseline_v405:
+    sii_amplitude_nuisance_sigma_dex: null
+  sii_amp_sigma0p15:
+    sii_amplitude_nuisance_sigma_dex: 0.15
+  sii_amp_sigma0p25:
+    sii_amplitude_nuisance_sigma_dex: 0.25
+
+sii_amplitude_nuisance:
+  parameter_name: delta_logSII
+  affected_lines: [SII6717_Hb, SII6731_Hb]
+  bounds_dex: [-0.75, 0.75]
+  prior_mean_dex: 0.0
+  interpretation: aggregate low-ionization aperture/model mismatch beyond the existing structural covariance; not an S/O or DIG-fraction measurement
+  preserves_doublet_ratio: true
+
+screen_design:
+  reuse_exact_v405_case_set: true
+  workers: 6
+  baseline_candidate: baseline_v405
+  primary_parameters: [oh12, logU, logNO, ebv]
+  seed: 20261003
+  ranking_only_not_a_gate: true
+  exact_followup_required: true
+
+scientific_constraints:
+  - The same multiplier must apply to both SII components so the density-sensitive ratio is preserved.
+  - The nuisance is zero-centered and regularized by physically simulated DIG shifts; it is not a reported physical parameter.
+  - The existing S/O structural covariance remains active, so delta_logSII is interpreted only as additional low-ionization/aperture mismatch.
+  - Acceptance requires improved OII and SII predictive residuals without unacceptable shifts or boundary accumulation in primary parameters.
+  - MAP results rank candidates only; exact posterior validation on held-out probability cases is mandatory.
+
+physical_scale_evidence:
+  S_over_O_plus0p15_median_SII_shift_dex: 0.143
+  DIG_f0p10_median_SII_sum_shift_dex: 0.078
+  DIG_f0p20_median_SII_sum_shift_dex: 0.126
+  DIG_f0p40_median_SII_sum_shift_dex: 0.207
+  frozen_baseline_probability_median_SII_excess_dex: 0.120
+
+literature_basis:
+  SII_low_density_limit: https://doi.org/10.1111/j.1365-2966.2009.14512.x
+  DIG_MaNGA: https://doi.org/10.1093/mnras/stw3308
+  integrated_DIG_bias: https://doi.org/10.3847/1538-4357/aa93e4
+  EW_Halpha_DIG_regimes: https://doi.org/10.1093/mnras/stx3022
+

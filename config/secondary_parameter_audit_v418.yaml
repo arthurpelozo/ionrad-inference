@@ -1,0 +1,25 @@
+schema_version: 1
+scientific_role: information audit of secondary parameters in the exact v4.1.0 reference posteriors
+status: frozen_before_real-posterior_information_audit
+
+reference_settings: config/reference_stage1000_v410.yaml
+scientific_scope: runs/ionrad_v3_20260910/observation_model_v410/scientific_scope_v410.json
+same_family_recovery: runs/ionrad_v3_20260910/gate_d/recovery/same_family_recovery_summary_v36.json
+source_hardness_table: runs/ionrad_v3_20260910/validation/source_hardness/bpass_burst_hardness.csv
+output_root: runs/ionrad_v3_20260910/secondary_parameters_v418
+
+seed: 20261009
+prior_sobol_power: 18
+histogram_bins: 50
+minimum_information_gain_nats: 0.10
+minimum_variance_shrinkage: 0.10
+
+audited_direct_parameters: [logU, lognH]
+audited_derived_hardness: [h_He, h_Oplus, h_Neplus, h_Heplus]
+
+scope_constraints:
+  logU_and_lognH_remain_not_population_reportable: true
+  hardness_remains_conditional_posterior_only: true
+  source_age_and_stellar_metallicity_are_not_galaxy_measurements: true
+  no_parameter_is_promoted_by_information_gain_alone: true
+  no_unconditional_hardness_population_distribution: true

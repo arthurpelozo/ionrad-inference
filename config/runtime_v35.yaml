@@ -1,0 +1,51 @@
+schema_version: 1
+scientific_role: extended fail-closed runtime for rare long-autocorrelation recovery cases
+base_config: config/galaxy_v3.yaml
+sampler_amendment: config/sampler_v33.yaml
+sampler_manifest: runs/ionrad_v3_20260910/recovery/sbc/sampler_v33_code_manifest.json
+runtime_v34_manifest: runs/ionrad_v3_20260910/recovery/runtime_v34_code_manifest.json
+runtime_manifest: runs/ionrad_v3_20260910/recovery/runtime_v35_code_manifest.json
+vectorization_diagnostic: runs/ionrad_v3_20260910/recovery/sampler_vectorization_diagnostic_v34.json
+
+frozen_files:
+  - config/runtime_v35.yaml
+  - src/inference_sampler_v35.py
+  - src/synthetic_recovery_v35.py
+  - tests/test_sampler_v35.py
+  - runs/ionrad_v3_20260910/gate_d/recovery_diagnostic_v34_case1/cases_v34/case_0001.json
+
+diagnostic_basis:
+  same_family_case: 1
+  result_at_70000_steps: runs/ionrad_v3_20260910/gate_d/recovery_diagnostic_v34_case1/cases_v34/case_0001.json
+  maximum_tau_at_70000: 2993.4420567920574
+  burn_in_at_70000: 8981
+  postburn_maximum_tau_multiples: 20.38421757481479
+  minimum_ess_at_70000: 978.4428575640407
+  acceptance_fraction_at_70000: 0.2774782738095238
+  approximate_steps_needed_if_tau_stable: 158654
+  previous_sbc_maximum_tau: 5852.7061775165275
+  approximate_steps_needed_for_previous_sbc_tail: 310194
+
+sampler_override:
+  maximum_steps: 350000
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 2000
+
+parallel_policy:
+  production_workers: 4
+  process_lifetime: one_case
+  rationale:
+    - The measured v3.4 peak was 1.69 GB for a 70000-step case.
+    - Four ordinary cases fit safely in 32 GB and fresh processes release all allocations.
+    - The extended capacity is a ceiling; converged cases preserve their earlier stopping point except for at most 1500 conservative late-chain steps.
+
+explicitly_unchanged:
+  - likelihood, model covariance, and observed-flux construction
+  - priors and BPASS physical support
+  - vectorized likelihood implementation already validated against the scalar likelihood
+  - 48 walkers, stretch proposal, initialization, and random seeds
+  - 500-step MCMC generation chunks
+  - burn-in of three maximum autocorrelation times
+  - 50 post-burn autocorrelation-time convergence requirement
+  - minimum ESS of 400 and acceptance interval 0.15 to 0.65
+  - posterior summaries and scientific gates

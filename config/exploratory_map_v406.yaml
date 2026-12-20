@@ -1,0 +1,40 @@
+schema_version: 1
+scientific_role: rapid exploratory MAP analysis of the frozen representative 1000-galaxy design under v4.0.6
+exploratory_only: true
+publication_catalog_authorized: false
+base_config: config/galaxy_v3.yaml
+likelihood_amendment_v406: config/likelihood_v406.yaml
+synthetic_pilot_summary: runs/ionrad_v3_20260910/observation_model_v406/synthetic_pilot/synthetic_pilot_summary_v406.json
+stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+stage_metadata: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/stage_metadata.json
+output_root: runs/ionrad_v3_20260910/gate_f/exploratory_map_v406
+
+candidate: sii_amp_sigma0p25
+seed: 20261003
+workers: 8
+blas_threads_per_process: 1
+
+design:
+  expected_rows: 1000
+  expected_stress_rows: 100
+  expected_probability_rows: 900
+  require_unique_row_index: true
+  require_unique_physical_target: true
+  preserve_frozen_analysis_order: true
+  estimator: certainty stress stratum plus inverse-probability-weighted probability sample
+
+reporting:
+  primary_MAP_parameters: [oh12, logU, logNO, ebv]
+  model_dependent_diagnostic_parameters: [lognH]
+  aggregate_discrepancy_diagnostics_not_physical_measurements: [delta_logSII]
+  never_report_from_MAP: [source_logAgeYr, stellar_logZ_absolute, log_flux_scale, h_He, h_Oplus, h_Neplus, h_Heplus]
+  boundary_fraction_threshold: 0.01
+  poor_fit_reference_tail_threshold: 0.01
+  output_parameter_uncertainties: false
+  selection_forward_corrected: false
+  publication_catalog_authorized: false
+
+execution:
+  full_cases: 1000
+  resume_only_identical_provenance: true
+  start_only_if_synthetic_pilot_passed: true

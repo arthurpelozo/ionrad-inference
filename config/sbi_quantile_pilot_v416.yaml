@@ -1,0 +1,44 @@
+schema_version: 1
+scientific_role: simulator-trained conditional O/H quantile pilot on the frozen development set
+status: frozen_before_simulation_or_training
+
+reference_settings: config/reference_stage1000_v410.yaml
+accelerated_settings: config/accelerated_validation_v412.yaml
+generator_audit: runs/ionrad_v3_20260910/sbi_v4151/generator_equivalence_audit_v4151.json
+base_oof_predictions: runs/ionrad_v3_20260910/accelerated_v412/development_oof_predictions_v412.csv.gz
+output_root: runs/ionrad_v3_20260910/sbi_v416
+
+seed: 20261009
+development_contexts: 800
+simulations_per_context: 32
+total_simulations: 25600
+target_parameter: oh12
+quantiles: [0.025, 0.16, 0.50, 0.84, 0.975]
+
+amplitude_treatment:
+  method: condition_true_Hbeta_near_empirical_noise_context
+  rationale: amplitude is an independent broad nuisance and normalized flux features condition it out while preserving Hbeta noise
+
+features:
+  use_only_v410_likelihood_lines: true
+  exclude_diagnostic_only_Hdelta_and_OI: true
+  preserve_negative_fluxes: true
+  include_measurement_error_and_mask: true
+
+quantile_regressor:
+  family: hist_gradient_boosting
+  max_iter: 300
+  learning_rate: 0.05
+  max_leaf_nodes: 63
+  min_samples_leaf: 40
+  l2_regularization: 0.10
+  early_stopping: true
+  validation_fraction: 0.10
+  n_iter_no_change: 25
+
+decision:
+  gates: identical_v411_v412_full_metrics_after_replacing_only_OH
+  development_only: true
+  final_holdout_remains_sealed: true
+  full_catalog_authorized: false
+  train_other_parameters_only_if_OH_materially_improves: true

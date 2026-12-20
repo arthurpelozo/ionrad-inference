@@ -1,0 +1,34 @@
+schema_version: 1
+scientific_role: posterior-and-design uncertainty propagation for the exact v4.1.0 population sample
+status: frozen_before_population_analysis
+
+reference_settings: config/reference_stage1000_v410.yaml
+stage_metadata: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/stage_metadata.json
+scientific_scope: runs/ionrad_v3_20260910/observation_model_v410/scientific_scope_v410.json
+output_root: runs/ionrad_v3_20260910/exact_population_v419
+
+seed: 20261009
+bootstrap_posterior_replicates: 1000
+primary_panel: probability_sample
+primary_population_interpretation: non-certainty portion of the selected unique-target HII sample
+design_complete_sensitivity_includes_certainty_stratum: true
+
+reported_parameters: [oh12, logNO, ebv]
+parameter_labels:
+  oh12: "12+log10(O/H)"
+  logNO: "log10(N/O)"
+  ebv: "E(B-V) [mag]"
+
+histogram_edges:
+  oh12: [7.30, 7.35, 7.40, 7.45, 7.50, 7.55, 7.60, 7.65, 7.70, 7.75, 7.80, 7.85, 7.90, 7.95, 8.00, 8.05, 8.10, 8.15, 8.20, 8.25, 8.30, 8.35, 8.40, 8.45, 8.50, 8.55, 8.60, 8.65, 8.70, 8.75, 8.80, 8.85, 8.90, 8.95, 9.00]
+  logNO: [-2.00, -1.95, -1.90, -1.85, -1.80, -1.75, -1.70, -1.65, -1.60, -1.55, -1.50, -1.45, -1.40, -1.35, -1.30, -1.25, -1.20, -1.15, -1.10, -1.05, -1.00, -0.95, -0.90, -0.85, -0.80, -0.75, -0.70, -0.65, -0.60, -0.55, -0.50, -0.45, -0.40, -0.35, -0.30, -0.25, -0.20, -0.15, -0.10, -0.05, 0.00]
+  ebv: [0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.35, 1.40, 1.45, 1.50]
+
+oh12_trend_bins: [7.30, 7.60, 7.90, 8.20, 8.50, 9.000001]
+
+scope_constraints:
+  stress_panel_not_used_for_primary_science: true
+  no_parent_population_claim: true
+  no_OH_logU_claim: true
+  no_hardness_population_claim: true
+  correlations_are_for_the_selected_population_only: true

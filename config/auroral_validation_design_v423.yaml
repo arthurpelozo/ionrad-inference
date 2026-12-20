@@ -1,0 +1,46 @@
+schema_version: 1
+scientific_role: >-
+  Prospective observable-stratified selection for external direct-Te validation;
+  the design is blind to new IonRad posterior outputs and is not a population sample.
+
+inputs:
+  base_config: config/galaxy_v3.yaml
+  canonical_targets: runs/ionrad_v3_20260910/prebatch_v39/canonical_primary_spectra.csv.gz
+  observation_table: data/processed/galaxies_selected_raw_v3.csv.gz
+  previous_exact_stage: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+
+candidate_requirements:
+  OIII4363_scaled_signal_to_noise_minimum: 3.0
+  OIII5007_scaled_signal_to_noise_minimum: 5.0
+  Hb_scaled_signal_to_noise_minimum: 5.0
+  OII_sum_scaled_signal_to_noise_minimum: 5.0
+  allowed_log_OIII5007_OII_sum: [-2.0, 2.0]
+  require_positive_OII_component_errors: true
+  require_positive_OII_sum: true
+  exclude_previous_exact_targets: true
+
+stratification:
+  axes: [log_OIII5007_Hb, log_NII6584_Ha]
+  quantile_bins_per_axis: 3
+  targets_per_cell: 8
+  expected_targets: 72
+  within_cell_rule: deterministic_maximin_from_robust_centroid
+  maximin_features:
+    - log_OIII5007_Hb
+    - log_NII6584_Ha
+    - log_OIII5007_OII_sum
+    - log_scaled_SN_OIII4363
+    - redshift
+    - total_logMstar
+
+outputs:
+  root: runs/ionrad_v3_20260910/auroral_validation_v423/design
+  selected_rows: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv
+  metadata: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_metadata_v423.json
+  balance: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_balance_v423.json
+
+prohibitions:
+  - no population weights or population prevalence claims
+  - no selection on unseen IonRad posterior values
+  - no reuse as a random survey sample
+  - no full-catalog authorization

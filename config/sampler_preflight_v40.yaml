@@ -1,0 +1,46 @@
+schema_version: 1
+scientific_role: fixed-budget numerical sampler comparison before v4 SBC
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+vectorization_diagnostic: runs/ionrad_v3_20260910/observation_model_v40/sampler_vectorization_diagnostic_v40.json
+map_screen: runs/ionrad_v3_20260910/observation_model_v40/map_screen/map_screen_v40.json
+output_root: runs/ionrad_v3_20260910/observation_model_v40/sampler_preflight
+
+cases:
+  - {row_index: 29737, role: probability_interior_good_fit}
+  - {row_index: 11393, role: probability_OH_upper_boundary}
+  - {row_index: 44499, role: probability_line_conflict}
+  - {row_index: 82996, role: probability_large_candidate_shift}
+
+candidates: [corrected_gaussian, corrected_student_t5]
+strategies:
+  local_stretch:
+    implementation: inference_sampler_v34.one_ensemble_vectorized
+    initialization: all_walkers_near_MAP
+    moves: emcee_default_StretchMove
+  mixed_differential_evolution:
+    implementation: inference_sampler_v37.one_ensemble_multimodal
+    initialization: half_near_MAP_half_from_finite_prior
+    moves: {DEMove: 0.8, DESnookerMove: 0.2}
+
+fixed_budget:
+  walkers: 48
+  steps: 20000
+  check_interval_steps: 500
+  minimum_steps: 20000
+  burn_in_tau_multiplier: 3.0
+  minimum_postburn_tau_multiples: 50.0
+  minimum_ess_per_parameter: 400
+  acceptance_interval: [0.15, 0.65]
+  workers: 4
+  seed: 20260930
+
+decision_rule:
+  comparison_is_numerical_not_scientific: true
+  order:
+    - more_cases_passing_unchanged_convergence_and_acceptance_gates
+    - lower_median_maximum_integrated_autocorrelation_time
+    - higher_median_minimum_effective_sample_size
+  tie_breaker: mixed_differential_evolution_for_explicit_remote_mode_exploration
+  chosen_kernel_must_still_pass_full_SBC: true
+  likelihood_candidate_is_not_selected_by_this_test: true

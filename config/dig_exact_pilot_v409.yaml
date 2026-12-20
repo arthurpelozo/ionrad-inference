@@ -1,0 +1,46 @@
+schema_version: 1
+scientific_role: exact posterior model-development comparison of DIG-plus-SII and DIG-only candidates
+diagnostic_only: true
+does_not_authorize_production: true
+base_config: config/galaxy_v3.yaml
+likelihood_amendment_v405: config/likelihood_v405.yaml
+likelihood_amendment_v406: config/likelihood_v406.yaml
+likelihood_amendment_v407: config/likelihood_v407.yaml
+likelihood_amendment_v408: config/likelihood_v408.yaml
+screen_v407: config/dig_fraction_screen_v407.yaml
+screen_v408: config/dig_only_screen_v408.yaml
+output_root: runs/ionrad_v3_20260910/observation_model_v409/dig_exact_pilot
+seed: 20261009
+synthetic_observation_seed: 20261006
+
+# Four deliberately contrasting anchors.  These are model-development cases,
+# not the independent confirmation set that will be required after selection.
+cases:
+  - s01_baseline
+  - s03_baseline
+  - s05_baseline
+  - s07_baseline
+  - s01_DIG_f0.40
+  - s03_DIG_f0.40
+  - s05_DIG_f0.40
+  - s07_DIG_f0.40
+
+candidates: [dig_plus_sii_v407, dig_only_v408]
+maximum_parallel_jobs: 4
+saved_equal_weight_samples: 4000
+posterior_predictive_draws: 128
+minimum_weighted_ess: 2000
+maximum_batch_scalar_log_probability_difference: 1.0e-5
+maximum_batch_scalar_log_probability_relative_difference: 1.0e-12
+
+benchmark:
+  selected_method_validation:
+    method: nautilus
+    nautilus:
+      version: 1.0.6
+      n_live: 500
+      n_batch: 500
+      n_eff: 2000
+      f_live: 0.01
+      n_like_max: 500000
+      timeout_seconds: 7200

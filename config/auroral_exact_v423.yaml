@@ -1,0 +1,49 @@
+schema_version: 1
+scientific_role: >-
+  Prospective high-fidelity exact posterior validation on an observable-stratified
+  auroral-line panel selected without access to the new IonRad posteriors.
+status: prepared_not_started
+
+base_config: config/galaxy_v3.yaml
+likelihood_amendment_v405: config/likelihood_v405.yaml
+likelihood_amendment_v406: config/likelihood_v406.yaml
+stage_rows: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv
+stage_metadata: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_metadata_v423.json
+output_root: runs/ionrad_v3_20260910/auroral_validation_v423/exact
+
+candidate: sii_amp_sigma0p25
+seed: 20261013
+expected_cases: 72
+expected_panel: targeted_auroral_validation
+workers: 3
+maximum_workers: 3
+blas_threads_per_process: 1
+fresh_process_per_case: true
+saved_equal_weight_samples: 2000
+posterior_predictive_draws: 64
+minimum_weighted_ess: 2000
+maximum_batch_scalar_log_probability_difference: 1.0e-5
+maximum_batch_scalar_log_probability_relative_difference: 1.0e-12
+
+reporting:
+  validation_parameters: [oh12, logNO, ebv, logU, lognH]
+  population_reporting_allowed: false
+  full_catalog_authorized: false
+
+benchmark:
+  selected_method_validation:
+    method: nautilus
+    nautilus:
+      version: 1.0.6
+      n_live: 500
+      n_batch: 500
+      n_eff: 2000
+      f_live: 0.01
+      n_like_max: 500000
+      timeout_seconds: 7200
+
+prohibitions:
+  - no population weights or prevalence claims from this coverage panel
+  - no full-catalog authorization from this stage alone
+  - no use of strong-line agreement as a substitute for direct-Te comparison
+  - no post-selection removal of discrepant auroral cases

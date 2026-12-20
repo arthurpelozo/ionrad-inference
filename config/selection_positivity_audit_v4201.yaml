@@ -1,0 +1,43 @@
+schema_version: 2
+scientific_role: corrected weighted-rank truth-level selection and positivity audit for the O/H--N/O relation
+status: frozen_before_independent_corrected_metric_evaluation
+
+base_config: config/galaxy_v3.yaml
+runtime_context: config/runtime_v39.yaml
+reference_settings: config/reference_stage1000_v410.yaml
+output_root: runs/ionrad_v3_20260910/selection_positivity_v4201
+
+simulation:
+  parent_draws: 300000
+  seed: 2026101301
+  parent_oh12_logU_latent_correlation: 0.0
+  condition_on_Halpha_EW_above_A: 14.0
+  training_fraction: 0.5
+
+propensity_surface:
+  oh12_edges: [7.30, 7.4416666667, 7.5833333333, 7.725, 7.8666666667, 8.0083333333, 8.15, 8.2916666667, 8.4333333333, 8.575, 8.7166666667, 8.8583333333, 9.00]
+  logNO_edges: [-2.0, -1.8333333333, -1.6666666667, -1.5, -1.3333333333, -1.1666666667, -1.0, -0.8333333333, -0.6666666667, -0.5, -0.3333333333, -0.1666666667, 0.0]
+  beta_binomial_pseudocount_success: 0.5
+  beta_binomial_pseudocount_total: 1.0
+  inverse_weight_cap_quantile: 0.995
+
+synthetic_validation:
+  gaussian_copula_latent_correlations: [-0.6, 0.0, 0.6]
+  maximum_absolute_spearman_recovery_error: 0.10
+  minimum_corrected_effective_sample_size: 500
+
+real_posterior_diagnostic:
+  replicates: 500
+  seed: 2026101302
+  policies:
+    - {name: uncapped, propensity_floor: 1.0e-8, cap_quantile: null}
+    - {name: cap_99p5, propensity_floor: 1.0e-8, cap_quantile: 0.995}
+    - {name: cap_99, propensity_floor: 1.0e-8, cap_quantile: 0.99}
+    - {name: floor_0p005_cap_99p5, propensity_floor: 0.005, cap_quantile: 0.995}
+
+authorization_policy:
+  truth_level_recovery_does_not_authorize_real_population_correction: true
+  final_observation_model_posterior_level_recovery_required: true
+  nuisance_distribution_sensitivity_required: true
+  real_corrected_relation_is_diagnostic_only: true
+

@@ -1,0 +1,54 @@
+schema_version: 1
+scientific_role: full emulator-level SBC gate for the selected v4 likelihood
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+selection_policy: config/likelihood_selection_v40.yaml
+sampler_preflight: runs/ionrad_v3_20260910/observation_model_v40/sampler_preflight/sampler_preflight_v40.json
+vectorization_diagnostic: runs/ionrad_v3_20260910/observation_model_v40/sampler_vectorization_diagnostic_v40.json
+output_root: runs/ionrad_v3_20260910/observation_model_v40/sbc_full
+
+candidate: corrected_gaussian
+cases: 256
+seed: 20261002
+workers: 6
+process_lifetime: one_case
+blas_threads_per_process: 1
+
+synthetic_observation:
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  missing_line_probability: 0.0
+  conditional_log_flux_scale: 2.0
+
+sampler:
+  kernel: mixed_differential_evolution
+  walkers: 48
+  maximum_steps: 70000
+  check_interval_steps: 500
+  minimum_steps: 1500
+  burn_in_tau_multiplier: 3.0
+  minimum_postburn_tau_multiples: 50.0
+  minimum_ess_per_parameter: 400
+  diagnostic_acceptance_interval: [0.15, 0.65]
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 2000
+  posterior_rank_draws: 480
+
+gate:
+  minimum_valid_fraction: 0.90
+  minimum_rank_uniformity_pvalue: 0.001
+  coverage68_bounds: [0.60, 0.76]
+  coverage95_bounds: [0.90, 0.99]
+  formal_parameter_names:
+    [oh12, logU, logNO, lognH, source_logAgeYr, stellar_logZ_absolute, ebv]
+  nuisance_diagnostic_names: [log_flux_scale]
+  derived_hardness_is_formal: true
+  acceptance_fraction_is_diagnostic_only: true
+  fail_closed: true
+
+interpretation:
+  physical_parameters_and_ebv_are_drawn_from_their_declared_priors: true
+  log_flux_scale_is_conditioned_at_a_fixed_interior_value: true
+  amplitude_rank_and_coverage_are_diagnostic_not_formal_SBC: true
+  full_SBC_does_not_replace_independent_CLOUDY_recovery: true

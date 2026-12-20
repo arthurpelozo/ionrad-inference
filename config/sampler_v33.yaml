@@ -1,0 +1,77 @@
+schema_version: 1
+scientific_role: memory-stable SBC continuation with a measured convergence ceiling
+base_config: config/galaxy_v3.yaml
+sampler_v32_amendment: config/sampler_v32.yaml
+sampler_v32_manifest: runs/ionrad_v3_20260910/recovery/sbc/sampler_v32_code_manifest.json
+sampler_manifest: runs/ionrad_v3_20260910/recovery/sbc/sampler_v33_code_manifest.json
+
+diagnostic_basis:
+  v32_maximum_steps: 20000
+  backend_equivalence_case: 0
+  backend_equivalence_artifact: runs/ionrad_v3_20260910/recovery/sbc/diagnostics/sbc_0000_preallocated_v33.json
+  backend_equivalence_result:
+    chain_ranks_exact: true
+    truth_exact: true
+    validity_exact: true
+    steps: 14500
+    maximum_tau: 270.28311832830167
+    minimum_ess: 2431.0508331559276
+    acceptance_fraction: 0.32119827586206895
+  limiting_case: 4
+  limiting_case_60000_artifact: runs/ionrad_v3_20260910/recovery/sbc/diagnostics/sbc_0004_extended_ceiling.json
+  limiting_case_60000_result:
+    valid: false
+    steps: 60000
+    maximum_tau: 1145.2829074804242
+    minimum_ess: 2370.6561778460905
+    acceptance_fraction: 0.27307291666666667
+    postburn_maximum_tau_multiples: 49.3886703717936
+  limiting_case_70000_artifact: runs/ionrad_v3_20260910/recovery/sbc/diagnostics/sbc_0004_preallocated_v33.json
+  limiting_case_70000_result:
+    valid: true
+    steps: 61500
+    maximum_tau: 1158.62250994688
+    minimum_ess: 2403.8476519222
+    acceptance_fraction: 0.27313753387533873
+    postburn_maximum_tau_multiples: 50.0801594150458
+
+sampler_override:
+  maximum_steps: 70000
+
+memory_policy:
+  backend: preallocated_memory_v33
+  process_lifetime: one_case
+  production_workers: 1
+  rationale:
+    - The v3.2 long-lived workers accumulated allocator state and produced 11 MemoryError records after case 40.
+    - A 70000-step limiting case used approximately 10 GB, so concurrent limiting cases are unsafe on 32 GB RAM.
+    - Per-case subprocess recycling releases all temporary emulator and likelihood allocations.
+
+reuse_policy:
+  promote_only_if:
+    - schema_version_is_2
+    - status_is_success
+    - valid_is_true
+    - complete_v32_provenance_matches
+  justification: a case that already triggered the unchanged early-stop rule is invariant to a larger unused ceiling and to a numerically identical storage backend
+
+explicitly_unchanged:
+  walkers: 48
+  check_interval_steps: 500
+  minimum_steps: 1500
+  burn_in_tau_multiplier: 3.0
+  minimum_postburn_tau_multiples: 50.0
+  minimum_ess_per_parameter: 400
+  minimum_acceptance_fraction: 0.15
+  maximum_acceptance_fraction: 0.65
+  saved_posterior_draws: 480
+  random_seeds: unchanged
+  proposals: unchanged
+  priors: unchanged
+  likelihood: unchanged
+  emulator_and_model_covariance: unchanged
+
+methodological_sources:
+  - https://emcee.readthedocs.io/en/stable/tutorials/autocorr/
+  - https://doi.org/10.1214/20-BA1221
+  - https://arxiv.org/abs/1804.06788

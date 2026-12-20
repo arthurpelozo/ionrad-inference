@@ -1,0 +1,47 @@
+schema_version: 1
+scientific_role: freeze the v4.0.3 reporting scope after calibrated same-family recovery and out-of-family recovery
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+interval_calibration: runs/ionrad_v3_20260910/observation_model_v40/reported_interval_calibration_v402.json
+out_of_family_summary: runs/ionrad_v3_20260910/observation_model_v40/out_of_family_v402/out_of_family_summary_v402.json
+output: runs/ionrad_v3_20260910/observation_model_v40/scientific_scope_v403.json
+
+reporting_scope:
+  robust_primary_parameters: [oh12, logU, logNO, ebv]
+  model_dependent_diagnostics: [lognH]
+  conditional_posterior_only_outputs: [h_He, h_Oplus, h_Neplus, h_Heplus]
+  latent_generator_coordinates_not_reported: [source_logAgeYr, stellar_logZ_absolute]
+  nuisance_parameters_not_reported: [log_flux_scale]
+  exploratory_MAP_outputs: [oh12, logU, logNO, ebv]
+  exploratory_MAP_excludes_hardness: true
+  exploratory_MAP_has_no_reported_parameter_uncertainty: true
+  density_interpretation: single-zone constant-density equivalent constrained by the adopted forward model; not robust to pressure-law mismatch
+
+decision_rules:
+  expected_out_of_family_cases: 118
+  minimum_out_of_family_success_fraction: 0.95
+  minimum_out_of_family_sampler_valid_fraction: 0.90
+  require_interval_calibration_pass: true
+  require_v401_raw_confirmation_failure_preserved: true
+  require_global_out_of_family_failure_preserved: true
+  require_primary_parameter_gates_pass: true
+  require_lognH_gate_fail: true
+  authorize_exploratory_MAP_1000: true
+  authorize_full_catalog: false
+  fail_closed: true
+
+interpretation:
+  interval_calibration_scope: marginal same-family coverage under exchangeability only
+  out_of_family_result: primary chemistry, ionization and attenuation passed declared bias gates; density did not
+  MAP_role: rapid selected-sample exploration and pipeline triage only
+  MAP_prohibitions:
+    - no Bayesian credible or calibrated intervals
+    - no hardness identifiability claim
+    - no robust gas-density population claim
+    - no causal or selection-corrected O/H-U claim
+    - no substitution for exact posterior stage validation
+
+method_references:
+  ISM_pressure_and_density_diagnostics: https://arxiv.org/abs/1908.05504
+  nebular_diagnostic_review: https://arxiv.org/abs/1910.09730
+  conformal_exchangeability_scope: https://www.jmlr.org/papers/v23/20-797.html

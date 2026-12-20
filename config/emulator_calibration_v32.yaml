@@ -1,0 +1,20 @@
+schema_version: 1
+scientific_role: post-training uncertainty calibration for the fixed v3.1 emulator mean
+base_config: config/galaxy_v3.yaml
+domain_amendment: config/observable_domain_v32.yaml
+folds: 5
+seed: 260921
+neighbors: 48
+global_shrinkage: 0.25
+multivariate_coverage_probability: 0.95
+acceptable_cross_validated_coverage: [0.90, 0.99]
+minimum_fold_size: 100
+require_each_fold_to_pass: true
+require_each_line_q95_absolute_error_below_original_rmse_limit: true
+require_each_local_quartile_rmse_below_original_rmse_limit: true
+require_each_distance_quartile_rmse_below_original_rmse_limit: true
+covariance_estimator: uncentered_second_moment_about_fixed_emulator_mean
+final_inflation_rule: maximum_nested_training_fold_q95_mahalanobis_factor
+references:
+  - https://doi.org/10.1198/TECH.2009.08019
+  - https://doi.org/10.1111/1467-9868.00294

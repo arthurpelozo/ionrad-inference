@@ -1,0 +1,67 @@
+schema_version: 1
+scientific_role: development-only ceiling test for a spectrum-plus-physical-MAP accelerated posterior
+status: frozen_before_v413_development_benchmark
+
+base_settings: config/accelerated_validation_v412.yaml
+map_table: runs/ionrad_v3_20260910/gate_f/exploratory_map_v406/exploratory_map_v406.csv.gz
+output_root: runs/ionrad_v3_20260910/accelerated_v413
+
+# This experiment is deliberately restricted to the 800-object development set.
+# It cannot authorize opening the v4.1.1 final holdout or a full-catalog run.
+holdout_policy:
+  read_final_posterior_targets: false
+  train_on_final_holdout: false
+  authorize_catalog: false
+
+seed: 20261009
+workers: 3
+
+map_feature_sets:
+  core:
+    - map_oh12
+    - map_logU
+    - map_logNO
+    - map_lognH
+    - map_source_logAgeYr
+    - map_stellar_logZ_absolute
+    - map_delta_logSII
+    - map_ebv
+    - map_log_flux_scale
+    - nominal_reduced_quadratic_at_map
+    - reference_tail_probability_at_map
+    - any_parameter_near_boundary
+    - any_primary_parameter_near_boundary
+  core_and_boundaries:
+    - map_oh12
+    - map_logU
+    - map_logNO
+    - map_lognH
+    - map_source_logAgeYr
+    - map_stellar_logZ_absolute
+    - map_delta_logSII
+    - map_ebv
+    - map_log_flux_scale
+    - nominal_reduced_quadratic_at_map
+    - reference_tail_probability_at_map
+    - any_parameter_near_boundary
+    - any_primary_parameter_near_boundary
+    - boundary_distance_oh12
+    - boundary_distance_logU
+    - boundary_distance_logNO
+    - boundary_distance_lognH
+    - boundary_distance_source_logAgeYr
+    - boundary_distance_stellar_logZ_absolute
+    - boundary_distance_delta_logSII
+    - boundary_distance_ebv
+    - boundary_distance_log_flux_scale
+
+candidate_models:
+  - {name: hist_map_core_leaf10, feature_set: core, family: hist_gradient, max_iter: 500, learning_rate: 0.035, max_leaf_nodes: 31, min_samples_leaf: 10, l2_regularization: 0.1, tail_weighted: false}
+  - {name: hist_map_core_leaf20, feature_set: core, family: hist_gradient, max_iter: 500, learning_rate: 0.035, max_leaf_nodes: 31, min_samples_leaf: 20, l2_regularization: 0.1, tail_weighted: false}
+  - {name: hist_map_boundaries_leaf10_tail, feature_set: core_and_boundaries, family: hist_gradient, max_iter: 500, learning_rate: 0.035, max_leaf_nodes: 31, min_samples_leaf: 10, l2_regularization: 0.1, tail_weighted: true}
+  - {name: hist_map_boundaries_leaf20, feature_set: core_and_boundaries, family: hist_gradient, max_iter: 500, learning_rate: 0.035, max_leaf_nodes: 31, min_samples_leaf: 20, l2_regularization: 0.1, tail_weighted: false}
+
+decision:
+  use_identical_v411_split_and_v412_gates: true
+  proceed_to_fast_map_engine_only_if_development_accuracy_materially_improves: true
+  final_holdout_remains_sealed_even_if_this_ceiling_test_passes: true

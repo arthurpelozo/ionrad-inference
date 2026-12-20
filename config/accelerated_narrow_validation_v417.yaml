@@ -1,0 +1,36 @@
+schema_version: 1
+scientific_role: prospective final-holdout validation of the narrowed accelerated N/O and E(B-V) scope
+status: frozen_before_first_final_holdout_target_access
+
+base_settings: config/accelerated_validation_v412.yaml
+development_benchmark: runs/ionrad_v3_20260910/accelerated_v412/development_benchmark_v412.json
+output_root: runs/ionrad_v3_20260910/accelerated_v417
+
+seed: 20261009
+selected_candidate: hist_encoded_leaf20
+validated_parameters: [logNO, ebv]
+explicitly_excluded_parameter: oh12
+posterior_quantiles: [q025, q16, q50, q84, q975]
+
+scope_rationale:
+  - Both retained parameters passed every unchanged v4.1.1 gate in prospective five-fold development predictions.
+  - O/H failed development tail gates in v4.1.1-v4.1.6 and is excluded rather than granted relaxed thresholds.
+  - O/H population science remains based on the exact 900-object probability sample with design weights.
+
+final_validation:
+  train_on_development_cases: 800
+  evaluate_once_on_final_holdout_cases: 200
+  final_probability_cases: 180
+  final_stress_cases: 20
+  maximum_prediction_seconds_per_galaxy: 0.02
+  maximum_probability_ood_fraction: 0.02
+  ood_development_nearest_neighbor_quantile: 0.99
+  final_model_estimators: 1024
+
+authorization:
+  read_final_logNO_and_ebv_targets_once: true
+  extract_or_evaluate_final_oh12_targets: false
+  authorize_full_catalog_only_if_all_frozen_gates_pass: true
+  possible_catalog_outputs: [logNO, ebv]
+  oh12_catalog_output_forbidden: true
+  other_parameters_follow_v410_scope: true

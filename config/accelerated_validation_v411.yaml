@@ -1,0 +1,92 @@
+schema_version: 1
+scientific_role: prospective validation of an amortized posterior-summary surrogate against the frozen v4.1.0 reference posteriors
+status: preregistered_before_training_or_final_holdout_access
+
+reference_config: config/reference_stage1000_v410.yaml
+reference_summary: runs/ionrad_v3_20260910/observation_model_v410/reference_stage1000/reference_stage1000_summary_v410.json
+reference_root: runs/ionrad_v3_20260910/observation_model_v410/reference_stage1000
+stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+observation_table: data/processed/galaxies_selected_observation_v40.csv.gz
+output_root: runs/ionrad_v3_20260910/accelerated_v411
+
+seed: 20261009
+parameters: [oh12, logNO, ebv]
+posterior_quantiles: [q025, q16, q50, q84, q975]
+
+split:
+  method: panel-stratified SHA256 ordering of object_group_id
+  development_cases: 800
+  final_holdout_cases: 200
+  development_probability_cases: 720
+  development_stress_cases: 80
+  final_probability_cases: 180
+  final_stress_cases: 20
+  development_folds: 5
+  final_holdout_must_not_be_read_during_benchmark: true
+
+features:
+  normalization: all fluxes and errors relative to observed Hbeta
+  signed_flux_transform: sign_ratio_times_log1p_abs_ratio_over_0p05
+  error_transform: log10_fractional_error
+  snr_transform: asinh_snr_over_3
+  include_validity_mask: true
+  include_explicit_diagnostic_ratios: true
+  rationale: preserve negative weak-line measurements, relative noise, and missingness without Gaussian ratio likelihood assumptions
+
+candidate_models:
+  - {name: extra_leaf2_mf0p7, family: extra_trees, n_estimators: 384, min_samples_leaf: 2, max_features: 0.7}
+  - {name: extra_leaf4_mf0p7, family: extra_trees, n_estimators: 384, min_samples_leaf: 4, max_features: 0.7}
+  - {name: extra_leaf8_mf0p7, family: extra_trees, n_estimators: 384, min_samples_leaf: 8, max_features: 0.7}
+  - {name: extra_leaf4_mf1p0, family: extra_trees, n_estimators: 384, min_samples_leaf: 4, max_features: 1.0}
+  - {name: rf_leaf2_mf0p7, family: random_forest, n_estimators: 384, min_samples_leaf: 2, max_features: 0.7}
+  - {name: rf_leaf4_mf0p7, family: random_forest, n_estimators: 384, min_samples_leaf: 4, max_features: 0.7}
+
+benchmark:
+  workers: 3
+  candidate_selection: minimum frozen normalized error score on five-fold out-of-fold development predictions
+  final_model_estimators: 768
+  final_holdout_may_be_opened_only_if_development_gate_passes: true
+
+scientific_tolerance:
+  oh12: 0.20
+  logNO: 0.25
+  ebv: 0.12
+
+gates:
+  maximum_absolute_median_bias:
+    oh12: 0.020
+    logNO: 0.025
+    ebv: 0.012
+  maximum_median_absolute_q50_error:
+    oh12: 0.050
+    logNO: 0.0625
+    ebv: 0.030
+  maximum_p90_absolute_q50_error:
+    oh12: 0.150
+    logNO: 0.1875
+    ebv: 0.090
+  maximum_median_absolute_q16_q84_endpoint_error:
+    oh12: 0.080
+    logNO: 0.100
+    ebv: 0.048
+  maximum_p90_absolute_q16_q84_endpoint_error:
+    oh12: 0.200
+    logNO: 0.250
+    ebv: 0.120
+  minimum_median_68_interval_iou: 0.60
+  minimum_q50_spearman: 0.90
+  minimum_median_68_width_ratio: 0.75
+  maximum_median_68_width_ratio: 1.33
+  stress_maximum_p90_absolute_q50_error_in_scientific_tolerance_units: 1.0
+  require_all_predictions_finite: true
+  require_raw_quantile_monotonicity: true
+  maximum_final_probability_ood_fraction: 0.02
+  ood_development_nearest_neighbor_quantile: 0.99
+  maximum_prediction_seconds_per_galaxy: 0.02
+
+authorization:
+  development_benchmark_only_before_holdout: true
+  full_catalog_before_final_holdout_passes: false
+  reportable_parameters_if_final_gate_passes: [oh12, logNO, ebv]
+  other_parameters_remain_under_the_v410_scope_decision: true
+

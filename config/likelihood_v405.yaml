@@ -1,0 +1,84 @@
+schema_version: 1
+scientific_role: preregistered diagnostic ablation screen after frozen v4.0.3 real-data failure
+status: screen_only_not_authorized_for_production
+base_config: config/galaxy_v3.yaml
+observation_audit: runs/ionrad_v3_20260910/observation_model_v40/repeat_observation_audit_v40.json
+frozen_failure_audit: runs/ionrad_v3_20260910/observation_model_v405/stage100_failure_audit_v405.json
+
+observation_table:
+  input: data/processed/galaxies_selected_raw_v3.csv.gz
+  output: data/processed/galaxies_selected_observation_v40.csv.gz
+  metadata: runs/ionrad_v3_20260910/observation_model_v40/observation_table_v40.json
+  selection_columns_remain_based_on_original_fluxes: true
+
+common_amendments:
+  hbeta_equivalent_width_correction_angstrom: 0.35
+  propagate_hbeta_continuum_formal_error: true
+  diagnostic_only_lines: [Hd_Hb, OI6300_Hb]
+  combined_likelihood_lines:
+    OII3727sum_Hb:
+      members: [OII3726_Hb, OII3729_Hb]
+      wavelength_angstrom: 3727.42
+      formal_error_scale: 2.41
+      require_all_members: true
+  formal_error_scale_overrides:
+    Hg_Hb: 1.882
+    Hd_Hb: 1.882
+    ArIII7135_Hb: 1.30
+  calibration_log_wavelength_tilt_sigma: 0.084
+  retain_negative_fluxes: true
+
+candidates:
+  baseline_all_fitted:
+    likelihood_family: gaussian
+    diagnostic_only_additions: []
+    remove_combined_likelihood_lines: []
+  sii_diagnostic:
+    likelihood_family: gaussian
+    diagnostic_only_additions: [SII6717_Hb, SII6731_Hb]
+    remove_combined_likelihood_lines: []
+  oii_diagnostic:
+    likelihood_family: gaussian
+    diagnostic_only_additions: [OII3726_Hb, OII3729_Hb]
+    remove_combined_likelihood_lines: [OII3727sum_Hb]
+  sii_oii_diagnostic:
+    likelihood_family: gaussian
+    diagnostic_only_additions: [SII6717_Hb, SII6731_Hb, OII3726_Hb, OII3729_Hb]
+    remove_combined_likelihood_lines: [OII3727sum_Hb]
+  hei_diagnostic:
+    likelihood_family: gaussian
+    diagnostic_only_additions: [HeI5876_Hb]
+    remove_combined_likelihood_lines: []
+  sii_hei_diagnostic:
+    likelihood_family: gaussian
+    diagnostic_only_additions: [SII6717_Hb, SII6731_Hb, HeI5876_Hb]
+    remove_combined_likelihood_lines: []
+  sii_oii_hei_diagnostic:
+    likelihood_family: gaussian
+    diagnostic_only_additions: [SII6717_Hb, SII6731_Hb, OII3726_Hb, OII3729_Hb, HeI5876_Hb]
+    remove_combined_likelihood_lines: [OII3727sum_Hb]
+
+screen_design:
+  stage100_stress_cases_per_category: 1
+  stage1000_probability_cases: 24
+  seed: 20261003
+  workers: 6
+  baseline_candidate: baseline_all_fitted
+  primary_parameters: [oh12, logU, logNO, ebv]
+  ranking_only_not_a_gate: true
+  exact_followup_required: true
+
+scientific_constraints:
+  - A diagnostic-only line remains in posterior-predictive residual output.
+  - No candidate may be accepted merely because removing data reduces the fitted quadratic.
+  - Candidate ranking must include paired shifts in O/H, U, N/O, and E(B-V), boundary behavior, and retained-line residuals.
+  - The extreme-negative weak-line problem requires a separately calibrated generative contamination model; S/N clipping is not an authorized solution.
+  - Residual-context trends must be retested on the probability panel and must not use a context containing the same tested flux as decisive evidence.
+
+literature_basis:
+  MPA_JHU_flux_error_caveat: https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/SDSS_line.html
+  DIG_MaNGA: https://doi.org/10.1093/mnras/stx106
+  integrated_DIG_bias: https://doi.org/10.3847/1538-4357/aa9cc7
+  DIG_global_metallicity: https://doi.org/10.1093/mnras/stz2666
+  generative_outlier_mixture: https://arxiv.org/abs/1008.4686
+  simulator_discrepancy: https://doi.org/10.1111/1467-9868.00294

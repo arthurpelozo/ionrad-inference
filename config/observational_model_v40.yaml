@@ -1,0 +1,43 @@
+schema_version: 1
+scientific_role: empirical observation-model audit before any v4 likelihood change
+base_config: config/galaxy_v3.yaml
+domain_amendment: config/observable_domain_v32.yaml
+stage_100_validation: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_100/stage_validation_v39.json
+output: runs/ionrad_v3_20260910/observation_model_v40/repeat_observation_audit_v40.json
+
+population:
+  require_both_spectra_in_primary_high_ew_selection: true
+  maximum_velocity_separation_km_s: 100.0
+
+calibration:
+  fractional_floor: 0.01
+  repeat_snr_thresholds: [3.0, 10.0, 20.0]
+  minimum_pairs_per_estimate: 100
+  robust_width: 1.4826_median_absolute_deviation_about_median
+  bootstrap_resamples_for_adopted_v40_quantities: 300
+  bootstrap_seed: 20260929
+  wavelength_tilt_raw_snr: 10.0
+  wavelength_tilt_minimum_lines_per_pair: 5
+  bootstrap_scope:
+    - Hbeta_median_fractional_correction
+    - OII_summed_flux_effective_scale
+    - ArIII_ratio_error_scale
+    - wavelength_correlated_calibration_tilt
+
+hbeta_systematic:
+  published_equivalent_width_correction_angstrom: 0.35
+  corrected_flux_definition: H_BETA_FLUX + 0.35 * H_BETA_CONT
+  selection_remains_on_original_catalog_flux: true
+  required_sensitivity_values_angstrom: [0.0, 0.35]
+  source: Groves_Brinchmann_Walcher_2012_MNRAS_419_1402
+
+line_policy_questions:
+  OII_doublet:
+    compare_individual_ratio_and_summed_flux_repeatability: true
+    do_not_treat_components_as_independent_without_covariance: true
+  Hdelta:
+    known_catalog_systematic_requires_diagnostic_only_candidate: true
+  ArIII7135:
+    no_official_repeat_scale_requires_empirical_calibration: true
+  extreme_negative_fluxes:
+    compare_gaussian_with_variance_matched_student_t_before_adoption: true

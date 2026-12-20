@@ -1,0 +1,18 @@
+schema_version: 1
+scientific_role: importance-reweighted prior sensitivity of the exact v4.0.8 DIG pilot
+diagnostic_only: true
+does_not_authorize_production: true
+source_config: config/dig_exact_pilot_v409.yaml
+source_summary: runs/ionrad_v3_20260910/observation_model_v409/dig_exact_pilot/dig_exact_pilot_summary_v409.json
+source_root: runs/ionrad_v3_20260910/observation_model_v409/dig_exact_pilot
+output: runs/ionrad_v3_20260910/observation_model_v409/dig_exact_pilot/dig_prior_sensitivity_v409.json
+candidate: dig_only_v408
+source_fDIG_prior_sigma: 0.20
+alternative_priors:
+  halfnormal_sigma0p35:
+    family: half_normal_truncated_at_bounds
+    sigma: 0.35
+  uniform_0_0p5:
+    family: uniform
+minimum_importance_effective_sample_size: 1000
+

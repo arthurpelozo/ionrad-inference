@@ -1,0 +1,38 @@
+schema_version: 1
+scientific_role: repeated selected-sampler validation after phase-0 benchmark
+diagnostic_only: true
+does_not_change_v403_verdict: true
+frozen_stage_config: config/exact_stage100_v403.yaml
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+selection_policy: config/likelihood_selection_v40.yaml
+scientific_scope: runs/ionrad_v3_20260910/observation_model_v40/scientific_scope_v403.json
+interval_calibration: runs/ionrad_v3_20260910/observation_model_v40/reported_interval_calibration_v402.json
+exploratory_map_summary: runs/ionrad_v3_20260910/gate_f/exploratory_map_v403/exploratory_map_summary_v403.json
+stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_100/rows.csv
+stage_metadata: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_100/stage_metadata.json
+output_root: runs/ionrad_v3_20260910/gate_f/sampler_benchmark_v404
+
+candidate: corrected_gaussian
+seed: 20261003
+independent_ensembles: 2
+
+benchmark:
+  saved_equal_weight_samples: 10000
+  selected_method_validation:
+    method: nautilus
+    analysis_orders: [1, 12, 72, 92]
+    repetitions: 2
+    maximum_parallel_jobs: 4
+    minimum_weighted_ess: 2000
+    maximum_repeat_median_difference_pooled_68_widths: 0.25
+    repeat_interval_width_ratio: [0.80, 1.25]
+    order92_maximum_mode_fraction_difference: 0.10
+    nautilus:
+      version: 1.0.6
+      n_live: 500
+      n_batch: 500
+      n_eff: 2000
+      f_live: 0.01
+      n_like_max: 500000
+      timeout_seconds: 7200

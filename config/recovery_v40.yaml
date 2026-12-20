@@ -1,0 +1,73 @@
+schema_version: 1
+scientific_role: independent same-family CLOUDY recovery under the selected v4 observation likelihood
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+selection_policy: config/likelihood_selection_v40.yaml
+sbc_summary: runs/ionrad_v3_20260910/observation_model_v40/sbc_full/sbc_summary_v40.json
+production_grid: runs/ionrad_v3_20260910/gate_b/production_grid/production_grid.csv.gz
+production_manifest: runs/ionrad_v3_20260910/gate_b/production_grid/manifest.csv
+output_root: runs/ionrad_v3_20260910/observation_model_v40/same_family_recovery
+
+candidate: corrected_gaussian
+validation_models: 128
+noise_replicates_per_model: 2
+seed: 260914
+workers: 6
+process_lifetime: one_case
+blas_threads_per_process: 1
+
+synthetic_observation:
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  missing_line_probability: 0.15
+  ebv_range: [0.0, 0.6]
+  conditional_log_flux_scale: 2.0
+  draw_low_rank_structural_discrepancy: true
+  draw_wavelength_correlated_calibration_tilt: true
+  synthetic_flux_is_emission_only_and_needs_no_absorption_correction: true
+
+sampler:
+  kernel: mixed_differential_evolution
+  walkers: 48
+  maximum_steps: 70000
+  check_interval_steps: 500
+  minimum_steps: 1500
+  burn_in_tau_multiplier: 3.0
+  minimum_postburn_tau_multiples: 50.0
+  minimum_ess_per_parameter: 400
+  diagnostic_acceptance_interval: [0.15, 0.65]
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 2000
+  posterior_rank_draws: 480
+
+gate:
+  require_all_cases_successful: true
+  minimum_valid_fraction: 0.99
+  coverage68_bounds: [0.60, 0.76]
+  coverage95_bounds: [0.90, 0.99]
+  maximum_absolute_median_bias:
+    oh12: 0.10
+    logU: 0.15
+    logNO: 0.15
+    lognH: 0.20
+    source_logAgeYr: 0.20
+    stellar_logZ_absolute: 0.30
+    ebv: 0.08
+    log_flux_scale: 0.10
+  latent_source_coordinates_not_catalog_truth_gates:
+    [source_logAgeYr, stellar_logZ_absolute]
+  maximum_absolute_median_derived_hardness_bias:
+    h_He: 0.15
+    h_Oplus: 0.20
+    h_Neplus: 0.25
+    h_Heplus: 0.50
+  minimum_hardness_kl_nats_to_report: 0.10
+  minimum_hardness_variance_shrinkage_to_report: 0.10
+  acceptance_fraction_is_diagnostic_only: true
+  fail_closed: true
+
+reuse_policy:
+  rerun_CLOUDY: false
+  reason: the frozen held-out CLOUDY line predictions are unchanged; only the observation likelihood is revalidated
+  require_grid_and_manifest_hashes_in_every_case: true

@@ -1,0 +1,72 @@
+schema_version: 1
+scientific_role: unique-target dual-panel staged survey design and audited production runtime
+base_config: config/galaxy_v3.yaml
+survey_root: runs/ionrad_v3_20260910/gate_f/survey_v39
+prebatch_root: runs/ionrad_v3_20260910/prebatch_v39
+canonical_primary_rows: runs/ionrad_v3_20260910/prebatch_v39/canonical_primary_spectra.csv.gz
+canonical_primary_rows_sha256: 7625A790787E8E66B649616E1ED6D928F0686E3E56CB78FFE7E66996A4988A9C
+unique_target_audit: runs/ionrad_v3_20260910/prebatch_v39/unique_target_audit.json
+official_duplicate_definition:
+  maximum_velocity_separation_km_s: 100.0
+  canonical_rule: max_min_primary_raw_sn_then_spectrum_sn_then_source_row
+
+stage_design:
+  stages: [100, 1000, 10000, full]
+  deterministic_seed: 260917
+  stress_objects: 100
+  stress_category_quota: 8
+  stress_categories:
+    - ew_near_14A_cut
+    - bpt_near_kauffmann_boundary
+    - primary_sn_near_5_cut
+    - high_balmer_decrement
+    - high_OIII4363_sn
+    - high_HeI5876_sn
+    - high_ArIII7135_sn
+    - high_NeIII3869_sn
+    - high_OI6300_sn
+    - low_SII_doublet_ratio
+    - high_SII_doublet_ratio
+    - extreme_negative_weak_line_sn
+  remainder_rule: largest robust multivariate observable distance
+  probability_panel_rule: deterministic simple random order of all non-stress unique targets
+  population_estimator: certainty stress stratum plus inverse-probability-weighted simple random sample of remaining targets
+  population_reporting_minimum_stage: 1000
+
+balance_gate:
+  stage: 1000
+  maximum_absolute_standardized_mean_difference: 0.15
+  maximum_weighted_ks_distance: 0.08
+  maximum_absolute_detection_fraction_difference: 0.05
+  maximum_absolute_context_valid_fraction_difference: 0.05
+
+population_response_gate:
+  stage: 1000
+  minimum_probability_panel_valid_fraction: 0.98
+  maximum_absolute_standardized_mean_difference: 0.15
+  maximum_weighted_ks_distance: 0.08
+  maximum_absolute_detection_fraction_difference: 0.05
+  maximum_absolute_context_valid_fraction_difference: 0.05
+  rationale: population reporting is forbidden if sampler nonresponse destroys the probability panel's observable balance
+
+sampler_runtime:
+  implementation: preallocated_vectorized_extended_v35
+  maximum_steps: 120000
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 2000
+  rationale: "More than 98 percent of the frozen same-family cases converged by this ceiling; nonconvergent objects remain fail-closed"
+  small_stage_independent_ensembles: 2
+  large_stage_independent_ensembles: 1
+  recommended_parallel_workers: 6
+
+same_family_acceptance_policy:
+  minimum_valid_fraction: 0.99
+  require_numerical_bias_and_coverage_gate: true
+  do_not_replace_or_hide_invalid_cases: true
+  invalid_catalog_rows_must_remain_masked: true
+
+full_catalog_policy:
+  current_exact_mcmc_full_launch_allowed: false
+  reason: measured per-object runtime does not scale to the unique-target catalog on the current workstation
+  exact_mcmc_role: gold-standard validation and stratified observed subset
+  accelerated_inference_requires_separate_validation: true

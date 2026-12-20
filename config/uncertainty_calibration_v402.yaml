@@ -1,0 +1,59 @@
+schema_version: 1
+scientific_role: cross-fitted split-conformal calibration of catalog-reported intervals after the failed v4.0.1 confirmation
+base_config: config/galaxy_v3.yaml
+recovery_config: config/recovery_v40.yaml
+confirmation_config: config/hardness_calibration_v401.yaml
+recovery_summary: runs/ionrad_v3_20260910/observation_model_v40/same_family_recovery/same_family_recovery_summary_v40.json
+confirmation_summary: runs/ionrad_v3_20260910/observation_model_v40/hardness_confirmation/hardness_confirmation_summary_v401.json
+diagnostic_summary: runs/ionrad_v3_20260910/observation_model_v40/hardness_confirmation/confirmation_diagnostic_v401.json
+output: runs/ionrad_v3_20260910/observation_model_v40/reported_interval_calibration_v402.json
+
+method:
+  family: two_fold_cross_fitted_split_conformal_interval_scaling
+  center: posterior_median
+  score: asymmetric_distance_from_median_normalized_by_corresponding_equal_tail_half_width
+  exchangeable_unit: held_out_CLOUDY_model_id
+  fold_a: recovery_models_replicate_0_selected_before_v401_calibration
+  fold_b: disjoint_v401_confirmation_models
+  validation_rule: each model is evaluated only with the scale factor estimated from the opposite fold
+  deployment_rule: conservative_maximum_of_the_two_fold_specific_scale_factors
+  deployment_factor_does_not_use_pooled_outcomes: true
+  finite_sample_quantile: ceil((n_independent_models + 1) * target_coverage)
+  never_shrink_original_interval: true
+  clip_to_declared_physical_support: true
+  coverage_levels: [0.68, 0.95]
+  catalog_physical_outputs: [oh12, logU, logNO, lognH, ebv]
+  conditional_catalog_hardness_outputs: [h_He, h_Oplus, h_Neplus, h_Heplus]
+  excluded_latent_generator_coordinates: [source_logAgeYr, stellar_logZ_absolute]
+  excluded_nuisance_parameters: [log_flux_scale]
+  posterior_samples_and_medians_remain_unchanged: true
+  calibrated_intervals_must_not_be_called_Bayesian_credible_intervals: true
+
+gate:
+  expected_models_before_validity_filter_per_fold: 128
+  minimum_valid_models_per_fold: 126
+  require_zero_model_overlap: true
+  minimum_cross_fitted_coverage68: 0.60
+  minimum_cross_fitted_coverage95: 0.90
+  nominal_coverage_undercoverage_tests: [0.68, 0.95]
+  undercoverage_familywise_alpha: 0.05
+  undercoverage_multiple_testing_correction: Holm
+  coverage_has_no_upper_validity_bound: true
+  maximum_deployment_scale_factor: 2.0
+  maximum_median_cross_fitted_to_raw_width_ratio: 2.0
+  require_original_bias_thresholds: true
+  fail_closed: true
+
+interpretation:
+  v401_result_remains_failed: true
+  reason_for_removing_upper_coverage_gate: conservative_overcoverage_is_an_efficiency_issue_not_false_precision
+  efficiency_is_controlled_separately: true
+  guarantee_scope: marginal_same_family_coverage_under_exchangeability_with_the_calibration_simulations
+  no_conditional_or_out_of_family_coverage_claim: true
+  no_new_CLOUDY_or_MCMC_execution_required: true
+
+method_references:
+  CANVI_simulation_based_inference: https://proceedings.mlr.press/v235/patel24a.html
+  conformal_regions_exchangeability: https://www.jmlr.org/papers/v23/20-797.html
+  split_conformal_exchangeability: https://www.jmlr.org/papers/v25/23-1553.html
+  SBC: https://doi.org/10.48550/arXiv.1804.06788

@@ -1,0 +1,71 @@
+schema_version: 1
+scientific_role: prospective expanded out-of-family recovery for the frozen v4.0.6 candidate
+status: preregistered_validation_not_production
+does_not_alone_authorize_catalog: true
+
+base_config: config/galaxy_v3.yaml
+likelihood_amendment_v405: config/likelihood_v405.yaml
+likelihood_amendment_v406: config/likelihood_v406.yaml
+focused_synthetic_summary: runs/ionrad_v3_20260910/observation_model_v406/synthetic_pilot/synthetic_pilot_summary_v406.json
+source_out_of_family_config: config/out_of_family_v402.yaml
+output_root: runs/ionrad_v3_20260910/observation_model_v406/expanded_recovery
+
+candidate: sii_amp_sigma0p25
+seed: 20261006
+expected_cases: 118
+maximum_parallel_jobs: 6
+saved_equal_weight_samples: 4000
+posterior_predictive_draws: 128
+minimum_weighted_ess: 2000
+maximum_batch_scalar_log_probability_difference: 1.0e-5
+
+synthetic_observation:
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  missing_line_probability: 0.0
+  ebv: 0.2
+  log_flux_scale: 2.0
+  draw_wavelength_correlated_calibration_tilt: true
+  draw_additional_nominal_structural_discrepancy: false
+  rationale: isolate each already-computed physical mismatch while retaining the frozen observational process
+
+gate:
+  minimum_success_fraction: 0.95
+  minimum_sampler_valid_fraction: 0.90
+  robust_primary_parameters: [oh12, logU, logNO, ebv]
+  model_dependent_diagnostics: [lognH]
+  maximum_absolute_nonadversarial_variant_median_bias:
+    oh12: 0.20
+    logU: 0.30
+    logNO: 0.25
+    lognH: 0.35
+    ebv: 0.12
+  adversarial_variants_excluded_from_nominal_bias_gate: [lyman_tau_1, tauLy1_adversarial]
+  require_every_nonadversarial_variant_to_have_a_sampler_valid_case: true
+  density_failure_does_not_fail_primary_gate: true
+  density_failure_blocks_population_density_reporting: true
+  interpretation: >-
+    The primary gate can advance O/H, U, N/O, and attenuation. Density is
+    evaluated separately because the already-frozen v4.0.2 recovery showed a
+    pressure-law dependence beyond its threshold. No threshold is relaxed.
+
+benchmark:
+  saved_equal_weight_samples: 4000
+  selected_method_validation:
+    method: nautilus
+    nautilus:
+      version: 1.0.6
+      n_live: 500
+      n_batch: 500
+      n_eff: 2000
+      f_live: 0.01
+      n_like_max: 500000
+      timeout_seconds: 7200
+
+reuse_policy:
+  rerun_CLOUDY: false
+  reuse_existing_alternative_physics_line_predictions: true
+  reuse_old_posterior_fits: false
+  rationale: the physical spectra are unchanged, but every posterior must be recomputed under v4.0.6
+

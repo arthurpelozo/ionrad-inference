@@ -1,0 +1,39 @@
+schema_version: 1
+scientific_role: development-only branch-aware O/H posterior-summary experiment
+status: frozen_before_v414_development_benchmark
+
+base_settings: config/accelerated_validation_v412.yaml
+base_oof_predictions: runs/ionrad_v3_20260910/accelerated_v412/development_oof_predictions_v412.csv.gz
+output_root: runs/ionrad_v3_20260910/accelerated_v414
+
+holdout_policy:
+  read_final_posterior_targets: false
+  train_on_final_holdout: false
+  authorize_catalog: false
+
+seed: 20261009
+workers: 3
+branch_parameter: oh12
+branch_thresholds: [8.20, 8.40, 8.60]
+classification_probability_cuts: [0.25, 0.40, 0.55, 0.70]
+
+classifier:
+  family: extra_trees
+  n_estimators: 512
+  min_samples_leaf: 2
+  max_features: 0.70
+  balanced_sample_weight: true
+
+within_branch_regressor:
+  family: extra_trees
+  n_estimators: 512
+  min_samples_leaf: 1
+  max_features: 0.85
+  target_encoding: median_plus_log_positive_quantile_spacings
+
+decision:
+  gates: identical_to_v411_and_v412
+  candidate_selection: minimum_frozen_normalized_error_score
+  final_holdout_remains_sealed_even_if_development_passes: true
+  next_if_passes: implement_and_freeze_combined_base_plus_branch_final_validator
+  next_if_fails: move_to_simulator-trained_conditional_posterior_or_restrict_OH_scope

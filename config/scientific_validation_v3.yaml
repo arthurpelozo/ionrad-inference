@@ -1,0 +1,73 @@
+schema_version: 1
+run_id: ionrad_v3_20260910
+
+paths:
+  root: runs/ionrad_v3_20260910/validation/cloudy_pilots
+  cloudy_executable: /home/arthu/.local/share/ionrad-cloudy/c25.00/source/cloudy.exe
+  burst_binary: BPASSv2.3_imf135_300.a+00_burst_binary.ascii
+  burst_single: BPASSv2.3_imf135_300.a+00_burst_single.ascii
+  constant_binary: BPASSv2.3_imf135_300.a+00_constant_sfr_binary.ascii
+  constant_single: BPASSv2.3_imf135_300.a+00_constant_sfr_single.ascii
+
+cloudy:
+  version: "25.00"
+  abundance_set: GASS10
+  solar_oh12: 8.6902
+  stellar_solar_Z: 0.02
+  workers: 12
+  timeout_seconds: 1200
+  stop_temperature_K: 100
+  stop_electron_fraction: 0.01
+
+anchors:
+  sobol_power: 3
+  seed: 260910
+  axes:
+    oh12: [7.3, 9.0]
+    logU: [-3.8, -1.2]
+    logNO: [-1.8, -0.3]
+    lognH: [1.0, 3.0]
+    logAgeYr: [6.0, 6.9]
+
+dust_calibration:
+  fstar_values: [0.0, 0.5, 1.0]
+  tolerance_dex: 0.003
+  maximum_iterations: 4
+  reference:
+    oh12: 8.3
+    logU: -2.5
+    logNO: -1.0
+    lognH: 2.0
+    logAgeYr: 6.5
+  grains: ISM
+
+matched_baseline:
+  dust_fstar: 0.5
+  abundance_convention: fixed realized gas-phase O/H and N/O
+
+variants:
+  - {id: baseline, source: burst_binary, structure: constant_density, geometry: open, boundedness: ionization_bounded}
+  - {id: burst_single, source: burst_single}
+  - {id: constant_binary_10Myr, source: constant_binary, source_time_yr: 1.0e7}
+  - {id: constant_binary_30Myr, source: constant_binary, source_time_yr: 3.0e7}
+  - {id: constant_binary_100Myr, source: constant_binary, source_time_yr: 1.0e8}
+  - {id: constant_single_30Myr, source: constant_single, source_time_yr: 3.0e7}
+  - {id: stellarZ_minus0p3, source: burst_binary, stellar_logZ_offset: -0.3}
+  - {id: stellarZ_minus0p6, source: burst_binary, stellar_logZ_offset: -0.6}
+  - {id: stellarZ_plus0p2, source: burst_binary, stellar_logZ_offset: 0.2}
+  - {id: dust_F0, source: burst_binary, dust_fstar: 0.0}
+  - {id: dust_F0p5, source: burst_binary, dust_fstar: 0.5}
+  - {id: dust_F1, source: burst_binary, dust_fstar: 1.0}
+  - {id: constant_gas_pressure, source: burst_binary, structure: constant_gas_pressure}
+  - {id: constant_total_pressure, source: burst_binary, structure: constant_total_pressure}
+  - {id: closed_sphere, source: burst_binary, geometry: sphere}
+  - {id: lyman_tau_1, source: burst_binary, boundedness: lyman_tau_1}
+  - {id: S_over_O_minus0p15, source: burst_binary, sulfur_offset_dex: -0.15}
+  - {id: S_over_O_plus0p15, source: burst_binary, sulfur_offset_dex: 0.15}
+  - {id: Ne_over_O_minus0p15, source: burst_binary, neon_offset_dex: -0.15}
+  - {id: Ne_over_O_plus0p15, source: burst_binary, neon_offset_dex: 0.15}
+
+decision_thresholds:
+  negligible_maximum_line_shift_dex: 0.03
+  material_median_line_shift_dex: 0.05
+  material_maximum_line_shift_dex: 0.10

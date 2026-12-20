@@ -1,0 +1,5 @@
+# Additive diagnostic-only dependencies. The frozen production manifest remains
+# requirements-v3.txt and is intentionally unchanged.
+-r requirements-v3.txt
+dynesty==3.1.0
+nautilus-sampler==1.0.6

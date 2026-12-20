@@ -1,0 +1,32 @@
+schema_version: 1
+scientific_role: prospective HII-plus-DIG mixture replacing the empirical SII-amplitude nuisance
+status: screen_only_not_authorized_for_production
+base_config: config/galaxy_v3.yaml
+base_amendment: config/likelihood_v405.yaml
+
+dig_fraction_nuisance:
+  parameter_name: fDIG
+  bounds: [0.0, 0.5]
+  prior_family: half_normal_truncated_at_bounds
+  prior_sigma: 0.20
+  interpretation: fraction of total intrinsic Hbeta assigned to a deterministic DIG-like component; nuisance only, not a reported measurement
+
+dig_component_transform:
+  logU_offset_dex: -0.8
+  lognH: 1.0
+  source_logAgeYr_offset_dex: 0.2
+  preserve: [oh12, logNO, stellar_logZ_absolute]
+  clip_to_emulator_support: true
+
+model_choice:
+  replaces_delta_logSII: true
+  rationale: an explicit DIG mixture changes OII, NII, SII, OI, and OIII coherently; retaining an independent SII amplitude can absorb the principal DIG signature and make fDIG non-identifiable
+  diagnostic_only: true
+  independent_validation_required: true
+
+literature_basis:
+  DIG_MaNGA: https://doi.org/10.1093/mnras/stw3308
+  integrated_DIG_bias: https://doi.org/10.3847/1538-4357/aa93e4
+  EW_Halpha_DIG_regimes: https://doi.org/10.1093/mnras/stx3022
+  empirical_DIG_corrections: https://doi.org/10.1093/mnras/stz2470
+

@@ -1,0 +1,27 @@
+schema_version: 1
+scientific_role: numerical equivalence audit for a simulator-trained conditional posterior
+status: frozen_before_generator_audit
+
+reference_settings: config/reference_stage1000_v410.yaml
+accelerated_settings: config/accelerated_validation_v412.yaml
+output_root: runs/ionrad_v3_20260910/sbi_v415
+
+seed: 20261009
+development_contexts: 12
+prior_draws_per_context: 8
+moment_audit_draws: 4096
+
+tolerances:
+  maximum_model_absolute_difference: 1.0e-10
+  maximum_model_relative_difference: 1.0e-12
+  maximum_covariance_absolute_difference: 1.0e-8
+  maximum_covariance_relative_difference: 1.0e-12
+  maximum_whitened_sample_mean_norm: 0.25
+  maximum_relative_covariance_frobenius_error: 0.12
+
+authorization:
+  development_observations_only: true
+  read_final_holdout_posterior_targets: false
+  generate_large_training_bank: false
+  open_final_holdout: false
+  run_full_catalog: false

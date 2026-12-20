@@ -1,0 +1,92 @@
+schema_version: 1
+scientific_role: preregistered focused exact synthetic validation of the frozen v4.0.6 candidate
+diagnostic_only: true
+does_not_authorize_production: true
+base_config: config/galaxy_v3.yaml
+likelihood_amendment_v405: config/likelihood_v405.yaml
+likelihood_amendment_v406: config/likelihood_v406.yaml
+exact_holdout_summary: runs/ionrad_v3_20260910/observation_model_v406/exact_holdout/exact_holdout_summary_v406.json
+output_root: runs/ionrad_v3_20260910/observation_model_v406/synthetic_pilot
+seed: 20261005
+
+sources:
+  supplemental_manifest: runs/ionrad_v3_20260910/validation/v31/supplemental_pilots/manifest.csv
+  mixture_cases: runs/ionrad_v3_20260910/validation/v31/supplemental_pilots/mixture_cases.csv
+  matched_manifest: runs/ionrad_v3_20260910/validation/cloudy_pilots/matched/manifest.csv
+
+# Four same-family corners, the same four corners with moderate DIG, two DIG
+# severity checks, and both signs of S/O displacement at two independent
+# anchors.  All case identities and thresholds are frozen before fitting.
+cases:
+  - {case_id: same_s00, family: same_family, source: supplemental_manifest, anchor_id: s00, variant_id: baseline}
+  - {case_id: same_s01, family: same_family, source: supplemental_manifest, anchor_id: s01, variant_id: baseline}
+  - {case_id: same_s06, family: same_family, source: supplemental_manifest, anchor_id: s06, variant_id: baseline}
+  - {case_id: same_s07, family: same_family, source: supplemental_manifest, anchor_id: s07, variant_id: baseline}
+  - {case_id: dig_s00_f0p20, family: DIG, source: mixture_cases, source_case_id: s00_DIG_f0.20}
+  - {case_id: dig_s01_f0p20, family: DIG, source: mixture_cases, source_case_id: s01_DIG_f0.20}
+  - {case_id: dig_s06_f0p20, family: DIG, source: mixture_cases, source_case_id: s06_DIG_f0.20}
+  - {case_id: dig_s07_f0p20, family: DIG, source: mixture_cases, source_case_id: s07_DIG_f0.20}
+  - {case_id: dig_s02_f0p10, family: DIG, source: mixture_cases, source_case_id: s02_DIG_f0.10}
+  - {case_id: dig_s05_f0p40, family: DIG, source: mixture_cases, source_case_id: s05_DIG_f0.40}
+  - {case_id: so_a06_minus0p15, family: S_over_O, source: matched_manifest, anchor_id: a06, variant_id: S_over_O_minus0p15}
+  - {case_id: so_a06_plus0p15, family: S_over_O, source: matched_manifest, anchor_id: a06, variant_id: S_over_O_plus0p15}
+  - {case_id: so_a07_minus0p15, family: S_over_O, source: matched_manifest, anchor_id: a07, variant_id: S_over_O_minus0p15}
+  - {case_id: so_a07_plus0p15, family: S_over_O, source: matched_manifest, anchor_id: a07, variant_id: S_over_O_plus0p15}
+
+candidates: [baseline_v405, sii_amp_sigma0p25]
+maximum_parallel_jobs: 6
+saved_equal_weight_samples: 4000
+posterior_predictive_draws: 128
+minimum_weighted_ess: 2000
+maximum_batch_scalar_log_probability_difference: 1.0e-5
+
+synthetic_observation:
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  ebv: 0.2
+  log_flux_scale: 2.0
+  draw_wavelength_correlated_calibration_tilt: true
+  draw_additional_nominal_structural_discrepancy: false
+  missing_line_probability: 0.0
+  rationale: isolate the declared physical spectrum while retaining measurement noise and the selected calibration model
+
+preregistered_diagnostic_gate:
+  require_all_runs_successful: true
+  require_all_runs_complete_stopping_rule: true
+  minimum_weighted_ess: 2000
+  parameters: [oh12, logU, logNO, lognH, ebv]
+  maximum_candidate_excess_median_absolute_bias:
+    oh12: 0.10
+    logU: 0.15
+    logNO: 0.15
+    lognH: 0.20
+    ebv: 0.08
+  maximum_same_family_loss_ratio: 1.25
+  maximum_each_mismatch_family_loss_ratio: 1.10
+  minimum_mismatch_families_improved: 1
+  normalized_loss_scales:
+    oh12: 0.20
+    logU: 0.30
+    logNO: 0.25
+    lognH: 0.35
+    ebv: 0.12
+  maximum_coverage68_loss_cases_per_parameter: 1
+  interpretation: passing advances the candidate to expanded recovery; it is not a production authorization
+
+benchmark:
+  selected_method_validation:
+    method: nautilus
+    nautilus:
+      version: 1.0.6
+      n_live: 500
+      n_batch: 500
+      n_eff: 2000
+      f_live: 0.01
+      n_like_max: 500000
+      timeout_seconds: 7200
+
+literature_basis:
+  DIG_MaNGA: https://doi.org/10.1093/mnras/stw3308
+  integrated_DIG_bias: https://doi.org/10.3847/1538-4357/aa93e4
+  simulator_discrepancy: https://doi.org/10.1111/1467-9868.00294

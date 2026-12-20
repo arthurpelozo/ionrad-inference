@@ -1,0 +1,353 @@
+schema_version: 3
+run_id: ionrad_v3_20260910
+
+paths:
+  raw_line_catalog: data/raw/gal_line_dr7_v5_2.fit
+  raw_info_catalog: data/raw/gal_info_dr7_v5_2.fit.gz
+  total_mass_catalog: data/raw/totlgm_dr7_v5_2.fit.gz
+  fiber_mass_catalog: data/raw/fiblgm_dr7_v5_2.fit.gz
+  total_sfr_catalog: data/raw/gal_totsfr_dr7_v5_2.fits.gz
+  selected_catalog: data/processed/galaxies_selected_raw_v3.csv.gz
+  selected_rows: runs/ionrad_v3_20260910/gate_a/primary_hii_source_rows.csv.gz
+  sensitivity_rows: runs/ionrad_v3_20260910/gate_a/sensitivity_selected_source_rows.csv.gz
+  sample_ledger: runs/ionrad_v3_20260910/gate_a/sample_ledger_v3.csv.gz
+  observation_metadata: runs/ionrad_v3_20260910/gate_a/observation_table_v3.json
+  run_root: runs/ionrad_v3_20260910
+  code_manifest: runs/ionrad_v3_20260910/code_manifest.json
+  grid_root: runs/ionrad_v3_20260910/gate_b/production_grid
+  emulator_root: runs/ionrad_v3_20260910/gate_c/emulator
+  recovery_root: runs/ionrad_v3_20260910/gate_d/recovery
+  survey_root: runs/ionrad_v3_20260910/gate_f/survey
+  scientific_validation_summary: runs/ionrad_v3_20260910/validation/SCIENTIFIC_VALIDATION_SUMMARY.json
+  structural_systematics_covariance: runs/ionrad_v3_20260910/validation/structural_discrepancy_basis.npz
+  source_hardness_table: runs/ionrad_v3_20260910/validation/source_hardness/bpass_burst_hardness.csv
+  sed_collision_summary: runs/ionrad_v3_20260910/validation/v31/sed_collision/collision_summary.json
+  supplemental_pilot_summary: runs/ionrad_v3_20260910/validation/v31/supplemental_pilots/pilot_summary.json
+  dex_to_flux_mapping_summary: runs/ionrad_v3_20260910/validation/v31/dex_to_flux_mapping.json
+  sbc_summary: runs/ionrad_v3_20260910/recovery/sbc/sbc_summary.json
+  selection_forward_summary: runs/ionrad_v3_20260910/recovery/selection_forward/selection_forward_summary.json
+  small_stage_sensitivity_summary: runs/ionrad_v3_20260910/survey/small_stage_sensitivity_summary.json
+  cloudy_executable: /home/arthu/.local/share/ionrad-cloudy/c25.00/source/cloudy.exe
+  bpass_ascii: BPASSv2.3_imf135_300.a+00_burst_binary.ascii
+
+checksums:
+  raw_line_catalog_sha256: F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C
+  raw_info_catalog_sha256: E0A6D2D1697D6B4CBD5C160EA7CB6A4EB2FDEA239D4076B6B5AA9C9FF71F90F1
+  total_mass_catalog_sha256: A48385504EBC8704B869B1CBA8BA781FAAF8269A91B253FAF4329F9AA1C5E0B8
+  fiber_mass_catalog_sha256: 43CA55AF3938A9C359F5FEBD6BA2273C4E31B9BB021F29397A4FD8190DEA41F4
+  total_sfr_catalog_sha256: 9937987CB7A6F833C8B9B0E6BE97E198AF0EE53E31435ACCBC6D1E7A0C9D740E
+  selected_catalog_sha256: 3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32
+  selected_rows_sha256: 326340B96F396906DBCDFB4BB9F049CA20073B2203E6B004A4AB2014B6F0B5B2
+  sensitivity_rows_sha256: 15B25D7AF0197682519976BA8752FB04910498AE3B2187421DAFDD8D93DD40B2
+  sample_ledger_sha256: 3756157542C100F15CEA528EEF71CBD25E4E2C214012C1BDF2C37355B01CD80D
+  cloudy_executable_sha256: 9E9F06D670163F2DCF6CC573B84123DB1924EC88404694242F3D66BCFCAAED38
+  bpass_ascii_sha256: DE76C162907C5B3404F0D2DD40BBAFBBA712E547D1189EF828C96C69925E8F91
+  bpass_index_sha256: 4C4F35D9C07AAED113183A6AFA640EEB696A1BF2662BFF9526066CC0C8F733B4
+  source_hardness_table_sha256: 93DCDF95E4B99091FC124190F486C913155036959346E0EB7C515B254D4951F7
+  source_hardness_summary_sha256: 0BDBB34E6A7A91A7463A9A9F5409D0B23BC1714FC6C7A24124F01427DFA936C8
+  composite_hardness_summary_sha256: 495A15694256C82837C5B63C23F4775D37971ADF2E7D83940B17CD5F194E2184
+  structural_systematics_covariance_sha256: ABFDD1AC72CF3C474EE2442369C664BDC635B54D3285A796589A0300ED52CB96
+  sed_collision_summary_sha256: 6721F05473BC4CCFC2721716731A0069978DECB925D4741C61A67C7282A30CF3
+  supplemental_pilot_summary_sha256: F4C0CC530783C344BCF3F3E4C30C5059C1291DA0C02B7B8C430056044823EC8C
+  dex_to_flux_mapping_summary_sha256: 23A1B5444A6F5AC3D553B922B944FC38303C7C404CC2D7DC531C87C7DB7F1B19
+
+resources:
+  minimum_free_disk_gb: 50
+
+sample:
+  selection_scope: four-line S/N>5 and Kauffmann-BPT selected population
+  primary_scope: selection_scope plus emission EW(Halpha)>14 Angstrom
+  analysis_scope_column: primary_HII_EW
+  expected_sensitivity_rows: 200974
+  expected_primary_rows: 179858
+  identity_key: [plate, mjd, fiber]
+  external_identity_complete: true
+  parent_population_claims_allowed: false
+
+grid:
+  scientific_design_status: ACCEPTED_FOR_PRODUCTION
+  cloudy_version: "25.00"
+  abundance_set: GASS10
+  solar_oh12: 8.6902
+  stellar_solar_Z: 0.02
+  spectrum_family: BPASS v2.3 a+00 binary burst used as a physical ionizing-SED manifold
+  source_interpretation: source_logAgeYr and stellar_logZ_absolute are latent generator coordinates that uniquely select the SED within the declared binary-burst family; they are not galaxy measurements
+  geometry: open
+  density_law: constant_density
+  dust:
+    prescription: Jenkins2009
+    fstar: 0.5
+    grains: ISM
+    parameter_convention: requested oh12 is realized post-depletion gas-phase O/H
+    metal_scale_compensation_dex: 0.123
+    nitrogen_compensation_dex: -0.014
+  stopping:
+    temperature_K: 100
+    electron_fraction: 0.01
+  generator_axes: [oh12, logU, logNO, lognH, source_logAgeYr, stellar_logZ_absolute]
+  axes:
+    oh12: [7.3, 9.0]
+    logU: [-4.0, -1.0]
+    logNO: [-2.0, 0.0]
+    lognH: [1.0, 3.0]
+    source_logAgeYr: [6.0, 6.9]
+    stellar_logZ_absolute: [-3.7, -1.4]
+  derived_hardness_bounds:
+    h_He: [-1.45, -0.38]
+    h_Oplus: [-3.12, -0.88]
+    h_Neplus: [-3.73, -1.21]
+    h_Heplus: [-8.61, -2.37]
+  design:
+    training_sobol_power: 12
+    validation_sobol_power: 9
+    recovery_sobol_power: 8
+    training_seed: 260910
+    validation_seed: 260911
+    recovery_seed: 260912
+    include_center_and_axis_anchors: true
+  execution:
+    workers: 12
+    timeout_seconds_per_model: 1200
+
+emulator:
+  features: [oh12, logU, logNO, lognH, source_logAgeYr, stellar_logZ_absolute]
+  targets:
+    - Ha_Hb
+    - Hg_Hb
+    - Hd_Hb
+    - OIII5007_Hb
+    - OIII4363_Hb
+    - NII6584_Hb
+    - OII3726_Hb
+    - OII3729_Hb
+    - SII6717_Hb
+    - SII6731_Hb
+    - OI6300_Hb
+    - HeI5876_Hb
+    - ArIII7135_Hb
+    - NeIII3869_Hb
+  hidden_layers: [192, 192, 96]
+  ensemble_members: 5
+  seed: 260913
+  internal_test_fraction: 0.15
+  spatial_bins_per_axis: 3
+  minimum_independent_validation_models: 500
+  heteroscedasticity_maximum_rmse_ratio: 1.75
+  local_covariance_neighbors: 48
+  local_covariance_global_shrinkage: 0.25
+  require_error_vs_training_distance_gate: true
+  maximum_far_to_near_rmse_ratio: 1.75
+  adaptive_augmentation_required_on_distance_failure: true
+  maximum_rmse_dex:
+    Ha_Hb: 0.02
+    Hg_Hb: 0.03
+    Hd_Hb: 0.03
+    OIII5007_Hb: 0.07
+    OIII4363_Hb: 0.10
+    NII6584_Hb: 0.07
+    OII3726_Hb: 0.09
+    OII3729_Hb: 0.09
+    SII6717_Hb: 0.09
+    SII6731_Hb: 0.09
+    OI6300_Hb: 0.11
+    HeI5876_Hb: 0.07
+    ArIII7135_Hb: 0.11
+    NeIII3869_Hb: 0.11
+
+observable_domain_gate:
+  comparison_space: observed_flux_ratios_with_extinction_grid
+  extinction_grid_ebv: [0.0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8, 1.0]
+  observed_quantiles: [0.005, 0.995]
+  minimum_high_snr_observations_per_target: 100
+  minimum_target_range_pass_fraction: 0.90
+  core_targets: [Ha_Hb, OIII5007_Hb, NII6584_Hb, OII3726_Hb, OII3729_Hb, SII6717_Hb, SII6731_Hb]
+  minimum_core_complete_observations: 10000
+  validation_nn_quantile: 0.99
+  validation_nn_distance_multiplier: 2.0
+  minimum_core_observed_in_domain_fraction: 0.90
+
+inference:
+  parameter_order: [oh12, logU, logNO, lognH, source_logAgeYr, stellar_logZ_absolute, ebv, log_flux_scale]
+  latent_source_coordinates: [source_logAgeYr, stellar_logZ_absolute]
+  derived_source_outputs: [h_He, h_Oplus, h_Neplus, h_Heplus]
+  likelihood_space: catalog_flux
+  likelihood_family: gaussian
+  model_discrepancy_flux_mapping: exact_mean_one_correlated_lognormal_moments
+  posterior_predictive_draws: 128
+  foreground_reddening: already corrected in MPA-JHU line fluxes with O'Donnell 1994
+  fitted_ebv_interpretation: attenuation internal to the target galaxy
+  minimum_usable_lines: 7
+  calibration_fractional_floor: 0.01
+  calibration_log_wavelength_tilt_sigma: 0.0
+  calibration_floor_sensitivity: [0.01, 0.03, 0.05]
+  line_omission_sensitivity: [OI6300_Hb]
+  formal_error_scale_source: MPA-JHU DR7 duplicate-observation recommendations
+  formal_error_scale_by_line:
+    Hb: 1.882
+    Ha_Hb: 2.473
+    Hg_Hb: 1.0
+    Hd_Hb: 1.0
+    OIII5007_Hb: 1.566
+    OIII4363_Hb: 1.306
+    NII6584_Hb: 2.039
+    OII3726_Hb: 2.199
+    OII3729_Hb: 2.199
+    SII6717_Hb: 1.621
+    SII6731_Hb: 1.621
+    OI6300_Hb: 1.378
+    HeI5876_Hb: 1.501
+    ArIII7135_Hb: 1.0
+    NeIII3869_Hb: 1.731
+  uncalibrated_formal_error_lines: [Hg_Hb, Hd_Hb, ArIII7135_Hb]
+  ebv_bounds: [0.0, 1.5]
+  ebv_halfnormal_sigma: 0.3
+  extinction_law_id: CCM89
+  extinction_rv: 3.1
+  extinction_sensitivity_laws:
+    - {id: CCM89, rv: 3.1}
+    - {id: Calzetti00, rv: 4.05}
+  log_amplitude_relative_bounds: [-2.0, 4.0]
+  sampler:
+    walkers: 48
+    check_interval_steps: 500
+    minimum_steps: 1500
+    maximum_steps: 8000
+    burn_in_tau_multiplier: 3.0
+    minimum_postburn_tau_multiples: 50.0
+    minimum_ess_per_parameter: 400
+    minimum_acceptance_fraction: 0.15
+    maximum_acceptance_fraction: 0.65
+    saved_posterior_draws: 480
+    independent_ensembles_small_stages: 2
+    independent_ensembles_large_stages: 1
+    maximum_restart_median_difference_sigma: 0.5
+  stages: [100, 1000, 10000, 179858]
+  full_launch_confirmation: USER_INITIATED_FULL_RUN_V31
+
+recovery:
+  validation_models: 128
+  noise_replicates_per_model: 2
+  seed: 260914
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  missing_line_probability: 0.15
+  ebv_range: [0.0, 0.6]
+  minimum_hardness_kl_nats_to_report: 0.10
+  minimum_hardness_variance_shrinkage_to_report: 0.10
+  latent_source_coordinates_are_reporting_gates: false
+  maximum_absolute_median_bias:
+    oh12: 0.10
+    logU: 0.15
+    logNO: 0.15
+    lognH: 0.20
+    source_logAgeYr: 0.20
+    stellar_logZ_absolute: 0.30
+    ebv: 0.08
+    log_flux_scale: 0.10
+  maximum_absolute_median_derived_hardness_bias:
+    h_He: 0.15
+    h_Oplus: 0.20
+    h_Neplus: 0.25
+    h_Heplus: 0.50
+  coverage68_bounds: [0.60, 0.76]
+  coverage95_bounds: [0.90, 0.99]
+
+out_of_family_recovery:
+  reserved_anchor_ids: [a06, a07]
+  minimum_success_fraction: 0.95
+  maximum_absolute_median_bias:
+    oh12: 0.20
+    logU: 0.30
+    logNO: 0.25
+    lognH: 0.35
+    ebv: 0.12
+
+stage_gate:
+  maximum_failed_fraction: 0.02
+  minimum_valid_fraction: 0.90
+  maximum_median_reduced_ppc_chi2: 3.0
+  posterior_predictive_p_value_bounds: [0.01, 0.99]
+  maximum_extreme_posterior_predictive_p_value_fraction: 0.10
+  maximum_absolute_median_standardized_line_residual: 0.5
+  maximum_absolute_spearman_line_residual_context: 0.20
+  minimum_line_residual_pairs: 30
+  maximum_line_residual_failure_fraction: 0.20
+  maximum_high_boundary_fraction: 0.10
+  maximum_prior_dominated_hardness_fraction_for_population_claims: 0.25
+
+v31_validation:
+  sed_collision:
+    required: true
+    photon_thresholds_eV: [24.5874, 35.1211, 40.9620, 54.4178]
+    collision_pairs: 4
+    nebular_anchors: 3
+    near_distance_quantile: 0.20
+    minimum_high_energy_separation_dex: 0.30
+  structural_discrepancy:
+    representation: low_rank_physical_basis
+    nominal_groups: [ionizing_source, dust_depletion, density_pressure_structure, geometry, abundance_pattern]
+    group_weights:
+      ionizing_source: 0.20
+      dust_depletion: 0.20
+      density_pressure_structure: 0.20
+      geometry: 0.20
+      abundance_pattern: 0.20
+    minimum_correlated_variance_explained: 0.95
+    maximum_correlated_rank: 8
+    adversarial_only_variants: [lyman_tau_1, tauLy1_adversarial]
+    label: conservative structural discrepancy envelope
+  supplemental_global_sensitivities:
+    carbon_over_oxygen_offsets_dex: [-0.30, 0.30]
+    helium_abundance_offsets_dex: [-0.05, 0.05]
+    argon_over_oxygen_offsets_dex: [-0.20, 0.20]
+    # A 0.05-dex spectral displacement is already comparable to the useful
+    # precision of He I 5876 and [O III] 4363.  Inclusion is decided for the
+    # whole abundance family, so both +/- directions enter together.
+    conditional_blocker_maximum_line_shift_dex: 0.05
+  robustness:
+    require_dig_mixtures: true
+    dig_hbeta_fractions: [0.10, 0.20, 0.40]
+    require_multi_hii_mixtures: true
+    multi_hii_secondary_hbeta_fractions: [0.25, 0.50]
+    require_dex_to_flux_approximation_check: true
+    require_formal_sbc: true
+    require_selection_forward_test: true
+    selection_true_correlations: [-0.6, 0.0, 0.6]
+    selection_parent_draws_per_correlation: 30000
+    selection_inference_cases_per_correlation: 64
+    require_prior_sensitivity_small_stages: true
+    require_oi_omission_small_stages: true
+    small_stage_sensitivity:
+      stages: [100, 1000]
+      minimum_importance_ess: 100
+      maximum_median_shift_in_baseline_sigma: 0.25
+      maximum_p90_shift_in_baseline_sigma: 0.50
+      weak_normal_prior:
+        logNO: {mean: -1.0, sigma: 0.70}
+        lognH: {mean: 2.0, sigma: 0.70}
+        source_logAgeYr: {mean: 6.45, sigma: 0.35}
+        stellar_logZ_absolute: {mean: -2.55, sigma: 0.80}
+      wavelength_tilt_sigma_sensitivity: 0.02
+  sbc:
+    cases: 256
+    seed: 260915
+    minimum_valid_fraction: 0.90
+    minimum_rank_uniformity_pvalue: 0.001
+
+publication_gates:
+  require_scientific_validation: true
+  require_sed_collision_validation: true
+  require_low_rank_discrepancy_envelope: true
+  require_dig_and_multizone_recovery: true
+  require_selection_forward_simulation: true
+  require_simulation_based_calibration: true
+  require_prior_and_line_sensitivity: true
+  require_grid_complete: true
+  require_independent_emulator_validation: true
+  require_synthetic_recovery: true
+  require_out_of_family_recovery: true
+  require_staged_inference: true
+  require_per_line_posterior_predictive_checks: true
+  require_external_identity: true
+  automatic_publication_results_allowed: false

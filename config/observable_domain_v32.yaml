@@ -1,0 +1,27 @@
+schema_version: 1
+scientific_role: post-grid observable-domain amendment; the original v3.1 freeze remains immutable
+base_config: config/galaxy_v3.yaml
+amendment_manifest: runs/ionrad_v3_20260910/gate_b/domain_v32_code_manifest.json
+official_duplicate_index:
+  url: https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/Data/all_matches_dr7.dat
+  path: data/reference/all_matches_dr7.dat
+  sha256: CA0702AD73EEC82EB37B1C08FCBDA6F9679196CD905826D083E1DE33D933BB97
+  maximum_velocity_separation_km_s: 100.0
+support_test:
+  # The flux-space contrast includes non-detections and negative line fluxes.
+  # Three sigma is a gross pre-emulator support test, not a publication PPC.
+  contrast_sigma: 3.0
+  familywise_alpha: 0.01
+  minimum_usable_observations_per_target: 10000
+balmer_diagnostics:
+  high_snr_threshold: 20.0
+  minimum_high_snr_spectra: 1000
+  minimum_repeat_pairs_hd_hg_snr20: 100
+  minimum_repeat_pairs_ar_hb_snr10: 100
+  unresolved_lines_required_to_pass_stage_100_and_1000:
+    - Ha_Hb
+    - Hg_Hb
+    - Hd_Hb
+    - HeI5876_Hb
+    - OIII4363_Hb
+    - ArIII7135_Hb

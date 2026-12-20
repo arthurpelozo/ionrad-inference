@@ -1,0 +1,69 @@
+schema_version: 1
+scientific_role: out-of-family recovery under the validated v4 observation likelihood and v4.0.2 interval policy
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+selection_policy: config/likelihood_selection_v40.yaml
+sbc_summary: runs/ionrad_v3_20260910/observation_model_v40/sbc_full/sbc_summary_v40.json
+same_family_summary: runs/ionrad_v3_20260910/observation_model_v40/same_family_recovery/same_family_recovery_summary_v40.json
+interval_calibration: runs/ionrad_v3_20260910/observation_model_v40/reported_interval_calibration_v402.json
+output_root: runs/ionrad_v3_20260910/observation_model_v40/out_of_family_v402
+
+candidate: corrected_gaussian
+seed: 20261004
+workers: 6
+process_lifetime: one_case
+blas_threads_per_process: 1
+
+synthetic_observation:
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  missing_line_probability: 0.0
+  ebv: 0.2
+  log_flux_scale: 2.0
+  draw_wavelength_correlated_calibration_tilt: true
+  draw_additional_nominal_structural_discrepancy: false
+  rationale: isolate each declared physical mismatch while retaining the selected observational process
+
+sampler:
+  kernel: mixed_differential_evolution
+  walkers: 48
+  maximum_steps: 70000
+  check_interval_steps: 500
+  minimum_steps: 1500
+  burn_in_tau_multiplier: 3.0
+  minimum_postburn_tau_multiples: 50.0
+  minimum_ess_per_parameter: 400
+  diagnostic_acceptance_interval: [0.15, 0.65]
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 2000
+  posterior_rank_draws: 480
+
+gate:
+  expected_cases: 118
+  minimum_success_fraction: 0.95
+  minimum_sampler_valid_fraction: 0.90
+  parameters: [oh12, logU, logNO, lognH, ebv]
+  maximum_absolute_required_variant_median_bias:
+    oh12: 0.20
+    logU: 0.30
+    logNO: 0.25
+    lognH: 0.35
+    ebv: 0.12
+  adversarial_variants_excluded_from_nominal_bias_gate:
+    [lyman_tau_1, tauLy1_adversarial]
+  require_every_nonadversarial_variant_to_have_a_valid_case: true
+  fail_closed: true
+
+reuse_policy:
+  rerun_CLOUDY: false
+  reuse_existing_alternative_physics_line_predictions: true
+  reuse_v39_posterior_fits: false
+  v40_raw_same_family_gate_remains_failed: true
+  v402_calibrated_interval_gate_supersedes_only_the_raw_coverage_component: true
+  reason: line predictions are unchanged but the observation likelihood and sampler validity policy changed
+
+method_references:
+  simulator_discrepancy: https://doi.org/10.1111/1467-9868.00294
+  DIG_EW_context: https://academic.oup.com/mnras/article/474/3/3727/4655196
+  simulation_based_calibration: https://doi.org/10.48550/arXiv.1804.06788

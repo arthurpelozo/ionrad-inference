@@ -1,0 +1,56 @@
+schema_version: 1
+scientific_role: independent exact probability-sample confirmation of frozen v4.0.6 candidate
+diagnostic_only: true
+does_not_authorize_production: true
+base_config: config/galaxy_v3.yaml
+likelihood_amendment_v405: config/likelihood_v405.yaml
+likelihood_amendment_v406: config/likelihood_v406.yaml
+source_map_screen: runs/ionrad_v3_20260910/observation_model_v406/map_screen/sii_amplitude_screen_v406.json
+candidate_selection: runs/ionrad_v3_20260910/observation_model_v406/exact_pilot/exact_pilot_summary_v406.json
+output_root: runs/ionrad_v3_20260910/observation_model_v406/exact_holdout
+seed: 20261004
+
+selection:
+  source: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+  panel: probability_sample
+  method: simple random sample after excluding every v4.0.5 screen row
+  random_state: 20261004
+  selected_before_any_holdout_fit: true
+  cases: 16
+
+cases:
+  - {label: holdout_01, row_index: 3027, source_row: 13969, analysis_order: 829}
+  - {label: holdout_02, row_index: 6353, source_row: 30748, analysis_order: 664}
+  - {label: holdout_03, row_index: 17801, source_row: 79944, analysis_order: 807}
+  - {label: holdout_04, row_index: 19402, source_row: 87672, analysis_order: 481}
+  - {label: holdout_05, row_index: 20802, source_row: 94200, analysis_order: 202}
+  - {label: holdout_06, row_index: 38684, source_row: 179727, analysis_order: 851}
+  - {label: holdout_07, row_index: 51548, source_row: 239854, analysis_order: 609}
+  - {label: holdout_08, row_index: 57165, source_row: 261950, analysis_order: 233}
+  - {label: holdout_09, row_index: 69796, source_row: 322328, analysis_order: 797}
+  - {label: holdout_10, row_index: 89071, source_row: 389598, analysis_order: 230}
+  - {label: holdout_11, row_index: 90018, source_row: 395177, analysis_order: 799}
+  - {label: holdout_12, row_index: 109981, source_row: 497126, analysis_order: 277}
+  - {label: holdout_13, row_index: 116157, source_row: 520071, analysis_order: 371}
+  - {label: holdout_14, row_index: 124246, source_row: 560741, analysis_order: 437}
+  - {label: holdout_15, row_index: 141379, source_row: 644031, analysis_order: 373}
+  - {label: holdout_16, row_index: 145671, source_row: 665512, analysis_order: 689}
+
+candidates: [baseline_v405, sii_amp_sigma0p25]
+maximum_parallel_jobs: 6
+saved_equal_weight_samples: 4000
+posterior_predictive_draws: 128
+minimum_weighted_ess: 2000
+maximum_batch_scalar_log_probability_difference: 1.0e-5
+
+benchmark:
+  selected_method_validation:
+    method: nautilus
+    nautilus:
+      version: 1.0.6
+      n_live: 500
+      n_batch: 500
+      n_eff: 2000
+      f_live: 0.01
+      n_like_max: 500000
+      timeout_seconds: 7200

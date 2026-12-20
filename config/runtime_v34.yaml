@@ -1,0 +1,41 @@
+schema_version: 1
+scientific_role: numerically equivalent accelerated runtime for post-SBC validation and staged inference
+base_config: config/galaxy_v3.yaml
+sampler_amendment: config/sampler_v33.yaml
+sampler_manifest: runs/ionrad_v3_20260910/recovery/sbc/sampler_v33_code_manifest.json
+runtime_manifest: runs/ionrad_v3_20260910/recovery/runtime_v34_code_manifest.json
+vectorization_diagnostic: runs/ionrad_v3_20260910/recovery/sampler_vectorization_diagnostic_v34.json
+
+frozen_files:
+  - config/runtime_v34.yaml
+  - src/inference_sampler_v34.py
+  - src/diagnose_sampler_vectorization_v34.py
+  - src/synthetic_recovery_v34.py
+  - tests/test_sampler_v34.py
+  - runs/ionrad_v3_20260910/recovery/sampler_vectorization_diagnostic_v34.json
+
+parallel_policy:
+  pilot_cases: 4
+  pilot_workers: 4
+  production_workers: 4
+  process_lifetime: one_case
+  rationale:
+    - Every case receives a fresh process, preventing allocator growth across galaxies.
+    - The preallocated chain has a fixed 70000-step capacity and cannot grow beyond it.
+    - Four-way production is authorized only after the four-way pilot records safe peak memory.
+
+validation_basis:
+  finite_support_mask_must_match: true
+  maximum_absolute_log_posterior_difference: 1.0e-5
+  maximum_relative_log_posterior_difference: 1.0e-12
+  seeded_short_chain_must_be_exact: true
+
+explicitly_unchanged:
+  - likelihood and covariance model
+  - priors and BPASS support
+  - 48 walkers and emcee stretch proposal
+  - random seeds and walker initialization
+  - 50 post-burn autocorrelation-time convergence rule
+  - minimum effective sample size of 400 per parameter
+  - 70000-step fail-closed ceiling
+  - posterior summaries and reporting gates

@@ -1,0 +1,29 @@
+schema_version: 1
+scientific_role: >-
+  External-scale and classical-strong-line benchmark for the exact v4.1.0
+  probability panel; this is a comparison of calibrations, not ground truth.
+
+inputs:
+  exact_probability_summaries: runs/ionrad_v3_20260910/exact_population_v419/exact_probability_sample_posterior_summaries_v419.csv.gz
+  stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+  observation_table: data/processed/galaxies_selected_raw_v3.csv.gz
+  mpa_jhu_oh: data/raw/gal_fiboh_dr7_v5_2.fits.gz
+  mpa_jhu_oh_sha256: 44B2E025B56FA628943A9DEF4604E0086697ACCB94F2D92C2A227FF4A36B6748
+  mpa_jhu_oh_url: https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/Data/gal_fiboh_dr7_v5_2.fits.gz
+  mpa_jhu_documentation: https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/oh.html
+
+calibrations:
+  pp04_o3n2:
+    equation: 8.73 - 0.32 * O3N2
+    valid_index_range: [-1.0, 1.9]
+  pp04_n2:
+    equation: 8.90 + 0.57 * N2
+    valid_index_range: [-2.5, -0.3]
+
+output_root: runs/ionrad_v3_20260910/benchmark_v422
+
+interpretation_constraints:
+  - MPA-JHU oxygen abundance is a model-dependent CL01/Tremonti scale, not truth.
+  - PP04 N2 and O3N2 embed empirical abundance-pattern and excitation behavior.
+  - Agreement or disagreement does not replace direct-temperature validation.
+  - The benchmark must not authorize logU, lognH, or an O/H-N/O population relation.

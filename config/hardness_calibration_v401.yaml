@@ -1,0 +1,46 @@
+schema_version: 1
+scientific_role: independent-model split-conformal calibration of derived-hardness intervals before untouched confirmation
+supersedes_nonconfirmatory_attempt: config/hardness_calibration_v40.yaml
+supersession_reason: maximum-across-two-replicates targets joint cluster coverage and over-expands individual-galaxy intervals
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+selection_policy: config/likelihood_selection_v40.yaml
+recovery_config: config/recovery_v40.yaml
+calibration_summary: runs/ionrad_v3_20260910/observation_model_v40/same_family_recovery/same_family_recovery_summary_v40.json
+output: runs/ionrad_v3_20260910/observation_model_v40/hardness_interval_calibration_v401.json
+
+method:
+  family: independent_model_split_conformal_interval_scaling
+  center: posterior_median
+  score: asymmetric_distance_from_median_normalized_by_corresponding_equal_tail_half_width
+  exchangeable_unit: held_out_CLOUDY_model_id
+  calibration_replicate_selected_before_factor_estimation: 0
+  models_with_invalid_selected_replicate_are_excluded_not_replaced: true
+  replicate_1_is_internal_non_gating_sensitivity_only: true
+  finite_sample_quantile: ceil((n_independent_models + 1) * target_coverage)
+  never_shrink_original_interval: true
+  calibrated_outputs: [h_He, h_Oplus, h_Neplus, h_Heplus]
+  coverage_levels: [0.68, 0.95]
+  maximum_allowed_scale_factor: 2.0
+  posterior_samples_and_medians_remain_unchanged: true
+  calibrated_intervals_must_not_be_called_Bayesian_credible_intervals: true
+
+confirmation:
+  production_grid: runs/ionrad_v3_20260910/gate_b/production_grid/production_grid.csv.gz
+  production_manifest: runs/ionrad_v3_20260910/gate_b/production_grid/manifest.csv
+  design: complement_of_128_calibration_models_within_256_posterior_recovery_models
+  models: 128
+  noise_replicates_per_model: 1
+  seed: 261014
+  output_root: runs/ionrad_v3_20260910/observation_model_v40/hardness_confirmation
+  minimum_valid_fraction: 0.99
+  coverage68_bounds: [0.60, 0.76]
+  coverage95_bounds: [0.90, 0.99]
+  maximum_median_calibrated_to_raw_interval_width_ratio: 2.0
+  no_new_seed_if_confirmation_fails: true
+  require_no_model_overlap_with_calibration: true
+
+method_references:
+  CANVI_simulation_based_inference: https://proceedings.mlr.press/v235/patel24a.html
+  conformal_regions_exchangeability: https://www.jmlr.org/papers/v23/20-797.html
+  SBC: https://doi.org/10.48550/arXiv.1804.06788

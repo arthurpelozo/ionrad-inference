@@ -1,0 +1,25 @@
+schema_version: 1
+scientific_role: retrospective diagnosis of O/H--N/O population association after the exact v4.1.0 reference stage
+status: frozen_before_diagnostic
+
+reference_settings: config/reference_stage1000_v410.yaml
+population_result: runs/ionrad_v3_20260910/exact_population_v419/exact_population_analysis_v419.json
+same_family_database: runs/ionrad_v3_20260910/gate_d/recovery/recovery.sqlite
+same_family_summary: runs/ionrad_v3_20260910/gate_d/recovery/same_family_recovery_summary_v36.json
+selection_root: runs/ionrad_v3_20260910/recovery_v39/selection_forward
+selection_prepare_summary: runs/ionrad_v3_20260910/recovery_v39/selection_forward/selection_prepare_summary_v39.json
+selection_inference_summary: runs/ionrad_v3_20260910/recovery_v39/selection_forward/selection_forward_summary_v39.json
+output_root: runs/ionrad_v3_20260910/exact_population_v4191
+
+seed: 20261012
+bootstrap_replicates: 2000
+primary_panel: probability_sample
+parameter_names: [oh12, logNO, ebv]
+
+interpretation_policy:
+  same_family_test_is_diagnostic_not_final_model_validation: true
+  selection_forward_model_version_precedes_v406_sii_nuisance: true
+  marginal_distributions_target_selected_HII_population_only: true
+  association_requires_final_model_selection_forward_or_hierarchical_validation: true
+  no_chemical_evolution_claim_from_objectwise_posterior_summaries: true
+

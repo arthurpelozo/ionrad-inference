@@ -1,0 +1,58 @@
+schema_version: 1
+scientific_role: preregistered v4 likelihood and sampler policy before full SBC
+decision_status: selected_for_full_validation_not_authorized_for_production
+decision_date: 2026-09-30
+
+inputs:
+  likelihood_candidates: config/likelihood_v40.yaml
+  map_screen: runs/ionrad_v3_20260910/observation_model_v40/map_screen/map_screen_v40.json
+  sampler_preflight: runs/ionrad_v3_20260910/observation_model_v40/sampler_preflight/sampler_preflight_v40.json
+  sbc_pilot: runs/ionrad_v3_20260910/observation_model_v40/sbc_pilot/sbc_pilot_summary_v40.json
+
+likelihood_decision:
+  primary: corrected_gaussian
+  sensitivity_only: corrected_student_t5
+  rationale:
+    - The probability-panel median maximum absolute fitted-line residual is 1.628 sigma for the Gaussian and 2.319 sigma for Student-t5.
+    - The probability-panel fraction of MAP solutions within 1 percent of a prior boundary is 0.750 for the Gaussian and 0.917 for Student-t5.
+    - The Gaussian posterior medians were stable between local and dispersed samplers; Student-t5 exposed a remote mode for row 82996 with a 0.920 dex O/H shift.
+    - A global multivariate Student-t can downweight all lines after one conflict; physical line conflicts must remain visible through posterior-predictive and residual gates.
+    - Student-t5 remains a required sensitivity analysis on staged real-data samples; it is not discarded.
+  selection_was_not_based_on_pilot_coverage: true
+
+sampler_decision:
+  kernel: mixed_differential_evolution
+  moves: {DEMove: 0.8, DESnookerMove: 0.2}
+  initialization: half_near_MAP_half_from_finite_prior
+  validity_gates:
+    require_finite_chain_and_diagnostics: true
+    minimum_postburn_tau_multiples: 50.0
+    minimum_ess_per_parameter: 400
+  acceptance_fraction:
+    role: reported_diagnostic_not_binary_validity_gate
+    reason: no move-independent acceptance interval is defined for the selected differential-evolution mixture
+    legacy_interval_reported_for_comparison: [0.15, 0.65]
+    require_strictly_between_zero_and_one: true
+  timing_and_non_rescue:
+    policy_frozen_before_full_256_case_SBC: true
+    pilot_passed_under_legacy_rule: true
+    pilot_valid_fraction_under_legacy_rule_per_candidate: 0.875
+    policy_change_does_not_rescue_or_reverse_pilot_verdict: true
+
+required_next_gate:
+  selected_candidate: corrected_gaussian
+  emulator_level_SBC_cases: 256
+  minimum_valid_fraction: 0.90
+  minimum_rank_uniformity_pvalue: 0.001
+  coverage68_bounds: [0.60, 0.76]
+  coverage95_bounds: [0.90, 0.99]
+  formal_gate_parameters:
+    [oh12, logU, logNO, lognH, source_logAgeYr, stellar_logZ_absolute, ebv]
+  amplitude_is_diagnostic_nuisance_not_a_formal_SBC_gate: true
+  derived_hardness_is_a_formal_gate: true
+
+method_references:
+  emcee_move_mixture_tutorial: https://emcee.readthedocs.io/en/v3.1.3/tutorials/moves/
+  emcee_move_API: https://emcee.readthedocs.io/en/v3.1.2/user/moves/
+  differential_evolution_MCMC: https://doi.org/10.1007/s11222-006-8769-1
+  simulation_based_calibration: https://doi.org/10.48550/arXiv.1804.06788

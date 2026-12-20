@@ -1,0 +1,42 @@
+schema_version: 1
+scientific_role: paired emulator-level SBC numerical pilot before full v4 calibration
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+sampler_preflight: runs/ionrad_v3_20260910/observation_model_v40/sampler_preflight/sampler_preflight_v40.json
+vectorization_diagnostic: runs/ionrad_v3_20260910/observation_model_v40/sampler_vectorization_diagnostic_v40.json
+output_root: runs/ionrad_v3_20260910/observation_model_v40/sbc_pilot
+
+candidates: [corrected_gaussian, corrected_student_t5]
+cases_per_candidate: 8
+seed: 20261001
+workers: 4
+process_lifetime: one_case
+blas_threads_per_process: 1
+
+synthetic_observation:
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  missing_line_probability: 0.0
+  log_flux_scale: 2.0
+
+sampler:
+  kernel: mixed_differential_evolution
+  walkers: 48
+  maximum_steps: 70000
+  check_interval_steps: 500
+  minimum_steps: 1500
+  burn_in_tau_multiplier: 3.0
+  minimum_postburn_tau_multiples: 50.0
+  minimum_ess_per_parameter: 400
+  acceptance_interval: [0.15, 0.65]
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 2000
+  saved_posterior_draws: 480
+
+pilot_decision:
+  minimum_valid_fraction_per_candidate: 0.75
+  coverage_and_rank_results_are_descriptive_at_n8: true
+  do_not_select_likelihood_from_this_pilot_alone: true
+  require_full_256_case_SBC_for_selected_likelihood: true
+  unchanged_convergence_gates: true

@@ -1,0 +1,36 @@
+schema_version: 1
+scientific_role: >-
+  Preliminary direct-electron-temperature comparison on the exact probability
+  panel; shared line data and simplified two-zone assumptions mean this is an
+  external-method check, not an independent truth label.
+
+inputs:
+  exact_probability_summaries: runs/ionrad_v3_20260910/exact_population_v419/exact_probability_sample_posterior_summaries_v419.csv.gz
+  stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+  observation_table: data/processed/galaxies_selected_raw_v3.csv.gz
+  base_config: config/galaxy_v3.yaml
+
+selection:
+  OIII4363_scaled_signal_to_noise_minimum: 3.0
+  OIII5007_scaled_signal_to_noise_minimum: 5.0
+  Hb_scaled_signal_to_noise_minimum: 5.0
+
+method:
+  monte_carlo_draws: 256
+  seed: 261012
+  OIII5007_to_OIII4959_ratio: 2.98
+  default_electron_density_cm3: 100.0
+  minimum_valid_draw_fraction: 0.50
+  allowed_temperature_K: [5000.0, 30000.0]
+  allowed_density_cm3: [1.0, 10000.0]
+  low_zone_temperature_relation: Te_OII = 0.7 * Te_OIII + 3000 K
+  atomic_solver: PyNeb 1.1.32 default atomic data
+
+output_root: runs/ionrad_v3_20260910/direct_te_v422
+
+interpretation_constraints:
+  - The direct method reuses the observed lines and is not statistically independent of IonRad.
+  - The two-zone temperature relation and unmodelled temperature fluctuations add systematic uncertainty.
+  - OII component deblend covariance is absent from MPA-JHU; Monte Carlo treats component errors as independent.
+  - Selection on OIII4363 restricts the comparison to a high-excitation auroral subset.
+  - Results cannot be generalized to the full selected population without a separate selection model.

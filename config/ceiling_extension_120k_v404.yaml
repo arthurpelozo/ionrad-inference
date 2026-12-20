@@ -1,0 +1,52 @@
+schema_version: 1
+scientific_role: diagnostic-only 120k ceiling extension for the 11 frozen v4.0.3 sampler-invalid stress cases
+diagnostic_only: true
+does_not_change_v403_verdict: true
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+selection_policy: config/likelihood_selection_v40.yaml
+scientific_scope: runs/ionrad_v3_20260910/observation_model_v40/scientific_scope_v403.json
+interval_calibration: runs/ionrad_v3_20260910/observation_model_v40/reported_interval_calibration_v402.json
+exploratory_map_summary: runs/ionrad_v3_20260910/gate_f/exploratory_map_v403/exploratory_map_summary_v403.json
+stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_100/rows.csv
+stage_metadata: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_100/stage_metadata.json
+output_root: runs/ionrad_v3_20260910/gate_f/ceiling_extension_120k_v404
+
+candidate: corrected_gaussian
+seed: 20261003
+expected_cases: 11
+analysis_orders: [0, 1, 2, 4, 7, 12, 15, 22, 23, 85, 92]
+independent_ensembles: 2
+workers: 6
+blas_threads_per_process: 1
+
+sampler:
+  kernel: mixed_differential_evolution
+  walkers: 48
+  maximum_steps: 120000
+  check_interval_steps: 500
+  minimum_steps: 1500
+  burn_in_tau_multiplier: 3.0
+  minimum_postburn_tau_multiples: 50.0
+  minimum_ess_per_parameter: 400
+  diagnostic_acceptance_interval: [0.15, 0.65]
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 2000
+  posterior_rank_draws: 480
+
+validity:
+  require_both_ensembles_core_valid: true
+  maximum_restart_median_difference_sigma: 0.5
+  acceptance_fraction_is_diagnostic_only: true
+  minimum_stage_valid_fraction: 0.90
+  no_retry_or_threshold_change_after_results: true
+
+reporting:
+  robust_primary_parameters: [oh12, logU, logNO, ebv]
+  model_dependent_diagnostics: [lognH]
+  hardness_requires_information_gate: true
+  minimum_hardness_kl_nats: 0.10
+  minimum_hardness_variance_shrinkage: 0.10
+  calibrated_intervals_are_not_Bayesian_credible_intervals: true
+  full_catalog_authorized: false
+

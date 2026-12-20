@@ -1,0 +1,52 @@
+schema_version: 1
+scientific_role: final serial runtime extension of the audited v3.7 multimodal fallback
+base_config: config/galaxy_v3.yaml
+runtime_v35_amendment: config/runtime_v35.yaml
+fallback_v37_amendment: config/fallback_v37.yaml
+fallback_v37_manifest: runs/ionrad_v3_20260910/recovery/fallback_v37_code_manifest.json
+fallback_manifest: runs/ionrad_v3_20260910/recovery/fallback_v38_code_manifest.json
+eligible_case_ids: [79, 216]
+parallel_workers: 1
+
+frozen_files:
+  - config/fallback_v38.yaml
+  - src/fallback_recovery_v38.py
+  - tests/test_fallback_v38.py
+  - runs/ionrad_v3_20260910/recovery/fallback_v37_code_manifest.json
+  - runs/ionrad_v3_20260910/gate_d/recovery/fallback_cases_v37_attempt1/case_0079.json
+  - runs/ionrad_v3_20260910/gate_d/recovery/fallback_cases_v37_attempt1/case_0216.json
+
+sampler:
+  maximum_steps: 800000
+  dense_autocorr_checks_until_steps: 20000
+  late_autocorr_check_interval_steps: 5000
+  independent_ensembles: 1
+  moves:
+    - {name: DEMove, weight: 0.8}
+    - {name: DESnookerMove, weight: 0.2}
+  initialization:
+    local_map_fraction: 0.5
+    dispersed_finite_prior_fraction: 0.5
+
+eligibility_rule:
+  - case must be one of the two exhausted v3.5 primary cases
+  - the complete v3.7 attempt-1 record must be frozen before this extension
+  - target posterior, proposals, initialization, and convergence gates remain unchanged
+  - only the step ceiling and late diagnostic cadence may change
+
+explicitly_unchanged:
+  - target posterior, likelihood, priors, and physical support
+  - 48 walkers and all convergence thresholds
+  - v3.7 differential-evolution move mixture and initialization
+  - vectorized likelihood implementation
+  - posterior summaries and recovery thresholds
+
+stop_rule:
+  - this is the final brute-force extension for these cases
+  - if a case remains invalid at 800000 steps it is reported as a nonconverged corner rather than extended again
+
+methodological_sources:
+  - https://emcee.readthedocs.io/en/stable/user/moves/
+  - https://emcee.readthedocs.io/en/v3.1.3/tutorials/moves/
+  - https://emcee.readthedocs.io/en/stable/user/autocorr/
+  - https://doi.org/10.1086/670067

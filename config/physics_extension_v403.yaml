@@ -1,0 +1,57 @@
+schema_version: 1
+scientific_role: non-disruptive physical-diagnostic layer for the v4.0.3 exploratory sample
+base_config: config/galaxy_v3.yaml
+likelihood_amendment: config/likelihood_v40.yaml
+scientific_scope: runs/ionrad_v3_20260910/observation_model_v40/scientific_scope_v403.json
+map_config: config/exploratory_map_v403.yaml
+map_root: runs/ionrad_v3_20260910/gate_f/exploratory_map_v403
+stage_rows: runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv
+output_root: runs/ionrad_v3_20260910/gate_f/physics_extension_v403
+
+measurement_policy:
+  minimum_component_signal_to_noise_for_high_confidence: 3.0
+  retain_low_signal_and_negative_flux_measurements: true
+  ratios_require_positive_numerator_and_denominator: true
+  attenuation_correction_uses_MAP_ebv_and_has_no_uncertainty_claim: true
+  density_temperature_conversion_deferred_until_atomic_data_are_frozen: true
+
+diagnostics:
+  log_O32_5007: {numerator: [OIII5007], denominator: [OII3727sum]}
+  log_Ne3O2: {numerator: [NeIII3869], denominator: [OII3727sum]}
+  log_N2O2: {numerator: [NII6584], denominator: [OII3727sum]}
+  log_S2_density: {numerator: [SII6717], denominator: [SII6731]}
+  log_O3_auroral: {numerator: [OIII4363], denominator: [OIII5007]}
+  log_He1Hb: {numerator: [HeI5876], denominator: [Hb]}
+  log_OIHa: {numerator: [OI6300], denominator: [Ha]}
+  log_S2Ha: {numerator: [SII6717, SII6731], denominator: [Ha]}
+  log_O3Hb: {numerator: [OIII5007], denominator: [Hb]}
+  log_N2Ha: {numerator: [NII6584], denominator: [Ha]}
+  log_HaHb: {numerator: [Ha], denominator: [Hb]}
+  log_HgHb: {numerator: [Hg], denominator: [Hb]}
+  log_HdHb: {numerator: [Hd], denominator: [Hb]}
+  log_Ar3O3: {numerator: [ArIII7135], denominator: [OIII5007]}
+
+interpretation:
+  direct_observables:
+    density_sensitive: [log_S2_density]
+    temperature_sensitive: [log_O3_auroral]
+    ionization_hardness_sensitive: [log_O32_5007, log_Ne3O2, log_He1Hb]
+    abundance_pattern_sensitive: [log_N2O2, log_Ar3O3]
+    DIG_shock_boundary_sensitive: [log_OIHa, log_S2Ha]
+  model_implied_not_identified: [h_He, h_Oplus, h_Neplus, h_Heplus]
+  robust_primary_MAP: [oh12, logU, logNO, ebv]
+  model_dependent_MAP: [lognH]
+
+reporting_prohibitions:
+  - do not call MAP-derived hardness a measurement
+  - do not convert SII ratio to one exact density without a temperature and atomic-data sensitivity
+  - do not convert OIII4363 ratio to one exact temperature without density propagation
+  - do not use diagnostic-only OI or Hdelta to refit the four primary MAP parameters
+  - do not interpret selected-sample associations as causal or selection-corrected
+
+method_references:
+  density_pressure_diagnostics: https://arxiv.org/abs/1908.05504
+  pyneb_atomic_diagnostics: https://doi.org/10.1051/0004-6361/201323152
+  Ne3O2_ionization_diagnostic: https://arxiv.org/abs/1309.0513
+  joint_OH_U_diagnostics: https://arxiv.org/abs/astro-ph/0206495
+  DIG_metallicity_bias: https://academic.oup.com/mnras/article/489/4/4721/5561494

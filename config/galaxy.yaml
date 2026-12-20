@@ -1,0 +1,187 @@
+schema_version: 1
+run_id: ionrad_v2_20260825
+
+paths:
+  raw_catalog: data/raw/gal_line_dr7_v5_2.fit
+  selected_catalog: data/processed/galaxies_selected_raw_v2.csv.gz
+  sample_ledger: runs/ionrad_v2_20260825/gate_a/sample_ledger.csv.gz
+  selected_rows: runs/ionrad_v2_20260825/gate_a/selected_source_rows.csv.gz
+  run_root: runs/ionrad_v2_20260825
+  code_manifest: runs/ionrad_v2_20260825/code_manifest.json
+  grid_root: runs/ionrad_v2_20260825/gate_b/production_grid
+  emulator_root: runs/ionrad_v2_20260825/gate_c/emulator
+  recovery_root: runs/ionrad_v2_20260825/gate_d/recovery
+  survey_root: runs/ionrad_v2_20260825/gate_f/survey
+  cloudy_executable: /home/arthu/.local/share/ionrad-cloudy/c25.00/source/cloudy.exe
+  bpass_ascii: BPASSv2.3_imf135_300.a+00_burst_binary.ascii
+
+checksums:
+  raw_catalog_sha256: F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C
+  selected_catalog_sha256: 39BEFDA6B43F1D47DA075FC6E58D34E5B49EDF8AAD79FFBACB4EF5DCE73945D2
+  legacy_working_catalog_sha256: F46EE953C278206E8D53DE88112ACDA1B8DB68D728873685163D1261333BE34D
+  sample_ledger_sha256: DE645C62EECE57F3C6BD08482A98D638FDC521FDBC7A7FB36C936D4E9D3B326D
+  selected_rows_sha256: 29382C26C6D49E7D32F78735D1759009DC3729E5F8413591326610FE807D2193
+  cloudy_executable_sha256: 9E9F06D670163F2DCF6CC573B84123DB1924EC88404694242F3D66BCFCAAED38
+  bpass_archive_sha256: AB0E18CF7A81EE10F0BA51A3FCD0642468A4E1CB02B8B9E65E77F2D3ADBA2BA8
+  bpass_ascii_sha256: DE76C162907C5B3404F0D2DD40BBAFBBA712E547D1189EF828C96C69925E8F91
+  bpass_index_sha256: 4C4F35D9C07AAED113183A6AFA640EEB696A1BF2662BFF9526066CC0C8F733B4
+
+resources:
+  minimum_free_disk_gb: 50
+
+sample:
+  expected_parent_rows: 927552
+  expected_selected_rows: 200974
+  selection: strict S/N > 5 in Halpha, Hbeta, OIII5007, and NII6584, followed by the Kauffmann BPT boundary
+  identity_key: source_row
+  external_identity_complete: false
+  external_identity_note: MJD is absent from the preserved source and must be recovered before catalog release.
+
+grid:
+  cloudy_version: "25.00"
+  abundance_set: GASS10
+  solar_oh12: 8.6902
+  stellar_solar_Z: 0.02
+  stellar_logZ_policy: log10(0.02) + (oh12 - 8.6902), clipped to the BPASS range [-5.0, -1.4]
+  spectrum_family: BPASS v2.3 binary instantaneous burst, imf135_300, alpha enhancement +00
+  geometry: open plane-parallel
+  density_law: constant hydrogen density
+  dust: none in the primary gas-phase O/H model; dust/depletion is a mandatory reported sensitivity
+  stopping:
+    temperature_K: 100
+    electron_fraction: 0.01
+  axes:
+    oh12: [7.1, 9.1]
+    logU: [-4.0, -1.0]
+    logNO: [-2.0, 0.0]
+    lognH: [1.0, 3.0]
+    logAgeYr: [6.0, 7.0]
+  design:
+    training_sobol_power: 11
+    validation_sobol_power: 7
+    recovery_sobol_power: 7
+    training_seed: 260825
+    validation_seed: 260826
+    recovery_seed: 260829
+    include_center_and_axis_anchors: true
+  execution:
+    workers: 12
+    timeout_seconds_per_model: 1200
+
+emulator:
+  features: [oh12, logU, logNO, lognH, logAgeYr]
+  targets:
+    - Ha_Hb
+    - Hg_Hb
+    - Hd_Hb
+    - OIII5007_Hb
+    - OIII4363_Hb
+    - NII6584_Hb
+    - OII3726_Hb
+    - OII3729_Hb
+    - SII6717_Hb
+    - SII6731_Hb
+    - OI6300_Hb
+    - HeI5876_Hb
+    - ArIII7135_Hb
+    - NeIII3869_Hb
+  excluded_branching_duplicates: [OIII4959, NII6548]
+  hidden_layers: [128, 128, 64]
+  seed: 260827
+  spatial_bins_per_axis: 4
+  internal_test_fraction: 0.15
+  minimum_independent_validation_models: 100
+  maximum_rmse_dex:
+    Ha_Hb: 0.02
+    Hg_Hb: 0.03
+    Hd_Hb: 0.03
+    OIII5007_Hb: 0.08
+    OIII4363_Hb: 0.12
+    NII6584_Hb: 0.08
+    OII3726_Hb: 0.10
+    OII3729_Hb: 0.10
+    SII6717_Hb: 0.10
+    SII6731_Hb: 0.10
+    OI6300_Hb: 0.12
+    HeI5876_Hb: 0.08
+    ArIII7135_Hb: 0.12
+    NeIII3869_Hb: 0.12
+
+observable_domain_gate:
+  observed_quantiles: [0.005, 0.995]
+  minimum_high_snr_observations_per_target: 100
+  minimum_target_range_pass_fraction: 0.90
+  core_targets: [OIII5007_Hb, NII6584_Hb, OII3726_Hb, OII3729_Hb, SII6717_Hb, SII6731_Hb]
+  minimum_core_complete_observations: 10000
+  validation_nn_quantile: 0.99
+  validation_nn_distance_multiplier: 2.0
+  minimum_core_observed_in_domain_fraction: 0.95
+
+dust_sensitivity:
+  root: runs/ionrad_v2_20260825/gate_b/dust_depletion_sensitivity
+  parameter_root: runs/ionrad_v2_20260825/gate_d/dust_parameter_sensitivity
+  anchors_source: runs/ionrad_v2_20260825/gate_b/bpass_sensitivity/bpass_grid.csv
+  jenkins_fstar: 0.5
+  depletion_factor_upper_limit: 1.0
+  grains: ISM
+  grain_to_gas_scaling: tied to gas metallicity
+  material_difference_threshold_dex: 0.10
+  required_before_interpreting_survey_results: true
+
+inference:
+  parameter_order: [oh12, logU, logNO, lognH, logAgeYr, ebv]
+  ebv_bounds: [0.0, 1.5]
+  ebv_halfnormal_sigma: 0.3
+  extinction_law: Cardelli-Clayton-Mathis 1989 optical law, R_V=3.1
+  likelihood: linear flux ratios relative to Hbeta with full shared-denominator covariance and emulator residual covariance
+  minimum_usable_ratios: 6
+  sampler:
+    walkers: 40
+    check_interval_steps: 500
+    minimum_steps: 1500
+    maximum_steps: 8000
+    burn_in_tau_multiplier: 3.0
+    minimum_postburn_tau_multiples: 50.0
+    minimum_ess_per_parameter: 400
+    minimum_acceptance_fraction: 0.15
+    maximum_acceptance_fraction: 0.65
+    saved_posterior_draws: 400
+    independent_ensembles_small_stages: 2
+    independent_ensembles_large_stages: 1
+    maximum_restart_median_difference_sigma: 0.5
+  stages: [100, 1000, 10000, 200974]
+  full_launch_confirmation: USER_INITIATED_FULL_RUN
+
+recovery:
+  validation_models: 50
+  noise_replicates_per_model: 2
+  seed: 260828
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  missing_line_probability: 0.15
+  ebv_range: [0.0, 0.6]
+  maximum_absolute_median_bias:
+    oh12: 0.10
+    logU: 0.15
+    logNO: 0.15
+    lognH: 0.20
+    logAgeYr: 0.15
+    ebv: 0.08
+  coverage68_bounds: [0.55, 0.80]
+  coverage95_bounds: [0.85, 1.0]
+
+stage_gate:
+  maximum_failed_fraction: 0.02
+  minimum_valid_fraction: 0.90
+  maximum_median_reduced_ppc_chi2: 3.0
+  maximum_high_boundary_fraction: 0.10
+  high_boundary_definition: posterior mass above 0.5 within 1 percent of any parameter bound
+
+publication_gates:
+  require_grid_complete: true
+  require_independent_emulator_validation: true
+  require_synthetic_recovery: true
+  require_staged_inference: true
+  require_mjd_before_catalog_release: true
+  publication_results_allowed: false

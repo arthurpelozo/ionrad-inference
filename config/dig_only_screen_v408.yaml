@@ -1,0 +1,62 @@
+schema_version: 1
+scientific_role: focused MAP ablation of DIG-only versus SII-only and DIG-plus-SII candidates
+diagnostic_only: true
+does_not_authorize_production: true
+base_config: config/galaxy_v3.yaml
+likelihood_amendment_v405: config/likelihood_v405.yaml
+likelihood_amendment_v408: config/likelihood_v408.yaml
+expanded_recovery_config: config/expanded_recovery_v406.yaml
+expanded_recovery_summary: runs/ionrad_v3_20260910/observation_model_v406/expanded_recovery/expanded_recovery_summary_v406.json
+supplemental_manifest: runs/ionrad_v3_20260910/validation/v31/supplemental_pilots/manifest.csv
+comparison_v406: runs/ionrad_v3_20260910/observation_model_v407/dig_fraction_screen/paired_baseline_v406/paired_map_rows_v406_v407.csv
+comparison_v407: runs/ionrad_v3_20260910/observation_model_v407/dig_fraction_screen/dig_fraction_screen_rows_v407.csv
+output_root: runs/ionrad_v3_20260910/observation_model_v408/dig_only_screen
+
+cases:
+  - s00_baseline
+  - s01_baseline
+  - s02_baseline
+  - s03_baseline
+  - s04_baseline
+  - s05_baseline
+  - s06_baseline
+  - s07_baseline
+  - s00_DIG_f0.40
+  - s01_DIG_f0.40
+  - s02_DIG_f0.40
+  - s03_DIG_f0.40
+  - s04_DIG_f0.40
+  - s05_DIG_f0.40
+  - s06_DIG_f0.40
+  - s07_DIG_f0.40
+  - s07_closed_sphere_extended
+  - s05_dust_F1_extended
+  - s05_closed_sphere_extended
+  - s07_dust_F1_extended
+  - s07_source_single
+  - s07_multi_HII_f0.50
+
+seed: 20261008
+synthetic_observation_seed: 20261006
+workers: 6
+
+synthetic_observation:
+  hbeta_signal_to_noise: 30.0
+  numerator_fractional_error: 0.05
+  numerator_noise_floor_relative_to_hbeta: 0.02
+  missing_line_probability: 0.0
+  ebv: 0.2
+  log_flux_scale: 2.0
+  draw_wavelength_correlated_calibration_tilt: true
+  draw_additional_nominal_structural_discrepancy: false
+
+diagnostic_targets:
+  maximum_absolute_median_logU_bias_DIG_f0p40: 0.30
+  maximum_same_family_median_absolute_bias:
+    oh12: 0.20
+    logU: 0.30
+    logNO: 0.25
+    lognH: 0.35
+    ebv: 0.12
+  interpretation: model-development ablation only; exact prospective validation is mandatory
+
