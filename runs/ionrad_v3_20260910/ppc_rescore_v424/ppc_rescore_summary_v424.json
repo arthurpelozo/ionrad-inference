@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Re-score the posterior predictive check of the frozen v4.1.0 probability panel and the v4.2.3 auroral panel at adequate resolution (handoff P0.4). The recorded p-values used 64 replicates, (1 + #{Q_rep >= Q_obs}) / 65, whose floor 1/65 = 0.0154 exceeds the 0.01 lower limit, so a lower-tail failure could never be flagged.",
+  "cases_rescored": 972,
+  "cases_failed": [],
+  "panels": {
+    "auroral": {
+      "cases": 72,
+      "recorded_at_floor": 10,
+      "recorded_below_0p01": 0,
+      "recorded_above_0p99": 0,
+      "analytic_below_0p01": 11,
+      "analytic_below_0p001": 7,
+      "analytic_above_0p99": 0,
+      "fraction_inside_recorded": 1.0,
+      "fraction_inside_analytic": 0.8472222222222222,
+      "fraction_inside_monte_carlo": 0.8472222222222222,
+      "analytic_vs_monte_carlo_max_abs_difference": 0.018219260720537034,
+      "analytic_vs_recorded_spearman": 0.9869386589940287,
+      "rebuild_check_median_reduced_quadratic_ratio": 0.9996650661121319
+    },
+    "probability": {
+      "cases": 900,
+      "recorded_at_floor": 2,
+      "recorded_below_0p01": 0,
+      "recorded_above_0p99": 0,
+      "analytic_below_0p01": 2,
+      "analytic_below_0p001": 1,
+      "analytic_above_0p99": 0,
+      "fraction_inside_recorded": 1.0,
+      "fraction_inside_analytic": 0.9977777777777778,
+      "fraction_inside_monte_carlo": 0.9977777777777778,
+      "analytic_vs_monte_carlo_max_abs_difference": 0.025814285877932774,
+      "analytic_vs_recorded_spearman": 0.8960479521982705,
+      "rebuild_check_median_reduced_quadratic_ratio": 0.998233330253604
+    }
+  },
+  "frozen_criterion_both_outcomes": {
+    "recorded_64_replicates": {
+      "fraction_inside": 1.0,
+      "passes": true
+    },
+    "analytic_rescored": {
+      "fraction_inside": 0.9977777777777778,
+      "passes": true
+    },
+    "minimum": 0.9,
+    "interval": [
+      0.01,
+      0.99
+    ]
+  },
+  "floor_cases": [
+    {
+      "panel": "auroral",
+      "analysis_order": 12,
+      "selection_cell": "e0_n1",
+      "scaled_SN_OIII4363_design": 4.925623506332936,
+      "scaled_SN_Hb": 8.808519021315954,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 0.000729446059206897,
+      "p_value_monte_carlo": 0.000999750062484379,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 2.910954081081433,
+      "worst_conditional_line": "OIII4363_Hb",
+      "worst_conditional_z": 4.335431482609016
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 18,
+      "selection_cell": "e0_n2",
+      "scaled_SN_OIII4363_design": 11.039637537054269,
+      "scaled_SN_Hb": 21.388564367601788,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 4.5515028762293626e-17,
+      "p_value_monte_carlo": 0.00024993751562109475,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 8.99792489101152,
+      "worst_conditional_line": "OIII4363_Hb",
+      "worst_conditional_z": 8.499812004742228
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 19,
+      "selection_cell": "e0_n2",
+      "scaled_SN_OIII4363_design": 3.909781702915551,
+      "scaled_SN_Hb": 21.45854641491432,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 0.006029608461101646,
+      "p_value_monte_carlo": 0.0069982504373906525,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 2.414401250212901,
+      "worst_conditional_line": "OIII4363_Hb",
+      "worst_conditional_z": 3.212774528640857
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 21,
+      "selection_cell": "e0_n2",
+      "scaled_SN_OIII4363_design": 3.4533619416296384,
+      "scaled_SN_Hb": 28.50890134462356,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 2.052698904782126e-05,
+      "p_value_monte_carlo": 0.00024993751562109475,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 3.831827416765458,
+      "worst_conditional_line": "HeI5876_Hb",
+      "worst_conditional_z": -4.147634435770806
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 23,
+      "selection_cell": "e0_n2",
+      "scaled_SN_OIII4363_design": 9.155550468726586,
+      "scaled_SN_Hb": 52.50510947147304,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 0.0002238650936422566,
+      "p_value_monte_carlo": 0.00024993751562109475,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 3.1974783033634018,
+      "worst_conditional_line": "HeI5876_Hb",
+      "worst_conditional_z": 3.4752488611820107
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 36,
+      "selection_cell": "e1_n1",
+      "scaled_SN_OIII4363_design": 20.53238862752549,
+      "scaled_SN_Hb": 58.30545140316043,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 0.0006066628070518883,
+      "p_value_monte_carlo": 0.0014996250937265683,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 3.004952732645601,
+      "worst_conditional_line": "HeI5876_Hb",
+      "worst_conditional_z": 2.8220568848079814
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 48,
+      "selection_cell": "e2_n0",
+      "scaled_SN_OIII4363_design": 42.404522554995005,
+      "scaled_SN_Hb": 58.281994437284744,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 0.005107596145659573,
+      "p_value_monte_carlo": 0.006748312921769558,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 2.475366799493835,
+      "worst_conditional_line": "HeI5876_Hb",
+      "worst_conditional_z": 2.8619371762664323
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 58,
+      "selection_cell": "e2_n1",
+      "scaled_SN_OIII4363_design": 27.86075124626021,
+      "scaled_SN_Hb": 54.68500199192133,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 0.00032814218589031564,
+      "p_value_monte_carlo": 0.00024993751562109475,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 3.1785885236512854,
+      "worst_conditional_line": "HeI5876_Hb",
+      "worst_conditional_z": 4.519291705294064
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 61,
+      "selection_cell": "e2_n1",
+      "scaled_SN_OIII4363_design": 16.90815146090966,
+      "scaled_SN_Hb": 59.958019779967884,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 0.004430002744457858,
+      "p_value_monte_carlo": 0.004498875281179705,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 2.5302660008460407,
+      "worst_conditional_line": "HeI5876_Hb",
+      "worst_conditional_z": 3.356875283012926
+    },
+    {
+      "panel": "auroral",
+      "analysis_order": 68,
+      "selection_cell": "e2_n2",
+      "scaled_SN_OIII4363_design": 15.572271066068383,
+      "scaled_SN_Hb": 50.90900252585337,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 1.677773918008851e-05,
+      "p_value_monte_carlo": 0.00024993751562109475,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 3.8203910261037795,
+      "worst_conditional_line": "HeI5876_Hb",
+      "worst_conditional_z": 5.2469450725580575
+    },
+    {
+      "panel": "probability",
+      "analysis_order": 356,
+      "selection_cell": null,
+      "scaled_SN_OIII4363_design": NaN,
+      "scaled_SN_Hb": 41.75990954547699,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 0.0020451728968240014,
+      "p_value_monte_carlo": 0.0017495626093476631,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 2.715170060409079,
+      "worst_conditional_line": "SII6731_Hb",
+      "worst_conditional_z": 2.7458613463595443
+    },
+    {
+      "panel": "probability",
+      "analysis_order": 681,
+      "selection_cell": null,
+      "scaled_SN_OIII4363_design": NaN,
+      "scaled_SN_Hb": 12.55090338115156,
+      "fitted_fluxes": 12,
+      "recorded_p_value_64": 0.015384615384615385,
+      "p_value_analytic": 3.941775411038341e-34,
+      "p_value_monte_carlo": 0.00024993751562109475,
+      "p_value_64_rerun": 0.015384615384615385,
+      "median_reduced_quadratic": 16.158926783827162,
+      "worst_conditional_line": "ArIII7135_Hb",
+      "worst_conditional_z": -11.647588775161957
+    }
+  ],
+  "matched_controls": [
+    {
+      "floor_case": 12,
+      "panel": "auroral",
+      "control": 15,
+      "control_recorded_p": 0.4153846153846154,
+      "control_p_analytic": 0.38209890929770324,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 1.3711434461107148
+    },
+    {
+      "floor_case": 12,
+      "panel": "auroral",
+      "control": 11,
+      "control_recorded_p": 0.26153846153846155,
+      "control_p_analytic": 0.24440797874059947,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 2.435832699290446
+    },
+    {
+      "floor_case": 18,
+      "panel": "auroral",
+      "control": 20,
+      "control_recorded_p": 0.4461538461538462,
+      "control_p_analytic": 0.39007358683508137,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 2.0923983470054877
+    },
+    {
+      "floor_case": 18,
+      "panel": "auroral",
+      "control": 17,
+      "control_recorded_p": 0.06153846153846154,
+      "control_p_analytic": 0.11528069963663942,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 2.3059346220486714
+    },
+    {
+      "floor_case": 19,
+      "panel": "auroral",
+      "control": 17,
+      "control_recorded_p": 0.06153846153846154,
+      "control_p_analytic": 0.11528069963663942,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 2.3059346220486714
+    },
+    {
+      "floor_case": 19,
+      "panel": "auroral",
+      "control": 22,
+      "control_recorded_p": 0.2,
+      "control_p_analytic": 0.17895544830650928,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 2.152347404717748
+    },
+    {
+      "floor_case": 21,
+      "panel": "auroral",
+      "control": 22,
+      "control_recorded_p": 0.2,
+      "control_p_analytic": 0.17895544830650928,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 2.152347404717748
+    },
+    {
+      "floor_case": 21,
+      "panel": "auroral",
+      "control": 16,
+      "control_recorded_p": 0.13846153846153847,
+      "control_p_analytic": 0.14174764579689428,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 2.6737312611488933
+    },
+    {
+      "floor_case": 23,
+      "panel": "auroral",
+      "control": 20,
+      "control_recorded_p": 0.4461538461538462,
+      "control_p_analytic": 0.39007358683508137,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 2.0923983470054877
+    },
+    {
+      "floor_case": 23,
+      "panel": "auroral",
+      "control": 17,
+      "control_recorded_p": 0.06153846153846154,
+      "control_p_analytic": 0.11528069963663942,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 2.3059346220486714
+    },
+    {
+      "floor_case": 36,
+      "panel": "auroral",
+      "control": 33,
+      "control_recorded_p": 0.36923076923076925,
+      "control_p_analytic": 0.30829211539011103,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 1.470688591987673
+    },
+    {
+      "floor_case": 36,
+      "panel": "auroral",
+      "control": 39,
+      "control_recorded_p": 0.5692307692307692,
+      "control_p_analytic": 0.49925560482856396,
+      "control_worst_line": "Hg_Hb",
+      "control_worst_z": 1.0252671343298323
+    },
+    {
+      "floor_case": 48,
+      "panel": "auroral",
+      "control": 54,
+      "control_recorded_p": 0.06153846153846154,
+      "control_p_analytic": 0.056993736975900294,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 3.170265548645151
+    },
+    {
+      "floor_case": 48,
+      "panel": "auroral",
+      "control": 51,
+      "control_recorded_p": 0.3076923076923077,
+      "control_p_analytic": 0.26242602459120945,
+      "control_worst_line": "ArIII7135_Hb",
+      "control_worst_z": -2.025949470678178
+    },
+    {
+      "floor_case": 58,
+      "panel": "auroral",
+      "control": 62,
+      "control_recorded_p": 0.046153846153846156,
+      "control_p_analytic": 0.03198802175130333,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 2.3851838973563755
+    },
+    {
+      "floor_case": 58,
+      "panel": "auroral",
+      "control": 60,
+      "control_recorded_p": 0.6461538461538462,
+      "control_p_analytic": 0.625499154443037,
+      "control_worst_line": "Hg_Hb",
+      "control_worst_z": 1.0527920195079177
+    },
+    {
+      "floor_case": 61,
+      "panel": "auroral",
+      "control": 62,
+      "control_recorded_p": 0.046153846153846156,
+      "control_p_analytic": 0.03198802175130333,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 2.3851838973563755
+    },
+    {
+      "floor_case": 61,
+      "panel": "auroral",
+      "control": 60,
+      "control_recorded_p": 0.6461538461538462,
+      "control_p_analytic": 0.625499154443037,
+      "control_worst_line": "Hg_Hb",
+      "control_worst_z": 1.0527920195079177
+    },
+    {
+      "floor_case": 68,
+      "panel": "auroral",
+      "control": 64,
+      "control_recorded_p": 0.03076923076923077,
+      "control_p_analytic": 0.033573575900846045,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 3.574768512803112
+    },
+    {
+      "floor_case": 68,
+      "panel": "auroral",
+      "control": 66,
+      "control_recorded_p": 0.03076923076923077,
+      "control_p_analytic": 0.016370342013476948,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 3.5427272246337562
+    },
+    {
+      "floor_case": 356,
+      "panel": "probability",
+      "control": 630,
+      "control_recorded_p": 0.4,
+      "control_p_analytic": 0.27871950900416126,
+      "control_worst_line": "OIII4363_Hb",
+      "control_worst_z": 1.9680394407352506
+    },
+    {
+      "floor_case": 356,
+      "panel": "probability",
+      "control": 817,
+      "control_recorded_p": 0.15384615384615385,
+      "control_p_analytic": 0.11110824243420532,
+      "control_worst_line": "HeI5876_Hb",
+      "control_worst_z": 2.2421037366196
+    },
+    {
+      "floor_case": 681,
+      "panel": "probability",
+      "control": 263,
+      "control_recorded_p": 0.6615384615384615,
+      "control_p_analytic": 0.6167603443070088,
+      "control_worst_line": "SII6717_Hb",
+      "control_worst_z": 1.3671355870288544
+    },
+    {
+      "floor_case": 681,
+      "panel": "probability",
+      "control": 362,
+      "control_recorded_p": 0.5692307692307692,
+      "control_p_analytic": 0.5753138974011464,
+      "control_worst_line": "NeIII3869_Hb",
+      "control_worst_z": 1.7277733595752225
+    }
+  ],
+  "line_residuals": {
+    "auroral": {
+      "ArIII7135_Hb": {
+        "cases_fitted": 64,
+        "median_conditional_z": 0.3804171177948883,
+        "fraction_abs_conditional_z_gt_2": 0.046875,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.36502105694497966,
+        "worst_line_count": 3,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "Ha_Hb": {
+        "cases_fitted": 72,
+        "median_conditional_z": -0.30077486195570824,
+        "fraction_abs_conditional_z_gt_2": 0.013888888888888888,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": -0.15682747738326241,
+        "worst_line_count": 0,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "Hb": {
+        "cases_fitted": 72,
+        "median_conditional_z": -0.050849525533760175,
+        "fraction_abs_conditional_z_gt_2": 0.027777777777777776,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": -0.050849525533760175,
+        "worst_line_count": 1,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "HeI5876_Hb": {
+        "cases_fitted": 71,
+        "median_conditional_z": 1.1971288700312452,
+        "fraction_abs_conditional_z_gt_2": 0.3380281690140845,
+        "fraction_abs_conditional_z_gt_3": 0.1267605633802817,
+        "median_marginal_z": 1.2169138335006084,
+        "worst_line_count": 34,
+        "worst_line_count_among_analytic_p_below_0p01": 8
+      },
+      "Hg_Hb": {
+        "cases_fitted": 72,
+        "median_conditional_z": 0.11626365447169495,
+        "fraction_abs_conditional_z_gt_2": 0.027777777777777776,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.09807589563914496,
+        "worst_line_count": 4,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "NII6584_Hb": {
+        "cases_fitted": 72,
+        "median_conditional_z": 0.009303091238592156,
+        "fraction_abs_conditional_z_gt_2": 0.0,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": -0.09958940137242418,
+        "worst_line_count": 0,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "NeIII3869_Hb": {
+        "cases_fitted": 72,
+        "median_conditional_z": 0.5484041432447758,
+        "fraction_abs_conditional_z_gt_2": 0.1111111111111111,
+        "fraction_abs_conditional_z_gt_3": 0.013888888888888888,
+        "median_marginal_z": -0.27194700637320673,
+        "worst_line_count": 4,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "OII3727sum_Hb": {
+        "cases_fitted": 72,
+        "median_conditional_z": -0.2800168202458085,
+        "fraction_abs_conditional_z_gt_2": 0.0,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": -0.3015137214628536,
+        "worst_line_count": 0,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "OIII4363_Hb": {
+        "cases_fitted": 72,
+        "median_conditional_z": 0.12488421013392899,
+        "fraction_abs_conditional_z_gt_2": 0.19444444444444445,
+        "fraction_abs_conditional_z_gt_3": 0.06944444444444445,
+        "median_marginal_z": -0.0690615368978765,
+        "worst_line_count": 17,
+        "worst_line_count_among_analytic_p_below_0p01": 3
+      },
+      "OIII5007_Hb": {
+        "cases_fitted": 72,
+        "median_conditional_z": -0.4968969694649871,
+        "fraction_abs_conditional_z_gt_2": 0.041666666666666664,
+        "fraction_abs_conditional_z_gt_3": 0.027777777777777776,
+        "median_marginal_z": -0.2915124552081509,
+        "worst_line_count": 3,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "SII6717_Hb": {
+        "cases_fitted": 70,
+        "median_conditional_z": 0.2394398559050873,
+        "fraction_abs_conditional_z_gt_2": 0.0,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.3695661327661879,
+        "worst_line_count": 6,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "SII6731_Hb": {
+        "cases_fitted": 70,
+        "median_conditional_z": -0.052433743417178526,
+        "fraction_abs_conditional_z_gt_2": 0.0,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.2612362363829722,
+        "worst_line_count": 0,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "Hd_Hb (diagnostic only)": {
+        "cases": 72,
+        "median_marginal_z": 0.436341032628197,
+        "fraction_abs_marginal_z_gt_3": 0.041666666666666664
+      },
+      "OI6300_Hb (diagnostic only)": {
+        "cases": 72,
+        "median_marginal_z": 1.0723143427526785,
+        "fraction_abs_marginal_z_gt_3": 0.09722222222222222
+      }
+    },
+    "probability": {
+      "ArIII7135_Hb": {
+        "cases_fitted": 892,
+        "median_conditional_z": -0.022470623130439387,
+        "fraction_abs_conditional_z_gt_2": 0.010089686098654708,
+        "fraction_abs_conditional_z_gt_3": 0.0011210762331838565,
+        "median_marginal_z": 0.03712587377703755,
+        "worst_line_count": 132,
+        "worst_line_count_among_analytic_p_below_0p01": 1
+      },
+      "Ha_Hb": {
+        "cases_fitted": 900,
+        "median_conditional_z": -0.009536477219228234,
+        "fraction_abs_conditional_z_gt_2": 0.0011111111111111111,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.04960446329485722,
+        "worst_line_count": 3,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "Hb": {
+        "cases_fitted": 900,
+        "median_conditional_z": 0.2599212787822609,
+        "fraction_abs_conditional_z_gt_2": 0.0033333333333333335,
+        "fraction_abs_conditional_z_gt_3": 0.0011111111111111111,
+        "median_marginal_z": 0.2599212787822609,
+        "worst_line_count": 50,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "HeI5876_Hb": {
+        "cases_fitted": 899,
+        "median_conditional_z": -0.3045150183096844,
+        "fraction_abs_conditional_z_gt_2": 0.042269187986651836,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": -0.30172260972271725,
+        "worst_line_count": 255,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "Hg_Hb": {
+        "cases_fitted": 899,
+        "median_conditional_z": 0.20248165872594942,
+        "fraction_abs_conditional_z_gt_2": 0.002224694104560623,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.1916071917862573,
+        "worst_line_count": 54,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "NII6584_Hb": {
+        "cases_fitted": 900,
+        "median_conditional_z": 0.014980200453455592,
+        "fraction_abs_conditional_z_gt_2": 0.0011111111111111111,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": -0.22246252702326957,
+        "worst_line_count": 0,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "NeIII3869_Hb": {
+        "cases_fitted": 899,
+        "median_conditional_z": -0.05896973674157121,
+        "fraction_abs_conditional_z_gt_2": 0.0033370411568409346,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": -0.2405808990249775,
+        "worst_line_count": 67,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "OII3727sum_Hb": {
+        "cases_fitted": 850,
+        "median_conditional_z": -0.4099452182754104,
+        "fraction_abs_conditional_z_gt_2": 0.001176470588235294,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": -0.597202370278355,
+        "worst_line_count": 25,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "OIII4363_Hb": {
+        "cases_fitted": 899,
+        "median_conditional_z": 0.12832745572609935,
+        "fraction_abs_conditional_z_gt_2": 0.024471635150166853,
+        "fraction_abs_conditional_z_gt_3": 0.002224694104560623,
+        "median_marginal_z": 0.10213580694738676,
+        "worst_line_count": 177,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "OIII5007_Hb": {
+        "cases_fitted": 900,
+        "median_conditional_z": 0.13724982277750616,
+        "fraction_abs_conditional_z_gt_2": 0.0011111111111111111,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.046897140602147336,
+        "worst_line_count": 1,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "SII6717_Hb": {
+        "cases_fitted": 898,
+        "median_conditional_z": 0.38524745807939703,
+        "fraction_abs_conditional_z_gt_2": 0.004454342984409799,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.7010361962864764,
+        "worst_line_count": 116,
+        "worst_line_count_among_analytic_p_below_0p01": 0
+      },
+      "SII6731_Hb": {
+        "cases_fitted": 898,
+        "median_conditional_z": 0.01818711062824819,
+        "fraction_abs_conditional_z_gt_2": 0.0022271714922048997,
+        "fraction_abs_conditional_z_gt_3": 0.0,
+        "median_marginal_z": 0.4919285440743701,
+        "worst_line_count": 20,
+        "worst_line_count_among_analytic_p_below_0p01": 1
+      },
+      "Hd_Hb (diagnostic only)": {
+        "cases": 900,
+        "median_marginal_z": 0.33378935281932487,
+        "fraction_abs_marginal_z_gt_3": 0.0011111111111111111
+      },
+      "OI6300_Hb (diagnostic only)": {
+        "cases": 900,
+        "median_marginal_z": 0.7868153550085393,
+        "fraction_abs_marginal_z_gt_3": 0.035555555555555556
+      }
+    }
+  },
+  "interpretation_constraints": [
+    "The re-scored p-values change no historical record; both outcomes of the frozen criterion are reported.",
+    "A low p-value says the nominal likelihood does not reproduce the spectrum; it is not by itself a sampler failure.",
+    "Line-level residuals are diagnostics; post hoc they cannot become confirmatory exclusions."
+  ],
+  "provenance": {
+    "settings_sha256": "597EF3D175F2023E1BDA4F0233E8DCCBC3CF5A353218D8428F0FA07814302402",
+    "script_sha256": "7E16C61D5615C4384F649625C2E7FA2D31EB4A8F5A6DD2CC8849974A117F0009"
+  },
+  "rows_sha256": "4D421C460A8950B5859010762A4B02C09AF746C1A962D7A620D7E902FF370BA8"
+}

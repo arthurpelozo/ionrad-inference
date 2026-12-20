@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Read-only provenance reconciliation (handoff P0.1) and stratified attrition and residual audit (handoff P0.2) of the completed v4.2.3 auroral direct-Te validation.",
+  "action": "provenance_P0.1",
+  "findings": [],
+  "all_checks_passed": true,
+  "snapshots": [
+    {
+      "name": "direct_table_snapshot",
+      "path": "runs/ionrad_v3_20260910/auroral_validation_v423/direct_te/direct_te_validation_v423.csv",
+      "recorded": "512BD4133AA551A1A225A63A43BEFFBCD42E9AC19A6B215537883A6149B1B6C5",
+      "current": "512BD4133AA551A1A225A63A43BEFFBCD42E9AC19A6B215537883A6149B1B6C5",
+      "match": true
+    },
+    {
+      "name": "direct_result_snapshot",
+      "path": "runs/ionrad_v3_20260910/auroral_validation_v423/direct_te/direct_te_validation_v423.json",
+      "recorded": "F157F133E16AF69E14D746E99C1EA72D76DD4BD62ABB3A89FD0F25D77F22A591",
+      "current": "F157F133E16AF69E14D746E99C1EA72D76DD4BD62ABB3A89FD0F25D77F22A591",
+      "match": true
+    }
+  ],
+  "direct_result_input_hashes": [
+    {
+      "name": "config",
+      "path": "config/direct_te_validation_v423.yaml",
+      "recorded": "C4AB24FE8A3DAC0EE78E4BC0C05DF0179AA0CF150C8ACA060D0BD56A00E63946",
+      "current": "C4AB24FE8A3DAC0EE78E4BC0C05DF0179AA0CF150C8ACA060D0BD56A00E63946",
+      "match": true
+    },
+    {
+      "name": "script",
+      "path": "src/direct_te_validation_v423_vectorized.py",
+      "recorded": "68294F0FF94097CB8CEE438C5DB2DC9788367DAB1E2DA45DB9F8CDB5743E4560",
+      "current": "68294F0FF94097CB8CEE438C5DB2DC9788367DAB1E2DA45DB9F8CDB5743E4560",
+      "match": true
+    },
+    {
+      "name": "scalar_reference_script",
+      "path": "src/direct_te_validation_v423.py",
+      "recorded": "DC23F9D4C55C854FABDF1A4A46081B60B72FDE0F498B247ACFC76E2BF9D95B1F",
+      "current": "DC23F9D4C55C854FABDF1A4A46081B60B72FDE0F498B247ACFC76E2BF9D95B1F",
+      "match": true
+    },
+    {
+      "name": "exact_summaries",
+      "path": "runs/ionrad_v3_20260910/auroral_validation_v423/exact/auroral_exact_rows_v423.csv",
+      "recorded": "0B6B48AB42A75ECD61D9E864130BB5F7EBEF8FFA2904B1213860AFD080E57624",
+      "current": "0B6B48AB42A75ECD61D9E864130BB5F7EBEF8FFA2904B1213860AFD080E57624",
+      "match": true
+    },
+    {
+      "name": "stage_rows",
+      "path": "runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv",
+      "recorded": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+      "current": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+      "match": true
+    },
+    {
+      "name": "observation_table",
+      "path": "data/processed/galaxies_selected_observation_v40.csv.gz",
+      "recorded": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+      "current": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+      "match": true
+    },
+    {
+      "name": "base_config",
+      "path": "config/galaxy_v3.yaml",
+      "recorded": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+      "current": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+      "match": true
+    },
+    {
+      "name": "requirements_validation",
+      "path": "requirements-validation-v423.txt",
+      "recorded": "941774518DF0EF372B0C7852FAD00EAD61DDBB42A3BF6E1F2B9F3468D582204D",
+      "current": "941774518DF0EF372B0C7852FAD00EAD61DDBB42A3BF6E1F2B9F3468D582204D",
+      "match": true
+    }
+  ],
+  "pyneb": {
+    "recorded": "1.1.32",
+    "installed": "1.1.32",
+    "match": true
+  },
+  "exact_summary_input_hashes": [
+    {
+      "name": "settings",
+      "path": "config/auroral_exact_v423.yaml",
+      "recorded": "CB7BCDE1E93BECEABDF62ADDE87D8687396B5E3021D27055C53C487860769D26",
+      "current": "CB7BCDE1E93BECEABDF62ADDE87D8687396B5E3021D27055C53C487860769D26",
+      "match": true
+    },
+    {
+      "name": "base_config",
+      "path": "config/galaxy_v3.yaml",
+      "recorded": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+      "current": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+      "match": true
+    },
+    {
+      "name": "likelihood_v405",
+      "path": "config/likelihood_v405.yaml",
+      "recorded": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+      "current": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+      "match": true
+    },
+    {
+      "name": "likelihood_v406",
+      "path": "config/likelihood_v406.yaml",
+      "recorded": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+      "current": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+      "match": true
+    },
+    {
+      "name": "stage_rows",
+      "path": "runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv",
+      "recorded": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+      "current": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+      "match": true
+    },
+    {
+      "name": "stage_metadata",
+      "path": "runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_metadata_v423.json",
+      "recorded": "CD16B91DB6FD810AD66A76BF5B9486E17260663EE63EAAC5E2B5143879891350",
+      "current": "CD16B91DB6FD810AD66A76BF5B9486E17260663EE63EAAC5E2B5143879891350",
+      "match": true
+    },
+    {
+      "name": "observation_table",
+      "path": "data/processed/galaxies_selected_observation_v40.csv.gz",
+      "recorded": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+      "current": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+      "match": true
+    },
+    {
+      "name": "scalar_likelihood",
+      "path": "src/inference_v406.py",
+      "recorded": "6002EC7A68C7A6D56D7E6CC0E7BAC2F61CF5F052949BDB9D700D7240C67C46EE",
+      "current": "6002EC7A68C7A6D56D7E6CC0E7BAC2F61CF5F052949BDB9D700D7240C67C46EE",
+      "match": true
+    },
+    {
+      "name": "vector_likelihood",
+      "path": "src/inference_sampler_v406.py",
+      "recorded": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+      "current": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+      "match": true
+    },
+    {
+      "name": "core_runner",
+      "path": "src/run_reference_stage1000_v410.py",
+      "recorded": "B6998EF1DDA7BE6DCE668F03FBC584D4D726239ADD1C41B8C5BECD6580471D16",
+      "current": "B6998EF1DDA7BE6DCE668F03FBC584D4D726239ADD1C41B8C5BECD6580471D16",
+      "match": true
+    },
+    {
+      "name": "runner",
+      "path": "src/run_auroral_validation_v423.py",
+      "recorded": "846EFBDDF5174D2CA8A0BAF89A812721C3529E307BF43838960343EF33D2FEBE",
+      "current": "846EFBDDF5174D2CA8A0BAF89A812721C3529E307BF43838960343EF33D2FEBE",
+      "match": true
+    },
+    {
+      "name": "rows_output",
+      "path": "runs/ionrad_v3_20260910/auroral_validation_v423/exact/auroral_exact_rows_v423.csv",
+      "recorded": "0B6B48AB42A75ECD61D9E864130BB5F7EBEF8FFA2904B1213860AFD080E57624",
+      "current": "0B6B48AB42A75ECD61D9E864130BB5F7EBEF8FFA2904B1213860AFD080E57624",
+      "match": true
+    }
+  ],
+  "exact_candidate_matches_settings": true,
+  "design_metadata_input_hashes": [
+    {
+      "name": "config",
+      "path": "config/auroral_validation_design_v423.yaml",
+      "recorded": "342421E9169032ED61FE76D7B9183B8F09958B2890E115CD171ACD908B56CFF2",
+      "current": "342421E9169032ED61FE76D7B9183B8F09958B2890E115CD171ACD908B56CFF2",
+      "match": true
+    },
+    {
+      "name": "base_config",
+      "path": "config/galaxy_v3.yaml",
+      "recorded": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+      "current": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+      "match": true
+    },
+    {
+      "name": "canonical_targets",
+      "path": "runs/ionrad_v3_20260910/prebatch_v39/canonical_primary_spectra.csv.gz",
+      "recorded": "7625A790787E8E66B649616E1ED6D928F0686E3E56CB78FFE7E66996A4988A9C",
+      "current": "7625A790787E8E66B649616E1ED6D928F0686E3E56CB78FFE7E66996A4988A9C",
+      "match": true
+    },
+    {
+      "name": "observation_table_raw_v3",
+      "path": "data/processed/galaxies_selected_raw_v3.csv.gz",
+      "recorded": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+      "current": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+      "match": true
+    },
+    {
+      "name": "previous_exact_stage",
+      "path": "runs/ionrad_v3_20260910/gate_f/survey_v39/stage_1000/rows.csv",
+      "recorded": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+      "current": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+      "match": true
+    },
+    {
+      "name": "selected_rows",
+      "path": "runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv",
+      "recorded": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+      "current": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+      "match": true
+    }
+  ],
+  "case_records": {
+    "checked": 72,
+    "all_present": true,
+    "all_success_and_valid": true,
+    "all_provenance_equal_exact_summary": true,
+    "all_sample_hashes_match": true,
+    "all_samples_2000x9_finite": true
+  },
+  "identity": {
+    "design_rows": 72,
+    "exact_rows": 72,
+    "direct_rows": 72,
+    "case_records": 72,
+    "design_equals_exact": true,
+    "design_equals_direct": true,
+    "design_equals_case_records": true,
+    "observation_table_identity_matches": 72,
+    "unique_source_rows": 72,
+    "unique_object_groups": 72
+  },
+  "overlap_with_reference_stage": {
+    "reference_rows": 1000,
+    "shared_source_rows": 0,
+    "shared_object_groups": 0
+  },
+  "denominators": {
+    "design_cases": 72,
+    "exact_successful": 72,
+    "exact_valid": 72,
+    "direct_valid": 65,
+    "direct_failures_valid_draws": {
+      "12": 0,
+      "13": 236,
+      "14": 80,
+      "16": 54,
+      "18": 0,
+      "19": 9,
+      "21": 0
+    },
+    "direct_failure_cells": [
+      "e0_n1",
+      "e0_n2"
+    ],
+    "ppc_floor_orders": [
+      12,
+      18,
+      19,
+      21,
+      23,
+      36,
+      48,
+      58,
+      61,
+      68
+    ],
+    "ppc_floor_value": 0.015384615384615385,
+    "large_oh12_offset_orders": [
+      2,
+      4,
+      10,
+      11,
+      17,
+      20,
+      27,
+      41,
+      46,
+      70
+    ],
+    "large_oh12_offsets_all_positive": true,
+    "large_oh12_offsets_max_scaled_snr": 4.813851608872289,
+    "negative_sii_error_orders": [
+      17,
+      44
+    ],
+    "direct_valid_oh12_q50_range": [
+      7.363422868506827,
+      8.366332389962226
+    ],
+    "by_cell": {
+      "e0_n0": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 8
+      },
+      "e0_n1": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 5
+      },
+      "e0_n2": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 4
+      },
+      "e1_n0": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 8
+      },
+      "e1_n1": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 8
+      },
+      "e1_n2": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 8
+      },
+      "e2_n0": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 8
+      },
+      "e2_n1": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 8
+      },
+      "e2_n2": {
+        "design": 8,
+        "exact_valid": 8,
+        "direct_valid": 8
+      }
+    }
+  },
+  "handoff_claim_checks": {
+    "design_cases": true,
+    "exact_valid_cases": true,
+    "direct_valid_cases": true,
+    "direct_failures_valid_draws": true,
+    "ppc_floor_orders": true,
+    "large_oh12_offset_orders": true,
+    "negative_sii_error_orders": true,
+    "containment_oh12": true,
+    "containment_logNO": true,
+    "containment_ebv": true
+  },
+  "recomputed_statistics_match_recorded": {
+    "oh12": {
+      "n": true,
+      "ionrad_minus_direct_mean": true,
+      "ionrad_minus_direct_median": true,
+      "median_bias_bootstrap_95_interval": true,
+      "residual_mad": true,
+      "rmse": true,
+      "absolute_residual_le_0p2_fraction": true,
+      "direct_q50_inside_ionrad_68_fraction": true,
+      "ionrad_q50_inside_direct_68_fraction": true,
+      "spearman_rho": true,
+      "spearman_pvalue": true
+    },
+    "logNO": {
+      "n": true,
+      "ionrad_minus_direct_mean": true,
+      "ionrad_minus_direct_median": true,
+      "median_bias_bootstrap_95_interval": true,
+      "residual_mad": true,
+      "rmse": true,
+      "absolute_residual_le_0p2_fraction": true,
+      "direct_q50_inside_ionrad_68_fraction": true,
+      "ionrad_q50_inside_direct_68_fraction": true,
+      "spearman_rho": true,
+      "spearman_pvalue": true
+    },
+    "ebv": {
+      "n": true,
+      "ionrad_minus_direct_mean": true,
+      "ionrad_minus_direct_median": true,
+      "median_bias_bootstrap_95_interval": true,
+      "residual_mad": true,
+      "rmse": true,
+      "absolute_residual_le_0p2_fraction": true,
+      "direct_q50_inside_ionrad_68_fraction": true,
+      "ionrad_q50_inside_direct_68_fraction": true,
+      "spearman_rho": true,
+      "spearman_pvalue": true
+    }
+  },
+  "recomputed_gates": {
+    "minimum_direct_valid_cases": true,
+    "oh12_median_bias": true,
+    "logNO_median_bias": true,
+    "oh12_interval_overlap": true,
+    "logNO_interval_overlap": true,
+    "ebv_median_bias": true
+  },
+  "recomputed_gates_match_recorded": true,
+  "containment_gate_margins": {
+    "oh12": {
+      "inside": 49,
+      "n": 65,
+      "minimum_inside_to_pass": 33,
+      "cases_that_can_flip_before_failure": 16
+    },
+    "logNO": {
+      "inside": 34,
+      "n": 65,
+      "minimum_inside_to_pass": 33,
+      "cases_that_can_flip_before_failure": 1
+    }
+  },
+  "status_metadata": {
+    "direct_result_status": "prospective_direct_te_validation_complete",
+    "direct_validation_passed": true,
+    "direct_prerequisite_checks_all_true": true,
+    "exact_all_cases_valid": true,
+    "exact_settings_status_field": "prepared_not_started",
+    "design_metadata_status": "auroral_stage72_design_complete",
+    "population_reporting_allowed": {
+      "direct": false,
+      "exact": false,
+      "design": false
+    },
+    "full_catalog_authorized": {
+      "direct": false,
+      "exact": false,
+      "design": false
+    },
+    "pipeline_state": {
+      "state": "v422_external_validation_blocker_open",
+      "phase": "targeted_external_OH_validation_and_ablation_required",
+      "updated_local": "2026-10-12T16:05:00-03:00",
+      "last_completed_phase": "external_OH_benchmark_and_preliminary_direct_Te_v422"
+    },
+    "stale_records_left_unchanged": [
+      "config/auroral_exact_v423.yaml still reads status prepared_not_started although 72/72 exact fits completed",
+      "runs/ionrad_v3_20260910/PIPELINE_STATE.json still describes the v4.2.2 blocker; v4.2.3 completion is not recorded there"
+    ]
+  },
+  "provenance_of_this_audit": {
+    "settings_sha256": "4B8EF3AD42EFA6FBA15C201D8C6FADBF7B664F2222025CEE065CB3F34CA4879E",
+    "script_sha256": "324B7C9B6A7DF258E32CE5E165DE166FF15BF02D6D14BA344C6C819947819020"
+  }
+}

@@ -1,0 +1,45 @@
+schema_version: 1
+scientific_role: >-
+  Re-score the posterior predictive check of the frozen v4.1.0 probability panel and the v4.2.3
+  auroral panel at adequate resolution (handoff P0.4). The recorded p-values used 64 replicates,
+  (1 + #{Q_rep >= Q_obs}) / 65, whose floor 1/65 = 0.0154 exceeds the 0.01 lower limit, so a
+  lower-tail failure could never be flagged.
+status: frozen_before_rescoring
+created: "2026-12-13"
+
+reference_settings: config/reference_stage1000_v410.yaml
+auroral_settings: config/auroral_exact_v423.yaml
+auroral_design_rows: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv
+output_root: runs/ionrad_v3_20260910/ppc_rescore_v424
+
+method:
+  statistic: Q = r^T C^-1 r with r = observed - model and C the nominal covariance, exactly as recorded
+  posterior_draws_per_case: 400
+  draw_selection: uniform without replacement from the 2000 saved equal-weight samples
+  analytic_p_value: >-
+    mean over posterior draws of chi2.sf(Q_obs(theta), n_fitted_fluxes); exact for Gaussian
+    replicates with the same covariance, which is how the recorded check drew them
+  monte_carlo_replicates: 4000
+  monte_carlo_p_value: (1 + #{Q_rep >= Q_obs}) / (B + 1) with replicate draws theta_b uniform over the selected draws
+  seed: 20261214
+  floor_tolerance: 1.0e-12
+
+frozen_criterion:
+  source: config/reference_stage1000_v410.yaml validity
+  posterior_predictive_reference_interval: [0.01, 0.99]
+  minimum_probability_fraction_inside_PPC_interval: 0.90
+  applies_to: probability_sample panel only; the auroral panel had no PPC gate and is reported descriptively
+
+matched_controls:
+  per_floor_case: 2
+  probability_rule: nearest log10 scaled Hb signal-to-noise among non-floor probability cases
+  auroral_rule: same selection cell, nearest log10 scaled [O III] 4363 signal-to-noise among non-floor auroral cases
+
+execution:
+  workers: 3
+  blas_threads_per_process: 1
+
+interpretation_constraints:
+  - The re-scored p-values change no historical record; both outcomes of the frozen criterion are reported.
+  - A low p-value says the nominal likelihood does not reproduce the spectrum; it is not by itself a sampler failure.
+  - Line-level residuals are diagnostics; post hoc they cannot become confirmatory exclusions.

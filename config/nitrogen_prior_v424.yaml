@@ -1,0 +1,56 @@
+schema_version: 1
+scientific_role: >-
+  Exploratory importance reweighting of the saved v4.1.0 and v4.2.3 posterior samples with an
+  N/O-O/H prior, to measure how much of the low-O/H preference of massive galaxies depends on the
+  flat prior that leaves N/O free.
+status: exploratory_diagnostic_not_a_gate
+created: "2026-12-19"
+motivation: >-
+  The v4.2.4 branch diagnosis found low-O/H solutions with logNO near -0.4 at oh12 near 7.7, far
+  above observed N/O-O/H relations. The flat logNO prior gives those combinations full weight. The
+  widths, the primary convention and the reported statistics below were fixed before the first run.
+  The check at the two optima (branch_rows, massive_log_mstar) was added after that run, because
+  many massive galaxies have fewer than 100 effective samples under the new prior.
+
+reference_settings: config/reference_stage1000_v410.yaml
+auroral_settings: config/auroral_exact_v423.yaml
+auroral_design_rows: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv
+benchmark_table: runs/ionrad_v3_20260910/benchmark_v422/external_oh_benchmark_v422.csv.gz
+branch_settings: config/branch_diagnosis_v424.yaml
+branch_rows: runs/ionrad_v3_20260910/branch_diagnosis_v424/branch_diagnosis_rows_v424.csv
+direct_table: runs/ionrad_v3_20260910/auroral_validation_v423/direct_te/direct_te_validation_v423.csv
+direct_settings: config/direct_te_validation_v423.yaml
+output_root: runs/ionrad_v3_20260910/nitrogen_prior_v424
+
+relation:
+  source: Nicholls et al. 2017, MNRAS 466, 4403 (doi 10.1093/mnras/stw3235), equation 3, nitrogen constants
+  formula: log(N/O) = log10(10^log_primary + 10^(log(O/H) + log_secondary_offset))
+  log_primary: -1.732
+  log_secondary_offset: 2.19
+  abundance_scale: total abundances from stellar data
+
+prior:
+  form: >-
+    normal in logNO around the relation, truncated to the sampled logNO range and normalized at each
+    O/H, so the marginal prior on O/H stays flat
+  scatter_dex: [0.1, 0.2, 0.3]
+  primary_scatter_dex: 0.2
+  scatter_note: scanned; the paper states no scatter for the fit
+  conventions:
+    grid_total: total abundances recovered from the gas-phase parameters with the dust offsets of config/galaxy_v3.yaml
+    as_published: relation applied directly to the gas-phase parameters
+  primary_convention: grid_total
+
+reliability:
+  minimum_importance_ess: 100
+  minimum_importance_ess_source: config/galaxy_v3.yaml small_stage_sensitivity
+  high_branch_oh12: 8.4
+  massive_log_mstar: 10.0
+
+bootstrap_seed: 20261219
+
+interpretation_constraints:
+  - Exploratory. The relation was applied after the low-O/H solutions had been seen.
+  - Reweighting can only use solutions that the saved samples already contain; cases below the ESS limit are unreliable.
+  - An N/O-O/H prior imports the relation that free N/O was meant to test, so reweighted N/O and O/H are not independent evidence for it.
+  - No v4.1.0 or v4.2.3 product is modified. Population reporting and the full catalogue stay blocked.

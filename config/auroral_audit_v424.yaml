@@ -1,0 +1,51 @@
+schema_version: 1
+scientific_role: >-
+  Read-only provenance reconciliation (handoff P0.1) and stratified attrition and
+  residual audit (handoff P0.2) of the completed v4.2.3 auroral direct-Te validation.
+status: frozen_before_audit
+created: "2026-12-13"
+
+inputs:
+  direct_settings: config/direct_te_validation_v423.yaml
+  exact_settings: config/auroral_exact_v423.yaml
+  design_settings: config/auroral_validation_design_v423.yaml
+  reference_settings: config/reference_stage1000_v410.yaml
+  benchmark_settings: config/benchmark_external_v422.yaml
+  direct_table: runs/ionrad_v3_20260910/auroral_validation_v423/direct_te/direct_te_validation_v423.csv
+  direct_result: runs/ionrad_v3_20260910/auroral_validation_v423/direct_te/direct_te_validation_v423.json
+  exact_rows: runs/ionrad_v3_20260910/auroral_validation_v423/exact/auroral_exact_rows_v423.csv
+  exact_summary: runs/ionrad_v3_20260910/auroral_validation_v423/exact/auroral_exact_summary_v423.json
+  exact_cases: runs/ionrad_v3_20260910/auroral_validation_v423/exact/cases
+  design_rows: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv
+  design_metadata: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_metadata_v423.json
+  pipeline_state: runs/ionrad_v3_20260910/PIPELINE_STATE.json
+
+# Values recorded in RESEARCH_HANDOFF.md (D9-D10) that this audit must reproduce.
+handoff_claims:
+  direct_table_sha256: 512BD4133AA551A1A225A63A43BEFFBCD42E9AC19A6B215537883A6149B1B6C5
+  direct_result_sha256: F157F133E16AF69E14D746E99C1EA72D76DD4BD62ABB3A89FD0F25D77F22A591
+  design_cases: 72
+  exact_valid_cases: 72
+  direct_valid_cases: 65
+  direct_failures_valid_draws: {12: 0, 13: 236, 14: 80, 16: 54, 18: 0, 19: 9, 21: 0}
+  ppc_floor_orders: [12, 18, 19, 21, 23, 36, 48, 58, 61, 68]
+  large_oh12_offset_orders: [2, 4, 10, 11, 17, 20, 27, 41, 46, 70]
+  negative_sii_error_orders: [17, 44]
+  oh12_containment: [49, 65]
+  logNO_containment: [34, 65]
+  ebv_containment: [50, 65]
+
+audit:
+  large_offset_dex: 0.20
+  ppc_draws: 64
+  snr_strata_edges: [3.0, 5.0, 7.0, .inf]
+  comparison_tolerance_relative: 1.0e-9
+
+output_root: runs/ionrad_v3_20260910/auroral_audit_v424
+
+interpretation_constraints:
+  - All 72 cases stay in every denominator; no case is removed or reclassified.
+  - Strata and outlier groupings found here are exploratory; post hoc diagnostics cannot become confirmatory exclusions.
+  - Direct-Te abundances carry their own systematics (t2-t3 relation, N/O = N+/O+, 4959 and 6548 from branching ratios); they are a comparator, not truth.
+  - The auroral panel is a coverage panel, not a probability sample; it supports no population claim.
+  - Historical config statuses and v4.2.3 products are read only and are not rewritten.

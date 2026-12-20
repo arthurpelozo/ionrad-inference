@@ -1,0 +1,61 @@
+schema_version: 1
+scientific_role: exploratory diagnosis of O/H branch selection in the frozen v4.1.0 reference posteriors after the v4.2.4 mass check
+status: exploratory_diagnostic_not_a_gate
+created: "2026-12-13"
+motivation: >-
+  A read-only check of runs/ionrad_v3_20260910/benchmark_v422/external_oh_benchmark_v422.csv.gz
+  showed IonRad posterior-median O/H falling with stellar mass (Spearman -0.695, n=799) while
+  MPA/JHU T04, PP04 N2 and PP04 O3N2 rise (+0.74 to +0.81). Three massive pilot galaxies showed
+  comparable fits on both O/H branches, with the high-O/H optimum at the grid edge oh12 = 9.0.
+  This diagnostic tests that pattern on the whole probability panel.
+
+reference_settings: config/reference_stage1000_v410.yaml
+benchmark_table: runs/ionrad_v3_20260910/benchmark_v422/external_oh_benchmark_v422.csv.gz
+output_root: runs/ionrad_v3_20260910/branch_diagnosis_v424
+panel: probability_sample
+
+branches:
+  low: [7.3, 8.2]
+  high: [8.4, 9.0]
+
+optimizer:
+  primary_objective: log_posterior_density_including_ebv_and_sii_prior_kernels
+  secondary_objective: log_likelihood_polished_from_branch_map
+  global_method: scipy_differential_evolution_vectorized
+  popsize: 10
+  maxiter: 80
+  tolerance: 1.0e-6
+  powell_maxfev: 600
+  saved_sample_starts: true
+  seed: 20261213
+  edge_tolerance_fraction: 0.01
+
+execution:
+  workers: 3
+  blas_threads_per_process: 1
+  fresh_process_per_shard: true
+
+evidence_subset:
+  description: >-
+    Restricted Nautilus runs on the high-O/H branch only, to check whether the posterior mass that
+    the v4.1.0 run assigned to that branch is reproduced when the sampler cannot leave it.
+    P(high) = prior_fraction_high * Z_high_restricted / Z_total_v410.
+  seed: 20261213
+  strata:
+    - {name: massive, log_mstar_min: 10.0, log_mstar_max: 13.0, count: 4}
+    - {name: intermediate, log_mstar_min: 9.0, log_mstar_max: 10.0, count: 2}
+  restricted_branch: high
+  nautilus_profile: selected_validation
+  workers: 3
+
+reporting:
+  mass_bins: [0.0, 9.0, 9.5, 10.0, 10.5, 13.0]
+  te_mass_metallicity_references:
+    andrews_martini_2013: {asymptotic_oh12: 8.798, log_turnover_mass: 8.901, gamma: 0.640}
+    curti_2020: {z0: 8.793, log_m0: 10.02, gamma: 0.28, beta: 1.2}
+
+interpretation_constraints:
+  - Exploratory. The mass strata and branch limits were chosen after seeing the v4.2.4 mass check.
+  - Branch maxima compare peak fit quality; posterior branch mass also depends on prior volume.
+  - Te-based mass-metallicity relations are context for a different abundance scale, not truth for individual galaxies.
+  - No v4.1.0, v4.2.2 or v4.2.3 product is modified. Population reporting and the full catalogue stay blocked.

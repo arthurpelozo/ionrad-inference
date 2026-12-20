@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Read-only parity test of the frozen v4.2.3 direct-Te solvers (handoff P0.3): the scalar reference (src/direct_te_validation_v423.py) and the paired-array implementation that produced the recorded result (src/direct_te_validation_v423_vectorized.py) receive identical Monte Carlo draws, in memory, and are compared draw by draw.",
+  "prerequisite_checks": {
+    "exact_72": true,
+    "stage_72": true,
+    "all_exact_valid": true,
+    "prospective_blind_selection": true,
+    "not_population_reporting": true,
+    "exact_rows_hash": true,
+    "stage_rows_hash": true
+  },
+  "design": {
+    "draws_compared": 2592,
+    "of_recorded_draws": 36864,
+    "full_objects": [
+      17,
+      21,
+      25,
+      34
+    ],
+    "first_draws_per_object": 8,
+    "seconds_wall": 618.9411827001022,
+    "vector_seconds_by_worker": [
+      129.59449030004907,
+      167.54957400006242,
+      261.09012770000845
+    ],
+    "scalar_seconds_by_worker": [
+      84.54542400001083,
+      146.9140502999071,
+      312.7673477999633
+    ]
+  },
+  "sulphur_states_in_recorded_draws": {
+    "both_positive": 35518,
+    "missing_error_flag": 1024,
+    "one_nonpositive": 322
+  },
+  "sulphur_states_by_object": {
+    "12": {
+      "both_positive": 476,
+      "one_nonpositive": 36
+    },
+    "17": {
+      "missing_error_flag": 512
+    },
+    "25": {
+      "one_nonpositive": 275,
+      "both_positive": 237
+    },
+    "31": {
+      "both_positive": 511,
+      "one_nonpositive": 1
+    },
+    "34": {
+      "both_positive": 502,
+      "one_nonpositive": 10
+    },
+    "44": {
+      "missing_error_flag": 512
+    }
+  },
+  "tolerances": {
+    "validity_mask_mismatches_allowed_when_both_sulphur_draws_positive": 0,
+    "oh12_dex": 1e-06,
+    "logNO_dex": 1e-06,
+    "ebv_mag": 1e-09,
+    "temperature_K": 0.001,
+    "density_relative": 1e-06,
+    "case_b_ratio_relative": 1e-09,
+    "low_zone_sensitivity_dex": 1e-06,
+    "recorded_table_reproduction_relative": 1e-09
+  },
+  "maximum_differences_on_draws_valid_in_both": {
+    "oh12_dex": 0.0,
+    "logNO_dex": 0.0,
+    "ebv_mag": 0.0,
+    "te_o3_K": 0.0,
+    "te_o2_K": 0.0,
+    "ne_relative": 0.0,
+    "case_b_relative": 0.0,
+    "t2_minus_dex": 0.0,
+    "t2_plus_dex": 0.0
+  },
+  "within_tolerance": {
+    "oh12": true,
+    "logNO": true,
+    "ebv": true,
+    "temperature": true,
+    "density": true,
+    "case_b": true,
+    "low_zone_sensitivity": true,
+    "validity_when_both_sulphur_positive": true
+  },
+  "parity_of_equations_passed": true,
+  "validity_mismatches_by_sulphur_state": {
+    "both_positive": {
+      "draws": 1787,
+      "validity_mismatches": 0,
+      "vector_valid": 1227,
+      "scalar_valid": 1227
+    },
+    "missing_error_flag": {
+      "draws": 520,
+      "validity_mismatches": 475,
+      "vector_valid": 475,
+      "scalar_valid": 0
+    },
+    "one_nonpositive": {
+      "draws": 285,
+      "validity_mismatches": 285,
+      "vector_valid": 285,
+      "scalar_valid": 0
+    }
+  },
+  "scalar_reasons": {
+    "first_solve_failed": 1364,
+    "valid": 1227,
+    "second_solve_failed": 1
+  },
+  "both_nonpositive_sulphur_draws": 0,
+  "retained_first_density_inversion_after_failed_update": {
+    "draws": 17,
+    "objects": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      13,
+      20,
+      28,
+      29,
+      34,
+      52
+    ]
+  },
+  "case_b_second_solve_failures": {
+    "scalar_draws": 1,
+    "vector_draws": 10,
+    "vector_draws_with_both_sulphur_positive": 1
+  },
+  "analyze_object_checks": [
+    {
+      "analysis_order": 0,
+      "analyze_object_ran": true,
+      "valid_draws_analyze_object": 16,
+      "valid_draws_replicated_loop": 16,
+      "valid_draws_equal": true,
+      "quantiles_equal": true
+    },
+    {
+      "analysis_order": 25,
+      "analyze_object_ran": true,
+      "valid_draws_analyze_object": 11,
+      "valid_draws_replicated_loop": 11,
+      "valid_draws_equal": true,
+      "quantiles_equal": true
+    },
+    {
+      "analysis_order": 5,
+      "analyze_object_ran": true,
+      "valid_draws_analyze_object": 16,
+      "valid_draws_replicated_loop": 16,
+      "valid_draws_equal": true,
+      "quantiles_equal": true
+    },
+    {
+      "analysis_order": 30,
+      "analyze_object_ran": true,
+      "valid_draws_analyze_object": 16,
+      "valid_draws_replicated_loop": 16,
+      "valid_draws_equal": true,
+      "quantiles_equal": true
+    },
+    {
+      "analysis_order": 17,
+      "analyze_object_ran": false,
+      "error": "ValueError: scale < 0"
+    },
+    {
+      "analysis_order": 60,
+      "analyze_object_ran": true,
+      "valid_draws_analyze_object": 16,
+      "valid_draws_replicated_loop": 16,
+      "valid_draws_equal": true,
+      "quantiles_equal": true
+    }
+  ],
+  "recorded_rows_reproduced": {
+    "17": {
+      "worst_relative_difference": 1.6242765740418852e-16,
+      "mismatched_columns": [],
+      "reproduced": true
+    },
+    "21": {
+      "worst_relative_difference": 0.0,
+      "mismatched_columns": [],
+      "reproduced": true
+    },
+    "25": {
+      "worst_relative_difference": 1.5788117644613074e-16,
+      "mismatched_columns": [],
+      "reproduced": true
+    },
+    "34": {
+      "worst_relative_difference": 1.5678179363393258e-16,
+      "mismatched_columns": [],
+      "reproduced": true
+    }
+  },
+  "object_level_scalar_semantics": {
+    "direct_valid_recorded": 65,
+    "direct_valid_scalar": 62,
+    "changed_objects": [
+      {
+        "analysis_order": 17,
+        "direct_valid_recorded": true,
+        "mc_valid_draws_recorded": 467,
+        "direct_valid_scalar": false,
+        "mc_valid_draws_scalar": 0
+      },
+      {
+        "analysis_order": 25,
+        "direct_valid_recorded": true,
+        "mc_valid_draws_recorded": 512,
+        "direct_valid_scalar": false,
+        "mc_valid_draws_scalar": 237
+      },
+      {
+        "analysis_order": 34,
+        "direct_valid_recorded": true,
+        "mc_valid_draws_recorded": 509,
+        "direct_valid_scalar": true,
+        "mc_valid_draws_scalar": 499
+      },
+      {
+        "analysis_order": 44,
+        "direct_valid_recorded": true,
+        "mc_valid_draws_recorded": 512,
+        "direct_valid_scalar": false,
+        "mc_valid_draws_scalar": 0
+      }
+    ],
+    "objects_without_scalar_value_by_rule": [
+      44
+    ],
+    "objects_kept_with_stated_approximation": [
+      31
+    ],
+    "gates_recorded": {
+      "minimum_direct_valid_cases": true,
+      "oh12_median_bias": true,
+      "logNO_median_bias": true,
+      "oh12_interval_overlap": true,
+      "logNO_interval_overlap": true,
+      "ebv_median_bias": true
+    },
+    "gates_scalar": {
+      "minimum_direct_valid_cases": true,
+      "oh12_median_bias": true,
+      "logNO_median_bias": true,
+      "oh12_interval_overlap": true,
+      "logNO_interval_overlap": true,
+      "ebv_median_bias": true
+    },
+    "comparisons_recorded": {
+      "oh12": {
+        "n": 65,
+        "ionrad_minus_direct_mean": 0.06646449888548654,
+        "ionrad_minus_direct_median": 0.02421281363316119,
+        "median_bias_bootstrap_95_interval": [
+          0.0016833544206207307,
+          0.031376911680765396
+        ],
+        "residual_mad": 0.040345125849208685,
+        "rmse": 0.1532680875045072,
+        "absolute_residual_le_0p2_fraction": 0.8461538461538461,
+        "direct_q50_inside_ionrad_68_fraction": 0.7538461538461538,
+        "ionrad_q50_inside_direct_68_fraction": 0.7230769230769231,
+        "spearman_rho": 0.9349213286713286,
+        "spearman_pvalue": 4.8086881318046105e-30
+      },
+      "logNO": {
+        "n": 65,
+        "ionrad_minus_direct_mean": 0.04080920854158105,
+        "ionrad_minus_direct_median": 0.054388618545349265,
+        "median_bias_bootstrap_95_interval": [
+          0.041788479392582456,
+          0.06267979351779385
+        ],
+        "residual_mad": 0.02685915310333309,
+        "rmse": 0.06978716557427161,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.5230769230769231,
+        "ionrad_q50_inside_direct_68_fraction": 0.46153846153846156,
+        "spearman_rho": 0.9722465034965035,
+        "spearman_pvalue": 1.854254561660673e-41
+      },
+      "ebv": {
+        "n": 65,
+        "ionrad_minus_direct_mean": 0.012794544471706483,
+        "ionrad_minus_direct_median": 0.012713164039945893,
+        "median_bias_bootstrap_95_interval": [
+          0.007650351843215289,
+          0.021260263652282504
+        ],
+        "residual_mad": 0.012814111209468609,
+        "rmse": 0.028303538208052214,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.7692307692307693,
+        "ionrad_q50_inside_direct_68_fraction": 0.7692307692307693,
+        "spearman_rho": 0.9302854154609271,
+        "spearman_pvalue": 3.914445069530765e-29
+      }
+    },
+    "comparisons_scalar": {
+      "oh12": {
+        "n": 62,
+        "ionrad_minus_direct_mean": 0.05967082940623109,
+        "ionrad_minus_direct_median": 0.022005620433095174,
+        "median_bias_bootstrap_95_interval": [
+          0.0016833544206207307,
+          0.030491865106690774
+        ],
+        "residual_mad": 0.03765075593536249,
+        "rmse": 0.14407715066217525,
+        "absolute_residual_le_0p2_fraction": 0.8548387096774194,
+        "direct_q50_inside_ionrad_68_fraction": 0.7580645161290323,
+        "ionrad_q50_inside_direct_68_fraction": 0.7419354838709677,
+        "spearman_rho": 0.9324116743471582,
+        "spearman_pvalue": 3.3078150387202252e-28
+      },
+      "logNO": {
+        "n": 62,
+        "ionrad_minus_direct_mean": 0.043864624237697755,
+        "ionrad_minus_direct_median": 0.054820653919290696,
+        "median_bias_bootstrap_95_interval": [
+          0.044185796380834974,
+          0.0639174387289621
+        ],
+        "residual_mad": 0.027534821281471833,
+        "rmse": 0.06802440707000068,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.5161290322580645,
+        "ionrad_q50_inside_direct_68_fraction": 0.45161290322580644,
+        "spearman_rho": 0.9688751227619551,
+        "spearman_pvalue": 4.406619886405813e-38
+      },
+      "ebv": {
+        "n": 62,
+        "ionrad_minus_direct_mean": 0.012431653584373073,
+        "ionrad_minus_direct_median": 0.011178730149039195,
+        "median_bias_bootstrap_95_interval": [
+          0.005015080031997798,
+          0.020108601753734096
+        ],
+        "residual_mad": 0.014288580228798203,
+        "rmse": 0.028606611630750248,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.7580645161290323,
+        "ionrad_q50_inside_direct_68_fraction": 0.7580645161290323,
+        "spearman_rho": 0.9257599044707047,
+        "spearman_pvalue": 5.018979380472837e-27
+      }
+    }
+  },
+  "artifacts": {
+    "draws": "runs/ionrad_v3_20260910/direct_parity_v424/direct_parity_draws_v424.csv.gz",
+    "scalar_semantics_table": "runs/ionrad_v3_20260910/direct_parity_v424/direct_te_scalar_semantics_v424.csv"
+  },
+  "provenance": {
+    "settings_sha256": "88D9ACE63395754011BE318F8973A40ED5C4C3D380A8B59918D12AA37FC7339A",
+    "script_sha256": "D3B6B04050636F3A0117C844F9E63FA789B0DE8AAE3A4D525C991C32ACEBDF41",
+    "scalar_reference_sha256": "DC23F9D4C55C854FABDF1A4A46081B60B72FDE0F498B247ACFC76E2BF9D95B1F",
+    "vectorized_sha256": "68294F0FF94097CB8CEE438C5DB2DC9788367DAB1E2DA45DB9F8CDB5743E4560",
+    "direct_settings_sha256": "C4AB24FE8A3DAC0EE78E4BC0C05DF0179AA0CF150C8ACA060D0BD56A00E63946",
+    "pyneb_version": "1.1.32"
+  },
+  "draws_sha256": "42BB6E9F0D64910DCBF10F3401DB9A230947956ED3F43629711A7213761B59BE"
+}

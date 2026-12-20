@@ -1,0 +1,991 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Exploratory importance reweighting of the saved v4.1.0 and v4.2.3 posterior samples with an N/O-O/H prior, to measure how much of the low-O/H preference of massive galaxies depends on the flat prior that leaves N/O free.",
+  "cases": {
+    "probability": 900,
+    "auroral": 72
+  },
+  "primary": {
+    "convention": "grid_total",
+    "scatter_dex": 0.2
+  },
+  "maximum_absolute_difference_from_recorded_oh12_q50": 0.10919559562704784,
+  "results": [
+    {
+      "convention": "flat_prior",
+      "scatter_dex": null,
+      "probability_panel": {
+        "n_with_mass": 799,
+        "median_ess": 1999.9999999999995,
+        "fraction_ess_at_least_minimum": 1.0,
+        "spearman_mass_oh12": -0.6955800954200269,
+        "spearman_mass_oh12_reliable_ess_only": -0.6955800954200269,
+        "n_reliable_ess": 799,
+        "comparators": {
+          "t04": {
+            "n": 880,
+            "median_comparator_minus_ionrad": 1.0682129859924316,
+            "spearman": -0.8702291495806527
+          },
+          "pp04_n2": {
+            "n": 895,
+            "median_comparator_minus_ionrad": 0.7549711337162339,
+            "spearman": -0.7591274397821067
+          },
+          "pp04_o3n2": {
+            "n": 889,
+            "median_comparator_minus_ionrad": 0.8136977710566686,
+            "spearman": -0.8531020568223079
+          }
+        },
+        "by_mass_bin": [
+          {
+            "mass_bin": "(0.0, 9.0]",
+            "n": 82,
+            "median_oh12_q50": 8.394109725952148,
+            "median_logNO_q50": -1.3391068577766418,
+            "median_fraction_high": 0.49350000000000016,
+            "fraction_of_cases_with_fraction_high_above_half": 0.47560975609756095,
+            "median_am13": 8.433103469883616,
+            "median_t04": 8.472424030303955,
+            "median_ess": 1999.9999999999995,
+            "fraction_ess_at_least_minimum": 1.0
+          },
+          {
+            "mass_bin": "(9.0, 9.5]",
+            "n": 109,
+            "median_oh12_q50": 8.15445327758789,
+            "median_logNO_q50": -1.090932011604309,
+            "median_fraction_high": 0.3400000000000001,
+            "fraction_of_cases_with_fraction_high_above_half": 0.3211009174311927,
+            "median_am13": 8.598583227135203,
+            "median_t04": 8.672085762023926,
+            "median_ess": 1999.9999999999995,
+            "fraction_ess_at_least_minimum": 1.0
+          },
+          {
+            "mass_bin": "(9.5, 10.0]",
+            "n": 235,
+            "median_oh12_q50": 7.883869171142578,
+            "median_logNO_q50": -0.7473430037498474,
+            "median_fraction_high": 0.09000000000000002,
+            "fraction_of_cases_with_fraction_high_above_half": 0.1276595744680851,
+            "median_am13": 8.6956988322493,
+            "median_t04": 8.865484237670898,
+            "median_ess": 1999.9999999999995,
+            "fraction_ess_at_least_minimum": 1.0
+          },
+          {
+            "mass_bin": "(10.0, 10.5]",
+            "n": 243,
+            "median_oh12_q50": 7.711724758148193,
+            "median_logNO_q50": -0.47646695375442505,
+            "median_fraction_high": 0.030000000000000002,
+            "fraction_of_cases_with_fraction_high_above_half": 0.0205761316872428,
+            "median_am13": 8.741994354814366,
+            "median_t04": 9.010502815246582,
+            "median_ess": 1999.9999999999995,
+            "fraction_ess_at_least_minimum": 1.0
+          },
+          {
+            "mass_bin": "(10.5, 13.0]",
+            "n": 130,
+            "median_oh12_q50": 7.6238908767700195,
+            "median_logNO_q50": -0.38370922207832336,
+            "median_fraction_high": 0.026250000000000002,
+            "fraction_of_cases_with_fraction_high_above_half": 0.007692307692307693,
+            "median_am13": 8.768256908053171,
+            "median_t04": 9.082891464233398,
+            "median_ess": 1999.9999999999995,
+            "fraction_ess_at_least_minimum": 1.0
+          }
+        ]
+      },
+      "auroral_panel": {
+        "median_ess": 1999.9999999999995,
+        "fraction_ess_at_least_minimum": 1.0,
+        "oh12": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.06624165183529186,
+          "ionrad_minus_direct_median": 0.020731000102575337,
+          "median_bias_bootstrap_95_interval": [
+            -0.0010055322928419486,
+            0.032954672225074866
+          ],
+          "residual_mad": 0.0385287608223166,
+          "rmse": 0.15311941086516428,
+          "absolute_residual_le_0p2_fraction": 0.8461538461538461,
+          "direct_q50_inside_ionrad_68_fraction": 0.7538461538461538,
+          "ionrad_q50_inside_direct_68_fraction": 0.7230769230769231,
+          "spearman_rho": 0.9330419580419581,
+          "spearman_pvalue": 1.1456294224575787e-29
+        },
+        "logNO": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.041177671570219544,
+          "ionrad_minus_direct_median": 0.0553144728940107,
+          "median_bias_bootstrap_95_interval": [
+            0.041191422918154696,
+            0.06107896197307694
+          ],
+          "residual_mad": 0.026142503122562832,
+          "rmse": 0.07012039577651293,
+          "absolute_residual_le_0p2_fraction": 1.0,
+          "direct_q50_inside_ionrad_68_fraction": 0.5384615384615384,
+          "ionrad_q50_inside_direct_68_fraction": 0.4461538461538462,
+          "spearman_rho": 0.9721590909090908,
+          "spearman_pvalue": 2.0446574957790657e-41
+        }
+      }
+    },
+    {
+      "convention": "grid_total",
+      "scatter_dex": 0.1,
+      "probability_panel": {
+        "n_with_mass": 799,
+        "median_ess": 66.72292838505207,
+        "fraction_ess_at_least_minimum": 0.42803504380475593,
+        "spearman_mass_oh12": 0.6463255211302986,
+        "spearman_mass_oh12_reliable_ess_only": 0.818513607017124,
+        "n_reliable_ess": 342,
+        "comparators": {
+          "t04": {
+            "n": 880,
+            "median_comparator_minus_ionrad": 0.17737627029418945,
+            "spearman": 0.741462453571271
+          },
+          "pp04_n2": {
+            "n": 895,
+            "median_comparator_minus_ionrad": -0.13250451674442054,
+            "spearman": 0.7664833375004155
+          },
+          "pp04_o3n2": {
+            "n": 889,
+            "median_comparator_minus_ionrad": -0.08005775988985953,
+            "spearman": 0.698306069946519
+          }
+        },
+        "by_mass_bin": [
+          {
+            "mass_bin": "(0.0, 9.0]",
+            "n": 82,
+            "median_oh12_q50": 8.23257303237915,
+            "median_logNO_q50": -1.2542244791984558,
+            "median_fraction_high": 0.08112085212726808,
+            "fraction_of_cases_with_fraction_high_above_half": 0.08536585365853659,
+            "median_am13": 8.433103469883616,
+            "median_t04": 8.472424030303955,
+            "median_ess": 506.62397798500297,
+            "fraction_ess_at_least_minimum": 0.9146341463414634
+          },
+          {
+            "mass_bin": "(9.0, 9.5]",
+            "n": 109,
+            "median_oh12_q50": 8.313716888427734,
+            "median_logNO_q50": -1.1508464813232422,
+            "median_fraction_high": 0.337014088076809,
+            "fraction_of_cases_with_fraction_high_above_half": 0.3577981651376147,
+            "median_am13": 8.598583227135203,
+            "median_t04": 8.672085762023926,
+            "median_ess": 264.262225924166,
+            "fraction_ess_at_least_minimum": 0.7981651376146789
+          },
+          {
+            "mass_bin": "(9.5, 10.0]",
+            "n": 235,
+            "median_oh12_q50": 8.706095695495605,
+            "median_logNO_q50": -0.9526688456535339,
+            "median_fraction_high": 0.972733926392596,
+            "fraction_of_cases_with_fraction_high_above_half": 0.8425531914893617,
+            "median_am13": 8.6956988322493,
+            "median_t04": 8.865484237670898,
+            "median_ess": 61.8275667715028,
+            "fraction_ess_at_least_minimum": 0.3829787234042553
+          },
+          {
+            "mass_bin": "(10.0, 10.5]",
+            "n": 243,
+            "median_oh12_q50": 8.868531227111816,
+            "median_logNO_q50": -0.8243018388748169,
+            "median_fraction_high": 0.9999990873100875,
+            "fraction_of_cases_with_fraction_high_above_half": 0.934156378600823,
+            "median_am13": 8.741994354814366,
+            "median_t04": 9.010502815246582,
+            "median_ess": 32.32518126720954,
+            "fraction_ess_at_least_minimum": 0.23045267489711935
+          },
+          {
+            "mass_bin": "(10.5, 13.0]",
+            "n": 130,
+            "median_oh12_q50": 8.907424449920654,
+            "median_logNO_q50": -0.7555034458637238,
+            "median_fraction_high": 0.9999998973321362,
+            "fraction_of_cases_with_fraction_high_above_half": 0.9307692307692308,
+            "median_am13": 8.768256908053171,
+            "median_t04": 9.082891464233398,
+            "median_ess": 33.647762263500454,
+            "fraction_ess_at_least_minimum": 0.26153846153846155
+          }
+        ]
+      },
+      "auroral_panel": {
+        "median_ess": 1068.462531967037,
+        "fraction_ess_at_least_minimum": 0.9230769230769231,
+        "oh12": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.09078449704778811,
+          "ionrad_minus_direct_median": 0.04602711358177203,
+          "median_bias_bootstrap_95_interval": [
+            0.02102473179202846,
+            0.08064252242485637
+          ],
+          "residual_mad": 0.07127015075355025,
+          "rmse": 0.18510147700115925,
+          "absolute_residual_le_0p2_fraction": 0.8,
+          "direct_q50_inside_ionrad_68_fraction": 0.49230769230769234,
+          "ionrad_q50_inside_direct_68_fraction": 0.5384615384615384,
+          "spearman_rho": 0.7855769230769231,
+          "spearman_pvalue": 9.276448840839941e-15
+        },
+        "logNO": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.029216879945710178,
+          "ionrad_minus_direct_median": 0.0434385582002661,
+          "median_bias_bootstrap_95_interval": [
+            0.027002772902073646,
+            0.062495780162906245
+          ],
+          "residual_mad": 0.03236375585813378,
+          "rmse": 0.11257232442563585,
+          "absolute_residual_le_0p2_fraction": 0.9538461538461539,
+          "direct_q50_inside_ionrad_68_fraction": 0.4153846153846154,
+          "ionrad_q50_inside_direct_68_fraction": 0.46153846153846156,
+          "spearman_rho": 0.950743006993007,
+          "spearman_pvalue": 9.45837278709757e-34
+        }
+      }
+    },
+    {
+      "convention": "grid_total",
+      "scatter_dex": 0.2,
+      "probability_panel": {
+        "n_with_mass": 799,
+        "median_ess": 218.1772644605027,
+        "fraction_ess_at_least_minimum": 0.6070087609511889,
+        "spearman_mass_oh12": 0.5685219104268135,
+        "spearman_mass_oh12_reliable_ess_only": 0.6043563827381385,
+        "n_reliable_ess": 485,
+        "comparators": {
+          "t04": {
+            "n": 880,
+            "median_comparator_minus_ionrad": 0.1598806381225586,
+            "spearman": 0.6792889713559699
+          },
+          "pp04_n2": {
+            "n": 895,
+            "median_comparator_minus_ionrad": -0.17291512378642082,
+            "spearman": 0.6964356881422323
+          },
+          "pp04_o3n2": {
+            "n": 889,
+            "median_comparator_minus_ionrad": -0.10849564131383005,
+            "spearman": 0.6486521698063389
+          }
+        },
+        "by_mass_bin": [
+          {
+            "mass_bin": "(0.0, 9.0]",
+            "n": 82,
+            "median_oh12_q50": 8.240363597869873,
+            "median_logNO_q50": -1.2687044739723206,
+            "median_fraction_high": 0.18364716160028285,
+            "fraction_of_cases_with_fraction_high_above_half": 0.12195121951219512,
+            "median_am13": 8.433103469883616,
+            "median_t04": 8.472424030303955,
+            "median_ess": 969.0245925586697,
+            "fraction_ess_at_least_minimum": 1.0
+          },
+          {
+            "mass_bin": "(9.0, 9.5]",
+            "n": 109,
+            "median_oh12_q50": 8.282095909118652,
+            "median_logNO_q50": -1.114177942276001,
+            "median_fraction_high": 0.3300184863785984,
+            "fraction_of_cases_with_fraction_high_above_half": 0.30275229357798167,
+            "median_am13": 8.598583227135203,
+            "median_t04": 8.672085762023926,
+            "median_ess": 836.1183508909518,
+            "fraction_ess_at_least_minimum": 0.9541284403669725
+          },
+          {
+            "mass_bin": "(9.5, 10.0]",
+            "n": 235,
+            "median_oh12_q50": 8.766962051391602,
+            "median_logNO_q50": -0.9575543403625488,
+            "median_fraction_high": 0.833274363426312,
+            "fraction_of_cases_with_fraction_high_above_half": 0.7106382978723405,
+            "median_am13": 8.6956988322493,
+            "median_t04": 8.865484237670898,
+            "median_ess": 322.2054809879581,
+            "fraction_ess_at_least_minimum": 0.6936170212765957
+          },
+          {
+            "mass_bin": "(10.0, 10.5]",
+            "n": 243,
+            "median_oh12_q50": 8.899181365966797,
+            "median_logNO_q50": -0.8371943831443787,
+            "median_fraction_high": 0.9883694634193099,
+            "fraction_of_cases_with_fraction_high_above_half": 0.897119341563786,
+            "median_am13": 8.741994354814366,
+            "median_t04": 9.010502815246582,
+            "median_ess": 74.5161130617685,
+            "fraction_ess_at_least_minimum": 0.38271604938271603
+          },
+          {
+            "mass_bin": "(10.5, 13.0]",
+            "n": 130,
+            "median_oh12_q50": 8.907079219818115,
+            "median_logNO_q50": -0.7663396000862122,
+            "median_fraction_high": 0.9954290810879858,
+            "fraction_of_cases_with_fraction_high_above_half": 0.9230769230769231,
+            "median_am13": 8.768256908053171,
+            "median_t04": 9.082891464233398,
+            "median_ess": 47.303199556710254,
+            "fraction_ess_at_least_minimum": 0.33076923076923076
+          }
+        ]
+      },
+      "auroral_panel": {
+        "median_ess": 1680.3487765522873,
+        "fraction_ess_at_least_minimum": 1.0,
+        "oh12": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.06895687265344466,
+          "ionrad_minus_direct_median": 0.02350517671959551,
+          "median_bias_bootstrap_95_interval": [
+            0.015964172422966882,
+            0.04211053254583419
+          ],
+          "residual_mad": 0.04875990304551436,
+          "rmse": 0.1560983500150574,
+          "absolute_residual_le_0p2_fraction": 0.8615384615384616,
+          "direct_q50_inside_ionrad_68_fraction": 0.6923076923076923,
+          "ionrad_q50_inside_direct_68_fraction": 0.6615384615384615,
+          "spearman_rho": 0.9158653846153846,
+          "spearman_pvalue": 1.1712257018057321e-26
+        },
+        "logNO": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.038563503549824414,
+          "ionrad_minus_direct_median": 0.052387652731055834,
+          "median_bias_bootstrap_95_interval": [
+            0.043855852199112144,
+            0.05975864401258857
+          ],
+          "residual_mad": 0.022310363086471607,
+          "rmse": 0.08162387475644924,
+          "absolute_residual_le_0p2_fraction": 0.9846153846153847,
+          "direct_q50_inside_ionrad_68_fraction": 0.46153846153846156,
+          "ionrad_q50_inside_direct_68_fraction": 0.46153846153846156,
+          "spearman_rho": 0.9716346153846153,
+          "spearman_pvalue": 3.651947691538761e-41
+        }
+      }
+    },
+    {
+      "convention": "grid_total",
+      "scatter_dex": 0.3,
+      "probability_panel": {
+        "n_with_mass": 799,
+        "median_ess": 536.9030358318623,
+        "fraction_ess_at_least_minimum": 0.7709637046307884,
+        "spearman_mass_oh12": 0.3445686101988388,
+        "spearman_mass_oh12_reliable_ess_only": 0.2282056442194008,
+        "n_reliable_ess": 616,
+        "comparators": {
+          "t04": {
+            "n": 880,
+            "median_comparator_minus_ionrad": 0.21645450592041016,
+            "spearman": 0.4397649259716091
+          },
+          "pp04_n2": {
+            "n": 895,
+            "median_comparator_minus_ionrad": -0.011044121392441042,
+            "spearman": 0.5114883507769273
+          },
+          "pp04_o3n2": {
+            "n": 889,
+            "median_comparator_minus_ionrad": 0.011955198601963701,
+            "spearman": 0.43147162215108764
+          }
+        },
+        "by_mass_bin": [
+          {
+            "mass_bin": "(0.0, 9.0]",
+            "n": 82,
+            "median_oh12_q50": 8.258595943450928,
+            "median_logNO_q50": -1.283716857433319,
+            "median_fraction_high": 0.2788016092679975,
+            "fraction_of_cases_with_fraction_high_above_half": 0.23170731707317074,
+            "median_am13": 8.433103469883616,
+            "median_t04": 8.472424030303955,
+            "median_ess": 1366.0356868913013,
+            "fraction_ess_at_least_minimum": 1.0
+          },
+          {
+            "mass_bin": "(9.0, 9.5]",
+            "n": 109,
+            "median_oh12_q50": 8.249348640441895,
+            "median_logNO_q50": -1.1020418405532837,
+            "median_fraction_high": 0.3371775172439969,
+            "fraction_of_cases_with_fraction_high_above_half": 0.29357798165137616,
+            "median_am13": 8.598583227135203,
+            "median_t04": 8.672085762023926,
+            "median_ess": 1401.4494626895214,
+            "fraction_ess_at_least_minimum": 0.963302752293578
+          },
+          {
+            "mass_bin": "(9.5, 10.0]",
+            "n": 235,
+            "median_oh12_q50": 8.450194358825684,
+            "median_logNO_q50": -0.9162424802780151,
+            "median_fraction_high": 0.5091963216013408,
+            "fraction_of_cases_with_fraction_high_above_half": 0.5191489361702127,
+            "median_am13": 8.6956988322493,
+            "median_t04": 8.865484237670898,
+            "median_ess": 792.1621818780194,
+            "fraction_ess_at_least_minimum": 0.8808510638297873
+          },
+          {
+            "mass_bin": "(10.0, 10.5]",
+            "n": 243,
+            "median_oh12_q50": 8.861783981323242,
+            "median_logNO_q50": -0.7976789474487305,
+            "median_fraction_high": 0.7436810659626872,
+            "fraction_of_cases_with_fraction_high_above_half": 0.691358024691358,
+            "median_am13": 8.741994354814366,
+            "median_t04": 9.010502815246582,
+            "median_ess": 172.32590837737158,
+            "fraction_ess_at_least_minimum": 0.6419753086419753
+          },
+          {
+            "mass_bin": "(10.5, 13.0]",
+            "n": 130,
+            "median_oh12_q50": 8.879353046417236,
+            "median_logNO_q50": -0.7329689860343933,
+            "median_fraction_high": 0.8640729269979831,
+            "fraction_of_cases_with_fraction_high_above_half": 0.7769230769230769,
+            "median_am13": 8.768256908053171,
+            "median_t04": 9.082891464233398,
+            "median_ess": 101.32368972894423,
+            "fraction_ess_at_least_minimum": 0.5076923076923077
+          }
+        ]
+      },
+      "auroral_panel": {
+        "median_ess": 1888.3306900043845,
+        "fraction_ess_at_least_minimum": 1.0,
+        "oh12": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.06418784817130449,
+          "ionrad_minus_direct_median": 0.018259186104153002,
+          "median_bias_bootstrap_95_interval": [
+            0.004337432769698779,
+            0.03545074849833085
+          ],
+          "residual_mad": 0.04546947322625883,
+          "rmse": 0.15102214134876407,
+          "absolute_residual_le_0p2_fraction": 0.8615384615384616,
+          "direct_q50_inside_ionrad_68_fraction": 0.7538461538461538,
+          "ionrad_q50_inside_direct_68_fraction": 0.6923076923076923,
+          "spearman_rho": 0.9351398601398602,
+          "spearman_pvalue": 4.339688116468648e-30
+        },
+        "logNO": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.04153676479613883,
+          "ionrad_minus_direct_median": 0.05615101506521403,
+          "median_bias_bootstrap_95_interval": [
+            0.049679626097574925,
+            0.06092538717537277
+          ],
+          "residual_mad": 0.02008657308341788,
+          "rmse": 0.07375219059869942,
+          "absolute_residual_le_0p2_fraction": 0.9846153846153847,
+          "direct_q50_inside_ionrad_68_fraction": 0.49230769230769234,
+          "ionrad_q50_inside_direct_68_fraction": 0.46153846153846156,
+          "spearman_rho": 0.9739073426573426,
+          "spearman_pvalue": 2.7213635408953908e-42
+        }
+      }
+    },
+    {
+      "convention": "as_published",
+      "scatter_dex": 0.1,
+      "probability_panel": {
+        "n_with_mass": 799,
+        "median_ess": 87.87534404623598,
+        "fraction_ess_at_least_minimum": 0.47309136420525655,
+        "spearman_mass_oh12": 0.6335378847239612,
+        "spearman_mass_oh12_reliable_ess_only": 0.8192344963339412,
+        "n_reliable_ess": 378,
+        "comparators": {
+          "t04": {
+            "n": 880,
+            "median_comparator_minus_ionrad": 0.10422086715698242,
+            "spearman": 0.7304245564710372
+          },
+          "pp04_n2": {
+            "n": 895,
+            "median_comparator_minus_ionrad": -0.2300640904498863,
+            "spearman": 0.7566347006974983
+          },
+          "pp04_o3n2": {
+            "n": 889,
+            "median_comparator_minus_ionrad": -0.15917870392199873,
+            "spearman": 0.6917303905877414
+          }
+        },
+        "by_mass_bin": [
+          {
+            "mass_bin": "(0.0, 9.0]",
+            "n": 82,
+            "median_oh12_q50": 8.29738473892212,
+            "median_logNO_q50": -1.3006283044815063,
+            "median_fraction_high": 0.2297553054614041,
+            "fraction_of_cases_with_fraction_high_above_half": 0.2073170731707317,
+            "median_am13": 8.433103469883616,
+            "median_t04": 8.472424030303955,
+            "median_ess": 562.7727310994076,
+            "fraction_ess_at_least_minimum": 0.9634146341463414
+          },
+          {
+            "mass_bin": "(9.0, 9.5]",
+            "n": 109,
+            "median_oh12_q50": 8.46752643585205,
+            "median_logNO_q50": -1.1760196685791016,
+            "median_fraction_high": 0.6691954878071942,
+            "fraction_of_cases_with_fraction_high_above_half": 0.6146788990825688,
+            "median_am13": 8.598583227135203,
+            "median_t04": 8.672085762023926,
+            "median_ess": 299.97053039829444,
+            "fraction_ess_at_least_minimum": 0.8623853211009175
+          },
+          {
+            "mass_bin": "(9.5, 10.0]",
+            "n": 235,
+            "median_oh12_q50": 8.816597938537598,
+            "median_logNO_q50": -0.9768083095550537,
+            "median_fraction_high": 0.9984975390524933,
+            "fraction_of_cases_with_fraction_high_above_half": 0.9361702127659575,
+            "median_am13": 8.6956988322493,
+            "median_t04": 8.865484237670898,
+            "median_ess": 86.93019117117545,
+            "fraction_ess_at_least_minimum": 0.46382978723404256
+          },
+          {
+            "mass_bin": "(10.0, 10.5]",
+            "n": 243,
+            "median_oh12_q50": 8.9174165725708,
+            "median_logNO_q50": -0.8622609376907349,
+            "median_fraction_high": 0.9999999950488336,
+            "fraction_of_cases_with_fraction_high_above_half": 0.9382716049382716,
+            "median_am13": 8.741994354814366,
+            "median_t04": 9.010502815246582,
+            "median_ess": 39.5438108484345,
+            "fraction_ess_at_least_minimum": 0.2674897119341564
+          },
+          {
+            "mass_bin": "(10.5, 13.0]",
+            "n": 130,
+            "median_oh12_q50": 8.936309814453125,
+            "median_logNO_q50": -0.8002292513847351,
+            "median_fraction_high": 0.9999999993494815,
+            "fraction_of_cases_with_fraction_high_above_half": 0.9307692307692308,
+            "median_am13": 8.768256908053171,
+            "median_t04": 9.082891464233398,
+            "median_ess": 27.771806591012776,
+            "fraction_ess_at_least_minimum": 0.23846153846153847
+          }
+        ]
+      },
+      "auroral_panel": {
+        "median_ess": 1023.6448138762448,
+        "fraction_ess_at_least_minimum": 0.8615384615384616,
+        "oh12": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.128050098572728,
+          "ionrad_minus_direct_median": 0.07433477148564549,
+          "median_bias_bootstrap_95_interval": [
+            0.04286623415582724,
+            0.11524641320276352
+          ],
+          "residual_mad": 0.07142208504277558,
+          "rmse": 0.21273095102015113,
+          "absolute_residual_le_0p2_fraction": 0.7538461538461538,
+          "direct_q50_inside_ionrad_68_fraction": 0.4307692307692308,
+          "ionrad_q50_inside_direct_68_fraction": 0.47692307692307695,
+          "spearman_rho": 0.7808566433566433,
+          "spearman_pvalue": 1.7043149842774462e-14
+        },
+        "logNO": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.005304980158981099,
+          "ionrad_minus_direct_median": 0.023669369904030457,
+          "median_bias_bootstrap_95_interval": [
+            0.0029210318026158255,
+            0.04018033857969061
+          ],
+          "residual_mad": 0.03832942403884165,
+          "rmse": 0.1099683427096379,
+          "absolute_residual_le_0p2_fraction": 0.9692307692307692,
+          "direct_q50_inside_ionrad_68_fraction": 0.46153846153846156,
+          "ionrad_q50_inside_direct_68_fraction": 0.5692307692307692,
+          "spearman_rho": 0.9421328671328673,
+          "spearman_pvalue": 1.3273508080900148e-31
+        }
+      }
+    },
+    {
+      "convention": "as_published",
+      "scatter_dex": 0.2,
+      "probability_panel": {
+        "n_with_mass": 799,
+        "median_ess": 197.95807766657694,
+        "fraction_ess_at_least_minimum": 0.6020025031289111,
+        "spearman_mass_oh12": 0.5730821640257941,
+        "spearman_mass_oh12_reliable_ess_only": 0.659872995402041,
+        "n_reliable_ess": 481,
+        "comparators": {
+          "t04": {
+            "n": 880,
+            "median_comparator_minus_ionrad": 0.10701417922973633,
+            "spearman": 0.6783521364416472
+          },
+          "pp04_n2": {
+            "n": 895,
+            "median_comparator_minus_ionrad": -0.23981134873597654,
+            "spearman": 0.6885732550005816
+          },
+          "pp04_o3n2": {
+            "n": 889,
+            "median_comparator_minus_ionrad": -0.16260368285853666,
+            "spearman": 0.6441647873428824
+          }
+        },
+        "by_mass_bin": [
+          {
+            "mass_bin": "(0.0, 9.0]",
+            "n": 82,
+            "median_oh12_q50": 8.304043769836426,
+            "median_logNO_q50": -1.2937307357788086,
+            "median_fraction_high": 0.31909581558419264,
+            "fraction_of_cases_with_fraction_high_above_half": 0.2804878048780488,
+            "median_am13": 8.433103469883616,
+            "median_t04": 8.472424030303955,
+            "median_ess": 1070.8612044997312,
+            "fraction_ess_at_least_minimum": 1.0
+          },
+          {
+            "mass_bin": "(9.0, 9.5]",
+            "n": 109,
+            "median_oh12_q50": 8.45211410522461,
+            "median_logNO_q50": -1.148533582687378,
+            "median_fraction_high": 0.5675411862937672,
+            "fraction_of_cases_with_fraction_high_above_half": 0.5596330275229358,
+            "median_am13": 8.598583227135203,
+            "median_t04": 8.672085762023926,
+            "median_ess": 868.8359473259916,
+            "fraction_ess_at_least_minimum": 0.944954128440367
+          },
+          {
+            "mass_bin": "(9.5, 10.0]",
+            "n": 235,
+            "median_oh12_q50": 8.858419418334961,
+            "median_logNO_q50": -0.993327796459198,
+            "median_fraction_high": 0.9496167171608539,
+            "fraction_of_cases_with_fraction_high_above_half": 0.8680851063829788,
+            "median_am13": 8.6956988322493,
+            "median_t04": 8.865484237670898,
+            "median_ess": 243.99799531060594,
+            "fraction_ess_at_least_minimum": 0.6808510638297872
+          },
+          {
+            "mass_bin": "(10.0, 10.5]",
+            "n": 243,
+            "median_oh12_q50": 8.918391227722168,
+            "median_logNO_q50": -0.8623059391975403,
+            "median_fraction_high": 0.9974493165605021,
+            "fraction_of_cases_with_fraction_high_above_half": 0.934156378600823,
+            "median_am13": 8.741994354814366,
+            "median_t04": 9.010502815246582,
+            "median_ess": 65.72943542762722,
+            "fraction_ess_at_least_minimum": 0.39094650205761317
+          },
+          {
+            "mass_bin": "(10.5, 13.0]",
+            "n": 130,
+            "median_oh12_q50": 8.931385040283203,
+            "median_logNO_q50": -0.790900319814682,
+            "median_fraction_high": 0.9986948930172086,
+            "fraction_of_cases_with_fraction_high_above_half": 0.9230769230769231,
+            "median_am13": 8.768256908053171,
+            "median_t04": 9.082891464233398,
+            "median_ess": 43.769429354554546,
+            "fraction_ess_at_least_minimum": 0.3153846153846154
+          }
+        ]
+      },
+      "auroral_panel": {
+        "median_ess": 1739.2895969179967,
+        "fraction_ess_at_least_minimum": 0.9846153846153847,
+        "oh12": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.08520804053768445,
+          "ionrad_minus_direct_median": 0.03556504950078221,
+          "median_bias_bootstrap_95_interval": [
+            0.020853636713505708,
+            0.05368113966792265
+          ],
+          "residual_mad": 0.0519988795202746,
+          "rmse": 0.16836022773560713,
+          "absolute_residual_le_0p2_fraction": 0.8307692307692308,
+          "direct_q50_inside_ionrad_68_fraction": 0.676923076923077,
+          "ionrad_q50_inside_direct_68_fraction": 0.6615384615384615,
+          "spearman_rho": 0.9107517482517483,
+          "spearman_pvalue": 6.943982275837411e-26
+        },
+        "logNO": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.026066203181735473,
+          "ionrad_minus_direct_median": 0.03940345949240087,
+          "median_bias_bootstrap_95_interval": [
+            0.033047573646120654,
+            0.050213675407547065
+          ],
+          "residual_mad": 0.028900992393025016,
+          "rmse": 0.07931121520278636,
+          "absolute_residual_le_0p2_fraction": 0.9846153846153847,
+          "direct_q50_inside_ionrad_68_fraction": 0.5384615384615384,
+          "ionrad_q50_inside_direct_68_fraction": 0.5384615384615384,
+          "spearman_rho": 0.9688811188811188,
+          "spearman_pvalue": 6.486496266041069e-40
+        }
+      }
+    },
+    {
+      "convention": "as_published",
+      "scatter_dex": 0.3,
+      "probability_panel": {
+        "n_with_mass": 799,
+        "median_ess": 434.5542150045645,
+        "fraction_ess_at_least_minimum": 0.7296620775969962,
+        "spearman_mass_oh12": 0.43278658943980725,
+        "spearman_mass_oh12_reliable_ess_only": 0.32271585134814657,
+        "n_reliable_ess": 583,
+        "comparators": {
+          "t04": {
+            "n": 880,
+            "median_comparator_minus_ionrad": 0.14994335174560636,
+            "spearman": 0.5324201313102173
+          },
+          "pp04_n2": {
+            "n": 895,
+            "median_comparator_minus_ionrad": -0.17675418327339543,
+            "spearman": 0.5707128562590721
+          },
+          "pp04_o3n2": {
+            "n": 889,
+            "median_comparator_minus_ionrad": -0.11215588213394234,
+            "spearman": 0.5176850065773361
+          }
+        },
+        "by_mass_bin": [
+          {
+            "mass_bin": "(0.0, 9.0]",
+            "n": 82,
+            "median_oh12_q50": 8.306454181671143,
+            "median_logNO_q50": -1.3009719848632812,
+            "median_fraction_high": 0.3630660003618469,
+            "fraction_of_cases_with_fraction_high_above_half": 0.3048780487804878,
+            "median_am13": 8.433103469883616,
+            "median_t04": 8.472424030303955,
+            "median_ess": 1498.8549379865476,
+            "fraction_ess_at_least_minimum": 1.0
+          },
+          {
+            "mass_bin": "(9.0, 9.5]",
+            "n": 109,
+            "median_oh12_q50": 8.364126205444336,
+            "median_logNO_q50": -1.1343281269073486,
+            "median_fraction_high": 0.4668355202218395,
+            "fraction_of_cases_with_fraction_high_above_half": 0.46788990825688076,
+            "median_am13": 8.598583227135203,
+            "median_t04": 8.672085762023926,
+            "median_ess": 1476.6829519339444,
+            "fraction_ess_at_least_minimum": 0.9541284403669725
+          },
+          {
+            "mass_bin": "(9.5, 10.0]",
+            "n": 235,
+            "median_oh12_q50": 8.756275177001953,
+            "median_logNO_q50": -0.9422773718833923,
+            "median_fraction_high": 0.6655685069053449,
+            "fraction_of_cases_with_fraction_high_above_half": 0.6680851063829787,
+            "median_am13": 8.6956988322493,
+            "median_t04": 8.865484237670898,
+            "median_ess": 640.4873921346258,
+            "fraction_ess_at_least_minimum": 0.8340425531914893
+          },
+          {
+            "mass_bin": "(10.0, 10.5]",
+            "n": 243,
+            "median_oh12_q50": 8.896512031555176,
+            "median_logNO_q50": -0.8250079154968262,
+            "median_fraction_high": 0.8474705066543533,
+            "fraction_of_cases_with_fraction_high_above_half": 0.7901234567901234,
+            "median_am13": 8.741994354814366,
+            "median_t04": 9.010502815246582,
+            "median_ess": 142.38277821659273,
+            "fraction_ess_at_least_minimum": 0.5802469135802469
+          },
+          {
+            "mass_bin": "(10.5, 13.0]",
+            "n": 130,
+            "median_oh12_q50": 8.905487537384033,
+            "median_logNO_q50": -0.7645237743854523,
+            "median_fraction_high": 0.9185463103130503,
+            "fraction_of_cases_with_fraction_high_above_half": 0.8615384615384616,
+            "median_am13": 8.768256908053171,
+            "median_t04": 9.082891464233398,
+            "median_ess": 90.99171769944104,
+            "fraction_ess_at_least_minimum": 0.46153846153846156
+          }
+        ]
+      },
+      "auroral_panel": {
+        "median_ess": 1895.7967680236002,
+        "fraction_ess_at_least_minimum": 1.0,
+        "oh12": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.07393163402945878,
+          "ionrad_minus_direct_median": 0.026576008018423636,
+          "median_bias_bootstrap_95_interval": [
+            0.00845820461819713,
+            0.03761368184794023
+          ],
+          "residual_mad": 0.039745887690015635,
+          "rmse": 0.1598036042263546,
+          "absolute_residual_le_0p2_fraction": 0.8461538461538461,
+          "direct_q50_inside_ionrad_68_fraction": 0.7538461538461538,
+          "ionrad_q50_inside_direct_68_fraction": 0.7076923076923077,
+          "spearman_rho": 0.9375437062937062,
+          "spearman_pvalue": 1.3699755676629761e-30
+        },
+        "logNO": {
+          "n": 65,
+          "ionrad_minus_direct_mean": 0.03453672195415415,
+          "ionrad_minus_direct_median": 0.05283854653646647,
+          "median_bias_bootstrap_95_interval": [
+            0.04291223446570491,
+            0.05479016012258886
+          ],
+          "residual_mad": 0.021484079228265562,
+          "rmse": 0.07143292808752791,
+          "absolute_residual_le_0p2_fraction": 0.9846153846153847,
+          "direct_q50_inside_ionrad_68_fraction": 0.5384615384615384,
+          "ionrad_q50_inside_direct_68_fraction": 0.49230769230769234,
+          "spearman_rho": 0.9720716783216783,
+          "spearman_pvalue": 2.2539117092671857e-41
+        }
+      }
+    }
+  ],
+  "peak_check_massive_galaxies": [
+    {
+      "convention": "grid_total",
+      "scatter_dex": 0.1,
+      "n": 373,
+      "median_low_logNO_minus_relation": 1.1019824543821766,
+      "median_high_logNO_minus_relation": -0.15854541672450417,
+      "median_delta_log_posterior_flat_prior": 0.6071850952333122,
+      "median_delta_log_posterior_new_prior": 59.04703324957256,
+      "fraction_high_optimum_better_new_prior": 0.9946380697050938
+    },
+    {
+      "convention": "grid_total",
+      "scatter_dex": 0.2,
+      "n": 373,
+      "median_low_logNO_minus_relation": 1.1019824543821766,
+      "median_high_logNO_minus_relation": -0.15854541672450417,
+      "median_delta_log_posterior_flat_prior": 0.6071850952333122,
+      "median_delta_log_posterior_new_prior": 15.01778764321689,
+      "fraction_high_optimum_better_new_prior": 0.9865951742627346
+    },
+    {
+      "convention": "grid_total",
+      "scatter_dex": 0.3,
+      "n": 373,
+      "median_low_logNO_minus_relation": 1.1019824543821766,
+      "median_high_logNO_minus_relation": -0.15854541672450417,
+      "median_delta_log_posterior_flat_prior": 0.6071850952333122,
+      "median_delta_log_posterior_new_prior": 6.887248607087681,
+      "fraction_high_optimum_better_new_prior": 0.9597855227882037
+    },
+    {
+      "convention": "as_published",
+      "scatter_dex": 0.1,
+      "n": 373,
+      "median_low_logNO_minus_relation": 1.1517136548040698,
+      "median_high_logNO_minus_relation": -0.03346237720437417,
+      "median_delta_log_posterior_flat_prior": 0.6071850952333122,
+      "median_delta_log_posterior_new_prior": 66.63042468393797,
+      "fraction_high_optimum_better_new_prior": 0.9946380697050938
+    },
+    {
+      "convention": "as_published",
+      "scatter_dex": 0.2,
+      "n": 373,
+      "median_low_logNO_minus_relation": 1.1517136548040698,
+      "median_high_logNO_minus_relation": -0.03346237720437417,
+      "median_delta_log_posterior_flat_prior": 0.6071850952333122,
+      "median_delta_log_posterior_new_prior": 16.86602124147415,
+      "fraction_high_optimum_better_new_prior": 0.9919571045576407
+    },
+    {
+      "convention": "as_published",
+      "scatter_dex": 0.3,
+      "n": 373,
+      "median_low_logNO_minus_relation": 1.1517136548040698,
+      "median_high_logNO_minus_relation": -0.03346237720437417,
+      "median_delta_log_posterior_flat_prior": 0.6071850952333122,
+      "median_delta_log_posterior_new_prior": 7.666917986870022,
+      "fraction_high_optimum_better_new_prior": 0.967828418230563
+    }
+  ],
+  "interpretation_constraints": [
+    "Exploratory. The relation was applied after the low-O/H solutions had been seen.",
+    "Reweighting can only use solutions that the saved samples already contain; cases below the ESS limit are unreliable.",
+    "An N/O-O/H prior imports the relation that free N/O was meant to test, so reweighted N/O and O/H are not independent evidence for it.",
+    "No v4.1.0 or v4.2.3 product is modified. Population reporting and the full catalogue stay blocked."
+  ],
+  "artifacts": {
+    "rows": "runs/ionrad_v3_20260910/nitrogen_prior_v424/nitrogen_prior_rows_v424.csv.gz",
+    "figure": "runs/ionrad_v3_20260910/nitrogen_prior_v424/nitrogen_prior_v424.png"
+  },
+  "rows_sha256": "D9E0B27CFE4CD6B304C2104B2975A789E4C3378B3DF210A337903C987984D66A",
+  "provenance": {
+    "settings_sha256": "D377D82F603799DB884FBC34ED41DC164E1EEF74F571C8FBA22C3BC1CB2348C5",
+    "script_sha256": "38ACADCEAB78B560C4DB04D2398D1B196F995E840CC10BD84CD64802B94B85B4",
+    "inputs_sha256": {
+      "reference_settings": "F30912FF2E5EAF5F598D788E17FD538F231A9BA4F73E9F868F65B4E8DD3AFAC8",
+      "auroral_settings": "CB7BCDE1E93BECEABDF62ADDE87D8687396B5E3021D27055C53C487860769D26",
+      "auroral_design_rows": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+      "benchmark_table": "E6CFA87C9497339B69D9B8EDE1CDD1749BD9A491402C2CFC4CAF4F77B2023BEE",
+      "branch_settings": "5D5AD05DDBFE6ACA4D3923183137207E9F81CE07A44B7F7A0CC1821CD25D598D",
+      "branch_rows": "C96B931DCA7206546D1F4121C910A2B715258F364AC5ACFE8F35545C518A831F",
+      "direct_table": "512BD4133AA551A1A225A63A43BEFFBCD42E9AC19A6B215537883A6149B1B6C5",
+      "direct_settings": "C4AB24FE8A3DAC0EE78E4BC0C05DF0179AA0CF150C8ACA060D0BD56A00E63946"
+    }
+  }
+}

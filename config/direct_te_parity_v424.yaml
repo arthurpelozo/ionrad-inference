@@ -1,0 +1,61 @@
+schema_version: 1
+scientific_role: >-
+  Read-only parity test of the frozen v4.2.3 direct-Te solvers (handoff P0.3): the scalar
+  reference (src/direct_te_validation_v423.py) and the paired-array implementation that
+  produced the recorded result (src/direct_te_validation_v423_vectorized.py) receive identical
+  Monte Carlo draws, in memory, and are compared draw by draw.
+status: frozen_before_parity_run
+created: "2026-12-13"
+
+direct_settings: config/direct_te_validation_v423.yaml
+recorded_table: runs/ionrad_v3_20260910/auroral_validation_v423/direct_te/direct_te_validation_v423.csv
+recorded_result: runs/ionrad_v3_20260910/auroral_validation_v423/direct_te/direct_te_validation_v423.json
+output_root: runs/ionrad_v3_20260910/direct_parity_v424
+
+# Fixed before any comparison was run.
+tolerances:
+  validity_mask_mismatches_allowed_when_both_sulphur_draws_positive: 0
+  oh12_dex: 1.0e-6
+  logNO_dex: 1.0e-6
+  ebv_mag: 1.0e-9
+  temperature_K: 1.0e-3
+  density_relative: 1.0e-6
+  case_b_ratio_relative: 1.0e-9
+  low_zone_sensitivity_dex: 1.0e-6
+  recorded_table_reproduction_relative: 1.0e-9
+
+execution:
+  workers: 3
+  blas_threads_per_process: 1
+
+# Declared before the parity run.  A timing probe on 2026-12-13 gave about 0.55 s per draw for the
+# scalar path and 0.29 s per draw for the paired-array path (PyNeb inversions dominate), so all
+# 36,864 recorded draws would cost about 8.5 CPU-hours.  The design below covers every [S II]
+# state that occurs in the recorded draws and reproduces whole objects where validity can change.
+subset:
+  first_draws_per_object: 8
+  include_all_draws_with_both_sulphur_nonpositive: true
+  full_objects_analysis_order: [17, 21, 25, 34]
+  full_object_reasons:
+    17: catalogue [S II] errors non-positive (all draws missing), recorded direct-valid with 467 draws
+    21: recorded direct failure with 0 valid draws, observed 4363/5007 = 0.34
+    25: 275 of 512 draws have one non-positive [S II] flux, recorded direct-valid with 512 draws
+    34: 10 of 512 draws have one non-positive [S II] flux, recorded direct-valid with 509 draws
+  analyze_object_check:
+    monte_carlo_draws: 16
+    objects_analysis_order: [0, 5, 17, 25, 30, 60]
+  untested_objects_rule: >-
+    Objects outside full_objects keep their recorded values under the scalar semantics when every
+    recorded draw has both [S II] fluxes positive; 44 (all draws missing [S II]) has no scalar value;
+    31 (one draw with a non-positive [S II] flux) is kept, with that approximation stated.
+
+questions:
+  - Do both implementations give the same draws, validity and outputs when the inputs are identical?
+  - Which draws differ because the implementations treat [S II] differently, and does that change any object's validity, the recorded statistics or a gate?
+  - Does the vectorized ratio-only check admit pairs of negative [S II] draws, and how often in this panel?
+  - How often does the temperature-corrected density update fail after a valid first inversion, and what does each path do then?
+  - How often does the second solve after the case-B update fail, and does each path drop the draw?
+
+interpretation_constraints:
+  - The frozen v4.2.3 scripts are imported, never edited or run as writers; nothing under auroral_validation_v423 is written.
+  - Differences in [S II] handling are reported with both outcomes; the recorded v4.2.3 result is not replaced.
