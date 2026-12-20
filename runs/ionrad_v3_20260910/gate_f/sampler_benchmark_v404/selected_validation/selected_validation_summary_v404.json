@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "diagnostic_only": true,
+  "changes_v403_gate_verdict": false,
+  "method": "nautilus",
+  "orders": {
+    "1": {
+      "runs": [
+        {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\selected_validation\\cases\\nautilus_order_001_rep_00.json",
+          "sha256": "684C93E1B0D5DF7C9BC40BD7452069DDC9FFEBB969C5982ACD1C4C4B7E66E885",
+          "elapsed_seconds": 220.4793195000002,
+          "likelihood_evaluations": 22500,
+          "weighted_ess": 7549.516341598403,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -36.70752274029133,
+          "oh12_fraction_above_8p6": 0.5178
+        },
+        {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\selected_validation\\cases\\nautilus_order_001_rep_01.json",
+          "sha256": "4E7863B23C69003D809E3EED05B3CDC978F1C67A795AA7CCC2875A9CDCE887AB",
+          "elapsed_seconds": 231.90158669999983,
+          "likelihood_evaluations": 22500,
+          "weighted_ess": 7512.271609586669,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -36.76007543319982,
+          "oh12_fraction_above_8p6": 0.5039
+        }
+      ],
+      "individual_validity_passed": true,
+      "repeat_consistency": {
+        "available": true,
+        "maximum_median_difference_pooled_68_widths": 0.0445506875962727,
+        "interval_width_ratio_range": [
+          0.9804164186033552,
+          1.0371821836636712
+        ],
+        "median_consistency_passed": true,
+        "interval_consistency_passed": true
+      },
+      "order92_mode_check": null,
+      "order72_control_check": null
+    },
+    "12": {
+      "runs": [
+        {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\selected_validation\\cases\\nautilus_order_012_rep_00.json",
+          "sha256": "A7FE514AF0BE44D4EB2F12C0DA14363E1AEE4359F60E2916B61CB7B9FB2C51AB",
+          "elapsed_seconds": 322.4711113000003,
+          "likelihood_evaluations": 28500,
+          "weighted_ess": 7159.577936876385,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -42.59855409590602,
+          "oh12_fraction_above_8p6": 0.9987
+        },
+        {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\selected_validation\\cases\\nautilus_order_012_rep_01.json",
+          "sha256": "1B6399BCB933D448AAA6A3C38F15CC2BB2E1D2A7A27239F5CA284152B4C71CE8",
+          "elapsed_seconds": 331.99722329999986,
+          "likelihood_evaluations": 28500,
+          "weighted_ess": 6978.11418989435,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -42.60711782902254,
+          "oh12_fraction_above_8p6": 0.9985
+        }
+      ],
+      "individual_validity_passed": true,
+      "repeat_consistency": {
+        "available": true,
+        "maximum_median_difference_pooled_68_widths": 0.02283273342506429,
+        "interval_width_ratio_range": [
+          0.9683907079903938,
+          1.0283984293366295
+        ],
+        "median_consistency_passed": true,
+        "interval_consistency_passed": true
+      },
+      "order92_mode_check": null,
+      "order72_control_check": null
+    },
+    "72": {
+      "runs": [
+        {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\selected_validation\\cases\\nautilus_order_072_rep_00.json",
+          "sha256": "0E99D6278B624F50D6468B5DC5F4FB1B7DC19FC6B3D7FF2B2ACA06ACDB01D8C3",
+          "elapsed_seconds": 215.32789170000024,
+          "likelihood_evaluations": 21500,
+          "weighted_ess": 5581.839741926308,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -46.29433039676776,
+          "oh12_fraction_above_8p6": 0.5103
+        },
+        {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\selected_validation\\cases\\nautilus_order_072_rep_01.json",
+          "sha256": "B2EC1113C8BFCEC91FA3186DE00BB168B6749C5B491AF71C6F120FF0ED6E5BB6",
+          "elapsed_seconds": 206.82411450000018,
+          "likelihood_evaluations": 21500,
+          "weighted_ess": 5733.3953010866935,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -46.2776740865803,
+          "oh12_fraction_above_8p6": 0.5197
+        }
+      ],
+      "individual_validity_passed": true,
+      "repeat_consistency": {
+        "available": true,
+        "maximum_median_difference_pooled_68_widths": 0.034299315640250155,
+        "interval_width_ratio_range": [
+          0.9486266284964362,
+          1.04368833879053
+        ],
+        "median_consistency_passed": true,
+        "interval_consistency_passed": true
+      },
+      "order92_mode_check": null,
+      "order72_control_check": {
+        "runs": [
+          {
+            "maximum_median_shift_reference_68_widths": 0.07284601829907672,
+            "interval_width_ratio_range": [
+              1.0211676668966203,
+              1.178936455490102
+            ]
+          },
+          {
+            "maximum_median_shift_reference_68_widths": 0.03344798984767287,
+            "interval_width_ratio_range": [
+              1.0082978443646329,
+              1.1183705149831145
+            ]
+          }
+        ],
+        "passed": true
+      }
+    },
+    "92": {
+      "runs": [
+        {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\selected_validation\\cases\\nautilus_order_092_rep_00.json",
+          "sha256": "9221956D9D6C8F659F40A1EDF77861F328BBAFDD4B589636183CCB79D98919B2",
+          "elapsed_seconds": 257.5423246999999,
+          "likelihood_evaluations": 24500,
+          "weighted_ess": 8053.113077902596,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -37.8709269620937,
+          "oh12_fraction_above_8p6": 0.5661
+        },
+        {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\selected_validation\\cases\\nautilus_order_092_rep_01.json",
+          "sha256": "11B17D1134BF4DE286CEAC0BA43393AC3239BA7FCBCD6893248EE27A5E4C9C47",
+          "elapsed_seconds": 264.4274415,
+          "likelihood_evaluations": 24000,
+          "weighted_ess": 7745.493723809147,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -37.95189834197721,
+          "oh12_fraction_above_8p6": 0.5872
+        }
+      ],
+      "individual_validity_passed": true,
+      "repeat_consistency": {
+        "available": true,
+        "maximum_median_difference_pooled_68_widths": 0.023789009928544404,
+        "interval_width_ratio_range": [
+          0.9878268688075935,
+          1.0306706685544273
+        ],
+        "median_consistency_passed": true,
+        "interval_consistency_passed": true
+      },
+      "order92_mode_check": {
+        "fractions_above_8p6": [
+          0.5661,
+          0.5872
+        ],
+        "absolute_difference": 0.021100000000000008,
+        "both_modes_present_each_run": true,
+        "fraction_stability_passed": true
+      },
+      "order72_control_check": null
+    }
+  },
+  "all_individual_runs_valid": true,
+  "all_repeatability_checks_passed": true,
+  "selected_method_validation_passed": true,
+  "decision": "nautilus_sampler_validated_for_next_prospective_model_test",
+  "scientific_limit": "Passing validates posterior exploration, not the observation model; the frozen v4.0.3 PPC and line-residual failures remain unresolved.",
+  "provenance": {
+    "config_sha256": "9AEEA5CBB61615CA27FDAF97696569B54E1809084F4D4E5CE35C059279C007C6",
+    "script_sha256": "2926CE95106BE226BF00950AB0299BF0ADE56C6D8F8581692A70FAFED61E5906",
+    "benchmark_runner_sha256": "989DC64A296F578B1E4E4A46829CD7F07509BF91EFDC3215016C26238DF89104",
+    "frozen_stage_config_sha256": "8A115A5CE565BB91B269085D5C4D0C7F94B58D22776A9F30B5208A00BFDD40B8"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "hardness_interval_calibration_accepted_for_independent_confirmation": true,
+  "method": {
+    "family": "independent_model_split_conformal_interval_scaling",
+    "center": "posterior_median",
+    "score": "asymmetric_distance_from_median_normalized_by_corresponding_equal_tail_half_width",
+    "exchangeable_unit": "held_out_CLOUDY_model_id",
+    "calibration_replicate_selected_before_factor_estimation": 0,
+    "models_with_invalid_selected_replicate_are_excluded_not_replaced": true,
+    "replicate_1_is_internal_non_gating_sensitivity_only": true,
+    "finite_sample_quantile": "ceil((n_independent_models + 1) * target_coverage)",
+    "never_shrink_original_interval": true,
+    "calibrated_outputs": [
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ],
+    "coverage_levels": [
+      0.68,
+      0.95
+    ],
+    "maximum_allowed_scale_factor": 2.0,
+    "posterior_samples_and_medians_remain_unchanged": true,
+    "calibrated_intervals_must_not_be_called_Bayesian_credible_intervals": true
+  },
+  "calibration_cases_valid": 127,
+  "calibration_unique_cloudy_models": 127,
+  "replicate_1_sensitivity_cases_valid": 127,
+  "scale_factors": {
+    "h_He": {
+      "independent_calibration_models": 127,
+      "levels": {
+        "0.68": {
+          "scale_factor": 1.1180157214908517,
+          "finite_sample_order_statistic_rank_one_based": 88,
+          "calibration_coverage": 0.6929133858267716,
+          "replicate_1_internal_sensitivity_coverage": 0.7086614173228346
+        },
+        "0.95": {
+          "scale_factor": 1.1498438363551218,
+          "finite_sample_order_statistic_rank_one_based": 122,
+          "calibration_coverage": 0.9606299212598425,
+          "replicate_1_internal_sensitivity_coverage": 0.9606299212598425
+        }
+      }
+    },
+    "h_Oplus": {
+      "independent_calibration_models": 127,
+      "levels": {
+        "0.68": {
+          "scale_factor": 1.2222075456475339,
+          "finite_sample_order_statistic_rank_one_based": 88,
+          "calibration_coverage": 0.6929133858267716,
+          "replicate_1_internal_sensitivity_coverage": 0.7559055118110236
+        },
+        "0.95": {
+          "scale_factor": 1.1011568775189808,
+          "finite_sample_order_statistic_rank_one_based": 122,
+          "calibration_coverage": 0.9606299212598425,
+          "replicate_1_internal_sensitivity_coverage": 0.9606299212598425
+        }
+      }
+    },
+    "h_Neplus": {
+      "independent_calibration_models": 127,
+      "levels": {
+        "0.68": {
+          "scale_factor": 1.2036636111644399,
+          "finite_sample_order_statistic_rank_one_based": 88,
+          "calibration_coverage": 0.6929133858267716,
+          "replicate_1_internal_sensitivity_coverage": 0.7322834645669292
+        },
+        "0.95": {
+          "scale_factor": 1.1262513893727712,
+          "finite_sample_order_statistic_rank_one_based": 122,
+          "calibration_coverage": 0.9606299212598425,
+          "replicate_1_internal_sensitivity_coverage": 0.952755905511811
+        }
+      }
+    },
+    "h_Heplus": {
+      "independent_calibration_models": 127,
+      "levels": {
+        "0.68": {
+          "scale_factor": 1.1454842531296194,
+          "finite_sample_order_statistic_rank_one_based": 88,
+          "calibration_coverage": 0.6929133858267716,
+          "replicate_1_internal_sensitivity_coverage": 0.7165354330708661
+        },
+        "0.95": {
+          "scale_factor": 1.0,
+          "finite_sample_order_statistic_rank_one_based": 122,
+          "calibration_coverage": 0.968503937007874,
+          "replicate_1_internal_sensitivity_coverage": 0.937007874015748
+        }
+      }
+    }
+  },
+  "maximum_scale_factor": 1.2222075456475339,
+  "superseded_attempt": {
+    "config": "config/hardness_calibration_v40.yaml",
+    "reason": "maximum-across-two-replicates targets joint cluster coverage and over-expands individual-galaxy intervals",
+    "no_independent_confirmation_was_run_under_that_attempt": true
+  },
+  "interpretation": {
+    "posterior_medians_unchanged": true,
+    "raw_posterior_intervals_preserved": true,
+    "calibrated_intervals_are_frequentist_marginal_coverage_intervals": true,
+    "calibrated_intervals_are_not_relabelled_as_Bayesian_credible_intervals": true,
+    "independent_confirmation_is_required_before_catalog_use": true
+  },
+  "provenance": {
+    "settings_sha256": "5FEC575BB1C04BA9AF96A1F2F86C80406951B826DC2B328672F751DD5EEB9892",
+    "recovery_config_sha256": "826B3608BE9D0A19D305DA4FD73497F160FE74BE3B27BCD3F41CE2471A6CD967",
+    "recovery_summary_sha256": "879507D1A9F1CBE1AE5859201AAF7FEB25F5AE9B1D177140DB0613A95E2E3CD5",
+    "calibration_code_sha256": "6F276D7D322FFBCC6B89DF5FDFC4E8FB468BA12987024ADA5395A7DC3FCE5180",
+    "source_recovery_provenance": {
+      "settings_sha256": "826B3608BE9D0A19D305DA4FD73497F160FE74BE3B27BCD3F41CE2471A6CD967",
+      "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+      "likelihood_amendment_sha256": "6B117BAB04D16AD673E7F7AFEF10EEE770A0ED77DA88E4EE11062389D383F85E",
+      "selection_policy_sha256": "B12534B66FA114C094098BACEE24175CAF84734E36838671269C516505F20534",
+      "sbc_summary_sha256": "0EAFB7B885E703D56EAB52B92334607F89494B07B0FCA8CB0F5C2F06B4B76EDB",
+      "production_grid_sha256": "1744EE1C3BD36E52152AEDAC68BBCA6BD0B5635B9FECD356FE7206718E98B3EA",
+      "production_manifest_sha256": "07689BCDCD4CBB58F1000F1D2EB4878566547AD07CE0212DF345142204290C7C",
+      "scalar_likelihood_sha256": "9675563AF2DF468F7CC272BDF1DF8801130CDF822DDA7DC84EB17933E7C12C6E",
+      "vector_likelihood_sha256": "76B46B8028456749DEA51F83961172E6B2C3910AC2E710CBC69B5324327C6D09",
+      "sampler_sha256": "41B1B0E685092FAD9A6CD0FA07871747C22A8E38049C71E50E2D40B1F0785169",
+      "recovery_sha256": "933A243BE572536C75B9044C66CD3F81B7743703C071BB9E073EB6AA763417C7",
+      "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D"
+    }
+  }
+}

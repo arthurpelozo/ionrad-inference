@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "exploratory_only": true,
+  "observed_galaxy_reporting_authorized": false,
+  "fold_integrity": {
+    "fold_a_valid": 254,
+    "fold_b_valid": 127,
+    "model_overlap": []
+  },
+  "learn_on_a_weights": {
+    "h_He": -1.6557870700035124,
+    "h_Oplus": 0.6023592505882092,
+    "h_Neplus": -1.6799983120126,
+    "h_Heplus": -0.08604225594132042
+  },
+  "learn_on_b_weights": {
+    "h_He": -10.000616705641255,
+    "h_Oplus": 0.2775775057570874,
+    "h_Neplus": 1.4531441720730616,
+    "h_Heplus": -0.29363648059055986
+  },
+  "weight_direction_cosine_similarity": 0.5808283825140924,
+  "mode_value_stability_on_pooled_true_spectra": {
+    "pearson_r": 0.9461586249030682,
+    "spearman_rho": 0.9313132991969434,
+    "note": "This is more physically relevant than coefficient cosine because the four hardness coordinates are strongly correlated on the BPASS manifold."
+  },
+  "evaluate_on_a_after_learning_on_b": {
+    "cases": 254,
+    "median_bias": 0.08308738910119517,
+    "mean_bias": 0.034391524886969234,
+    "rmse": 0.6846144743694605,
+    "truth_standard_deviation": 0.9961427417211136,
+    "normalized_rmse": 0.687265434657084,
+    "pearson_r": 0.7364670694151967,
+    "spearman_rho": 0.709797837814516
+  },
+  "evaluate_on_b_after_learning_on_a": {
+    "cases": 127,
+    "median_bias": 0.0082293352901468,
+    "mean_bias": -0.06167876682945166,
+    "rmse": 0.589535234043436,
+    "truth_standard_deviation": 0.9817730551697551,
+    "normalized_rmse": 0.6004801526575828,
+    "pearson_r": 0.8086923141489837,
+    "spearman_rho": 0.7474046212973378
+  },
+  "individual_hardness_pooled_metrics": {
+    "h_He": {
+      "median_bias": -0.010075323943009806,
+      "rmse": 0.10295000591038646,
+      "truth_standard_deviation": 0.16041911458171568,
+      "normalized_rmse": 0.6417564775795149,
+      "pearson_r": 0.7733072510171506,
+      "spearman_rho": 0.7188549250042895
+    },
+    "h_Oplus": {
+      "median_bias": -0.012397739289090381,
+      "rmse": 0.26929535191377857,
+      "truth_standard_deviation": 0.41850241223098006,
+      "normalized_rmse": 0.6434738344235611,
+      "pearson_r": 0.7725270984644736,
+      "spearman_rho": 0.7190272041785729
+    },
+    "h_Neplus": {
+      "median_bias": -0.018303445584919587,
+      "rmse": 0.3349113957934599,
+      "truth_standard_deviation": 0.531903129604425,
+      "normalized_rmse": 0.629647349588886,
+      "pearson_r": 0.7846659345010407,
+      "spearman_rho": 0.7346729305000175
+    },
+    "h_Heplus": {
+      "median_bias": 0.01259114187724375,
+      "rmse": 0.937732962269553,
+      "truth_standard_deviation": 1.273954905016339,
+      "normalized_rmse": 0.7360801850812185,
+      "pearson_r": 0.6863291381698295,
+      "spearman_rho": 0.6324415137845752
+    }
+  },
+  "interpretation": {
+    "exploratory_only": true,
+    "no_interval_calibration_for_mode": true,
+    "no_observed_galaxy_reporting_authorized": true,
+    "final_requirement": "freeze weights and validate recovery, SBC, interval calibration, information gain, shrinkage, and prior sensitivity on independent simulations"
+  },
+  "required_before_scientific_use": [
+    "freeze one common weight vector without using its final test set",
+    "validate same-family recovery and SBC for that scalar",
+    "calibrate its reported interval on independent models",
+    "repeat out-of-family recovery for that scalar",
+    "require per-galaxy information gain, shrinkage, and prior stability"
+  ],
+  "figure": "runs\\ionrad_v3_20260910\\observation_model_v40\\hardness_mode_exploration_v403\\hardness_mode_crossfit_v403.png",
+  "provenance": {
+    "settings_sha256": "085EEC83ACB9E1C8918161B7116AB3C2972B6E9E3E2BE25CD7D3F6593BA3E0E4",
+    "fold_a_root": "runs/ionrad_v3_20260910/observation_model_v40/same_family_recovery/cases",
+    "fold_b_root": "runs/ionrad_v3_20260910/observation_model_v40/hardness_confirmation/cases",
+    "script_sha256": "A818FB14504BF6F5DFB44A123CB4F87BE981812C181CA38F1688ECA4CD371868"
+  }
+}

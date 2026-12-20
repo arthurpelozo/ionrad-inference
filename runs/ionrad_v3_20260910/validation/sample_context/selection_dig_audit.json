@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "scientific_role": "sample-selection waterfall and Halpha-EW DIG-risk audit",
+  "source_fits": "data\\raw\\gal_line_dr7_v5_2.fit",
+  "source_fits_sha256": "F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C",
+  "selected_rows": "runs\\ionrad_v3_20260910\\gate_a\\sensitivity_selected_source_rows.csv.gz",
+  "selected_rows_sha256": "15B25D7AF0197682519976BA8752FB04910498AE3B2187421DAFDD8D93DD40B2",
+  "selection_waterfall": {
+    "input_quality": 773728,
+    "Halpha_Hbeta_SN_gt_5": 412450,
+    "plus_OIII5007_SN_gt_5": 278141,
+    "plus_NII6584_SN_gt_5": 273116,
+    "plus_Kauffmann_BPT": 200974,
+    "removed_by_OIII_after_Balmer": 134309,
+    "removed_by_NII_after_OIII": 5025
+  },
+  "formal_error_scaling_selection_sensitivity": {
+    "primary_line_scale_factors": {
+      "H_ALPHA": 2.473,
+      "H_BETA": 1.882,
+      "OIII_5007": 1.566,
+      "NII_6584": 2.039
+    },
+    "counts_if_global_repeat_spectrum_factors_are_applied_before_selection": {
+      "effective_SN_gt_3": {
+        "four_line_rows": 274613,
+        "plus_Kauffmann_BPT_rows": 205884
+      },
+      "effective_SN_gt_5": {
+        "four_line_rows": 170217,
+        "plus_Kauffmann_BPT_rows": 135886
+      }
+    },
+    "frozen_selection_definition": "S/N>5 uses raw MPA-JHU pipeline formal errors; the likelihood applies the recommended repeat-spectrum scale factors",
+    "interpretation": "The primary analysis is conditional on this explicit historical selection and must not be presented as a complete star-forming-galaxy population."
+  },
+  "selected_rows_count": 200974,
+  "emission_EW_sign_conversion": "Ha_emission_EW_A = -H_ALPHA_EQW",
+  "ew_counts": {
+    "gt_3A": 200850,
+    "gt_6A": 199968,
+    "gt_14A": 179858,
+    "le_3A": 124,
+    "between_3A_and_14A": 20992
+  },
+  "ew_quantiles_A": {
+    "0.001": 3.6686649959087374,
+    "0.01": 7.154425983428955,
+    "0.05": 11.123331117630006,
+    "0.1": 13.770579528808595,
+    "0.5": 28.88103199005127,
+    "0.9": 70.69896545410158,
+    "0.99": 240.19001449584906
+  },
+  "strata": {
+    "HII_dominated_proxy": {
+      "rows": 179858,
+      "fraction": 0.8949316827052256,
+      "line_ratios": {
+        "log_NII_Ha": {
+          "finite": 179858,
+          "median": -0.5162028320756289,
+          "q16": -0.7816129280834313,
+          "q84": -0.4128936944334134
+        },
+        "log_SII_Ha": {
+          "finite": 178424,
+          "median": -0.4987572564448814,
+          "q16": -0.6027412927305821,
+          "q84": -0.410002029826604
+        },
+        "log_OI_Ha": {
+          "finite": 178085,
+          "median": -1.5124544585194957,
+          "q16": -1.6788386781709728,
+          "q84": -1.3579894236046155
+        },
+        "log_OIII_Hb": {
+          "finite": 179858,
+          "median": -0.25808017256082905,
+          "q16": -0.546349760356138,
+          "q84": 0.1607075434621838
+        }
+      }
+    },
+    "mixed_DIG_risk": {
+      "rows": 20992,
+      "fraction": 0.1044513220615602,
+      "line_ratios": {
+        "log_NII_Ha": {
+          "finite": 20992,
+          "median": -0.4439630589186037,
+          "q16": -0.6175446351592194,
+          "q84": -0.36321573903406684
+        },
+        "log_SII_Ha": {
+          "finite": 20891,
+          "median": -0.42366579580796543,
+          "q16": -0.5738546598553868,
+          "q84": -0.31047132196337796
+        },
+        "log_OI_Ha": {
+          "finite": 20510,
+          "median": -1.4115827673592878,
+          "q16": -1.6599636744248751,
+          "q84": -1.2067299132865137
+        },
+        "log_OIII_Hb": {
+          "finite": 20992,
+          "median": -0.27229152626577047,
+          "q16": -0.46180888769529704,
+          "q84": -0.03037548897525783
+        }
+      }
+    },
+    "retired_or_nonstellar_risk": {
+      "rows": 124,
+      "fraction": 0.0006169952332142466,
+      "line_ratios": {
+        "log_NII_Ha": {
+          "finite": 124,
+          "median": -0.4675613896560954,
+          "q16": -0.5395143115015282,
+          "q84": -0.4110143982756861
+        },
+        "log_SII_Ha": {
+          "finite": 120,
+          "median": -0.2889753708498429,
+          "q16": -0.5518945676654146,
+          "q84": -0.16824589781800822
+        },
+        "log_OI_Ha": {
+          "finite": 109,
+          "median": -1.019071722944417,
+          "q16": -1.4438814133260336,
+          "q84": -0.7758086130330584
+        },
+        "log_OIII_Hb": {
+          "finite": 124,
+          "median": -0.02291728226886651,
+          "q16": -0.2011235259702162,
+          "q84": 0.11158665669907232
+        }
+      }
+    }
+  },
+  "recommended_primary_scope": "Retain the checksum-pinned four-line+BPT selected population, add EW(Halpha)>14 A as the HII-dominated primary sample, and use all 200,974 selected objects as a declared sensitivity sample.",
+  "parent_population_claims_allowed": false,
+  "context_output": "runs\\ionrad_v3_20260910\\validation\\sample_context\\selected_halpha_ew_context.csv.gz",
+  "context_output_sha256": "BFEB3C57D30A1B48754276DBCB54C3E92AB3C16B06226A078DE6C29AA33A60F9"
+}

@@ -1,0 +1,3678 @@
+{
+  "schema_version": 1,
+  "scientific_role": "independent exact probability-sample confirmation",
+  "results": [
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_01",
+      "row_index": 3027,
+      "elapsed_seconds": 171.8308020000004,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 5.960464477539063e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.121320856415936,
+          -3.071939501202762,
+          -1.5214931469049244,
+          1.1775198320161373,
+          6.4109734127958635,
+          -3.2299314958494567,
+          0.08238652381402363,
+          2.274906191867791
+        ],
+        "q50": [
+          8.312487994426183,
+          -2.9421514672634363,
+          -1.3984622126085775,
+          1.5593249983705764,
+          6.718018869332656,
+          -2.6054695296604056,
+          0.12724581457091796,
+          2.3342037480867237
+        ],
+        "q84": [
+          8.830054822425364,
+          -2.724236174629486,
+          -1.311848154377076,
+          1.9840765633518238,
+          6.853664182299697,
+          -2.218764691918083,
+          0.17194511649379216,
+          2.3915170579254523
+        ],
+        "weighted_effective_sample_size": 5393.2108027867325,
+        "boundary_fraction": [
+          0.013937245735112761,
+          2.3131058152654365e-69,
+          9.34669720748304e-15,
+          0.02096095636094329,
+          0.03002557583596079,
+          0.007623997273916645,
+          0.0037870405771695532,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.751937984496124,
+        "median_reduced_observed_quadratic": 0.6996272065155535,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.5637534366442944,
+          "OII3727sum_Hb": -0.3811982602441322,
+          "Ha_Hb": -0.11545873341446247,
+          "Hg_Hb": 0.14258453035472218,
+          "OIII5007_Hb": -0.33313671836826714,
+          "OIII4363_Hb": -0.8362230780393154,
+          "NII6584_Hb": -0.06259382081329554,
+          "SII6717_Hb": 0.4415267908205933,
+          "SII6731_Hb": 0.492772611077,
+          "HeI5876_Hb": -0.16681712531497656,
+          "ArIII7135_Hb": -0.5404768434314416,
+          "NeIII3869_Hb": -0.2859804482439148,
+          "Hd_Hb": 0.9441941899706069,
+          "OI6300_Hb": -0.2685167957080524
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 20000,
+        "effective_sample_size_reported": 5393.210802786743,
+        "log_evidence": -52.61557011790729,
+        "posterior_points": 20000,
+        "maximum_log_likelihood": -36.24582040725474,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_01_row_3027_baseline_v405.npz",
+      "sample_file_sha256": "DB536FE357091C438E1B09A37E4E7C53D8218E73A5CAF028F81091D1C2549BA3",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_01",
+      "row_index": 3027,
+      "elapsed_seconds": 211.25585670000146,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 4.76837158203125e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.075850828681828,
+          -3.0439485069615175,
+          -1.4838280082188238,
+          1.1892670267102372,
+          6.261909403646827,
+          -3.1392614107971184,
+          0.001645172206853685,
+          0.07912731532406393,
+          2.2723864248937033
+        ],
+        "q50": [
+          8.216799852973777,
+          -2.9179636078226503,
+          -1.3498685468836553,
+          1.5961885587488125,
+          6.649862267510885,
+          -2.500347748546472,
+          0.11368804463394976,
+          0.12562589906009963,
+          2.3330501883645125
+        ],
+        "q84": [
+          8.749758990181032,
+          -2.7155512583469044,
+          -1.264112152406903,
+          2.0294966258321545,
+          6.827857960664671,
+          -2.1154793130921727,
+          0.22707670487669124,
+          0.16942236181579742,
+          2.3906086366574946
+        ],
+        "weighted_effective_sample_size": 5596.535731988206,
+        "boundary_fraction": [
+          0.007670278822089812,
+          4.9740401293008904e-54,
+          1.1034288318077221e-17,
+          0.013356389514544431,
+          0.024954713984770314,
+          0.004953127942115008,
+          5.557428419641646e-05,
+          0.006406715074411408,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.7364341085271318,
+        "median_reduced_observed_quadratic": 0.6852621764725603,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.3857604398176919,
+          "OII3727sum_Hb": -0.3102496815463928,
+          "Ha_Hb": -0.02030131078054169,
+          "Hg_Hb": -0.1284303708968964,
+          "OIII5007_Hb": -0.5594325719465069,
+          "OIII4363_Hb": -1.0884102803202091,
+          "NII6584_Hb": -0.024746238233357767,
+          "SII6717_Hb": 0.03780712772014911,
+          "SII6731_Hb": 0.15877184357361498,
+          "HeI5876_Hb": -0.194594785836304,
+          "ArIII7135_Hb": -0.07160015982643897,
+          "NeIII3869_Hb": -0.29076244318397737,
+          "Hd_Hb": 0.7857436862675071,
+          "OI6300_Hb": 0.6936480880670468
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 21000,
+        "effective_sample_size_reported": 5596.535731988213,
+        "log_evidence": -52.94372569651285,
+        "posterior_points": 21000,
+        "maximum_log_likelihood": -35.83599135452081,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_01_row_3027_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "3A74BED530A8F9DF0D0C0940683AE4F4E48040B0388D632E8E462CA140588986",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_02",
+      "row_index": 6353,
+      "elapsed_seconds": 296.15907890000017,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 5.7220458984375e-06,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.093063013705429,
+          -3.3228425084949404,
+          -1.2382000612665511,
+          1.3970543545401581,
+          6.352090065708655,
+          -3.0015598375651895,
+          0.4223336336653431,
+          2.719897996404819
+        ],
+        "q50": [
+          8.642320969448326,
+          -3.016104799495841,
+          -1.1407884698528121,
+          1.9205972429053713,
+          6.613061289152641,
+          -2.0572944537419366,
+          0.48263250318497675,
+          2.7934292010585104
+        ],
+        "q84": [
+          8.947378422218035,
+          -2.8157038633586895,
+          -1.0167459760368016,
+          2.296412598487991,
+          6.787301807689634,
+          -1.6258213720616015,
+          0.544059254234557,
+          2.869370108484219
+        ],
+        "weighted_effective_sample_size": 5799.6786589204885,
+        "boundary_fraction": [
+          0.05083729872249873,
+          3.004040893448497e-76,
+          3.445284179437492e-40,
+          0.00815579427951724,
+          0.015120567739456277,
+          0.01790003403126392,
+          1.1706066454078228e-30,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.5038759689922481,
+        "median_reduced_observed_quadratic": 0.974275924699448,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.541636162550734,
+          "OII3727sum_Hb": -0.8439775445943908,
+          "Ha_Hb": -0.04104013260403555,
+          "Hg_Hb": -0.3535550269079428,
+          "OIII5007_Hb": -0.524565690014225,
+          "OIII4363_Hb": -0.028256221858067775,
+          "NII6584_Hb": -0.5771341507830069,
+          "SII6717_Hb": 0.6170017859552888,
+          "SII6731_Hb": 0.8215128569475039,
+          "HeI5876_Hb": 0.8388062574794832,
+          "ArIII7135_Hb": -0.7525478084846162,
+          "NeIII3869_Hb": -0.5612066441512721,
+          "Hd_Hb": -0.9329220582718204,
+          "OI6300_Hb": 0.19591569498631378
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 24500,
+        "effective_sample_size_reported": 5799.678658920481,
+        "log_evidence": -57.830295952801855,
+        "posterior_points": 24500,
+        "maximum_log_likelihood": -40.20586219198591,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_02_row_6353_baseline_v405.npz",
+      "sample_file_sha256": "0B20CA69ED9CE5E2DE5394A26CBCE64EA9557D18FB6251ED7284D01592783917",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_02",
+      "row_index": 6353,
+      "elapsed_seconds": 377.6030206000032,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 1.862645149230957e-09,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.985604682496818,
+          -3.2826895229976043,
+          -1.1867492140816231,
+          1.4517973725572848,
+          6.219255693551436,
+          -2.9229682360524967,
+          0.03656958737657296,
+          0.4222085961644338,
+          2.7218969461732514
+        ],
+        "q50": [
+          8.204068027391216,
+          -3.0423008949620636,
+          -1.036063971792202,
+          1.9981093149418565,
+          6.531441110519709,
+          -2.0002656814336177,
+          0.1657288175115775,
+          0.4776323403771495,
+          2.790509924642475
+        ],
+        "q84": [
+          8.901521396011852,
+          -2.6760632660830255,
+          -0.9102455302484346,
+          2.340922649340866,
+          6.743101266455566,
+          -1.6170398307524227,
+          0.3061809748233446,
+          0.530697156038175,
+          2.854318069279816
+        ],
+        "weighted_effective_sample_size": 5908.326843377525,
+        "boundary_fraction": [
+          0.030082884024530465,
+          3.4042709062203125e-74,
+          4.90410825872624e-28,
+          0.0049210643041043365,
+          0.01253939280200027,
+          0.016091265070605754,
+          2.8773424873295977e-05,
+          2.69306664446131e-23,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.6124031007751938,
+        "median_reduced_observed_quadratic": 0.8705286417799502,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.47685025139329307,
+          "OII3727sum_Hb": -0.5666729194747424,
+          "Ha_Hb": 0.10717839444531549,
+          "Hg_Hb": -0.3730198660091745,
+          "OIII5007_Hb": -0.57537587617046,
+          "OIII4363_Hb": -0.19531399057119397,
+          "NII6584_Hb": -0.10346117229604251,
+          "SII6717_Hb": 0.23482876287202192,
+          "SII6731_Hb": 0.3321124798386259,
+          "HeI5876_Hb": 0.8397798039225994,
+          "ArIII7135_Hb": 0.1521637322223205,
+          "NeIII3869_Hb": -0.5770003093411891,
+          "Hd_Hb": -0.9556090389692384,
+          "OI6300_Hb": 1.876099302534597
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 25000,
+        "effective_sample_size_reported": 5908.326843377532,
+        "log_evidence": -57.74666974712584,
+        "posterior_points": 25000,
+        "maximum_log_likelihood": -39.51493329257215,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_02_row_6353_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "2CC26851078F86DF807ED15F98100C5723A718E2ACF7FC31702F65265A1BED6B",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_03",
+      "row_index": 17801,
+      "elapsed_seconds": 149.53924579999875,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 9.313225746154785e-09,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.310124963980003,
+          -3.4393863927642987,
+          -1.7158428455982468,
+          1.2753945369889563,
+          6.250579048021109,
+          -3.1741506889720625,
+          0.036667333129503495,
+          1.4377026151482426
+        ],
+        "q50": [
+          8.5476682384795,
+          -3.3063478970314097,
+          -1.5546256508340297,
+          1.7951350478300951,
+          6.598364276130349,
+          -2.463706561938722,
+          0.10388588498153473,
+          1.5152503488289883
+        ],
+        "q84": [
+          8.846516662574626,
+          -3.1322046251745324,
+          -1.40943111354481,
+          2.3548008570875933,
+          6.8041107917559875,
+          -1.9677056699282602,
+          0.1876203307485522,
+          1.6121128692346585
+        ],
+        "weighted_effective_sample_size": 4975.123149131328,
+        "boundary_fraction": [
+          0.015775382364187452,
+          6.803391001610252e-19,
+          0.002735907263765349,
+          0.011221727349555679,
+          0.018538670245897053,
+          0.006757309899863544,
+          0.060249209571354864,
+          3.209378493778601e-130
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.7674418604651163,
+        "median_reduced_observed_quadratic": 0.6425261027454771,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.7374741382398912,
+          "OII3727sum_Hb": -0.23852875985009564,
+          "Ha_Hb": -0.13790504611406446,
+          "Hg_Hb": 0.8188249327238665,
+          "OIII5007_Hb": -0.13273659535275395,
+          "OIII4363_Hb": -0.30162253789791804,
+          "NII6584_Hb": 0.23045220931596305,
+          "SII6717_Hb": 0.4148772242595623,
+          "SII6731_Hb": 0.37611711135534154,
+          "HeI5876_Hb": -1.096975344669552,
+          "ArIII7135_Hb": -0.2709972543510232,
+          "NeIII3869_Hb": 0.030065825338595538,
+          "Hd_Hb": 0.3996362497315148,
+          "OI6300_Hb": -1.0635287328375211
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 18000,
+        "effective_sample_size_reported": 4975.123149131325,
+        "log_evidence": -41.01105950490913,
+        "posterior_points": 18000,
+        "maximum_log_likelihood": -28.325942655414543,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_03_row_17801_baseline_v405.npz",
+      "sample_file_sha256": "6EF3637E4E17CAB148D121B72B47DA63F7FEEB5EF77EF3A03F8B2FEBE91E75A8",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_03",
+      "row_index": 17801,
+      "elapsed_seconds": 178.40384999999878,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 2.384185791015625e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.1715469431107,
+          -3.434947167028016,
+          -1.696629580782354,
+          1.2692958084898045,
+          6.204272708938007,
+          -3.2283328986884405,
+          -0.0884151319380037,
+          0.03132543933649556,
+          1.4339854400202416
+        ],
+        "q50": [
+          8.444871185969326,
+          -3.3123431199139635,
+          -1.5080145248531658,
+          1.7892468611128303,
+          6.566378416637493,
+          -2.5140335742307474,
+          0.0793775148775505,
+          0.09293740370519,
+          1.5063884308009916
+        ],
+        "q84": [
+          8.8214318314343,
+          -3.113592781804446,
+          -1.328657200707364,
+          2.3606894406445758,
+          6.795841489261965,
+          -1.9368182042289996,
+          0.2502693361345188,
+          0.1801037307235953,
+          1.6023382864927775
+        ],
+        "weighted_effective_sample_size": 4803.61603836109,
+        "boundary_fraction": [
+          0.01680721559768745,
+          5.94230345045623e-18,
+          0.0031540773611222293,
+          0.00904611142360911,
+          0.01973780751963107,
+          0.01148324816783739,
+          3.7700697758138e-05,
+          0.07872628205632141,
+          5.222205826100423e-129
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.7364341085271318,
+        "median_reduced_observed_quadratic": 0.6605449324515862,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.5986439541368733,
+          "OII3727sum_Hb": 0.049693560361410635,
+          "Ha_Hb": -0.1818717885320305,
+          "Hg_Hb": 0.7316243642985147,
+          "OIII5007_Hb": -0.18544291216271183,
+          "OIII4363_Hb": -0.30000707932960935,
+          "NII6584_Hb": 0.2774985240276572,
+          "SII6717_Hb": 0.14550694945230336,
+          "SII6731_Hb": 0.10150853077243295,
+          "HeI5876_Hb": -1.0894022549410933,
+          "ArIII7135_Hb": -0.1677462946406056,
+          "NeIII3869_Hb": 0.15489104875025098,
+          "Hd_Hb": 0.33385880431492587,
+          "OI6300_Hb": -0.679860915284713
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 17500,
+        "effective_sample_size_reported": 4803.616038361084,
+        "log_evidence": -41.320949018709584,
+        "posterior_points": 17500,
+        "maximum_log_likelihood": -28.157658828912098,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_03_row_17801_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "95D743CCEA60DEB1C60FB04750DCAFC0A8972D35EF5D9432447D98F33FBEC581",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_04",
+      "row_index": 19402,
+      "elapsed_seconds": 206.33901600000172,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 5.960464477539063e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.832561680199108,
+          -3.9109283446274046,
+          -0.8815398325799039,
+          1.1657690051131375,
+          6.203905568083256,
+          -3.4569834441422524,
+          0.27343514614403075,
+          2.2379135349844153
+        ],
+        "q50": [
+          7.922180225222018,
+          -3.7765491359684393,
+          -0.6809485785934459,
+          1.5820733406044905,
+          6.425092503185318,
+          -2.782043991652952,
+          0.35779875713557363,
+          2.3357799776595924
+        ],
+        "q84": [
+          8.93236281774751,
+          -2.838969819539222,
+          -0.584362402277898,
+          2.1835614976172057,
+          6.773427760520582,
+          -1.5424932264636564,
+          0.4411960138360447,
+          2.4311220388881027
+        ],
+        "weighted_effective_sample_size": 6064.277291885802,
+        "boundary_fraction": [
+          0.051318945543076866,
+          0.048961757231203024,
+          1.3758784379559285e-14,
+          0.020442145246125663,
+          0.020627099313735943,
+          0.038828831621073465,
+          1.0932854636246608e-06,
+          8.15826441808083e-228
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.29457364341085274,
+        "median_reduced_observed_quadratic": 1.161109382396723,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.0271001860144713,
+          "OII3727sum_Hb": -1.4874323966300105,
+          "Ha_Hb": -0.26155598975776395,
+          "Hg_Hb": 0.7778865377385675,
+          "OIII5007_Hb": 1.1705241655300902,
+          "OIII4363_Hb": 0.10606552636813371,
+          "NII6584_Hb": -0.7789677211192616,
+          "SII6717_Hb": 1.4189882398921996,
+          "SII6731_Hb": 1.2402018627636424,
+          "HeI5876_Hb": 0.19664988281746587,
+          "ArIII7135_Hb": -0.5924563466601835,
+          "NeIII3869_Hb": 0.9403834318919813,
+          "Hd_Hb": 0.4186220384606402,
+          "OI6300_Hb": -0.8068319441158569
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 21500,
+        "effective_sample_size_reported": 6064.277291885792,
+        "log_evidence": -53.93452280571207,
+        "posterior_points": 21500,
+        "maximum_log_likelihood": -36.446617854357534,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_04_row_19402_baseline_v405.npz",
+      "sample_file_sha256": "87BA94F01BDDFA53445B533E547FDBAB6C3A2B739977176D3B1C742BA0A296CF",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_04",
+      "row_index": 19402,
+      "elapsed_seconds": 231.41975620000085,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 2.9802322387695312e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.560951377636605,
+          -3.8050821823538943,
+          -0.5716583587752215,
+          1.2281460337133479,
+          6.149592301412269,
+          -3.4788069080090027,
+          0.2137111010507863,
+          0.2028885639972959,
+          2.160664968697949
+        ],
+        "q50": [
+          7.666323885046038,
+          -3.672432396474443,
+          -0.4600159679000322,
+          1.7166998709960275,
+          6.473713789662876,
+          -2.968502936693856,
+          0.3667072491167704,
+          0.2818508413028462,
+          2.255757409599741
+        ],
+        "q84": [
+          7.778357619141282,
+          -3.5510299631065454,
+          -0.35285033754718315,
+          2.2838736556603787,
+          6.7716193921581995,
+          -2.281394242229279,
+          0.5162530927555556,
+          0.36723078160805683,
+          2.350646745408529
+        ],
+        "weighted_effective_sample_size": 6127.262501699679,
+        "boundary_fraction": [
+          0.0012725006337551332,
+          0.013271514028196178,
+          5.539237552113985e-08,
+          0.013907393334676749,
+          0.021222752174482253,
+          0.021282838879454063,
+          0.002574788057728636,
+          3.64338476290701e-05,
+          3.580444802677222e-229
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.7441860465116279,
+        "median_reduced_observed_quadratic": 0.6434656198726384,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.24419522536276306,
+          "OII3727sum_Hb": -0.7002231980041689,
+          "Ha_Hb": 0.04095524519081983,
+          "Hg_Hb": 0.27293624283195794,
+          "OIII5007_Hb": 0.34435853425081425,
+          "OIII4363_Hb": 0.08604022720788285,
+          "NII6584_Hb": -0.32595308645236776,
+          "SII6717_Hb": 0.9019108985208651,
+          "SII6731_Hb": 0.6333832295536908,
+          "HeI5876_Hb": 0.14653920900330153,
+          "ArIII7135_Hb": -0.30538732183026296,
+          "NeIII3869_Hb": 0.8563756603971363,
+          "Hd_Hb": 0.1323685853335495,
+          "OI6300_Hb": 0.6551124858987033
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 21500,
+        "effective_sample_size_reported": 6127.2625016996435,
+        "log_evidence": -51.53993107342451,
+        "posterior_points": 21500,
+        "maximum_log_likelihood": -34.988108998341,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_04_row_19402_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "0DBC6A167302F7A0852CFC1D1BED89237929A95698FCF2E4C637AD726281EE11",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_05",
+      "row_index": 20802,
+      "elapsed_seconds": 179.5970543000003,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 5.960464477539063e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.53613924735254,
+          -3.2360773448526707,
+          -1.4378961734369178,
+          1.5654928616595676,
+          6.210405240257641,
+          -2.459982930012929,
+          0.08179228384241562,
+          1.6276117749687806
+        ],
+        "q50": [
+          8.826078674771548,
+          -3.0523714401549786,
+          -1.3197450865815734,
+          2.2407495649680644,
+          6.586194320296559,
+          -2.039477290092739,
+          0.17024344647849682,
+          1.7314267892276527
+        ],
+        "q84": [
+          8.952328466668611,
+          -2.903264703908172,
+          -1.200511683880515,
+          2.6981396413520358,
+          6.766918138491704,
+          -1.7205651330878324,
+          0.2635304815901711,
+          1.8375906447534136
+        ],
+        "weighted_effective_sample_size": 5874.507322599178,
+        "boundary_fraction": [
+          0.05894350551563316,
+          5.6599121467544735e-34,
+          1.6349841693009302e-05,
+          0.011082452484341643,
+          0.010659382909706442,
+          0.006858963228782584,
+          0.01737735181637595,
+          3.49206014836408e-170
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.43410852713178294,
+        "median_reduced_observed_quadratic": 0.9711450358377277,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.2067617033751472,
+          "OII3727sum_Hb": -0.3070813359806424,
+          "Ha_Hb": -0.2229810745199063,
+          "Hg_Hb": -0.5793165104525823,
+          "OIII5007_Hb": -0.22333030318989378,
+          "OIII4363_Hb": 0.7548372732850224,
+          "NII6584_Hb": 0.25188792190546416,
+          "SII6717_Hb": 0.21588549353352549,
+          "SII6731_Hb": 0.5899845127109172,
+          "HeI5876_Hb": 0.38967693667260506,
+          "ArIII7135_Hb": 1.641274978524521,
+          "NeIII3869_Hb": -0.7634822850800225,
+          "Hd_Hb": 0.22084290296648335,
+          "OI6300_Hb": 0.15492868723692896
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 18000,
+        "effective_sample_size_reported": 5874.507322599181,
+        "log_evidence": -46.00298138253658,
+        "posterior_points": 18000,
+        "maximum_log_likelihood": -31.523050973712884,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_05_row_20802_baseline_v405.npz",
+      "sample_file_sha256": "DF8F2C089B4102EC6537AAF700C45592642E17F366BDDB9EC9F278155220F30C",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_05",
+      "row_index": 20802,
+      "elapsed_seconds": 221.06767709999986,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 1.1920928955078125e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.501617308987452,
+          -3.2837013281536356,
+          -1.4690610052300908,
+          1.5906447806658377,
+          6.176743956290691,
+          -2.6989488877348924,
+          -0.17438507814103324,
+          0.08700545875648122,
+          1.633428052972456
+        ],
+        "q50": [
+          8.828017598638334,
+          -3.0993203669719995,
+          -1.327566688572479,
+          2.2607454707683545,
+          6.567601391500191,
+          -2.0913978855690596,
+          -0.01593341297929391,
+          0.1786802034269827,
+          1.7411740986311277
+        ],
+        "q84": [
+          8.957386264849172,
+          -2.8779389426918875,
+          -1.1808253798948256,
+          2.704970033445322,
+          6.770772118345474,
+          -1.7395025199090384,
+          0.15933222812000092,
+          0.27255621151246,
+          1.851303369232014
+        ],
+        "weighted_effective_sample_size": 5786.907252043696,
+        "boundary_fraction": [
+          0.06618601623338352,
+          1.0911963427488464e-26,
+          8.004653140428557e-06,
+          0.009594863984990362,
+          0.015254118143725221,
+          0.008057010093987307,
+          8.673263222959343e-07,
+          0.016592384236936705,
+          8.502402264094502e-170
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.4883720930232558,
+        "median_reduced_observed_quadratic": 1.0025105903098674,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.2685418478008055,
+          "OII3727sum_Hb": -0.4170345686666609,
+          "Ha_Hb": -0.1461613969491531,
+          "Hg_Hb": -0.5944544106671518,
+          "OIII5007_Hb": -0.32231993259997116,
+          "OIII4363_Hb": 0.7471945188158327,
+          "NII6584_Hb": 0.1402983711329115,
+          "SII6717_Hb": 0.35263817846955486,
+          "SII6731_Hb": 0.8617511576393424,
+          "HeI5876_Hb": 0.3948238705639917,
+          "ArIII7135_Hb": 1.6514497899859322,
+          "NeIII3869_Hb": -0.8398752473915962,
+          "Hd_Hb": 0.23856054714128289,
+          "OI6300_Hb": -0.08353570407306848
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 19000,
+        "effective_sample_size_reported": 5786.9072520436985,
+        "log_evidence": -46.426515890465254,
+        "posterior_points": 19000,
+        "maximum_log_likelihood": -31.442066772604207,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_05_row_20802_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "ED7BF0D0AB269A52C87993BA8DDB9EEDF935183C1E88A8DFD6E77530B149C010",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_06",
+      "row_index": 38684,
+      "elapsed_seconds": 301.6600296999968,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 7.450580596923828e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.407463947910621,
+          -3.299385915455311,
+          -1.0215745420536793,
+          1.102603741712146,
+          6.190331893990828,
+          -1.955894996272634,
+          0.22316407750797543,
+          2.169811703350889
+        ],
+        "q50": [
+          8.877784852398056,
+          -2.9758495990012537,
+          -0.9499237737940097,
+          1.3703855247570602,
+          6.388013261679342,
+          -1.7096396834274215,
+          0.28979300633030713,
+          2.248303735859355
+        ],
+        "q84": [
+          8.968873474685267,
+          -2.794402270816376,
+          -0.8390957743291354,
+          1.7722102863498717,
+          6.54599276930226,
+          -1.5326806248163862,
+          0.3569139883512927,
+          2.3273114123899816
+        ],
+        "weighted_effective_sample_size": 6930.619979563047,
+        "boundary_fraction": [
+          0.09221004583000694,
+          5.958983897532354e-13,
+          9.65249466689894e-22,
+          0.02974516780881004,
+          0.00894069298121675,
+          0.02332691178535563,
+          1.099990592760126e-06,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.40310077519379844,
+        "median_reduced_observed_quadratic": 0.9816957787223154,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.497453332643957,
+          "OII3727sum_Hb": -0.9149659752702055,
+          "Ha_Hb": -0.17833606780211836,
+          "Hg_Hb": -1.1678303297616046,
+          "OIII5007_Hb": -0.08680936111394211,
+          "OIII4363_Hb": -0.18339833291068508,
+          "NII6584_Hb": -0.45260268062758147,
+          "SII6717_Hb": 0.917537664680877,
+          "SII6731_Hb": 0.2847339118504503,
+          "HeI5876_Hb": -1.015551321204811,
+          "ArIII7135_Hb": -0.05827097874071245,
+          "NeIII3869_Hb": 0.5155632521707865,
+          "Hd_Hb": -0.027238762172581733,
+          "OI6300_Hb": 1.320505289628683
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 22500,
+        "effective_sample_size_reported": 6930.619979563054,
+        "log_evidence": -52.60482096088339,
+        "posterior_points": 22500,
+        "maximum_log_likelihood": -34.58499028233079,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_06_row_38684_baseline_v405.npz",
+      "sample_file_sha256": "EBDCC1464F479BE4B7644FD520588124B32AE9EF8E2210D3F0C03AEEF671BFEB",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_06",
+      "row_index": 38684,
+      "elapsed_seconds": 434.0688329000004,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 4.76837158203125e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.863891497313611,
+          -3.5491405039492077,
+          -0.9678951056612076,
+          1.120083657300274,
+          6.17083664952661,
+          -2.9158140166624635,
+          0.033142963643119236,
+          0.2184552586411331,
+          2.164676026514312
+        ],
+        "q50": [
+          8.676332622014819,
+          -3.044905258733125,
+          -0.8312482161060133,
+          1.4122855292294303,
+          6.363048454531554,
+          -1.74574059897731,
+          0.1856723064340773,
+          0.2843185902572079,
+          2.243465727906546
+        ],
+        "q84": [
+          8.942551379509192,
+          -2.5347610496996418,
+          -0.6150631280308853,
+          1.8413707296782904,
+          6.6528197569131216,
+          -1.51435803284485,
+          0.3399850682614669,
+          0.35027412914698614,
+          2.3211868281599783
+        ],
+        "weighted_effective_sample_size": 6433.7227330765745,
+        "boundary_fraction": [
+          0.04957284134847018,
+          2.0231095221179714e-11,
+          4.813809076442226e-21,
+          0.026345426358414265,
+          0.009018708824416454,
+          0.03224656582848448,
+          1.4316228276242403e-05,
+          6.179787339947565e-07,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.4108527131782946,
+        "median_reduced_observed_quadratic": 1.0606006422261132,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.434551461830584,
+          "OII3727sum_Hb": -0.7397543927266872,
+          "Ha_Hb": -0.08828359022973968,
+          "Hg_Hb": -1.1561030716802438,
+          "OIII5007_Hb": -0.07735418985152961,
+          "OIII4363_Hb": -0.20479280313339016,
+          "NII6584_Hb": -0.3086125798286513,
+          "SII6717_Hb": 0.7018056036990326,
+          "SII6731_Hb": 0.2388660844354687,
+          "HeI5876_Hb": -1.0094178784793137,
+          "ArIII7135_Hb": 0.8971234023499879,
+          "NeIII3869_Hb": 0.4759083836351711,
+          "Hd_Hb": -0.014027776676969639,
+          "OI6300_Hb": 1.688379596806612
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 24000,
+        "effective_sample_size_reported": 6433.722733076584,
+        "log_evidence": -52.42489509169717,
+        "posterior_points": 24000,
+        "maximum_log_likelihood": -34.233445188919646,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_06_row_38684_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "DDF8F10AD247F32CF86077A70C0B4AC656E954842B76CF623C619BB31DC5D649",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_07",
+      "row_index": 51548,
+      "elapsed_seconds": 228.88375390000147,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 1.862645149230957e-09,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.5940678050599075,
+          -3.7292988046223012,
+          -0.627503423335113,
+          1.3076876724518944,
+          6.199233447219335,
+          -3.4781336764466695,
+          0.27717205181093474,
+          2.0433662441216747
+        ],
+        "q50": [
+          7.683434625565365,
+          -3.618646262093811,
+          -0.5276030191727653,
+          1.9618964347352705,
+          6.556682000408583,
+          -2.9464712627097285,
+          0.3587857297658942,
+          2.1361652616303366
+        ],
+        "q84": [
+          7.778787347743368,
+          -3.5149493984266447,
+          -0.4319995024705129,
+          2.636871217588694,
+          6.8212889076508105,
+          -2.2232723614613796,
+          0.4389544620024356,
+          2.226838493532305
+        ],
+        "weighted_effective_sample_size": 5685.963544005058,
+        "boundary_fraction": [
+          0.002021353856078924,
+          0.0033557958251416173,
+          2.0425405471547113e-09,
+          0.017750432663975895,
+          0.03074306071612243,
+          0.020110863064363903,
+          1.3116750621013977e-06,
+          7.086949632528218e-233
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.13953488372093023,
+        "median_reduced_observed_quadratic": 1.6423195169564992,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.8891811151657509,
+          "OII3727sum_Hb": -2.2547081725667013,
+          "Ha_Hb": -0.03073324022558191,
+          "Hg_Hb": 0.5878089557092141,
+          "OIII5007_Hb": 0.968403443248866,
+          "OIII4363_Hb": -0.45925689644320355,
+          "NII6584_Hb": -0.5516457433052178,
+          "SII6717_Hb": 1.4184671709866667,
+          "SII6731_Hb": 1.6142088711567355,
+          "HeI5876_Hb": -1.337956984195801,
+          "ArIII7135_Hb": -1.0109900754263919,
+          "NeIII3869_Hb": -0.6452759241277175,
+          "Hd_Hb": 0.8889533464263479,
+          "OI6300_Hb": -1.2394671477839279
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 19000,
+        "effective_sample_size_reported": 5685.963544005065,
+        "log_evidence": -51.52506404237007,
+        "posterior_points": 19000,
+        "maximum_log_likelihood": -36.75650236878208,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_07_row_51548_baseline_v405.npz",
+      "sample_file_sha256": "8A4F05AA59DCFAA853AC807FEF527BF0216E78F67AB05029E1490F02D450CEB8",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_07",
+      "row_index": 51548,
+      "elapsed_seconds": 237.36167209999985,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 5.587935447692871e-09,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.367370765071054,
+          -3.6042926705365232,
+          -0.46384960406078257,
+          1.3109754481478173,
+          6.181833175815051,
+          -3.432768011466224,
+          0.19654393271489573,
+          0.22071422343261612,
+          1.980695184779128
+        ],
+        "q50": [
+          7.47065388116243,
+          -3.4859322327792666,
+          -0.32585680698490194,
+          2.0378973748774016,
+          6.527358528357799,
+          -2.8111696172262324,
+          0.36160098426580156,
+          0.2982194793455457,
+          2.0701206853123533
+        ],
+        "q84": [
+          7.605382730586512,
+          -3.355542040620909,
+          -0.2074274153863956,
+          2.678923343869631,
+          6.79885875923642,
+          -2.0471675023506344,
+          0.5118927682573514,
+          0.3797781494620577,
+          2.1637930993431254
+        ],
+        "weighted_effective_sample_size": 3704.336840802346,
+        "boundary_fraction": [
+          0.047028541527234735,
+          0.0006525077940415856,
+          0.0010227695991688462,
+          0.02055850993047065,
+          0.02283259981306737,
+          0.018410269701330393,
+          0.0017227317369447404,
+          3.77509799394941e-05,
+          2.4888847840652465e-232
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.49612403100775193,
+        "median_reduced_observed_quadratic": 0.9661749039877296,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.3470064587690047,
+          "OII3727sum_Hb": -1.161380033144226,
+          "Ha_Hb": 0.09193105540242827,
+          "Hg_Hb": 0.2861448640397155,
+          "OIII5007_Hb": 0.13328154899307454,
+          "OIII4363_Hb": -0.47393441964572275,
+          "NII6584_Hb": -0.1358581501979569,
+          "SII6717_Hb": 0.9401266133377333,
+          "SII6731_Hb": 1.174567488717519,
+          "HeI5876_Hb": -1.3463794831151827,
+          "ArIII7135_Hb": -0.9663193632191294,
+          "NeIII3869_Hb": -0.6101691732205854,
+          "Hd_Hb": 0.7265723575655461,
+          "OI6300_Hb": -0.062276675583891175
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 20500,
+        "effective_sample_size_reported": 3704.336840802349,
+        "log_evidence": -49.35551697196216,
+        "posterior_points": 20500,
+        "maximum_log_likelihood": -32.709497472250405,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_07_row_51548_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "D433B9C2822D2CAA701B81FAC8641A85F8FF516FB7FBD9B7FEC11B4CD0220999",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_08",
+      "row_index": 57165,
+      "elapsed_seconds": 229.0005631999993,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 2.9802322387695312e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.19146575398626,
+          -3.0657047232233885,
+          -1.3604355513772202,
+          1.1130558166804279,
+          6.5099253972712745,
+          -2.9988273418908062,
+          0.11764600794072105,
+          2.658937747725447
+        ],
+        "q50": [
+          8.413212533818701,
+          -2.9519512886544277,
+          -1.2672870784545478,
+          1.377499479237161,
+          6.770405770127544,
+          -2.4387460578645643,
+          0.15635111682403274,
+          2.7113216016426844
+        ],
+        "q84": [
+          8.747960060071168,
+          -2.7940124472019994,
+          -1.1975251300017762,
+          1.7113992465535353,
+          6.865588397995556,
+          -2.1289425634309147,
+          0.19458890008926344,
+          2.7635836983143838
+        ],
+        "weighted_effective_sample_size": 5839.802547292358,
+        "boundary_fraction": [
+          0.004934383937356255,
+          5.8971924654825306e-198,
+          3.294199460962107e-44,
+          0.02780088165915287,
+          0.045359920159995216,
+          0.0048096939475502755,
+          0.00017326538964962577,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.6589147286821705,
+        "median_reduced_observed_quadratic": 0.769340969040274,
+        "median_standardized_residual_by_line": {
+          "Hb": -0.06408714292826892,
+          "OII3727sum_Hb": -0.6330613559784919,
+          "Ha_Hb": 0.10919509796274048,
+          "Hg_Hb": 0.7291999880412937,
+          "OIII5007_Hb": -0.3798029878239991,
+          "OIII4363_Hb": 0.6013071013739754,
+          "NII6584_Hb": -0.4021242099179365,
+          "SII6717_Hb": 0.6484480092026196,
+          "SII6731_Hb": 0.5822328949947365,
+          "HeI5876_Hb": -0.12173907536314839,
+          "ArIII7135_Hb": -0.3112991163148058,
+          "NeIII3869_Hb": -0.6223173548290649,
+          "Hd_Hb": 0.10766117107955654,
+          "OI6300_Hb": -0.31853946264994404
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 22000,
+        "effective_sample_size_reported": 5839.802547292378,
+        "log_evidence": -60.86978550543384,
+        "posterior_points": 22000,
+        "maximum_log_likelihood": -42.476417392059616,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_08_row_57165_baseline_v405.npz",
+      "sample_file_sha256": "6B176014064778A4BA9604C7575A54C47EF3FADB219F7B9E31DB4BC98AEB5D6B",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_08",
+      "row_index": 57165,
+      "elapsed_seconds": 276.2219382000003,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 3.725290298461914e-09,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.164190515245979,
+          -3.026489072835818,
+          -1.3332553037648798,
+          1.1142295021996698,
+          6.340801508718585,
+          -2.831055108262936,
+          0.01534723926526217,
+          0.11755496700057382,
+          2.6586364711787733
+        ],
+        "q50": [
+          8.343523424317926,
+          -2.915870716177131,
+          -1.2387787111153246,
+          1.3789449831995453,
+          6.732546445919126,
+          -2.3320329358217373,
+          0.10774980306898523,
+          0.155154947635593,
+          2.710377277586437
+        ],
+        "q84": [
+          8.693786170705483,
+          -2.7694945902401282,
+          -1.164101911105005,
+          1.7400127185077479,
+          6.8505500616817105,
+          -2.071487497162631,
+          0.2068378392034589,
+          0.19273805727953613,
+          2.7616880077498536
+        ],
+        "weighted_effective_sample_size": 6086.718678261172,
+        "boundary_fraction": [
+          0.0028124552167689554,
+          1.0416363812953605e-143,
+          8.875890545336257e-51,
+          0.029359658909642383,
+          0.030961372716005815,
+          0.0020864329969502338,
+          2.699235286971259e-09,
+          3.483870966067309e-05,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.751937984496124,
+        "median_reduced_observed_quadratic": 0.7029565214328466,
+        "median_standardized_residual_by_line": {
+          "Hb": -0.22300507369939387,
+          "OII3727sum_Hb": -0.4643530783726719,
+          "Ha_Hb": 0.006971999593185118,
+          "Hg_Hb": 0.5776560328550017,
+          "OIII5007_Hb": -0.4986293394399338,
+          "OIII4363_Hb": 0.13604777208114438,
+          "NII6584_Hb": -0.18617455672085723,
+          "SII6717_Hb": 0.29712884588816135,
+          "SII6731_Hb": 0.21900481150919532,
+          "HeI5876_Hb": -0.0981467214123262,
+          "ArIII7135_Hb": 0.31110800308004743,
+          "NeIII3869_Hb": -0.4328578882081554,
+          "Hd_Hb": 0.06986670955695766,
+          "OI6300_Hb": 0.6626355500132302
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 23000,
+        "effective_sample_size_reported": 6086.718678261173,
+        "log_evidence": -61.28386269113298,
+        "posterior_points": 23000,
+        "maximum_log_likelihood": -42.19717380478432,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_08_row_57165_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "7BE041E657196DE7BCF9D2D503BFF678AB8A08621731FA40FD53BF3B2006ECBE",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_09",
+      "row_index": 69796,
+      "elapsed_seconds": 237.71330459999808,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 5.960464477539063e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.949913760285916,
+          -3.08537595065806,
+          -1.0446072923016088,
+          1.2178283777241579,
+          6.150484366258499,
+          -3.5866557045566068,
+          0.08610982196400215,
+          2.223451431013209
+        ],
+        "q50": [
+          8.003197176319224,
+          -3.0349347938267015,
+          -0.9705691724216051,
+          1.6716815218054883,
+          6.47388659104074,
+          -3.2770391555233824,
+          0.1344698848542602,
+          2.2850228616379127
+        ],
+        "q84": [
+          8.064859687239784,
+          -2.974355375471059,
+          -0.9019840415636695,
+          2.173735119947075,
+          6.8004145690946896,
+          -2.7869765647013818,
+          0.1833599277659145,
+          2.34859481995468
+        ],
+        "weighted_effective_sample_size": 5506.239661319185,
+        "boundary_fraction": [
+          7.653035158426662e-05,
+          5.0708693225040935e-45,
+          6.414634188621511e-16,
+          0.012253056519057313,
+          0.03140318403755007,
+          0.036438090945675454,
+          0.0037379014136983526,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.10077519379844961,
+        "median_reduced_observed_quadratic": 1.7371019460102815,
+        "median_standardized_residual_by_line": {
+          "Hb": -0.14163259378270965,
+          "OII3727sum_Hb": -0.967285255085076,
+          "Ha_Hb": -0.069811606552655,
+          "Hg_Hb": 0.9142042875962306,
+          "OIII5007_Hb": 0.5093853497122409,
+          "OIII4363_Hb": 3.2814886049953116,
+          "NII6584_Hb": -0.2746652795936082,
+          "SII6717_Hb": 1.456984871096452,
+          "SII6731_Hb": 1.2511386575792045,
+          "HeI5876_Hb": -0.08214837809640366,
+          "ArIII7135_Hb": -0.31909850030412124,
+          "NeIII3869_Hb": 0.14138631699539614,
+          "Hd_Hb": -0.3718479319488509,
+          "OI6300_Hb": 1.0904422406925018
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 20500,
+        "effective_sample_size_reported": 5506.239661319198,
+        "log_evidence": -59.17091150330928,
+        "posterior_points": 20500,
+        "maximum_log_likelihood": -42.3659614560732,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_09_row_69796_baseline_v405.npz",
+      "sample_file_sha256": "06D7485B5DCCDA091984F2CAD3A189A4C01752A3676850BA6FB8B428ECA8ACAC",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_09",
+      "row_index": 69796,
+      "elapsed_seconds": 185.33716229999845,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 2.9802322387695312e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.887192171440605,
+          -3.0332581352031736,
+          -0.9849585424542691,
+          1.2369048377500367,
+          6.134697130638058,
+          -3.487104247323854,
+          0.1092262185745979,
+          0.05832951571115878,
+          2.1904971739533186
+        ],
+        "q50": [
+          7.94519387258765,
+          -2.9652921832738413,
+          -0.9040974008318093,
+          1.7050094670142852,
+          6.432281344424596,
+          -3.0308630916428503,
+          0.2191146106397294,
+          0.10735331306140423,
+          2.2536478314378035
+        ],
+        "q84": [
+          8.011978377332037,
+          -2.8868723568664025,
+          -0.8263685726610279,
+          2.2035802004100447,
+          6.747236611966979,
+          -2.4751620331150868,
+          0.3380364758137475,
+          0.15877206189209997,
+          2.3203712973745017
+        ],
+        "weighted_effective_sample_size": 5307.829858323279,
+        "boundary_fraction": [
+          9.858143121778293e-06,
+          2.581761757085523e-46,
+          1.6435195323382697e-18,
+          0.01025484205390712,
+          0.01836144350749892,
+          0.016895689770819254,
+          2.2384840243033657e-05,
+          0.01929642235219342,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.18604651162790697,
+        "median_reduced_observed_quadratic": 1.4536498340686854,
+        "median_standardized_residual_by_line": {
+          "Hb": -0.5297541195061737,
+          "OII3727sum_Hb": 0.05927402635453563,
+          "Ha_Hb": 0.29129016994546686,
+          "Hg_Hb": 0.6083296838147358,
+          "OIII5007_Hb": 0.299297344532792,
+          "OIII4363_Hb": 3.1053948066817347,
+          "NII6584_Hb": 0.06148593118290542,
+          "SII6717_Hb": 0.3870612785578419,
+          "SII6731_Hb": 0.19985135625822392,
+          "HeI5876_Hb": -0.05909380474826775,
+          "ArIII7135_Hb": -0.12236101963171725,
+          "NeIII3869_Hb": 0.19814980181914194,
+          "Hd_Hb": -0.5526342253524134,
+          "OI6300_Hb": 1.8479212620124603
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 20500,
+        "effective_sample_size_reported": 5307.829858323252,
+        "log_evidence": -58.05082299234643,
+        "posterior_points": 20500,
+        "maximum_log_likelihood": -40.79233270846439,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_09_row_69796_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "A0A7E47A343D57DF090B7D816E387AC8EA2F9390CF94CB78C0981CA241DAA169",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_10",
+      "row_index": 89071,
+      "elapsed_seconds": 299.35281190000023,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 3.725290298461914e-09,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.852689356870783,
+          -2.904138527473735,
+          -1.0203532678989709,
+          1.0751995482233587,
+          6.37703253250448,
+          -2.45180259706863,
+          0.1335044496005593,
+          2.643363625316261
+        ],
+        "q50": [
+          8.950060797477153,
+          -2.7776404498418423,
+          -0.9713415315114835,
+          1.2720396151947886,
+          6.7150335822413325,
+          -2.1598651332472953,
+          0.17764963177674195,
+          2.702125845601363
+        ],
+        "q84": [
+          8.98658659468256,
+          -2.686250782804872,
+          -0.9002094404513911,
+          1.5992706276300002,
+          6.823409464484669,
+          -1.9030378295253283,
+          0.2217312775237109,
+          2.761968345595646
+        ],
+        "weighted_effective_sample_size": 6650.946386742058,
+        "boundary_fraction": [
+          0.19967623827794895,
+          1.5726592276438703e-118,
+          4.15942694405964e-33,
+          0.046093770839800124,
+          0.011323205736147965,
+          0.003425923700234412,
+          6.717614316170852e-05,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.21705426356589147,
+        "median_reduced_observed_quadratic": 1.3503366319486194,
+        "median_standardized_residual_by_line": {
+          "Hb": -0.7156312043062505,
+          "OII3727sum_Hb": -0.5836710805050505,
+          "Ha_Hb": 0.05254591761237391,
+          "Hg_Hb": 1.2568247385885747,
+          "OIII5007_Hb": -0.6601827611229008,
+          "OIII4363_Hb": 1.3180405100447221,
+          "NII6584_Hb": -0.13421635173409252,
+          "SII6717_Hb": -0.06826545338123628,
+          "SII6731_Hb": 0.012772961989507912,
+          "HeI5876_Hb": 1.4968120250594932,
+          "ArIII7135_Hb": -1.2612672762100172,
+          "NeIII3869_Hb": 0.34287897254706956,
+          "Hd_Hb": 0.48747330980802683,
+          "OI6300_Hb": -1.4968513129607095
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 23500,
+        "effective_sample_size_reported": 6650.946386742036,
+        "log_evidence": -65.93839571496923,
+        "posterior_points": 23500,
+        "maximum_log_likelihood": -46.01400454011816,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_10_row_89071_baseline_v405.npz",
+      "sample_file_sha256": "B1B22A2FD71DC488A1676DF46655D382C04D322B9A28749F9192C1E0749BDDB1",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_10",
+      "row_index": 89071,
+      "elapsed_seconds": 378.504480399999,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 9.5367431640625e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.869062030145859,
+          -3.193799164829583,
+          -0.9858953136511728,
+          1.1068333314943852,
+          6.235694491143365,
+          -2.987474995867668,
+          0.03747144958799218,
+          0.14019850789158853,
+          2.65304627607156
+        ],
+        "q50": [
+          8.884470960633545,
+          -2.7859285599515373,
+          -0.8941359560115502,
+          1.369414052457,
+          6.56375822842723,
+          -2.161258454230301,
+          0.15609900067001695,
+          0.18406221573171686,
+          2.713143850552322
+        ],
+        "q84": [
+          8.974264781445651,
+          -2.594764409818325,
+          -0.6459597357810792,
+          1.8002648081694854,
+          6.784495159315295,
+          -1.857775492564921,
+          0.27839342870271877,
+          0.23129782347699282,
+          2.774881411316193
+        ],
+        "weighted_effective_sample_size": 6133.659845543572,
+        "boundary_fraction": [
+          0.10805722204118019,
+          1.3581813120369732e-188,
+          2.2812310652145626e-29,
+          0.032912163522336044,
+          0.011054690454237992,
+          0.009360547364868976,
+          3.988221754734561e-06,
+          2.0655605425518934e-05,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.15503875968992248,
+        "median_reduced_observed_quadratic": 1.4823506253800403,
+        "median_standardized_residual_by_line": {
+          "Hb": -0.7845357027910181,
+          "OII3727sum_Hb": -0.7761040060995924,
+          "Ha_Hb": -0.18958115176726423,
+          "Hg_Hb": 1.4243387905045872,
+          "OIII5007_Hb": -0.4692500246283056,
+          "OIII4363_Hb": 0.7244763530066141,
+          "NII6584_Hb": -0.388908046817218,
+          "SII6717_Hb": 0.28920972330586636,
+          "SII6731_Hb": 0.41869094430210774,
+          "HeI5876_Hb": 1.62854278766937,
+          "ArIII7135_Hb": 0.25171345417584867,
+          "NeIII3869_Hb": -0.2020824281131122,
+          "Hd_Hb": 0.6413966705910907,
+          "OI6300_Hb": 0.7348304949654195
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 25000,
+        "effective_sample_size_reported": 6133.659845543583,
+        "log_evidence": -65.92366211762157,
+        "posterior_points": 25000,
+        "maximum_log_likelihood": -46.0477218292058,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_10_row_89071_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "59218FB4F82A941FD084887574E3CB011D465D5954817F23B7C95B3D4753FEF0",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_11",
+      "row_index": 90018,
+      "elapsed_seconds": 384.88850730000195,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 2.384185791015625e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.934538140428462,
+          -2.7158462724229624,
+          -0.695736451667343,
+          1.0637290890834283,
+          6.372600092297272,
+          -1.4928892056786736,
+          0.3652840778900803,
+          2.749502188433667
+        ],
+        "q50": [
+          8.975236152994327,
+          -2.571183981170076,
+          -0.6410057680603625,
+          1.223690725479978,
+          6.4053976808287,
+          -1.4417554810946467,
+          0.4117484487203311,
+          2.8098343484078643
+        ],
+        "q84": [
+          8.993605521312267,
+          -2.4344093724892693,
+          -0.5832624009138674,
+          1.5485228060605276,
+          6.431763559797993,
+          -1.4113161825029588,
+          0.4583345377684707,
+          2.871141618325136
+        ],
+        "weighted_effective_sample_size": 6765.677716352838,
+        "boundary_fraction": [
+          0.3760041638665312,
+          4.114839432182397e-05,
+          8.306623576583041e-10,
+          0.053369333173630504,
+          0.0002674907735916296,
+          0.29844443834792717,
+          2.3139072784522772e-26,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.015503875968992248,
+        "median_reduced_observed_quadratic": 2.2656958211944906,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.3465288505287646,
+          "OII3727sum_Hb": -2.0216444153972777,
+          "Ha_Hb": 0.4104242811322327,
+          "Hg_Hb": 0.4795802594562728,
+          "OIII5007_Hb": 0.7848455632687841,
+          "OIII4363_Hb": 1.7113853702398418,
+          "NII6584_Hb": -2.111696795596224,
+          "SII6717_Hb": 0.9087213991854777,
+          "SII6731_Hb": 1.4488214085401436,
+          "HeI5876_Hb": -0.7457197772655377,
+          "ArIII7135_Hb": -2.3138088030884965,
+          "NeIII3869_Hb": 1.3267956924394118,
+          "Hd_Hb": 1.1099100278451266,
+          "OI6300_Hb": 2.6232678505996434
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 28000,
+        "effective_sample_size_reported": 6765.677716352849,
+        "log_evidence": -69.67443573629666,
+        "posterior_points": 28000,
+        "maximum_log_likelihood": -45.84479477635449,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_11_row_90018_baseline_v405.npz",
+      "sample_file_sha256": "8573A9147A64C9037A9A7481DD0402093906DBA66B69F2109367E1EBE13E2690",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_11",
+      "row_index": 90018,
+      "elapsed_seconds": 381.6650493999987,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 7.152557373046875e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.335259741164052,
+          -3.6665628705633386,
+          -0.17684569056794647,
+          1.3917658950251006,
+          6.310259483474508,
+          -3.380469890572492,
+          0.4419617566144365,
+          0.38035921619605884,
+          2.7728876276061354
+        ],
+        "q50": [
+          7.386475619646688,
+          -3.58747118651617,
+          -0.11049263584757284,
+          1.9157007121184406,
+          6.681772544533726,
+          -2.740185505673728,
+          0.5492759156974016,
+          0.42489493028592495,
+          2.8311347679134506
+        ],
+        "q84": [
+          7.453493247857983,
+          -3.4954126367001908,
+          -0.05509636407551348,
+          2.2980363698707436,
+          6.855123053726776,
+          -2.0283037325268087,
+          0.6495590590587481,
+          0.470232751676347,
+          2.89001228984636
+        ],
+        "weighted_effective_sample_size": 6673.082942492714,
+        "boundary_fraction": [
+          0.06350600254110497,
+          1.2601399031943611e-05,
+          0.03161093552557046,
+          0.005824479109301299,
+          0.03726413233890783,
+          0.015848288695109722,
+          0.013097810695141264,
+          1.1113210816853867e-30,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.08527131782945736,
+        "median_reduced_observed_quadratic": 1.5940877986268045,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.383918613679331,
+          "OII3727sum_Hb": -0.9533457265209129,
+          "Ha_Hb": 0.29993873499334045,
+          "Hg_Hb": 0.5972467968916435,
+          "OIII5007_Hb": 0.4465152047641474,
+          "OIII4363_Hb": 1.647726628733405,
+          "NII6584_Hb": -0.5658344030052644,
+          "SII6717_Hb": 0.6990131086239764,
+          "SII6731_Hb": 0.919292931187812,
+          "HeI5876_Hb": -2.7084204535752163,
+          "ArIII7135_Hb": -0.9380435368307509,
+          "NeIII3869_Hb": 0.5125747029117893,
+          "Hd_Hb": 1.4051891090012423,
+          "OI6300_Hb": 1.254027497559973
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 26500,
+        "effective_sample_size_reported": 6673.082942492702,
+        "log_evidence": -63.33350998837568,
+        "posterior_points": 26500,
+        "maximum_log_likelihood": -41.08898924812089,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_11_row_90018_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "CDBDBFDEFBBBBDA23EE18AA30AC55739A54D2A5D83B1AE72A14D7406FC1504D5",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_12",
+      "row_index": 109981,
+      "elapsed_seconds": 376.72095940000145,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 2.384185791015625e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.064628800943858,
+          -3.6295460445255388,
+          -1.2272776261827347,
+          1.1857764893022609,
+          6.178100328262945,
+          -3.169676111651509,
+          0.17216102171173964,
+          1.6758962774141155
+        ],
+        "q50": [
+          8.447200432859516,
+          -3.377785151251515,
+          -1.0990460760501777,
+          1.6616948672138783,
+          6.4645815306752485,
+          -1.9806403352673523,
+          0.27365105804672185,
+          1.7918455782567828
+        ],
+        "q84": [
+          8.946821722009162,
+          -2.943315130514408,
+          -0.9483156984758094,
+          2.3768988533184796,
+          6.739637357372894,
+          -1.5964103517136707,
+          0.37079092307046957,
+          1.9042524887412118
+        ],
+        "weighted_effective_sample_size": 6250.770839017294,
+        "boundary_fraction": [
+          0.058549658387271844,
+          1.3050341232090871e-05,
+          7.890104613491044e-13,
+          0.020857905440068287,
+          0.016440699893153905,
+          0.021503768407626415,
+          0.00062406574647635,
+          1.8891044701148803e-120
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.4108527131782946,
+        "median_reduced_observed_quadratic": 1.0628040823805593,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.3623048538384215,
+          "OII3727sum_Hb": -1.2809186671760302,
+          "Ha_Hb": -0.15904791038279187,
+          "Hg_Hb": 0.15208828785888812,
+          "OIII5007_Hb": 0.22610453894249738,
+          "OIII4363_Hb": 0.5410412353998308,
+          "NII6584_Hb": -0.545372804827556,
+          "SII6717_Hb": 1.6103789408450617,
+          "SII6731_Hb": 0.4154541868084622,
+          "HeI5876_Hb": -0.18982894073783732,
+          "ArIII7135_Hb": 0.3685946478251561,
+          "NeIII3869_Hb": 0.8875505357894923,
+          "Hd_Hb": 0.6938599976994125,
+          "OI6300_Hb": -0.4337090787397459
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 19500,
+        "effective_sample_size_reported": 6250.770839017293,
+        "log_evidence": -45.76381175559955,
+        "posterior_points": 19500,
+        "maximum_log_likelihood": -30.90579493682079,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_12_row_109981_baseline_v405.npz",
+      "sample_file_sha256": "4B86D11ABFB96E7502F1A6C455331073C1E2D31D933FE5AF5764EACE1F4EC026",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_12",
+      "row_index": 109981,
+      "elapsed_seconds": 414.956129299997,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 1.1641532182693481e-10,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.780032206500489,
+          -3.6044874596781327,
+          -1.1015071993949994,
+          1.2200466310226448,
+          6.16127112385199,
+          -3.3758007249852335,
+          0.046741266089361175,
+          0.1195963524617587,
+          1.622298385230361
+        ],
+        "q50": [
+          7.953180305983852,
+          -3.4828754528840578,
+          -0.8682684947172161,
+          1.7385617927753108,
+          6.477924902148632,
+          -2.650513388563275,
+          0.25625865676601667,
+          0.21659751628307755,
+          1.7320567149319397
+        ],
+        "q84": [
+          8.662017029555827,
+          -3.171918898703087,
+          -0.6910247037175488,
+          2.4367641719543696,
+          6.769086931023568,
+          -1.7428379767612008,
+          0.44412527830052895,
+          0.32528898295966274,
+          1.8544669378503733
+        ],
+        "weighted_effective_sample_size": 5644.833259303951,
+        "boundary_fraction": [
+          0.020100499573028643,
+          7.88732596762279e-06,
+          1.9363779102275877e-14,
+          0.019334219603135132,
+          0.021199677886869807,
+          0.015286568944274385,
+          0.0010469486594353312,
+          0.0065427257275309575,
+          5.55218671711648e-120
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.5891472868217055,
+        "median_reduced_observed_quadratic": 0.9090751170983618,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.9711752220892133,
+          "OII3727sum_Hb": -0.9294166232649245,
+          "Ha_Hb": -0.048849726616627454,
+          "Hg_Hb": -0.12756152409852897,
+          "OIII5007_Hb": 0.23421320009793753,
+          "OIII4363_Hb": 0.5083121082508584,
+          "NII6584_Hb": -0.015820810256162138,
+          "SII6717_Hb": 1.5382564152523794,
+          "SII6731_Hb": 0.49315182274288133,
+          "HeI5876_Hb": -0.213790139949117,
+          "ArIII7135_Hb": 0.7155757105889136,
+          "NeIII3869_Hb": 0.5287876467517163,
+          "Hd_Hb": 0.5467539160049788,
+          "OI6300_Hb": 0.16906354906068277
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 19500,
+        "effective_sample_size_reported": 5644.833259303939,
+        "log_evidence": -45.269460173988634,
+        "posterior_points": 19500,
+        "maximum_log_likelihood": -30.395104786642232,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_12_row_109981_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "3BCD0D7B48BEC95B66ADE90A0B297C7DD4533B8BA8691898D03ECCA38CBFD329",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_13",
+      "row_index": 116157,
+      "elapsed_seconds": 317.5223619999997,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 5.960464477539063e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.111379010077032,
+          -3.711232939906627,
+          -1.1514738526775103,
+          1.2547124173211497,
+          6.184857074218157,
+          -3.2295376843525845,
+          0.3114160147192313,
+          1.5048873020905331
+        ],
+        "q50": [
+          8.323058559627352,
+          -3.5381959770882956,
+          -1.0158753165035426,
+          1.8473728229529747,
+          6.509784357285781,
+          -2.279949466154416,
+          0.4282746532528619,
+          1.641490114893061
+        ],
+        "q84": [
+          8.842110764083717,
+          -3.179663671270166,
+          -0.8779030096776184,
+          2.5335019972445054,
+          6.7713075600112305,
+          -1.6724233949415541,
+          0.5439019923085812,
+          1.7690907735386536
+        ],
+        "weighted_effective_sample_size": 5406.964360464459,
+        "boundary_fraction": [
+          0.020316576045735266,
+          0.003632517040894104,
+          1.0726238097797339e-10,
+          0.017489586343701007,
+          0.019241730992842994,
+          0.02100883742476286,
+          0.0005300251248974315,
+          6.567708198014656e-65
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.627906976744186,
+        "median_reduced_observed_quadratic": 0.7755804698960174,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.3560374741226148,
+          "OII3727sum_Hb": -0.5975125731355118,
+          "Ha_Hb": 0.4401000095068355,
+          "Hg_Hb": 0.6637653767963156,
+          "OIII5007_Hb": 0.4015328365317258,
+          "OIII4363_Hb": -1.5551471658003941,
+          "NII6584_Hb": -0.1510735611150677,
+          "SII6717_Hb": 0.6182881513040817,
+          "SII6731_Hb": 0.5030226922028228,
+          "HeI5876_Hb": 0.34415682423036864,
+          "ArIII7135_Hb": -0.5433257924593291,
+          "NeIII3869_Hb": 0.6780406886671168,
+          "Hd_Hb": 0.19625090501253595,
+          "OI6300_Hb": 0.18486656510776855
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 17000,
+        "effective_sample_size_reported": 5406.964360464461,
+        "log_evidence": -37.13397835567604,
+        "posterior_points": 17000,
+        "maximum_log_likelihood": -24.581021544390445,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_13_row_116157_baseline_v405.npz",
+      "sample_file_sha256": "AEC4748A3350F6A6911B1CC2966D64824F4FEE1962A704340C6DADC6D275AEFD",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_13",
+      "row_index": 116157,
+      "elapsed_seconds": 403.08853069999896,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 2.9802322387695312e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.879478636303927,
+          -3.678398896477598,
+          -1.0868385582718678,
+          1.2954677398125285,
+          6.16873869674575,
+          -3.2949685974807723,
+          -0.018568822227632117,
+          0.25102754509465375,
+          1.4419643832982214
+        ],
+        "q50": [
+          8.10133808519053,
+          -3.521911381810713,
+          -0.8782312628838923,
+          1.895176625303279,
+          6.48959661177356,
+          -2.4603942806108154,
+          0.1775793991717521,
+          0.3785660259592556,
+          1.5875580930183915
+        ],
+        "q84": [
+          8.624952101999254,
+          -3.22706898719448,
+          -0.678710410605527,
+          2.5453256520393204,
+          6.766463453461919,
+          -1.7152180177780703,
+          0.3714662699517201,
+          0.49806811395795936,
+          1.7215265306473193
+        ],
+        "weighted_effective_sample_size": 5452.165471661734,
+        "boundary_fraction": [
+          0.01146567365069077,
+          0.002106499810151251,
+          5.1714283128822994e-11,
+          0.014740618097978442,
+          0.017100625032549017,
+          0.016188452346550326,
+          0.0005412596367490823,
+          0.000957835447894845,
+          1.050288710071255e-64
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.6511627906976745,
+        "median_reduced_observed_quadratic": 0.7594502855856747,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.05856575810516704,
+          "OII3727sum_Hb": -0.5469712771122408,
+          "Ha_Hb": 0.35476578981007706,
+          "Hg_Hb": 0.5021491805805127,
+          "OIII5007_Hb": 0.3426164633264482,
+          "OIII4363_Hb": -1.5617701863254312,
+          "NII6584_Hb": 0.08501704884151547,
+          "SII6717_Hb": 0.34367948465912324,
+          "SII6731_Hb": 0.2868387963546464,
+          "HeI5876_Hb": 0.3312187724048754,
+          "ArIII7135_Hb": -0.3518450305711199,
+          "NeIII3869_Hb": 0.6330437762726621,
+          "Hd_Hb": 0.12363291905458466,
+          "OI6300_Hb": 0.6899280839182863
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 18000,
+        "effective_sample_size_reported": 5452.165471661738,
+        "log_evidence": -37.03649611552708,
+        "posterior_points": 18000,
+        "maximum_log_likelihood": -24.07271656119621,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_13_row_116157_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "F7CB79B10F727F019A5C2B8A7DB0F8B641726A26E0C565C984570012F9EEE9D2",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_14",
+      "row_index": 124246,
+      "elapsed_seconds": 465.71983360000013,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 1.1920928955078125e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.396969725742256,
+          -3.395446055008614,
+          -1.1697801455653793,
+          1.1278867668990946,
+          6.1947161896129215,
+          -2.0108749119592857,
+          0.10724743721587421,
+          1.8160767658103503
+        ],
+        "q50": [
+          8.89839206461662,
+          -3.044255473404808,
+          -1.0807970629095311,
+          1.4491592120386976,
+          6.429571522027863,
+          -1.718655935191685,
+          0.19215049885822016,
+          1.9126609554928073
+        ],
+        "q84": [
+          8.975846030307792,
+          -2.848772083072682,
+          -0.9782213467813422,
+          1.9217103415069325,
+          6.593915787968342,
+          -1.5126854300979684,
+          0.28442265179892906,
+          2.018446666022779
+        ],
+        "weighted_effective_sample_size": 7335.880960586885,
+        "boundary_fraction": [
+          0.11820856761695771,
+          1.6594355289110668e-06,
+          1.811690741750937e-25,
+          0.023088075784454723,
+          0.008537554055810265,
+          0.03448107889352113,
+          0.007001331970779452,
+          7.671740853011742e-202
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.46511627906976744,
+        "median_reduced_observed_quadratic": 0.950755653089408,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.6329667350768229,
+          "OII3727sum_Hb": -1.209695442111407,
+          "Ha_Hb": -0.024358655303923265,
+          "Hg_Hb": -0.2717738556757235,
+          "OIII5007_Hb": 0.08552010436052879,
+          "OIII4363_Hb": 0.38110466095251017,
+          "NII6584_Hb": -0.6715234290380694,
+          "SII6717_Hb": 0.9729404234725992,
+          "SII6731_Hb": 0.6464345506239153,
+          "HeI5876_Hb": -0.5995320162197388,
+          "ArIII7135_Hb": 0.7105841070371324,
+          "NeIII3869_Hb": -0.31034928064535233,
+          "Hd_Hb": 1.142165145583206,
+          "OI6300_Hb": 1.2898836037560486
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 21500,
+        "effective_sample_size_reported": 7335.880960586886,
+        "log_evidence": -51.21494438041835,
+        "posterior_points": 21500,
+        "maximum_log_likelihood": -34.51911430930001,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_14_row_124246_baseline_v405.npz",
+      "sample_file_sha256": "1F9048C06BEE8532134FC6EF3B55CFC364D19725892B6EB0FDBB8FBE4E68EBAF",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_14",
+      "row_index": 124246,
+      "elapsed_seconds": 349.99639580000076,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 1.4901161193847656e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.775954666869769,
+          -3.5717716054653152,
+          -1.0558311078995835,
+          1.1573350715688726,
+          6.179572361271685,
+          -3.2040853390016237,
+          0.08337441381406381,
+          0.07849148102341474,
+          1.7874566606698552
+        ],
+        "q50": [
+          7.97030620263967,
+          -3.4166720681495524,
+          -0.8136505805967915,
+          1.540635457162086,
+          6.430038824067329,
+          -2.1897033767559066,
+          0.2808340377053617,
+          0.16185292919370142,
+          1.8824617607789076
+        ],
+        "q84": [
+          8.92121900466628,
+          -2.7291886472083795,
+          -0.6349007615393407,
+          2.031838796598673,
+          6.734909437055877,
+          -1.5723003251950582,
+          0.4595052359547087,
+          0.25333674724677807,
+          1.98781388993533
+        ],
+        "weighted_effective_sample_size": 5951.201221353495,
+        "boundary_fraction": [
+          0.04289631070287067,
+          7.192894928442377e-07,
+          2.2880183003701864e-16,
+          0.016729099573436757,
+          0.01513419390458016,
+          0.027227165233978334,
+          0.0016084476583268304,
+          0.016037328869137262,
+          3.4599715232772e-201
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.5736434108527132,
+        "median_reduced_observed_quadratic": 0.8734930980748209,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.4110464091644017,
+          "OII3727sum_Hb": -0.8739067574801398,
+          "Ha_Hb": -0.17014353129579235,
+          "Hg_Hb": -0.432457916426467,
+          "OIII5007_Hb": 0.14276743133754732,
+          "OIII4363_Hb": 0.34334441173147523,
+          "NII6584_Hb": -0.411761644506551,
+          "SII6717_Hb": 0.7537298687388111,
+          "SII6731_Hb": 0.43121966863238576,
+          "HeI5876_Hb": -0.6400607085374874,
+          "ArIII7135_Hb": 0.8021082524460823,
+          "NeIII3869_Hb": -0.5884477640634249,
+          "Hd_Hb": 1.0700581683423362,
+          "OI6300_Hb": 1.3271209886082058
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 21000,
+        "effective_sample_size_reported": 5951.201221353511,
+        "log_evidence": -50.557907211229015,
+        "posterior_points": 21000,
+        "maximum_log_likelihood": -34.275837320909716,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_14_row_124246_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "DD1753C1AFD762AB2AC959AFD07FD251FE43FCA52BBAFAFA93E0BE88CE6D8612",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_15",
+      "row_index": 141379,
+      "elapsed_seconds": 424.9303869999967,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 3.725290298461914e-08,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.863809597168933,
+          -3.012248005506229,
+          -1.1245348420087458,
+          1.1234910981777253,
+          6.276836913467282,
+          -1.7678325406526976,
+          0.11453831641063576,
+          2.126942497440558
+        ],
+        "q50": [
+          8.945901898346278,
+          -2.8472021246261274,
+          -1.0635112529430146,
+          1.4140010402816512,
+          6.436670690186383,
+          -1.6032524028679709,
+          0.17337065262693638,
+          2.2009058065142346
+        ],
+        "q84": [
+          8.985629132228665,
+          -2.683324790941396,
+          -0.9991406687696159,
+          1.830590680479314,
+          6.501527936123386,
+          -1.4607041896815456,
+          0.23570651448128319,
+          2.277722820576775
+        ],
+        "weighted_effective_sample_size": 6781.775948938425,
+        "boundary_fraction": [
+          0.19145023996949975,
+          2.571778401083186e-19,
+          1.3581808918636508e-28,
+          0.027485397865226687,
+          0.002999456045637675,
+          0.06435557289974601,
+          0.0016031809427602848,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.49612403100775193,
+        "median_reduced_observed_quadratic": 0.9514104270336468,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.31639577926977214,
+          "OII3727sum_Hb": -1.234192911396756,
+          "Ha_Hb": -0.21948109095914176,
+          "Hg_Hb": 0.8854993120383542,
+          "OIII5007_Hb": -0.1625949566694386,
+          "OIII4363_Hb": 1.435421692064617,
+          "NII6584_Hb": -0.7055222177585351,
+          "SII6717_Hb": 1.0699059069455823,
+          "SII6731_Hb": 1.112078235853605,
+          "HeI5876_Hb": -0.4336868435423916,
+          "ArIII7135_Hb": 1.0348382221928092,
+          "NeIII3869_Hb": -0.16821285182762108,
+          "Hd_Hb": 0.10842553713992636,
+          "OI6300_Hb": 1.3570153251082466
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 23500,
+        "effective_sample_size_reported": 6781.775948938422,
+        "log_evidence": -57.08532992018636,
+        "posterior_points": 23500,
+        "maximum_log_likelihood": -37.81918283947358,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_15_row_141379_baseline_v405.npz",
+      "sample_file_sha256": "5234A6434F15CE3E6E50DCADEAE657939109798C976FBE46C17948C09E4B40B2",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_15",
+      "row_index": 141379,
+      "elapsed_seconds": 488.43889370000034,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 5.960464477539062e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.709884661371529,
+          -3.509299771999158,
+          -1.0098784591475733,
+          1.1784065694847803,
+          6.248407410441623,
+          -3.143939634311866,
+          0.14930362077912895,
+          0.1064679110817809,
+          2.120649035508272
+        ],
+        "q50": [
+          7.816337660533627,
+          -3.385622580681511,
+          -0.6978858254578163,
+          1.6028949699143205,
+          6.468595318142275,
+          -2.20384173244549,
+          0.34759332644418345,
+          0.16353482241140443,
+          2.190972063910032
+        ],
+        "q84": [
+          8.935606967149813,
+          -2.6336955627945913,
+          -0.5900760147059924,
+          2.09090050351376,
+          6.770154952273886,
+          -1.5599335423928486,
+          0.5033069677112466,
+          0.22479936799761505,
+          2.268154637681614
+        ],
+        "weighted_effective_sample_size": 5310.172516661817,
+        "boundary_fraction": [
+          0.04964246027222453,
+          4.239286059784118e-18,
+          4.3552545366744673e-33,
+          0.020089750451805194,
+          0.015666806853378377,
+          0.020971067074656135,
+          0.001855723327097102,
+          0.0038900221915140506,
+          0.0
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.5271317829457365,
+        "median_reduced_observed_quadratic": 0.9320946077379605,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.09531198826807107,
+          "OII3727sum_Hb": -0.49204097868743996,
+          "Ha_Hb": 0.043341534444743514,
+          "Hg_Hb": 0.7696808483327837,
+          "OIII5007_Hb": -0.015106473225920309,
+          "OIII4363_Hb": 1.3008290412150225,
+          "NII6584_Hb": -0.36822365242022514,
+          "SII6717_Hb": 0.72330951382971,
+          "SII6731_Hb": 0.7528111607420283,
+          "HeI5876_Hb": -0.5302383613890778,
+          "ArIII7135_Hb": 1.1916686164843928,
+          "NeIII3869_Hb": -1.0412234835838476,
+          "Hd_Hb": 0.07440743627933634,
+          "OI6300_Hb": 1.2464517297491415
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 23500,
+        "effective_sample_size_reported": 5310.172516661793,
+        "log_evidence": -56.24731998943568,
+        "posterior_points": 23500,
+        "maximum_log_likelihood": -37.581923283329964,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_15_row_141379_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "6E5342953426070E78F1C1591140F58D691BA524A4C857C1BEE13568FB9C0A21",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "baseline_v405",
+      "case_label": "holdout_16",
+      "row_index": 145671,
+      "elapsed_seconds": 484.5172702999989,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 2.384185791015625e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          8.115755366981064,
+          -3.3792673203445664,
+          -1.317433789895692,
+          1.0857575887704927,
+          6.309112650236547,
+          -2.5635867659828664,
+          0.056439500968747634,
+          1.6745051443728207
+        ],
+        "q50": [
+          8.8889013831247,
+          -2.9549253421153625,
+          -1.2300387935580435,
+          1.2888277063463591,
+          6.5365875536134235,
+          -1.8375126802054793,
+          0.1281009441307504,
+          1.759661146826447
+        ],
+        "q84": [
+          8.972639222450692,
+          -2.804142238063619,
+          -1.0927529030530483,
+          1.6186172028336707,
+          6.7347649127679725,
+          -1.5429320062708138,
+          0.210516017700152,
+          1.8571112011741902
+        ],
+        "weighted_effective_sample_size": 7291.901958137125,
+        "boundary_fraction": [
+          0.10194956718615666,
+          3.5661115886342516e-36,
+          2.303691943925818e-14,
+          0.03935501467907759,
+          0.00890990977326713,
+          0.02825503274930247,
+          0.03154844721837595,
+          1.3714406607659598e-302
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.07751937984496124,
+        "median_reduced_observed_quadratic": 1.6714231977633656,
+        "median_standardized_residual_by_line": {
+          "Hb": 1.0550634523401916,
+          "OII3727sum_Hb": -0.736514054844011,
+          "Ha_Hb": -0.12299167025659336,
+          "Hg_Hb": 0.421263299654018,
+          "OIII5007_Hb": -0.4588974933208082,
+          "OIII4363_Hb": -1.5899035955197283,
+          "NII6584_Hb": -0.34137994856667303,
+          "SII6717_Hb": 0.8986709543578062,
+          "SII6731_Hb": 0.007802033569085706,
+          "HeI5876_Hb": -0.3434588608150755,
+          "ArIII7135_Hb": -2.4197160328032874,
+          "NeIII3869_Hb": -0.6754937214461731,
+          "Hd_Hb": 0.09101875620005921,
+          "OI6300_Hb": -0.5506176229917372
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 22000,
+        "effective_sample_size_reported": 7291.9019581371385,
+        "log_evidence": -49.96783966288547,
+        "posterior_points": 22000,
+        "maximum_log_likelihood": -32.70373578250709,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_16_row_145671_baseline_v405.npz",
+      "sample_file_sha256": "4808B0E2FF403A4C7B495533B8A03C1E6DF2B4702BFB1ABDA6CCF2A44E5BE202",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    },
+    {
+      "schema_version": 1,
+      "diagnostic_only": true,
+      "candidate": "sii_amp_sigma0p25",
+      "case_label": "holdout_16",
+      "row_index": 145671,
+      "elapsed_seconds": 584.3588635999986,
+      "vectorization_check": {
+        "points": 16,
+        "maximum_absolute_difference": 1.1920928955078125e-07,
+        "passed": true
+      },
+      "posterior": {
+        "parameter_names": [
+          "oh12",
+          "logU",
+          "logNO",
+          "lognH",
+          "source_logAgeYr",
+          "stellar_logZ_absolute",
+          "delta_logSII",
+          "ebv",
+          "log_flux_scale"
+        ],
+        "q16": [
+          7.802403739038377,
+          -3.393569847995017,
+          -1.0563034485709137,
+          1.1210815047461742,
+          6.219746935290074,
+          -3.265395824770511,
+          0.19673332649580036,
+          0.04594896727472802,
+          1.6687080870165314
+        ],
+        "q50": [
+          7.89475324928806,
+          -3.293286782178014,
+          -0.9196305345810526,
+          1.4055390705519946,
+          6.5533897997039885,
+          -2.476685434363396,
+          0.3416438965812258,
+          0.10768133889209504,
+          1.7436528313038535
+        ],
+        "q84": [
+          8.094515250793341,
+          -3.029658304313893,
+          -0.8207094290984774,
+          1.809145592334,
+          6.786480992264058,
+          -1.7107028549954872,
+          0.477878984812287,
+          0.17828713162171117,
+          1.8253152484841368
+        ],
+        "weighted_effective_sample_size": 5911.374811295207,
+        "boundary_fraction": [
+          0.010034879300471049,
+          3.246025479407166e-36,
+          1.242227051080429e-16,
+          0.024032404784972733,
+          0.01620248583424934,
+          0.016808374778968453,
+          0.0009431711628447821,
+          0.043435486557930454,
+          3.1047571717456636e-308
+        ]
+      },
+      "posterior_predictive": {
+        "draws": 128,
+        "posterior_predictive_p_value": 0.20155038759689922,
+        "median_reduced_observed_quadratic": 1.316775283496658,
+        "median_standardized_residual_by_line": {
+          "Hb": 0.47516271594420256,
+          "OII3727sum_Hb": -0.33199450098535765,
+          "Ha_Hb": -0.25517868721975046,
+          "Hg_Hb": 0.15249651020104438,
+          "OIII5007_Hb": -0.1783195057178008,
+          "OIII4363_Hb": -1.73253900706325,
+          "NII6584_Hb": -0.006348433037831006,
+          "SII6717_Hb": 0.8532533462407863,
+          "SII6731_Hb": -0.03368935373227776,
+          "HeI5876_Hb": -0.29989696681815636,
+          "ArIII7135_Hb": -1.2315927823774369,
+          "NeIII3869_Hb": -1.3326873699857056,
+          "Hd_Hb": -0.05666075984570518,
+          "OI6300_Hb": 0.650143319913466
+        }
+      },
+      "diagnostics": {
+        "completed_declared_stopping_rule": true,
+        "likelihood_evaluations": 22500,
+        "effective_sample_size_reported": 5911.3748112952,
+        "log_evidence": -48.12595314338926,
+        "posterior_points": 22500,
+        "maximum_log_likelihood": -30.20570637745093,
+        "settings": {
+          "version": "1.0.6",
+          "n_live": 500,
+          "n_batch": 500,
+          "n_eff": 2000,
+          "f_live": 0.01,
+          "n_like_max": 500000,
+          "timeout_seconds": 7200
+        }
+      },
+      "sample_file": "runs\\ionrad_v3_20260910\\observation_model_v406\\exact_holdout\\samples\\holdout_16_row_145671_sii_amp_sigma0p25.npz",
+      "sample_file_sha256": "A6CBAA0D8048960508676D931CC64F83D428FA520E3083EC90CF234BA1C2789F",
+      "provenance": {
+        "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+        "inference_sampler_v406_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+        "script_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573"
+      },
+      "status": "success"
+    }
+  ],
+  "provenance": {
+    "settings_sha256": "4C2C4A1625F6D27B48FC41969E536A0E709985D68DCB2F678C2ED924EFA916AC",
+    "candidate_selection_sha256": "BB9D5A9DB28402B06ED0BD8A9A4E30A006D821C19306B4BBCC547E618CB637F1",
+    "source_map_screen_sha256": "A204D92400F76EE2B1A6A49520A57E6B49B4A7B2CF4C7732166B75D3B2BC0C20",
+    "stage1000_rows_sha256": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+    "runner_sha256": "820792BED5B44B9390340CF7F71362C8EE56CC934403496E8CB484451E975573",
+    "holdout_wrapper_sha256": "59DCC2E955D57820DF3FB2C9792EDA2021225315DB3DC945804682AEBAE95D7B"
+  }
+}

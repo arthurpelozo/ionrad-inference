@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "scientific_role": "numerical equivalence audit for a simulator-trained conditional posterior",
+  "status": "generator_equivalence_audit_complete",
+  "development_contexts": 12,
+  "comparisons": [
+    {
+      "analysis_order": 0,
+      "row_index": 163766,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 4.656612873077393e-10,
+      "model_maximum_relative_difference": 1.1133594813097465e-15,
+      "covariance_maximum_absolute_difference": 2.6702880859375e-05,
+      "covariance_maximum_relative_difference": 2.120608590476432e-15
+    },
+    {
+      "analysis_order": 90,
+      "row_index": 38898,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 1.1641532182693481e-10,
+      "model_maximum_relative_difference": 1.363907048693595e-15,
+      "covariance_maximum_absolute_difference": 1.1920928955078125e-06,
+      "covariance_maximum_relative_difference": 2.257738478965929e-15
+    },
+    {
+      "analysis_order": 182,
+      "row_index": 138922,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 3.4924596548080444e-10,
+      "model_maximum_relative_difference": 8.91847218028229e-16,
+      "covariance_maximum_absolute_difference": 5.7220458984375e-06,
+      "covariance_maximum_relative_difference": 1.6827242131290488e-15
+    },
+    {
+      "analysis_order": 269,
+      "row_index": 167438,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 5.820766091346741e-11,
+      "model_maximum_relative_difference": 1.0864905017584522e-15,
+      "covariance_maximum_absolute_difference": 4.842877388000488e-08,
+      "covariance_maximum_relative_difference": 2.1534003093700084e-15
+    },
+    {
+      "analysis_order": 365,
+      "row_index": 139486,
+      "likelihood_dimensions": 11,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 1.6370904631912708e-11,
+      "model_maximum_relative_difference": 1.1115491598278284e-15,
+      "covariance_maximum_absolute_difference": 5.960464477539063e-08,
+      "covariance_maximum_relative_difference": 3.109338941972412e-15
+    },
+    {
+      "analysis_order": 455,
+      "row_index": 102386,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 2.3283064365386963e-10,
+      "model_maximum_relative_difference": 1.0053106100568978e-15,
+      "covariance_maximum_absolute_difference": 5.7220458984375e-06,
+      "covariance_maximum_relative_difference": 1.6657122540848172e-15
+    },
+    {
+      "analysis_order": 549,
+      "row_index": 109141,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 1.0913936421275139e-11,
+      "model_maximum_relative_difference": 1.2353180118611935e-15,
+      "covariance_maximum_absolute_difference": 9.313225746154785e-09,
+      "covariance_maximum_relative_difference": 7.105427357601002e-15
+    },
+    {
+      "analysis_order": 635,
+      "row_index": 118002,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 3.637978807091713e-12,
+      "model_maximum_relative_difference": 9.993162859678555e-16,
+      "covariance_maximum_absolute_difference": 5.587935447692871e-09,
+      "covariance_maximum_relative_difference": 1.3887295437331484e-15
+    },
+    {
+      "analysis_order": 727,
+      "row_index": 57666,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 5.4569682106375694e-12,
+      "model_maximum_relative_difference": 9.697293375958592e-16,
+      "covariance_maximum_absolute_difference": 5.960464477539063e-08,
+      "covariance_maximum_relative_difference": 1.9917134057775226e-15
+    },
+    {
+      "analysis_order": 821,
+      "row_index": 116997,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 1.2732925824820995e-11,
+      "model_maximum_relative_difference": 1.1719618613299927e-15,
+      "covariance_maximum_absolute_difference": 2.2118911147117615e-09,
+      "covariance_maximum_relative_difference": 2.395373939449147e-15
+    },
+    {
+      "analysis_order": 905,
+      "row_index": 43415,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 2.7939677238464355e-09,
+      "model_maximum_relative_difference": 1.2494434152662153e-15,
+      "covariance_maximum_absolute_difference": 0.0003662109375,
+      "covariance_maximum_relative_difference": 2.266156276216571e-15
+    },
+    {
+      "analysis_order": 999,
+      "row_index": 72177,
+      "likelihood_dimensions": 12,
+      "prior_draws": 8,
+      "model_maximum_absolute_difference": 2.9103830456733704e-11,
+      "model_maximum_relative_difference": 1.0827884565812453e-15,
+      "covariance_maximum_absolute_difference": 1.1920928955078125e-07,
+      "covariance_maximum_relative_difference": 2.696937968605528e-15
+    }
+  ],
+  "maxima": {
+    "model_maximum_absolute_difference": 2.7939677238464355e-09,
+    "model_maximum_relative_difference": 1.363907048693595e-15,
+    "covariance_maximum_absolute_difference": 0.0003662109375,
+    "covariance_maximum_relative_difference": 7.105427357601002e-15
+  },
+  "moment_audit": {
+    "draws": 4096,
+    "whitened_sample_mean_norm": 0.04950380071971719,
+    "relative_covariance_frobenius_error": 0.034073099884614357
+  },
+  "gates": {
+    "model_absolute": false,
+    "model_relative": true,
+    "covariance_absolute": false,
+    "covariance_relative": true,
+    "sample_mean": true,
+    "sample_covariance": true
+  },
+  "generator_audit_passed": false,
+  "final_holdout_targets_read": false,
+  "large_training_bank_authorized": false,
+  "full_catalog_authorized": false,
+  "provenance": {
+    "settings_sha256": "704A2EAD182BFBC4672C2FBFBF5CBE8BE42F316EDB61D5E2B927B98CD8BBA123",
+    "reference_settings_sha256": "F30912FF2E5EAF5F598D788E17FD538F231A9BA4F73E9F868F65B4E8DD3AFAC8",
+    "accelerated_settings_sha256": "E35A7CF91A34A9E30CE86D22FD21592DDCB6E3C1DCD8B812A35978B5920C3B74",
+    "split_sha256": "E98F95EA74B36661DA62ABD5B549DB3EC4439FA2EC44532DE6966DF72D96B396",
+    "runner_sha256": "C17798E3773113C0A6954872F6034EA765A0B87C040707B46514A9582A227FA6"
+  }
+}

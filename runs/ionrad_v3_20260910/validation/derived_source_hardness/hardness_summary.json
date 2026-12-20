@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "scientific_role": "pre-Cloudy BPASS hardness and dimensionality audit",
+  "thresholds_eV": {
+    "H": 13.5984,
+    "He": 24.5874,
+    "Oplus": 35.1211,
+    "Neplus": 40.962,
+    "Heplus": 54.4178
+  },
+  "inputs": [
+    {
+      "path": "\\\\wsl.localhost\\Ubuntu\\home\\arthu\\.local\\share\\ionrad-cloudy\\c25.00\\data\\BPASSv2.3_imf135_300.a+00_constant_sfr_binary.ascii",
+      "family": "binary_constant_sfr",
+      "header": {
+        "version": 20060612,
+        "dimensions": 2,
+        "parameters": 2,
+        "labels": [
+          "Dur",
+          "log(Z)"
+        ],
+        "models": 39,
+        "wavelengths": 100000,
+        "wavelength_type": "lambda",
+        "wavelength_conversion": 1.0,
+        "flux_type": "F_lambda",
+        "flux_conversion": 1.0
+      },
+      "rows": 39,
+      "age_range_yr": [
+        10000000.0,
+        100000000.0
+      ],
+      "stellar_logZ_range": [
+        -5.0,
+        -1.39794001
+      ]
+    },
+    {
+      "path": "\\\\wsl.localhost\\Ubuntu\\home\\arthu\\.local\\share\\ionrad-cloudy\\c25.00\\data\\BPASSv2.3_imf135_300.a+00_constant_sfr_single.ascii",
+      "family": "single_constant_sfr",
+      "header": {
+        "version": 20060612,
+        "dimensions": 2,
+        "parameters": 2,
+        "labels": [
+          "Dur",
+          "log(Z)"
+        ],
+        "models": 39,
+        "wavelengths": 100000,
+        "wavelength_type": "lambda",
+        "wavelength_conversion": 1.0,
+        "flux_type": "F_lambda",
+        "flux_conversion": 1.0
+      },
+      "rows": 39,
+      "age_range_yr": [
+        10000000.0,
+        100000000.0
+      ],
+      "stellar_logZ_range": [
+        -5.0,
+        -1.39794001
+      ]
+    }
+  ],
+  "dimensionality": {
+    "sample_definition": "all supplied composite-SFH durations",
+    "rows": 78,
+    "features": [
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ],
+    "pca_explained_variance_fraction": [
+      0.9507043687560465,
+      0.04613302594652144,
+      0.0030457638141393735,
+      0.00011684148329275807
+    ],
+    "pca_interpretation": "Descriptive variance of four integrated photon ratios only; it is not a sufficiency test for the full SED or for Cloudy line predictions.",
+    "raw_hHe_hOplus_sufficiency_claim_allowed": false,
+    "spearman_logAge_h_Oplus_by_family_and_logZ": {
+      "binary_constant_sfr|-5.000000": -1.0,
+      "binary_constant_sfr|-4.000000": 0.5,
+      "binary_constant_sfr|-3.000000": 1.0,
+      "binary_constant_sfr|-2.698970": 1.0,
+      "binary_constant_sfr|-2.522879": 1.0,
+      "binary_constant_sfr|-2.397940": 0.5,
+      "binary_constant_sfr|-2.221849": 0.5,
+      "binary_constant_sfr|-2.096910": 1.0,
+      "binary_constant_sfr|-2.000000": 1.0,
+      "binary_constant_sfr|-1.853872": 1.0,
+      "binary_constant_sfr|-1.698970": 1.0,
+      "binary_constant_sfr|-1.522879": 1.0,
+      "binary_constant_sfr|-1.397940": 1.0,
+      "single_constant_sfr|-5.000000": -1.0,
+      "single_constant_sfr|-4.000000": -1.0,
+      "single_constant_sfr|-3.000000": -1.0,
+      "single_constant_sfr|-2.698970": -1.0,
+      "single_constant_sfr|-2.522879": -1.0,
+      "single_constant_sfr|-2.397940": -0.5,
+      "single_constant_sfr|-2.221849": -0.5,
+      "single_constant_sfr|-2.096910": -0.5,
+      "single_constant_sfr|-2.000000": -0.5,
+      "single_constant_sfr|-1.853872": -0.5,
+      "single_constant_sfr|-1.698970": 0.5,
+      "single_constant_sfr|-1.522879": 0.5,
+      "single_constant_sfr|-1.397940": 0.5
+    },
+    "nonmonotonic_family_metallicity_tracks": 11,
+    "tracks_tested": 26,
+    "one_coordinate_adequate_at_99pct_variance": false
+  },
+  "continuous_sfh": {
+    "durations_Myr": [
+      10.0,
+      30.0,
+      100.0
+    ],
+    "construction": "not repeated because the supplied files are already composite",
+    "youngest_age_approximation": "the 1 Myr BPASS value is extended from 0 to 1 Myr",
+    "rows": 0
+  }
+}

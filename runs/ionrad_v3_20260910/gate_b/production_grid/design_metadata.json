@@ -1,0 +1,27 @@
+{
+  "config": "config\\galaxy_v3.yaml",
+  "config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+  "code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+  "source_hardness_sha256": "93DCDF95E4B99091FC124190F486C913155036959346E0EB7C515B254D4951F7",
+  "expected_full_design_counts": {
+    "training": 4109,
+    "validation": 768
+  },
+  "expected_validation_purpose_counts": {
+    "training_or_cell_holdout": 4109,
+    "emulator_validation": 512,
+    "posterior_recovery": 256
+  },
+  "prepared_counts": {
+    "training": 4109,
+    "validation": 768
+  },
+  "limited_preflight_design": false,
+  "source_support": "rectangular latent BPASS generator coordinates; every point maps to an interpolated binary-burst spectrum",
+  "timeout_retry_policy": {
+    "trigger": "only after the configured per-model timeout",
+    "maximum_attempts_per_fresh_model": 2,
+    "extended_timeout_multiplier": 3,
+    "physical_input_changed": false
+  }
+}

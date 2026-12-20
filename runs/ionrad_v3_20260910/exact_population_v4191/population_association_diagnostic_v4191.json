@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "scientific_role": "retrospective diagnosis of O/H--N/O population association after the exact v4.1.0 reference stage",
+  "status": "association_diagnostic_complete",
+  "same_family_independent_design": {
+    "valid_cases": 254,
+    "unique_models": 128,
+    "truth_oh12_logNO_spearman": {
+      "point": -0.06377609412195567,
+      "bootstrap": {
+        "q025": -0.24848399843484534,
+        "q16": -0.15130675952976597,
+        "q50": -0.06472283195699823,
+        "q84": 0.02819487796587252,
+        "q975": 0.11541203310961079
+      }
+    },
+    "recovered_q50_oh12_logNO_spearman": {
+      "point": -0.043181193920527376,
+      "bootstrap": {
+        "q025": -0.2295573378179315,
+        "q16": -0.1308331253890326,
+        "q50": -0.039081275448558855,
+        "q84": 0.04992386221262034,
+        "q975": 0.13865287884007302
+      }
+    },
+    "recovery_error_spearman": {
+      "point": -0.36631340413843616,
+      "bootstrap": {
+        "q025": -0.5141684855073229,
+        "q16": -0.44322156998367196,
+        "q50": -0.3660132974166431,
+        "q84": -0.2857469301898759,
+        "q975": -0.21985073605459737
+      }
+    },
+    "interpretation": "The broad same-family experiment does not automatically manufacture a strong population anti-correlation."
+  },
+  "selection_forward_reanalysis": {
+    "design_fact": "logNO was drawn independently of oh12 and logU in every parent scenario",
+    "scenarios": {
+      "rho_m0p6": {
+        "valid_exact_inference_cases": 63,
+        "selected_truth_oh12_logNO_spearman": {
+          "point": -0.6667146697388633,
+          "bootstrap": {
+            "q025": -0.7942289837625203,
+            "q16": -0.7332868366435492,
+            "q50": -0.65903931411155,
+            "q84": -0.5800062858784634,
+            "q975": -0.4791479041702606
+          }
+        },
+        "inferred_q50_oh12_logNO_spearman": {
+          "point": -0.7888824884792627,
+          "bootstrap": {
+            "q025": -0.8672079796234271,
+            "q16": -0.8311481767243201,
+            "q50": -0.7851883031135274,
+            "q84": -0.7295447039022781,
+            "q975": -0.6509574149159107
+          }
+        },
+        "inference_error_spearman": {
+          "point": -0.1533698156682028,
+          "bootstrap": {
+            "q025": -0.4240630187475133,
+            "q16": -0.29276296907144816,
+            "q50": -0.15600561181625977,
+            "q84": -0.015081058741606987,
+            "q975": 0.12207816460745972
+          }
+        }
+      },
+      "rho_p0p0": {
+        "valid_exact_inference_cases": 58,
+        "selected_truth_oh12_logNO_spearman": {
+          "point": -0.667661263034852,
+          "bootstrap": {
+            "q025": -0.8009334649953342,
+            "q16": -0.7399230979241211,
+            "q50": -0.6619661922051868,
+            "q84": -0.5737201480901684,
+            "q975": -0.48209931880813894
+          }
+        },
+        "inferred_q50_oh12_logNO_spearman": {
+          "point": -0.8016549263280939,
+          "bootstrap": {
+            "q025": -0.8686882774680139,
+            "q16": -0.8397186763118657,
+            "q50": -0.796898828609747,
+            "q84": -0.7438899850190052,
+            "q975": -0.6795262701060885
+          }
+        },
+        "inference_error_spearman": {
+          "point": -0.18773262788766187,
+          "bootstrap": {
+            "q025": -0.44445829129897596,
+            "q16": -0.33167160668088813,
+            "q50": -0.18955697289563633,
+            "q84": -0.043758645663712153,
+            "q975": 0.09022325167081084
+          }
+        }
+      },
+      "rho_p0p6": {
+        "valid_exact_inference_cases": 62,
+        "selected_truth_oh12_logNO_spearman": {
+          "point": -0.6713756893555942,
+          "bootstrap": {
+            "q025": -0.7933478133441049,
+            "q16": -0.7428741393423012,
+            "q50": -0.6682420254807226,
+            "q84": -0.5829440418748727,
+            "q975": -0.491455680591241
+          }
+        },
+        "inferred_q50_oh12_logNO_spearman": {
+          "point": -0.7452091360076554,
+          "bootstrap": {
+            "q025": -0.8371843010680167,
+            "q16": -0.7974350487374318,
+            "q50": -0.7432923056546412,
+            "q84": -0.6763963820240262,
+            "q975": -0.5905268076703831
+          }
+        },
+        "inference_error_spearman": {
+          "point": -0.36244365541033974,
+          "bootstrap": {
+            "q025": -0.590638116959996,
+            "q16": -0.4824302945327481,
+            "q50": -0.356706285080696,
+            "q84": -0.23240169388989726,
+            "q975": -0.0902172376818555
+          }
+        }
+      }
+    },
+    "interpretation": "The exact survey waterfall creates a strong O/H--N/O anti-correlation among selected truths and inference generally strengthens it."
+  },
+  "exact_probability_sample": {
+    "cases": 900,
+    "represented_nonstress_population_weight": 168111.0,
+    "posterior_q50_spearman": {
+      "point": -0.9458489208011369,
+      "bootstrap": {
+        "q025": -0.9580003453055456,
+        "q16": -0.9526720015263068,
+        "q50": -0.9459591501261382,
+        "q84": -0.9386605839695872,
+        "q975": -0.930660897387796
+      }
+    },
+    "posterior_draw_and_design_spearman_from_v419": {
+      "q025": -0.9223243024420356,
+      "q16": -0.9134954845102031,
+      "q50": -0.9055501879220429,
+      "q84": -0.8960908839943513,
+      "q975": -0.8851507133547902
+    },
+    "covariance_decomposition": {
+      "between_object_posterior_mean_covariance": [
+        [
+          0.12342974616330198,
+          -0.11204782403643117
+        ],
+        [
+          -0.11204782403643117,
+          0.1318994806787161
+        ]
+      ],
+      "mean_within_object_posterior_covariance": [
+        [
+          0.09326610074647435,
+          -0.03308267412301804
+        ],
+        [
+          -0.03308267412301804,
+          0.019480762825917708
+        ]
+      ],
+      "posterior_mixture_total_covariance": [
+        [
+          0.21669584690977634,
+          -0.1451304981594492
+        ],
+        [
+          -0.1451304981594492,
+          0.1513802435046338
+        ]
+      ],
+      "between_object_correlation": -0.8781565929472108,
+      "within_object_correlation_equivalent": -0.7761322280163736,
+      "posterior_mixture_total_correlation": -0.8013067336388149,
+      "within_fraction_of_absolute_total_oh12_logNO_covariance": 0.2279512200576298,
+      "individual_posterior_correlation": {
+        "q025": -0.9380299316890026,
+        "q16": -0.8771773318042524,
+        "q50": -0.8117968605293273,
+        "q84": -0.7125854401145186,
+        "q975": -0.42313058555683136
+      }
+    }
+  },
+  "scientific_verdict": {
+    "marginal_distributions_status": "retain as model-conditional descriptions of the selected HII sample",
+    "oh12_logNO_association_status": "not publishable as a physical chemical-evolution relation",
+    "reason": "The same BPT/SN/EW selection can transform independent parent O/H and N/O into an anti-correlation close to that observed, while individual posteriors also have aligned negative covariance.",
+    "required_before_physical_association_claim": [
+      "selection-forward validation using the final v4.0.6 observation model",
+      "an explicitly declared astrophysical population model rather than uniform cube marginals",
+      "hierarchical inference or an equivalent method that propagates each joint posterior and the selection function"
+    ],
+    "v419_joint_trend_superseded": true
+  },
+  "limitations": [
+    "The selection-forward exact inferences use the v3.9 observation model and predate the v4.0.6 SII nuisance parameter.",
+    "The controlled parent populations use uniform physical marginals and are stress tests, not an astrophysical population prior.",
+    "The same-family independent design is broad; behavior on a narrow astrophysical locus can differ."
+  ],
+  "artifacts": {
+    "figure": "runs\\ionrad_v3_20260910\\exact_population_v4191\\oh12_logNO_association_diagnostic_v4191.png",
+    "case_table": "runs\\ionrad_v3_20260910\\exact_population_v4191\\association_diagnostic_cases_v4191.csv.gz"
+  },
+  "provenance": {
+    "settings_sha256": "3208A73DF58E2810474A1E68A27280E6581C518E1E16D75720950DDD54AC61EC",
+    "runner_sha256": "7E485A28F43A337C4145366514349D300C92E8A584006A2B784CDA00E8179DB0",
+    "same_family_database_sha256": "2A4D329A74758663E63E133D3724A56CAA23BED697B49C46F060A72D81B2DCFF",
+    "same_family_summary_sha256": "C65783A351DA7C8F8016B06F1D45FED267CD4A9A49D22892DE801DC330F0A85E",
+    "selection_prepare_summary_sha256": "FDC0E1730AF765F42CB43DACFF5E59E4810C4C139A28C4EC22A6CCD432DAA76A",
+    "selection_inference_summary_sha256": "BA1D8EE9CF3D610725B958CF6B1AB29F1E77B2C985FDE134CF975AB031CD7BEA",
+    "population_result_sha256": "843D2843759F55CD7B7C1360CDC88C52E65E52016E3590641EC7AD213F5E7E34",
+    "figure_sha256": "95603D91B024613FE6CC601C83EE86602AA288907A45B069D2BA5EB66E721539",
+    "case_table_sha256": "CC6D4ECAC958A4A7D9D60E32A42244507E3D80D613C0211804F0B85D6A1CE3C6"
+  }
+}

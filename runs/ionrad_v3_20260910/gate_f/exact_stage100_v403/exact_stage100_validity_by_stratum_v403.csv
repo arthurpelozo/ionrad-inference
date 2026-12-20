@@ -1,0 +1,14 @@
+stress_reason,cases,valid,invalid,valid_fraction
+ew_near_14A_cut,8,3,5,0.375
+bpt_near_kauffmann_boundary,8,6,2,0.75
+primary_sn_near_5_cut,8,6,2,0.75
+high_balmer_decrement,8,8,0,1.0
+high_OIII4363_sn,8,8,0,1.0
+high_HeI5876_sn,8,8,0,1.0
+high_ArIII7135_sn,8,8,0,1.0
+high_NeIII3869_sn,8,8,0,1.0
+high_OI6300_sn,8,8,0,1.0
+low_SII_doublet_ratio,8,8,0,1.0
+high_SII_doublet_ratio,8,7,1,0.875
+extreme_negative_weak_line_sn,8,7,1,0.875
+multivariate_observable_extreme,4,4,0,1.0

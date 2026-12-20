@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scientific_role": "prospective final-holdout validation of the narrowed accelerated N/O and E(B-V) scope",
+  "status": "narrowed_final_holdout_evaluated_once",
+  "validated_parameters": [
+    "logNO",
+    "ebv"
+  ],
+  "excluded_parameter_never_extracted_or_evaluated_from_final_targets": "oh12",
+  "final_holdout_cases": 200,
+  "metrics": {
+    "cases": 200,
+    "finite_cases": 200,
+    "raw_quantile_crossing_cases_summed_across_parameters": 0,
+    "per_parameter": {
+      "logNO": {
+        "probability_cases": 180,
+        "median_bias": -0.007084115450060102,
+        "median_absolute_q50_error": 0.035087966947443205,
+        "p90_absolute_q50_error": 0.10949967036864215,
+        "median_absolute_q16_q84_endpoint_error": 0.03384036250626227,
+        "p90_absolute_q16_q84_endpoint_error": 0.1148615254697174,
+        "median_68_interval_iou": 0.7469472237114367,
+        "median_68_width_ratio": 1.0192545244412088,
+        "q50_spearman": 0.9827957653013982,
+        "stress_p90_absolute_q50_error": 0.19800786688086264,
+        "gates": {
+          "median_bias": true,
+          "median_absolute_q50_error": true,
+          "p90_absolute_q50_error": true,
+          "median_endpoint_error": true,
+          "p90_endpoint_error": true,
+          "interval_iou": true,
+          "width_ratio": true,
+          "spearman": true,
+          "stress_p90": true
+        },
+        "passed": true
+      },
+      "ebv": {
+        "probability_cases": 180,
+        "median_bias": 0.0006263300598236821,
+        "median_absolute_q50_error": 0.009025090578559936,
+        "p90_absolute_q50_error": 0.03108006856061195,
+        "median_absolute_q16_q84_endpoint_error": 0.008792006355374637,
+        "p90_absolute_q16_q84_endpoint_error": 0.03171238429995444,
+        "median_68_interval_iou": 0.8611390600862123,
+        "median_68_width_ratio": 0.9965905973546811,
+        "q50_spearman": 0.9898433079210264,
+        "stress_p90_absolute_q50_error": 0.1287217264905829,
+        "gates": {
+          "median_bias": true,
+          "median_absolute_q50_error": true,
+          "p90_absolute_q50_error": true,
+          "median_endpoint_error": true,
+          "p90_endpoint_error": true,
+          "interval_iou": true,
+          "width_ratio": true,
+          "spearman": true,
+          "stress_p90": false
+        },
+        "passed": false
+      }
+    },
+    "normalized_error_score": 3.036862556039842,
+    "gates": {
+      "finite": true,
+      "raw_quantile_monotonicity": true,
+      "per_parameter": false
+    },
+    "passed": false
+  },
+  "ood": {
+    "pca_components": 34,
+    "threshold": 12.796116390228267,
+    "probability_ood_fraction": 0.011111111111111112,
+    "all_holdout_ood_cases": 4
+  },
+  "prediction_seconds_per_galaxy": 0.0011587794999650214,
+  "gates": {
+    "posterior_summary_accuracy": false,
+    "probability_ood_fraction": true,
+    "runtime": true
+  },
+  "accelerated_narrow_validation_passed": false,
+  "full_catalog_authorized_parameters": [],
+  "full_catalog_oh12_authorized": false,
+  "model_sha256": "F65BA98074E6039CF91E168EB0820F97A4FF1F7815876C79235393C48659EE9C",
+  "holdout_predictions_sha256": "70DCE1CEC6C7D128DB592E8ABCB1F9DBA69F330EDFAC30233B0349490ECE6914",
+  "provenance": {
+    "frozen_settings_sha256": "A9FF6100D88351F08503B8BBAF92BDDC95A67850F65B78E4DCF1785C24C5E378",
+    "base_settings_sha256": "E35A7CF91A34A9E30CE86D22FD21592DDCB6E3C1DCD8B812A35978B5920C3B74",
+    "split_sha256": "E98F95EA74B36661DA62ABD5B549DB3EC4439FA2EC44532DE6966DF72D96B396",
+    "development_benchmark_sha256": "009B43B5307D697B1224E815545DA87890C4BCFEC049C6AEAD42A621194154B0",
+    "development_runner_sha256": "4CD4DF347F49532905703D7205A03383309F153B8D088BFF6DCEC95FFA9A4B13",
+    "validator_sha256": "B98383CC76CE92EC6E1A560FE8C7716B53E6C7388D95C12414D1C0DCB73BA79F"
+  }
+}

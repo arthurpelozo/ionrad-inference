@@ -1,0 +1,926 @@
+{
+  "schema_version": 1,
+  "diagnostic_only_no_gate_or_threshold_change": true,
+  "cases_valid": 254,
+  "cases_invalid": 2,
+  "unique_cloudy_models_among_valid": 128,
+  "derived_hardness": {
+    "h_He": {
+      "coverage68": {
+        "covered": 161,
+        "total": 254,
+        "fraction": 0.6338582677165354,
+        "exact_95pct_interval": [
+          0.5713547578264238,
+          0.6931974960270952
+        ],
+        "one_sided_pvalue_below_nominal": 0.06681807794836667,
+        "two_sided_pvalue_against_nominal": 0.12182366837511614
+      },
+      "coverage95": {
+        "covered": 230,
+        "total": 254,
+        "fraction": 0.905511811023622,
+        "exact_95pct_interval": [
+          0.862674220301041,
+          0.938518107450913
+        ],
+        "one_sided_pvalue_below_nominal": 0.00230073214682118,
+        "two_sided_pvalue_against_nominal": 0.0033922739897626324
+      },
+      "model_cluster_bootstrap_95pct_interval_for_coverage68": [
+        0.5686274509803921,
+        0.6968503937007874
+      ],
+      "median_bias": -0.011678427003788627,
+      "median_68pct_interval_width": 0.1321368545806072,
+      "coverage68_by_hardness_quartile": {
+        "q1": {
+          "cases": 64,
+          "coverage": 0.5
+        },
+        "q2": {
+          "cases": 62,
+          "coverage": 0.7419354838709677
+        },
+        "q3": {
+          "cases": 63,
+          "coverage": 0.8888888888888888
+        },
+        "q4": {
+          "cases": 65,
+          "coverage": 0.4153846153846154
+        }
+      },
+      "coverage68_by_training_distance_quartile": {
+        "q1": {
+          "cases": 64,
+          "coverage": 0.546875
+        },
+        "q2": {
+          "cases": 62,
+          "coverage": 0.6612903225806451
+        },
+        "q3": {
+          "cases": 64,
+          "coverage": 0.65625
+        },
+        "q4": {
+          "cases": 64,
+          "coverage": 0.671875
+        }
+      },
+      "coverage68_by_likelihood_line_count": {
+        "10": {
+          "cases": 77,
+          "coverage": 0.6493506493506493
+        },
+        "ge11": {
+          "cases": 108,
+          "coverage": 0.6111111111111112
+        },
+        "le9": {
+          "cases": 69,
+          "coverage": 0.6521739130434783
+        }
+      },
+      "coverage68_by_legacy_acceptance_warning": {
+        "warning": {
+          "cases": 42,
+          "coverage": 0.5714285714285714
+        },
+        "no_warning": {
+          "cases": 212,
+          "coverage": 0.6462264150943396
+        }
+      },
+      "coverage68_when_specific_line_missing": {
+        "HeI5876_Hb": {
+          "cases": 39,
+          "coverage68": 0.7948717948717948
+        },
+        "ArIII7135_Hb": {
+          "cases": 37,
+          "coverage68": 0.7567567567567568
+        },
+        "NeIII3869_Hb": {
+          "cases": 41,
+          "coverage68": 0.6341463414634146
+        },
+        "OII3726_Hb": {
+          "cases": 47,
+          "coverage68": 0.5319148936170213
+        },
+        "OII3729_Hb": {
+          "cases": 29,
+          "coverage68": 0.6551724137931034
+        }
+      },
+      "outside_68_case_ids": [
+        1,
+        2,
+        5,
+        6,
+        10,
+        14,
+        15,
+        17,
+        19,
+        22,
+        24,
+        25,
+        31,
+        33,
+        34,
+        36,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        62,
+        63,
+        64,
+        65,
+        71,
+        72,
+        74,
+        79,
+        83,
+        84,
+        86,
+        87,
+        89,
+        91,
+        98,
+        102,
+        108,
+        109,
+        111,
+        114,
+        115,
+        116,
+        118,
+        120,
+        121,
+        126,
+        127,
+        131,
+        132,
+        133,
+        136,
+        138,
+        142,
+        145,
+        147,
+        148,
+        149,
+        154,
+        165,
+        169,
+        178,
+        192,
+        193,
+        195,
+        196,
+        198,
+        199,
+        202,
+        203,
+        205,
+        206,
+        207,
+        208,
+        210,
+        217,
+        218,
+        219,
+        221,
+        224,
+        226,
+        227,
+        237,
+        239,
+        240,
+        241,
+        244,
+        246,
+        247,
+        248,
+        249
+      ]
+    },
+    "h_Oplus": {
+      "coverage68": {
+        "covered": 151,
+        "total": 254,
+        "fraction": 0.594488188976378,
+        "exact_95pct_interval": [
+          0.5313256108679482,
+          0.6554188529335621
+        ],
+        "one_sided_pvalue_below_nominal": 0.002509414883634255,
+        "two_sided_pvalue_against_nominal": 0.0046200309668221464
+      },
+      "coverage95": {
+        "covered": 232,
+        "total": 254,
+        "fraction": 0.9133858267716536,
+        "exact_95pct_interval": [
+          0.8718017988379041,
+          0.9449227929019193
+        ],
+        "one_sided_pvalue_below_nominal": 0.00926903295470018,
+        "two_sided_pvalue_against_nominal": 0.013215525397466961
+      },
+      "model_cluster_bootstrap_95pct_interval_for_coverage68": [
+        0.5294117647058824,
+        0.6600790513833992
+      ],
+      "median_bias": -0.015989858590375938,
+      "median_68pct_interval_width": 0.2947085555620186,
+      "coverage68_by_hardness_quartile": {
+        "q1": {
+          "cases": 64,
+          "coverage": 0.46875
+        },
+        "q2": {
+          "cases": 62,
+          "coverage": 0.7096774193548387
+        },
+        "q3": {
+          "cases": 63,
+          "coverage": 0.7777777777777778
+        },
+        "q4": {
+          "cases": 65,
+          "coverage": 0.4307692307692308
+        }
+      },
+      "coverage68_by_training_distance_quartile": {
+        "q1": {
+          "cases": 64,
+          "coverage": 0.515625
+        },
+        "q2": {
+          "cases": 62,
+          "coverage": 0.6451612903225806
+        },
+        "q3": {
+          "cases": 64,
+          "coverage": 0.59375
+        },
+        "q4": {
+          "cases": 64,
+          "coverage": 0.625
+        }
+      },
+      "coverage68_by_likelihood_line_count": {
+        "10": {
+          "cases": 77,
+          "coverage": 0.6103896103896104
+        },
+        "ge11": {
+          "cases": 108,
+          "coverage": 0.5648148148148148
+        },
+        "le9": {
+          "cases": 69,
+          "coverage": 0.6231884057971014
+        }
+      },
+      "coverage68_by_legacy_acceptance_warning": {
+        "warning": {
+          "cases": 42,
+          "coverage": 0.5714285714285714
+        },
+        "no_warning": {
+          "cases": 212,
+          "coverage": 0.5990566037735849
+        }
+      },
+      "coverage68_when_specific_line_missing": {
+        "HeI5876_Hb": {
+          "cases": 39,
+          "coverage68": 0.717948717948718
+        },
+        "ArIII7135_Hb": {
+          "cases": 37,
+          "coverage68": 0.7567567567567568
+        },
+        "NeIII3869_Hb": {
+          "cases": 41,
+          "coverage68": 0.6341463414634146
+        },
+        "OII3726_Hb": {
+          "cases": 47,
+          "coverage68": 0.5106382978723404
+        },
+        "OII3729_Hb": {
+          "cases": 29,
+          "coverage68": 0.6896551724137931
+        }
+      },
+      "outside_68_case_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        10,
+        14,
+        15,
+        19,
+        22,
+        23,
+        24,
+        27,
+        31,
+        33,
+        34,
+        36,
+        40,
+        42,
+        44,
+        46,
+        47,
+        48,
+        50,
+        54,
+        57,
+        62,
+        63,
+        64,
+        65,
+        71,
+        72,
+        73,
+        74,
+        79,
+        80,
+        84,
+        86,
+        87,
+        89,
+        91,
+        98,
+        102,
+        108,
+        110,
+        114,
+        118,
+        119,
+        120,
+        121,
+        126,
+        127,
+        129,
+        131,
+        132,
+        133,
+        134,
+        136,
+        138,
+        142,
+        145,
+        146,
+        147,
+        148,
+        149,
+        157,
+        169,
+        174,
+        176,
+        177,
+        186,
+        187,
+        188,
+        192,
+        193,
+        194,
+        195,
+        196,
+        198,
+        199,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        210,
+        212,
+        217,
+        218,
+        219,
+        221,
+        224,
+        237,
+        239,
+        240,
+        241,
+        244,
+        246,
+        247,
+        248,
+        249
+      ]
+    },
+    "h_Neplus": {
+      "coverage68": {
+        "covered": 153,
+        "total": 254,
+        "fraction": 0.6023622047244095,
+        "exact_95pct_interval": [
+          0.5392989764221516,
+          0.6630072164423755
+        ],
+        "one_sided_pvalue_below_nominal": 0.005446016414975698,
+        "two_sided_pvalue_against_nominal": 0.010424082393171425
+      },
+      "coverage95": {
+        "covered": 230,
+        "total": 254,
+        "fraction": 0.905511811023622,
+        "exact_95pct_interval": [
+          0.862674220301041,
+          0.938518107450913
+        ],
+        "one_sided_pvalue_below_nominal": 0.00230073214682118,
+        "two_sided_pvalue_against_nominal": 0.0033922739897626324
+      },
+      "model_cluster_bootstrap_95pct_interval_for_coverage68": [
+        0.5378486055776892,
+        0.66796875
+      ],
+      "median_bias": -0.024600884341896112,
+      "median_68pct_interval_width": 0.44235580951816234,
+      "coverage68_by_hardness_quartile": {
+        "q1": {
+          "cases": 64,
+          "coverage": 0.5
+        },
+        "q2": {
+          "cases": 62,
+          "coverage": 0.6451612903225806
+        },
+        "q3": {
+          "cases": 63,
+          "coverage": 0.8095238095238095
+        },
+        "q4": {
+          "cases": 65,
+          "coverage": 0.46153846153846156
+        }
+      },
+      "coverage68_by_training_distance_quartile": {
+        "q1": {
+          "cases": 64,
+          "coverage": 0.515625
+        },
+        "q2": {
+          "cases": 62,
+          "coverage": 0.6774193548387096
+        },
+        "q3": {
+          "cases": 64,
+          "coverage": 0.578125
+        },
+        "q4": {
+          "cases": 64,
+          "coverage": 0.640625
+        }
+      },
+      "coverage68_by_likelihood_line_count": {
+        "10": {
+          "cases": 77,
+          "coverage": 0.5974025974025974
+        },
+        "ge11": {
+          "cases": 108,
+          "coverage": 0.5648148148148148
+        },
+        "le9": {
+          "cases": 69,
+          "coverage": 0.6666666666666666
+        }
+      },
+      "coverage68_by_legacy_acceptance_warning": {
+        "warning": {
+          "cases": 42,
+          "coverage": 0.5476190476190477
+        },
+        "no_warning": {
+          "cases": 212,
+          "coverage": 0.6132075471698113
+        }
+      },
+      "coverage68_when_specific_line_missing": {
+        "HeI5876_Hb": {
+          "cases": 39,
+          "coverage68": 0.7692307692307693
+        },
+        "ArIII7135_Hb": {
+          "cases": 37,
+          "coverage68": 0.7027027027027027
+        },
+        "NeIII3869_Hb": {
+          "cases": 41,
+          "coverage68": 0.6097560975609756
+        },
+        "OII3726_Hb": {
+          "cases": 47,
+          "coverage68": 0.5319148936170213
+        },
+        "OII3729_Hb": {
+          "cases": 29,
+          "coverage68": 0.6551724137931034
+        }
+      },
+      "outside_68_case_ids": [
+        1,
+        3,
+        5,
+        10,
+        14,
+        15,
+        17,
+        22,
+        23,
+        24,
+        27,
+        29,
+        31,
+        33,
+        34,
+        40,
+        41,
+        43,
+        44,
+        46,
+        47,
+        48,
+        50,
+        54,
+        57,
+        59,
+        62,
+        63,
+        64,
+        65,
+        71,
+        72,
+        73,
+        74,
+        79,
+        83,
+        84,
+        86,
+        87,
+        89,
+        90,
+        91,
+        98,
+        102,
+        108,
+        110,
+        114,
+        115,
+        116,
+        118,
+        119,
+        120,
+        121,
+        126,
+        127,
+        130,
+        131,
+        132,
+        133,
+        134,
+        136,
+        138,
+        142,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        154,
+        157,
+        158,
+        169,
+        175,
+        176,
+        187,
+        188,
+        192,
+        193,
+        194,
+        195,
+        196,
+        198,
+        199,
+        202,
+        203,
+        204,
+        205,
+        208,
+        210,
+        212,
+        217,
+        218,
+        219,
+        221,
+        224,
+        235,
+        239,
+        240,
+        241,
+        244
+      ]
+    },
+    "h_Heplus": {
+      "coverage68": {
+        "covered": 152,
+        "total": 254,
+        "fraction": 0.5984251968503937,
+        "exact_95pct_interval": [
+          0.535310296113203,
+          0.6592150415036478
+        ],
+        "one_sided_pvalue_below_nominal": 0.003724560344878954,
+        "two_sided_pvalue_against_nominal": 0.0069984913585280865
+      },
+      "coverage95": {
+        "covered": 242,
+        "total": 254,
+        "fraction": 0.952755905511811,
+        "exact_95pct_interval": [
+          0.9189288738211392,
+          0.9753532466143225
+        ],
+        "one_sided_pvalue_below_nominal": 0.6203507631244152,
+        "two_sided_pvalue_against_nominal": 1.0
+      },
+      "model_cluster_bootstrap_95pct_interval_for_coverage68": [
+        0.5294117647058824,
+        0.6666666666666666
+      ],
+      "median_bias": -0.0012263043940556884,
+      "median_68pct_interval_width": 1.4185716296003226,
+      "coverage68_by_hardness_quartile": {
+        "q1": {
+          "cases": 64,
+          "coverage": 0.40625
+        },
+        "q2": {
+          "cases": 63,
+          "coverage": 0.6190476190476191
+        },
+        "q3": {
+          "cases": 62,
+          "coverage": 0.8225806451612904
+        },
+        "q4": {
+          "cases": 65,
+          "coverage": 0.5538461538461539
+        }
+      },
+      "coverage68_by_training_distance_quartile": {
+        "q1": {
+          "cases": 64,
+          "coverage": 0.453125
+        },
+        "q2": {
+          "cases": 62,
+          "coverage": 0.7903225806451613
+        },
+        "q3": {
+          "cases": 64,
+          "coverage": 0.546875
+        },
+        "q4": {
+          "cases": 64,
+          "coverage": 0.609375
+        }
+      },
+      "coverage68_by_likelihood_line_count": {
+        "10": {
+          "cases": 77,
+          "coverage": 0.5714285714285714
+        },
+        "ge11": {
+          "cases": 108,
+          "coverage": 0.5833333333333334
+        },
+        "le9": {
+          "cases": 69,
+          "coverage": 0.6521739130434783
+        }
+      },
+      "coverage68_by_legacy_acceptance_warning": {
+        "warning": {
+          "cases": 42,
+          "coverage": 0.47619047619047616
+        },
+        "no_warning": {
+          "cases": 212,
+          "coverage": 0.6226415094339622
+        }
+      },
+      "coverage68_when_specific_line_missing": {
+        "HeI5876_Hb": {
+          "cases": 39,
+          "coverage68": 0.6923076923076923
+        },
+        "ArIII7135_Hb": {
+          "cases": 37,
+          "coverage68": 0.7567567567567568
+        },
+        "NeIII3869_Hb": {
+          "cases": 41,
+          "coverage68": 0.6097560975609756
+        },
+        "OII3726_Hb": {
+          "cases": 47,
+          "coverage68": 0.5319148936170213
+        },
+        "OII3729_Hb": {
+          "cases": 29,
+          "coverage68": 0.6206896551724138
+        }
+      },
+      "outside_68_case_ids": [
+        1,
+        2,
+        3,
+        11,
+        14,
+        16,
+        17,
+        18,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        36,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        47,
+        48,
+        54,
+        59,
+        72,
+        73,
+        79,
+        81,
+        83,
+        84,
+        86,
+        87,
+        90,
+        91,
+        93,
+        94,
+        102,
+        104,
+        105,
+        108,
+        109,
+        110,
+        112,
+        113,
+        114,
+        115,
+        116,
+        118,
+        119,
+        120,
+        126,
+        127,
+        130,
+        131,
+        133,
+        136,
+        138,
+        139,
+        144,
+        146,
+        158,
+        168,
+        170,
+        171,
+        172,
+        173,
+        175,
+        176,
+        177,
+        180,
+        182,
+        187,
+        188,
+        196,
+        197,
+        198,
+        199,
+        204,
+        205,
+        207,
+        208,
+        209,
+        210,
+        212,
+        217,
+        221,
+        224,
+        225,
+        227,
+        229,
+        232,
+        240,
+        241,
+        242,
+        243,
+        244,
+        253
+      ]
+    }
+  },
+  "coverage_failure_overlap": {
+    "h_He__h_Oplus": {
+      "both_fail_68": 80,
+      "either_fails_68": 116,
+      "phi_correlation": 0.7038550295295218
+    },
+    "h_He__h_Neplus": {
+      "both_fail_68": 74,
+      "either_fails_68": 120,
+      "phi_correlation": 0.61816672156727
+    },
+    "h_He__h_Heplus": {
+      "both_fail_68": 49,
+      "either_fails_68": 146,
+      "phi_correlation": 0.19427432957188717
+    },
+    "h_Oplus__h_Neplus": {
+      "both_fail_68": 86,
+      "either_fails_68": 118,
+      "phi_correlation": 0.737990034442575
+    },
+    "h_Oplus__h_Heplus": {
+      "both_fail_68": 55,
+      "either_fails_68": 150,
+      "phi_correlation": 0.22307398083749952
+    },
+    "h_Neplus__h_Heplus": {
+      "both_fail_68": 62,
+      "either_fails_68": 141,
+      "phi_correlation": 0.3518433562977308
+    }
+  },
+  "invalid_sampler_cases": [
+    {
+      "case_id": 70,
+      "model_id": "va00663",
+      "steps": 70000,
+      "iat_ess_converged": false,
+      "acceptance_fraction": 0.08681875,
+      "maximum_tau": 7374.451883300521,
+      "minimum_ess": 311.6228889097425
+    },
+    {
+      "case_id": 183,
+      "model_id": "va00723",
+      "steps": 70000,
+      "iat_ess_converged": false,
+      "acceptance_fraction": 0.1371092261904762,
+      "maximum_tau": 2275.962258453456,
+      "minimum_ess": 1332.2962578740014
+    }
+  ],
+  "interpretation_guards": {
+    "do_not_rerun_with_a_new_noise_seed_to_seek_a_pass": true,
+    "do_not_relax_the_frozen_coverage_bound": true,
+    "diagnose_before_any_model_change": true
+  },
+  "provenance": {
+    "recovery_config_sha256": "826B3608BE9D0A19D305DA4FD73497F160FE74BE3B27BCD3F41CE2471A6CD967",
+    "recovery_summary_sha256": "879507D1A9F1CBE1AE5859201AAF7FEB25F5AE9B1D177140DB0613A95E2E3CD5",
+    "diagnostic_code_sha256": "71DA2BA981CB095BF6A982A6AF085CB53630959244C9F0C8A722CFCE2561A1FC"
+  }
+}

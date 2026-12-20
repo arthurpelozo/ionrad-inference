@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "scientific_role": "corrected weighted-rank truth-level selection and positivity audit for the O/H--N/O relation",
+  "status": "corrected_weighted_rank_selection_positivity_audit_complete",
+  "simulated_parent": {
+    "draws_before_EW_condition": 300000,
+    "draws_after_EW_condition": 98864,
+    "selected_after_EW_condition": 8043,
+    "conditional_selection_fraction": 0.08135418352484221,
+    "original_full_parent_summary": {
+      "requested_latent_gaussian_correlation": 0.0,
+      "parent_spearman_oh12_logU": -0.0008267269120798526,
+      "selected_spearman_oh12_logU": -0.16304259190526552,
+      "parent_rows": 300000,
+      "selected_rows": 8043,
+      "selected_fraction": 0.02681,
+      "noise_generation": "formal errors multiplied by MPA/JHU repeat-spectrum factors plus the configured calibration floor"
+    }
+  },
+  "propensity_surface": {
+    "shape": [
+      12,
+      12
+    ],
+    "minimum": 0.0013333333333333333,
+    "median": 0.061364413402363975,
+    "maximum": 0.2610759493670886,
+    "training_bins_with_at_least_30_parents": 144,
+    "such_bins_with_zero_selected": 10,
+    "interpretation": "Selection has near-zero support over a material part of O/H--N/O space; correction depends on extrapolation and weight regularization."
+  },
+  "independent_truth_level_validation": {
+    "latent_rho_m0p6": {
+      "latent_gaussian_copula_correlation": -0.6,
+      "parent_weighted_spearman": -0.5733308334788353,
+      "selected_weighted_spearman": -0.8463098473218946,
+      "inverse_propensity_corrected_spearman": -0.5836469753538593,
+      "correction_error": -0.010316141875024054,
+      "corrected_effective_sample_size": 1752.4579199637471,
+      "passed": true
+    },
+    "latent_rho_p0p0": {
+      "latent_gaussian_copula_correlation": 0.0,
+      "parent_weighted_spearman": 0.007175613357837995,
+      "selected_weighted_spearman": -0.6835506185076295,
+      "inverse_propensity_corrected_spearman": -0.045983634226506344,
+      "correction_error": -0.05315924758434434,
+      "corrected_effective_sample_size": 876.1537746038722,
+      "passed": true
+    },
+    "latent_rho_p0p6": {
+      "latent_gaussian_copula_correlation": 0.6,
+      "parent_weighted_spearman": 0.5867469822530497,
+      "selected_weighted_spearman": -0.3588773514802086,
+      "inverse_propensity_corrected_spearman": 0.4942640230726201,
+      "correction_error": -0.09248295918042959,
+      "corrected_effective_sample_size": 371.54254826625026,
+      "passed": false
+    }
+  },
+  "truth_level_gate_passed": false,
+  "real_posterior_diagnostic_only": {
+    "uncapped": {
+      "spearman": {
+        "q025": -0.7326118768606493,
+        "q16": -0.6941105329909911,
+        "q50": -0.6420528909078984,
+        "q84": -0.5745571713613735,
+        "q975": -0.441872570996971
+      },
+      "effective_sample_size": {
+        "q025": 82.74988139462081,
+        "q16": 281.7665646972333,
+        "q50": 398.53889971755405,
+        "q84": 462.5661397269256,
+        "q975": 527.7074382493934
+      },
+      "propensity_floor": 1e-08,
+      "cap_quantile": null
+    },
+    "cap_99p5": {
+      "spearman": {
+        "q025": -0.7886371311436475,
+        "q16": -0.7465943283627419,
+        "q50": -0.7045850397616423,
+        "q84": -0.6577594313279832,
+        "q975": -0.576233864862635
+      },
+      "effective_sample_size": {
+        "q025": 369.26762879570805,
+        "q16": 467.91394386893114,
+        "q50": 539.9381881903059,
+        "q84": 596.8340441752852,
+        "q975": 653.5528247060365
+      },
+      "propensity_floor": 1e-08,
+      "cap_quantile": 0.995
+    },
+    "cap_99": {
+      "spearman": {
+        "q025": -0.8035459222774665,
+        "q16": -0.7813709989006079,
+        "q50": -0.753239580775562,
+        "q84": -0.7062182398644262,
+        "q975": -0.6373426060520834
+      },
+      "effective_sample_size": {
+        "q025": 503.14236605046455,
+        "q16": 559.3976129724646,
+        "q50": 633.463226377602,
+        "q84": 658.7046829943404,
+        "q975": 679.139823873532
+      },
+      "propensity_floor": 1e-08,
+      "cap_quantile": 0.99
+    },
+    "floor_0p005_cap_99p5": {
+      "spearman": {
+        "q025": -0.7886371311436475,
+        "q16": -0.7465943283627419,
+        "q50": -0.7045850397616423,
+        "q84": -0.6577594313279832,
+        "q975": -0.576233864862635
+      },
+      "effective_sample_size": {
+        "q025": 369.26762879570805,
+        "q16": 467.91394386893114,
+        "q50": 539.9381881903059,
+        "q84": 596.8340441752852,
+        "q975": 653.5528247060365
+      },
+      "propensity_floor": 0.005,
+      "cap_quantile": 0.995
+    }
+  },
+  "scientific_verdict": {
+    "real_parent_relation_authorized": false,
+    "reason": "Truth-level correction works only under the declared uniform-nuisance simulator population. Real-data results require final-model posterior-level recovery and nuisance-distribution sensitivity, and remain dependent on inverse-weight regularization.",
+    "next_required_test": "final-v4.0.6 joint-posterior selection-forward recovery for null, negative, and positive O/H--N/O parent relations"
+  },
+  "artifacts": {
+    "surface": "runs\\ionrad_v3_20260910\\selection_positivity_v4201\\selection_propensity_surface_v420.npz",
+    "figure": "runs\\ionrad_v3_20260910\\selection_positivity_v4201\\selection_positivity_audit_v420.png"
+  },
+  "provenance": {
+    "settings_sha256": "1CF1B36800A8AE827B50E0B14C4763D7F7311A9F86F22BF9224DD7B55D70762B",
+    "runner_sha256": "121096139333A18F35986991D206D4FB1EABED24D4362667236E7E1B0707D532",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "raw_line_catalog_sha256": "F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C",
+    "reference_settings_sha256": "F30912FF2E5EAF5F598D788E17FD538F231A9BA4F73E9F868F65B4E8DD3AFAC8",
+    "surface_sha256": "DA9207082DA665AED5EE086D0711C27EF5B4F6E01540979A5A83AAD2EA443E2B",
+    "figure_sha256": "D88AFAA1EFE84BE0BEEB51E0B847F60528BBC434FAE0594FDE630AC410D5EA0A",
+    "metric_wrapper_sha256": "AFDEF6A6D8F0E0162E4B867BD7FEE2E16DDE01D7640CA401AD601704F1D2A178",
+    "engine_sha256": "121096139333A18F35986991D206D4FB1EABED24D4362667236E7E1B0707D532"
+  },
+  "metric_correction": {
+    "supersedes": "runs/ionrad_v3_20260910/selection_positivity_v420/selection_positivity_audit_v420.json",
+    "error": "v4.2.0 applied ordinary ranks before inverse-propensity weighting",
+    "correction": "v4.2.0.1 uses weighted empirical-CDF midranks before the weighted Pearson step",
+    "effect_on_equal_weight_results": "none",
+    "effect_on_inverse_propensity_results": "material; all v4.2.0 corrected-correlation values are withdrawn"
+  }
+}

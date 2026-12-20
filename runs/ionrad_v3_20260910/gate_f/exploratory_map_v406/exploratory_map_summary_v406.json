@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "completed": 1000,
+  "expected": 1000,
+  "exploratory_MAP_only": true,
+  "publication_catalog_authorized": false,
+  "parameter_uncertainties_reported": false,
+  "selection_forward_corrected": false,
+  "quality": {
+    "successful": 1000,
+    "failed": 0,
+    "median_elapsed_seconds": 28.19503535000149,
+    "median_nominal_reduced_quadratic_at_map": 0.43203879347985263,
+    "fraction_reference_tail_below_threshold_at_map": 0.046,
+    "boundary_fraction_threshold": 0.01,
+    "fraction_near_boundary_by_parameter": {
+      "oh12": 0.182,
+      "logU": 0.001,
+      "logNO": 0.003,
+      "lognH": 0.371,
+      "source_logAgeYr": 0.19,
+      "stellar_logZ_absolute": 0.291,
+      "delta_logSII": 0.005,
+      "ebv": 0.046,
+      "log_flux_scale": 0.0
+    }
+  },
+  "quality_by_panel": {
+    "certainty_stress": {
+      "successful": 100,
+      "failed": 0,
+      "median_elapsed_seconds": 28.392105850000007,
+      "median_nominal_reduced_quadratic_at_map": 0.8000385006965155,
+      "fraction_reference_tail_below_threshold_at_map": 0.22,
+      "boundary_fraction_threshold": 0.01,
+      "fraction_near_boundary_by_parameter": {
+        "oh12": 0.17,
+        "logU": 0.01,
+        "logNO": 0.0,
+        "lognH": 0.25,
+        "source_logAgeYr": 0.15,
+        "stellar_logZ_absolute": 0.27,
+        "delta_logSII": 0.05,
+        "ebv": 0.09,
+        "log_flux_scale": 0.0
+      }
+    },
+    "probability_sample": {
+      "successful": 900,
+      "failed": 0,
+      "median_elapsed_seconds": 28.191221150000274,
+      "median_nominal_reduced_quadratic_at_map": 0.41247275302140735,
+      "fraction_reference_tail_below_threshold_at_map": 0.02666666666666667,
+      "boundary_fraction_threshold": 0.01,
+      "fraction_near_boundary_by_parameter": {
+        "oh12": 0.18333333333333332,
+        "logU": 0.0,
+        "logNO": 0.0033333333333333335,
+        "lognH": 0.3844444444444444,
+        "source_logAgeYr": 0.19444444444444445,
+        "stellar_logZ_absolute": 0.29333333333333333,
+        "delta_logSII": 0.0,
+        "ebv": 0.04111111111111111,
+        "log_flux_scale": 0.0
+      }
+    }
+  },
+  "selected_population_design_weighted_MAP_distributions": {
+    "oh12": {
+      "design_weighted_mean": 8.235041931547975,
+      "design_weighted_q16": 7.647721376888323,
+      "design_weighted_median": 8.015592785357788,
+      "design_weighted_q84": 8.995579132958937
+    },
+    "logU": {
+      "design_weighted_mean": -3.1596415503376294,
+      "design_weighted_q16": -3.5970427739516695,
+      "design_weighted_median": -3.2492730418946216,
+      "design_weighted_q84": -2.673549094259765
+    },
+    "logNO": {
+      "design_weighted_mean": -0.8112587338390054,
+      "design_weighted_q16": -1.2107528093574382,
+      "design_weighted_median": -0.7930271433138169,
+      "design_weighted_q84": -0.4346813053344159
+    },
+    "ebv": {
+      "design_weighted_mean": 0.2919839878585778,
+      "design_weighted_q16": 0.09346480468728155,
+      "design_weighted_median": 0.27999204791824295,
+      "design_weighted_q84": 0.4827652582939113
+    }
+  },
+  "selected_population_design_weighted_MAP_associations": {
+    "oh12_logU_weighted_spearman": 0.812883173240019,
+    "warning": "Descriptive association among MAP points; not selection-forward corrected and not a posterior population estimate."
+  },
+  "aggregate_discrepancy_diagnostic": {
+    "name": "delta_logSII",
+    "not_a_physical_measurement": true,
+    "design_weighted_q16_q50_q84": [
+      0.028056470087135344,
+      0.20632133864292473,
+      0.37574941488304014
+    ]
+  },
+  "probability_panel_standardized_residuals_at_map": {
+    "Hb": {
+      "median": 0.14194867473964579,
+      "q16": -0.4082123277180658,
+      "q84": 0.7791861796751319
+    },
+    "OII3727sum_Hb": {
+      "median": -0.4824090941396467,
+      "q16": -1.012805773141662,
+      "q84": -0.057125648833846916
+    },
+    "Ha_Hb": {
+      "median": 0.06923685444859079,
+      "q16": -0.3649448913261942,
+      "q84": 0.4824306569900571
+    },
+    "Hg_Hb": {
+      "median": 0.10575301730088706,
+      "q16": -0.5435190992183694,
+      "q84": 0.8081981250983489
+    },
+    "OIII5007_Hb": {
+      "median": 0.10813378549672673,
+      "q16": -0.09001225170585643,
+      "q84": 0.2813501770442909
+    },
+    "OIII4363_Hb": {
+      "median": 0.11706957636445381,
+      "q16": -0.7075074516778285,
+      "q84": 0.9780135808278152
+    },
+    "NII6584_Hb": {
+      "median": -0.14805393468435327,
+      "q16": -0.5140321796648776,
+      "q84": 0.0584278335684745
+    },
+    "SII6717_Hb": {
+      "median": 0.6394134843920659,
+      "q16": 0.15375355162573567,
+      "q84": 1.0197345446129922
+    },
+    "SII6731_Hb": {
+      "median": 0.5249702531954066,
+      "q16": 0.07702429422541116,
+      "q84": 0.9087031041477024
+    },
+    "HeI5876_Hb": {
+      "median": -0.20537541418262298,
+      "q16": -1.1453833470708503,
+      "q84": 0.5771405804679003
+    },
+    "NeIII3869_Hb": {
+      "median": -0.06516024237953058,
+      "q16": -0.7305679111453602,
+      "q84": 0.737787495383201
+    },
+    "Hd_Hb": {
+      "median": 0.2239630512783508,
+      "q16": -0.4477974222694202,
+      "q84": 0.9731042854702386
+    },
+    "OI6300_Hb": {
+      "median": 0.8267676997973452,
+      "q16": -0.7701782349670083,
+      "q84": 2.458488660694344
+    },
+    "ArIII7135_Hb": {
+      "median": -0.1453611174168038,
+      "q16": -1.0754032063369876,
+      "q84": 0.7778168504243613
+    }
+  },
+  "provenance": {
+    "settings_sha256": "32CAC8B9F6DBD6AADAB4BD9981AFD5704ACA19F2E39B78B32715C41F709927D2",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_v406_sha256": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+    "base_amendment_sha256": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+    "synthetic_pilot_summary_sha256": "99060D241DB2D75403941488DDB3B1F02209B30F96675B5748B3EC83FBF30B7B",
+    "stage_rows_sha256": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+    "stage_metadata_sha256": "078D5D08F0FA89CC5DC60E7F77DF0D16FE3784384F94C4BFA936D562D22DB088",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+    "runner_sha256": "4EEF018B4A1DA250B48CF1865946D893671B167392215BAB96BFB4FC2365F5C6",
+    "candidate": "sii_amp_sigma0p25",
+    "seed": 20261003,
+    "run_fingerprint": "6C1458CAFCF04370DA5B7B5B759A1F7F9A1C71E60D658E4F527E3C58975AB441"
+  }
+}

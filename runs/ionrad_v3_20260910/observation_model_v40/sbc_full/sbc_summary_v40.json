@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "sbc_gate_passed": true,
+  "candidate": "corrected_gaussian",
+  "cases_expected": 256,
+  "cases_completed": 256,
+  "cases_successful": 256,
+  "cases_valid": 256,
+  "valid_fraction": 1.0,
+  "legacy_acceptance_warning_count": 19,
+  "parameters": {
+    "oh12": {
+      "rank_uniformity_pvalue": 0.8138058610364729,
+      "coverage68": 0.6640625,
+      "coverage95": 0.94921875,
+      "passed": true
+    },
+    "logU": {
+      "rank_uniformity_pvalue": 0.4270682706907313,
+      "coverage68": 0.6171875,
+      "coverage95": 0.91796875,
+      "passed": true
+    },
+    "logNO": {
+      "rank_uniformity_pvalue": 0.19499763402314108,
+      "coverage68": 0.61328125,
+      "coverage95": 0.93359375,
+      "passed": true
+    },
+    "lognH": {
+      "rank_uniformity_pvalue": 0.11229542583131091,
+      "coverage68": 0.60546875,
+      "coverage95": 0.9296875,
+      "passed": true
+    },
+    "source_logAgeYr": {
+      "rank_uniformity_pvalue": 0.8355110652354572,
+      "coverage68": 0.6640625,
+      "coverage95": 0.9453125,
+      "passed": true
+    },
+    "stellar_logZ_absolute": {
+      "rank_uniformity_pvalue": 0.44307890503535463,
+      "coverage68": 0.6484375,
+      "coverage95": 0.93359375,
+      "passed": true
+    },
+    "ebv": {
+      "rank_uniformity_pvalue": 0.3749330074039764,
+      "coverage68": 0.640625,
+      "coverage95": 0.92578125,
+      "passed": true
+    }
+  },
+  "derived_hardness": {
+    "h_He": {
+      "rank_uniformity_pvalue": 0.38389759729485295,
+      "coverage68": 0.65234375,
+      "coverage95": 0.93359375,
+      "passed": true
+    },
+    "h_Oplus": {
+      "rank_uniformity_pvalue": 0.1391308281122563,
+      "coverage68": 0.640625,
+      "coverage95": 0.9453125,
+      "passed": true
+    },
+    "h_Neplus": {
+      "rank_uniformity_pvalue": 0.8047886752606985,
+      "coverage68": 0.640625,
+      "coverage95": 0.94140625,
+      "passed": true
+    },
+    "h_Heplus": {
+      "rank_uniformity_pvalue": 0.09879024392116109,
+      "coverage68": 0.671875,
+      "coverage95": 0.94140625,
+      "passed": true
+    }
+  },
+  "conditional_amplitude_diagnostic_not_a_formal_gate": {
+    "log_flux_scale": {
+      "rank_uniformity_pvalue": 0.5081145453213067,
+      "coverage68": 0.62890625,
+      "coverage95": 0.9140625,
+      "passed": true
+    }
+  },
+  "layers_still_required_after_this_gate": [
+    "independent same-family CLOUDY recovery",
+    "out-of-family physical, DIG, and multi-HII recovery",
+    "exact staged real-galaxy inference and selection-forward validation"
+  ],
+  "provenance": {
+    "settings_sha256": "ED3EA59C08599C71FF2D2D1B9B0563715EBD440348619593AEA1C565777A3FFF",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_amendment_sha256": "6B117BAB04D16AD673E7F7AFEF10EEE770A0ED77DA88E4EE11062389D383F85E",
+    "selection_policy_sha256": "B12534B66FA114C094098BACEE24175CAF84734E36838671269C516505F20534",
+    "sampler_preflight_sha256": "959C01308E1B76E1296B89F6DC50B9B17B25D10B1CFCF42228251229B1577555",
+    "vectorization_diagnostic_sha256": "ED8D2E3816CC04DFD0D4136A8EFEF2512AD327A85AE636D49C47B3916E2AC9D5",
+    "scalar_likelihood_sha256": "9675563AF2DF468F7CC272BDF1DF8801130CDF822DDA7DC84EB17933E7C12C6E",
+    "vector_likelihood_sha256": "76B46B8028456749DEA51F83961172E6B2C3910AC2E710CBC69B5324327C6D09",
+    "sampler_sha256": "41B1B0E685092FAD9A6CD0FA07871747C22A8E38049C71E50E2D40B1F0785169",
+    "synthetic_helper_sha256": "AD96B58D482988243DAF20AEFDEB505AF0C524935703FC5F85A6E4FA687622C6",
+    "sbc_sha256": "4AFA900AC6503179BC71102ED0C544178D640B221B85A88AC44438B2227F860D",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D"
+  }
+}

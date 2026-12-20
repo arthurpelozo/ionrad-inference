@@ -1,0 +1,1040 @@
+{
+  "schema_version": 1,
+  "diagnostic_only_does_not_reverse_failed_gates": true,
+  "independent_models": {
+    "calibration_replicate0_valid": 127,
+    "confirmation_valid": 127,
+    "pooled": 254,
+    "overlap": 0
+  },
+  "physical_parameters_raw_intervals": {
+    "oh12": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": -0.0015054986354829936,
+          "coverage68": {
+            "covered": 78,
+            "total": 127,
+            "fraction": 0.6141732283464567,
+            "exact_95pct_interval": [
+              0.5237151785482915,
+              0.6991785972350972
+            ],
+            "two_sided_pvalue_against_nominal": 0.12758717596982372,
+            "one_sided_pvalue_below_nominal": 0.06903680162197293,
+            "one_sided_pvalue_above_nominal": 0.9522876926497078
+          },
+          "coverage95": {
+            "covered": 116,
+            "total": 127,
+            "fraction": 0.9133858267716536,
+            "exact_95pct_interval": [
+              0.8503079212303863,
+              0.955967300364865
+            ],
+            "two_sided_pvalue_against_nominal": 0.06543527539947028,
+            "one_sided_pvalue_below_nominal": 0.05404597293763412,
+            "one_sided_pvalue_above_nominal": 0.9742552300526209
+          }
+        },
+        "confirmation": {
+          "median_bias": -0.009783516754421129,
+          "coverage68": {
+            "covered": 87,
+            "total": 127,
+            "fraction": 0.6850393700787402,
+            "exact_95pct_interval": [
+              0.59667662441766,
+              0.7645420929353556
+            ],
+            "two_sided_pvalue_against_nominal": 1.0,
+            "one_sided_pvalue_below_nominal": 0.5815144017220468,
+            "one_sided_pvalue_above_nominal": 0.4939529295082088
+          },
+          "coverage95": {
+            "covered": 121,
+            "total": 127,
+            "fraction": 0.952755905511811,
+            "exact_95pct_interval": [
+              0.9000054860408794,
+              0.9824674303767866
+            ],
+            "two_sided_pvalue_against_nominal": 1.0,
+            "one_sided_pvalue_below_nominal": 0.6140026155976146,
+            "one_sided_pvalue_above_nominal": 0.5488574764408776
+          }
+        }
+      },
+      "pooled_independent_models": {
+        "median_bias": -0.00346146928760227,
+        "coverage68": {
+          "covered": 165,
+          "total": 254,
+          "fraction": 0.6496062992125984,
+          "exact_95pct_interval": [
+            0.5874827594966986,
+            0.7081918975715676
+          ],
+          "two_sided_pvalue_against_nominal": 0.31305960696891466,
+          "one_sided_pvalue_below_nominal": 0.16560194708020204,
+          "one_sided_pvalue_above_nominal": 0.8652248038885728
+        },
+        "coverage95": {
+          "covered": 237,
+          "total": 254,
+          "fraction": 0.9330708661417323,
+          "exact_95pct_interval": [
+            0.8950009220442625,
+            0.9605310278234018
+          ],
+          "two_sided_pvalue_against_nominal": 0.19648231803031457,
+          "one_sided_pvalue_below_nominal": 0.13801360079957695,
+          "one_sided_pvalue_above_nominal": 0.9116854737298181
+        }
+      }
+    },
+    "logU": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": 0.015304299893937223,
+          "coverage68": {
+            "covered": 75,
+            "total": 127,
+            "fraction": 0.5905511811023622,
+            "exact_95pct_interval": [
+              0.4998157987896704,
+              0.6769643785194165
+            ],
+            "two_sided_pvalue_against_nominal": 0.036019771723803634,
+            "one_sided_pvalue_below_nominal": 0.020935027476407936,
+            "one_sided_pvalue_above_nominal": 0.9867149002692693
+          },
+          "coverage95": {
+            "covered": 113,
+            "total": 127,
+            "fraction": 0.889763779527559,
+            "exact_95pct_interval": [
+              0.821962245265334,
+              0.9384066835898242
+            ],
+            "two_sided_pvalue_against_nominal": 0.00612416020074175,
+            "one_sided_pvalue_below_nominal": 0.0046419907022836274,
+            "one_sided_pvalue_above_nominal": 0.9982311185477393
+          }
+        },
+        "confirmation": {
+          "median_bias": 0.0015782418745482474,
+          "coverage68": {
+            "covered": 82,
+            "total": 127,
+            "fraction": 0.6456692913385826,
+            "exact_95pct_interval": [
+              0.555901332649408,
+              0.728473706235818
+            ],
+            "two_sided_pvalue_against_nominal": 0.4466503393019924,
+            "one_sided_pvalue_below_nominal": 0.229838896125856,
+            "one_sided_pvalue_above_nominal": 0.8228345260588742
+          },
+          "coverage95": {
+            "covered": 116,
+            "total": 127,
+            "fraction": 0.9133858267716536,
+            "exact_95pct_interval": [
+              0.8503079212303863,
+              0.955967300364865
+            ],
+            "two_sided_pvalue_against_nominal": 0.06543527539947028,
+            "one_sided_pvalue_below_nominal": 0.05404597293763412,
+            "one_sided_pvalue_above_nominal": 0.9742552300526209
+          }
+        }
+      },
+      "pooled_independent_models": {
+        "median_bias": 0.004931656369150383,
+        "coverage68": {
+          "covered": 157,
+          "total": 254,
+          "fraction": 0.6181102362204725,
+          "exact_95pct_interval": [
+            0.5552940481928951,
+            0.6781353616800978
+          ],
+          "two_sided_pvalue_against_nominal": 0.03702945013345841,
+          "one_sided_pvalue_below_nominal": 0.021453424119417752,
+          "one_sided_pvalue_above_nominal": 0.9844301015996016
+        },
+        "coverage95": {
+          "covered": 229,
+          "total": 254,
+          "fraction": 0.9015748031496063,
+          "exact_95pct_interval": [
+            0.858138120893792,
+            0.9352866003278665
+          ],
+          "two_sided_pvalue_against_nominal": 0.0013036732517014871,
+          "one_sided_pvalue_below_nominal": 0.0010765786023326427,
+          "one_sided_pvalue_above_nominal": 0.9995161694297355
+        }
+      }
+    },
+    "logNO": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": 0.006324192398026285,
+          "coverage68": {
+            "covered": 80,
+            "total": 127,
+            "fraction": 0.6299212598425197,
+            "exact_95pct_interval": [
+              0.5397616137609156,
+              0.7138733726840901
+            ],
+            "two_sided_pvalue_against_nominal": 0.25341645892467757,
+            "one_sided_pvalue_below_nominal": 0.13297907374523976,
+            "one_sided_pvalue_above_nominal": 0.9028567051370305
+          },
+          "coverage95": {
+            "covered": 120,
+            "total": 127,
+            "fraction": 0.9448818897637795,
+            "exact_95pct_interval": [
+              0.8897318607400244,
+              0.9775552486477617
+            ],
+            "two_sided_pvalue_against_nominal": 0.6849591662206198,
+            "one_sided_pvalue_below_nominal": 0.4511425235591225,
+            "one_sided_pvalue_above_nominal": 0.6970234248368006
+          }
+        },
+        "confirmation": {
+          "median_bias": 0.011754074884457122,
+          "coverage68": {
+            "covered": 84,
+            "total": 127,
+            "fraction": 0.6614173228346457,
+            "exact_95pct_interval": [
+              0.5721368917370595,
+              0.742976840288605
+            ],
+            "two_sided_pvalue_against_nominal": 0.6357861815165755,
+            "one_sided_pvalue_below_nominal": 0.3580731243765204,
+            "one_sided_pvalue_above_nominal": 0.7094756099414351
+          },
+          "coverage95": {
+            "covered": 114,
+            "total": 127,
+            "fraction": 0.8976377952755905,
+            "exact_95pct_interval": [
+              0.8313192124282861,
+              0.9443606426326692
+            ],
+            "two_sided_pvalue_against_nominal": 0.012828081784128408,
+            "one_sided_pvalue_below_nominal": 0.011345912285670286,
+            "one_sided_pvalue_above_nominal": 0.9953580092977163
+          }
+        }
+      },
+      "pooled_independent_models": {
+        "median_bias": 0.009809208899466043,
+        "coverage68": {
+          "covered": 164,
+          "total": 254,
+          "fraction": 0.6456692913385826,
+          "exact_95pct_interval": [
+            0.58344434922482,
+            0.7044497523571649
+          ],
+          "two_sided_pvalue_against_nominal": 0.2528761196778765,
+          "one_sided_pvalue_below_nominal": 0.13477519611142724,
+          "one_sided_pvalue_above_nominal": 0.8918204321753574
+        },
+        "coverage95": {
+          "covered": 234,
+          "total": 254,
+          "fraction": 0.9212598425196851,
+          "exact_95pct_interval": [
+            0.8810106678470242,
+            0.9512414931390265
+          ],
+          "two_sided_pvalue_against_nominal": 0.042818284056080756,
+          "one_sided_pvalue_below_nominal": 0.03135876371903679,
+          "one_sided_pvalue_above_nominal": 0.9825650950091943
+        }
+      }
+    },
+    "lognH": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": 0.0570769862613516,
+          "coverage68": {
+            "covered": 75,
+            "total": 127,
+            "fraction": 0.5905511811023622,
+            "exact_95pct_interval": [
+              0.4998157987896704,
+              0.6769643785194165
+            ],
+            "two_sided_pvalue_against_nominal": 0.036019771723803634,
+            "one_sided_pvalue_below_nominal": 0.020935027476407936,
+            "one_sided_pvalue_above_nominal": 0.9867149002692693
+          },
+          "coverage95": {
+            "covered": 117,
+            "total": 127,
+            "fraction": 0.9212598425196851,
+            "exact_95pct_interval": [
+              0.8599603070921813,
+              0.9615954049368609
+            ],
+            "two_sided_pvalue_against_nominal": 0.14884038297813082,
+            "one_sided_pvalue_below_nominal": 0.10460111332193592,
+            "one_sided_pvalue_above_nominal": 0.9459540270623659
+          }
+        },
+        "confirmation": {
+          "median_bias": -0.05441747444535405,
+          "coverage68": {
+            "covered": 83,
+            "total": 127,
+            "fraction": 0.6535433070866141,
+            "exact_95pct_interval": [
+              0.5640069557738477,
+              0.7357376131143176
+            ],
+            "two_sided_pvalue_against_nominal": 0.5073358332347013,
+            "one_sided_pvalue_below_nominal": 0.2905243900585649,
+            "one_sided_pvalue_above_nominal": 0.770161103874144
+          },
+          "coverage95": {
+            "covered": 120,
+            "total": 127,
+            "fraction": 0.9448818897637795,
+            "exact_95pct_interval": [
+              0.8897318607400244,
+              0.9775552486477617
+            ],
+            "two_sided_pvalue_against_nominal": 0.6849591662206198,
+            "one_sided_pvalue_below_nominal": 0.4511425235591225,
+            "one_sided_pvalue_above_nominal": 0.6970234248368006
+          }
+        }
+      },
+      "pooled_independent_models": {
+        "median_bias": 0.020400548463093915,
+        "coverage68": {
+          "covered": 158,
+          "total": 254,
+          "fraction": 0.6220472440944882,
+          "exact_95pct_interval": [
+            0.5593030121677188,
+            0.6819071461937628
+          ],
+          "two_sided_pvalue_against_nominal": 0.05106771593623217,
+          "one_sided_pvalue_below_nominal": 0.029129004744941456,
+          "one_sided_pvalue_above_nominal": 0.9785465758805822
+        },
+        "coverage95": {
+          "covered": 237,
+          "total": 254,
+          "fraction": 0.9330708661417323,
+          "exact_95pct_interval": [
+            0.8950009220442625,
+            0.9605310278234018
+          ],
+          "two_sided_pvalue_against_nominal": 0.19648231803031457,
+          "one_sided_pvalue_below_nominal": 0.13801360079957695,
+          "one_sided_pvalue_above_nominal": 0.9116854737298181
+        }
+      }
+    },
+    "source_logAgeYr": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": 0.013324704847414992,
+          "coverage68": {
+            "covered": 84,
+            "total": 127,
+            "fraction": 0.6614173228346457,
+            "exact_95pct_interval": [
+              0.5721368917370595,
+              0.742976840288605
+            ],
+            "two_sided_pvalue_against_nominal": 0.6357861815165755,
+            "one_sided_pvalue_below_nominal": 0.3580731243765204,
+            "one_sided_pvalue_above_nominal": 0.7094756099414351
+          },
+          "coverage95": {
+            "covered": 121,
+            "total": 127,
+            "fraction": 0.952755905511811,
+            "exact_95pct_interval": [
+              0.9000054860408794,
+              0.9824674303767866
+            ],
+            "two_sided_pvalue_against_nominal": 1.0,
+            "one_sided_pvalue_below_nominal": 0.6140026155976146,
+            "one_sided_pvalue_above_nominal": 0.5488574764408776
+          }
+        },
+        "confirmation": {
+          "median_bias": 0.07491333442121384,
+          "coverage68": {
+            "covered": 89,
+            "total": 127,
+            "fraction": 0.7007874015748031,
+            "exact_95pct_interval": [
+              0.6131660182222027,
+              0.7787869266673145
+            ],
+            "two_sided_pvalue_against_nominal": 0.7036641413525222,
+            "one_sided_pvalue_below_nominal": 0.7222869428599448,
+            "one_sided_pvalue_above_nominal": 0.3455910169760018
+          },
+          "coverage95": {
+            "covered": 116,
+            "total": 127,
+            "fraction": 0.9133858267716536,
+            "exact_95pct_interval": [
+              0.8503079212303863,
+              0.955967300364865
+            ],
+            "two_sided_pvalue_against_nominal": 0.06543527539947028,
+            "one_sided_pvalue_below_nominal": 0.05404597293763412,
+            "one_sided_pvalue_above_nominal": 0.9742552300526209
+          }
+        }
+      },
+      "pooled_independent_models": {
+        "median_bias": 0.034684326488805706,
+        "coverage68": {
+          "covered": 173,
+          "total": 254,
+          "fraction": 0.6811023622047244,
+          "exact_95pct_interval": [
+            0.6199487680446397,
+            0.7379690591017655
+          ],
+          "two_sided_pvalue_against_nominal": 1.0,
+          "one_sided_pvalue_below_nominal": 0.5385884471676772,
+          "one_sided_pvalue_above_nominal": 0.515020791666146
+        },
+        "coverage95": {
+          "covered": 237,
+          "total": 254,
+          "fraction": 0.9330708661417323,
+          "exact_95pct_interval": [
+            0.8950009220442625,
+            0.9605310278234018
+          ],
+          "two_sided_pvalue_against_nominal": 0.19648231803031457,
+          "one_sided_pvalue_below_nominal": 0.13801360079957695,
+          "one_sided_pvalue_above_nominal": 0.9116854737298181
+        }
+      }
+    },
+    "stellar_logZ_absolute": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": 0.0012833097714224362,
+          "coverage68": {
+            "covered": 77,
+            "total": 127,
+            "fraction": 0.6062992125984252,
+            "exact_95pct_interval": [
+              0.515726252102475,
+              0.6917965409894179
+            ],
+            "two_sided_pvalue_against_nominal": 0.08640973516249917,
+            "one_sided_pvalue_below_nominal": 0.047712307350292166,
+            "one_sided_pvalue_above_nominal": 0.9679423802091532
+          },
+          "coverage95": {
+            "covered": 120,
+            "total": 127,
+            "fraction": 0.9448818897637795,
+            "exact_95pct_interval": [
+              0.8897318607400244,
+              0.9775552486477617
+            ],
+            "two_sided_pvalue_against_nominal": 0.6849591662206198,
+            "one_sided_pvalue_below_nominal": 0.4511425235591225,
+            "one_sided_pvalue_above_nominal": 0.6970234248368006
+          }
+        },
+        "confirmation": {
+          "median_bias": 0.01166196368103023,
+          "coverage68": {
+            "covered": 90,
+            "total": 127,
+            "fraction": 0.7086614173228346,
+            "exact_95pct_interval": [
+              0.6214511747802637,
+              0.7858680380110062
+            ],
+            "two_sided_pvalue_against_nominal": 0.56823744719862,
+            "one_sided_pvalue_below_nominal": 0.7831885568238637,
+            "one_sided_pvalue_above_nominal": 0.2777130571400552
+          },
+          "coverage95": {
+            "covered": 116,
+            "total": 127,
+            "fraction": 0.9133858267716536,
+            "exact_95pct_interval": [
+              0.8503079212303863,
+              0.955967300364865
+            ],
+            "two_sided_pvalue_against_nominal": 0.06543527539947028,
+            "one_sided_pvalue_below_nominal": 0.05404597293763412,
+            "one_sided_pvalue_above_nominal": 0.9742552300526209
+          }
+        }
+      },
+      "pooled_independent_models": {
+        "median_bias": 0.006472636726226333,
+        "coverage68": {
+          "covered": 167,
+          "total": 254,
+          "fraction": 0.65748031496063,
+          "exact_95pct_interval": [
+            0.5955725914459519,
+            0.7156630785792084
+          ],
+          "two_sided_pvalue_against_nominal": 0.45946207828975094,
+          "one_sided_pvalue_below_nominal": 0.24005035210318598,
+          "one_sided_pvalue_above_nominal": 0.7992769126970913
+        },
+        "coverage95": {
+          "covered": 236,
+          "total": 254,
+          "fraction": 0.9291338582677166,
+          "exact_95pct_interval": [
+            0.8903116868727332,
+            0.9574621436463359
+          ],
+          "two_sided_pvalue_against_nominal": 0.14678324350091954,
+          "one_sided_pvalue_below_nominal": 0.0883145262701819,
+          "one_sided_pvalue_above_nominal": 0.9461260604651001
+        }
+      }
+    },
+    "ebv": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": -0.010227504504972451,
+          "coverage68": {
+            "covered": 90,
+            "total": 127,
+            "fraction": 0.7086614173228346,
+            "exact_95pct_interval": [
+              0.6214511747802637,
+              0.7858680380110062
+            ],
+            "two_sided_pvalue_against_nominal": 0.56823744719862,
+            "one_sided_pvalue_below_nominal": 0.7831885568238637,
+            "one_sided_pvalue_above_nominal": 0.2777130571400552
+          },
+          "coverage95": {
+            "covered": 121,
+            "total": 127,
+            "fraction": 0.952755905511811,
+            "exact_95pct_interval": [
+              0.9000054860408794,
+              0.9824674303767866
+            ],
+            "two_sided_pvalue_against_nominal": 1.0,
+            "one_sided_pvalue_below_nominal": 0.6140026155976146,
+            "one_sided_pvalue_above_nominal": 0.5488574764408776
+          }
+        },
+        "confirmation": {
+          "median_bias": -0.00537177387973814,
+          "coverage68": {
+            "covered": 85,
+            "total": 127,
+            "fraction": 0.6692913385826772,
+            "exact_95pct_interval": [
+              0.5802915294771435,
+              0.7501909695656492
+            ],
+            "two_sided_pvalue_against_nominal": 0.7762790307443246,
+            "one_sided_pvalue_below_nominal": 0.4306880137683228,
+            "one_sided_pvalue_above_nominal": 0.6419268756234796
+          },
+          "coverage95": {
+            "covered": 113,
+            "total": 127,
+            "fraction": 0.889763779527559,
+            "exact_95pct_interval": [
+              0.821962245265334,
+              0.9384066835898242
+            ],
+            "two_sided_pvalue_against_nominal": 0.00612416020074175,
+            "one_sided_pvalue_below_nominal": 0.0046419907022836274,
+            "one_sided_pvalue_above_nominal": 0.9982311185477393
+          }
+        }
+      },
+      "pooled_independent_models": {
+        "median_bias": -0.006219271751884265,
+        "coverage68": {
+          "covered": 175,
+          "total": 254,
+          "fraction": 0.6889763779527559,
+          "exact_95pct_interval": [
+            0.628110787395525,
+            0.745367425111709
+          ],
+          "two_sided_pvalue_against_nominal": 0.7882301163702827,
+          "one_sided_pvalue_below_nominal": 0.6431363660781484,
+          "one_sided_pvalue_above_nominal": 0.40837999976179373
+        },
+        "coverage95": {
+          "covered": 234,
+          "total": 254,
+          "fraction": 0.9212598425196851,
+          "exact_95pct_interval": [
+            0.8810106678470242,
+            0.9512414931390265
+          ],
+          "two_sided_pvalue_against_nominal": 0.042818284056080756,
+          "one_sided_pvalue_below_nominal": 0.03135876371903679,
+          "one_sided_pvalue_above_nominal": 0.9825650950091943
+        }
+      }
+    },
+    "log_flux_scale": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": -0.014131822863222343,
+          "coverage68": {
+            "covered": 91,
+            "total": 127,
+            "fraction": 0.7165354330708661,
+            "exact_95pct_interval": [
+              0.6297641094563563,
+              0.7929207476750604
+            ],
+            "two_sided_pvalue_against_nominal": 0.3939769171172621,
+            "one_sided_pvalue_below_nominal": 0.8358082205371946,
+            "one_sided_pvalue_above_nominal": 0.21681144317613638
+          },
+          "coverage95": {
+            "covered": 123,
+            "total": 127,
+            "fraction": 0.968503937007874,
+            "exact_95pct_interval": [
+              0.9213208727572215,
+              0.991352996255045
+            ],
+            "two_sided_pvalue_against_nominal": 0.5367932178246967,
+            "one_sided_pvalue_below_nominal": 0.8837213286017902,
+            "one_sided_pvalue_above_nominal": 0.23381664266149726
+          }
+        },
+        "confirmation": {
+          "median_bias": -0.0035725543341087462,
+          "coverage68": {
+            "covered": 81,
+            "total": 127,
+            "fraction": 0.6377952755905512,
+            "exact_95pct_interval": [
+              0.5478196626974025,
+              0.7211855067662601
+            ],
+            "two_sided_pvalue_against_nominal": 0.3413572534039312,
+            "one_sided_pvalue_below_nominal": 0.17716547394112578,
+            "one_sided_pvalue_above_nominal": 0.8670209262547602
+          },
+          "coverage95": {
+            "covered": 115,
+            "total": 127,
+            "fraction": 0.905511811023622,
+            "exact_95pct_interval": [
+              0.8407646642887722,
+              0.9502178566684741
+            ],
+            "two_sided_pvalue_against_nominal": 0.03713407240921521,
+            "one_sided_pvalue_below_nominal": 0.025744769947379054,
+            "one_sided_pvalue_above_nominal": 0.9886540877143297
+          }
+        }
+      },
+      "pooled_independent_models": {
+        "median_bias": -0.00927376200747898,
+        "coverage68": {
+          "covered": 172,
+          "total": 254,
+          "fraction": 0.6771653543307087,
+          "exact_95pct_interval": [
+            0.6158747327788239,
+            0.7342628351596637
+          ],
+          "two_sided_pvalue_against_nominal": 0.9463907611661767,
+          "one_sided_pvalue_below_nominal": 0.48497920833385394,
+          "one_sided_pvalue_above_nominal": 0.5682454592027399
+        },
+        "coverage95": {
+          "covered": 238,
+          "total": 254,
+          "fraction": 0.937007874015748,
+          "exact_95pct_interval": [
+            0.8997186637204974,
+            0.9635692447691544
+          ],
+          "two_sided_pvalue_against_nominal": 0.3136547007435706,
+          "one_sided_pvalue_below_nominal": 0.2054623448037554,
+          "one_sided_pvalue_above_nominal": 0.8619863992004231
+        }
+      }
+    }
+  },
+  "derived_hardness_raw_intervals": {
+    "h_He": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": -0.01180820895685386,
+          "raw_coverage68": {
+            "covered": 79,
+            "total": 127,
+            "fraction": 0.6220472440944882,
+            "exact_95pct_interval": [
+              0.5317268796143362,
+              0.7065376345836449
+            ],
+            "two_sided_pvalue_against_nominal": 0.1825889265496603,
+            "one_sided_pvalue_below_nominal": 0.09714329486296942,
+            "one_sided_pvalue_above_nominal": 0.9309631983780271
+          },
+          "raw_coverage95": {
+            "covered": 113,
+            "total": 127,
+            "fraction": 0.889763779527559,
+            "exact_95pct_interval": [
+              0.821962245265334,
+              0.9384066835898242
+            ],
+            "two_sided_pvalue_against_nominal": 0.00612416020074175,
+            "one_sided_pvalue_below_nominal": 0.0046419907022836274,
+            "one_sided_pvalue_above_nominal": 0.9982311185477393
+          }
+        },
+        "confirmation": {
+          "median_bias": -0.007582164110278455,
+          "raw_coverage68": {
+            "covered": 88,
+            "total": 127,
+            "fraction": 0.6929133858267716,
+            "exact_95pct_interval": [
+              0.6049080247225567,
+              0.7716780743338929
+            ],
+            "two_sided_pvalue_against_nominal": 0.849173612046276,
+            "one_sided_pvalue_below_nominal": 0.6544089830239982,
+            "one_sided_pvalue_above_nominal": 0.4184855982779532
+          },
+          "raw_coverage95": {
+            "covered": 117,
+            "total": 127,
+            "fraction": 0.9212598425196851,
+            "exact_95pct_interval": [
+              0.8599603070921813,
+              0.9615954049368609
+            ],
+            "two_sided_pvalue_against_nominal": 0.14884038297813082,
+            "one_sided_pvalue_below_nominal": 0.10460111332193592,
+            "one_sided_pvalue_above_nominal": 0.9459540270623659
+          }
+        }
+      },
+      "pooled_independent_models_raw_intervals": {
+        "median_bias": -0.010362646288504251,
+        "coverage68": {
+          "covered": 167,
+          "total": 254,
+          "fraction": 0.65748031496063,
+          "exact_95pct_interval": [
+            0.5955725914459519,
+            0.7156630785792084
+          ],
+          "two_sided_pvalue_against_nominal": 0.45946207828975094,
+          "one_sided_pvalue_below_nominal": 0.24005035210318598,
+          "one_sided_pvalue_above_nominal": 0.7992769126970913
+        },
+        "coverage95": {
+          "covered": 230,
+          "total": 254,
+          "fraction": 0.905511811023622,
+          "exact_95pct_interval": [
+            0.862674220301041,
+            0.938518107450913
+          ],
+          "two_sided_pvalue_against_nominal": 0.0033922739897626324,
+          "one_sided_pvalue_below_nominal": 0.00230073214682118,
+          "one_sided_pvalue_above_nominal": 0.9989234213976673
+        }
+      }
+    },
+    "h_Oplus": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": -0.015265937184940626,
+          "raw_coverage68": {
+            "covered": 70,
+            "total": 127,
+            "fraction": 0.5511811023622047,
+            "exact_95pct_interval": [
+              0.4604241564113939,
+              0.6394965628200722
+            ],
+            "two_sided_pvalue_against_nominal": 0.0030092667201828587,
+            "one_sided_pvalue_below_nominal": 0.0016121552879020493,
+            "one_sided_pvalue_above_nominal": 0.9991155811959312
+          },
+          "raw_coverage95": {
+            "covered": 115,
+            "total": 127,
+            "fraction": 0.905511811023622,
+            "exact_95pct_interval": [
+              0.8407646642887722,
+              0.9502178566684741
+            ],
+            "two_sided_pvalue_against_nominal": 0.03713407240921521,
+            "one_sided_pvalue_below_nominal": 0.025744769947379054,
+            "one_sided_pvalue_above_nominal": 0.9886540877143297
+          }
+        },
+        "confirmation": {
+          "median_bias": -0.004152905811483976,
+          "raw_coverage68": {
+            "covered": 87,
+            "total": 127,
+            "fraction": 0.6850393700787402,
+            "exact_95pct_interval": [
+              0.59667662441766,
+              0.7645420929353556
+            ],
+            "two_sided_pvalue_against_nominal": 1.0,
+            "one_sided_pvalue_below_nominal": 0.5815144017220468,
+            "one_sided_pvalue_above_nominal": 0.4939529295082088
+          },
+          "raw_coverage95": {
+            "covered": 119,
+            "total": 127,
+            "fraction": 0.937007874015748,
+            "exact_95pct_interval": [
+              0.8796520723400169,
+              0.9724147035249893
+            ],
+            "two_sided_pvalue_against_nominal": 0.41925524656140917,
+            "one_sided_pvalue_below_nominal": 0.3029765751631994,
+            "one_sided_pvalue_above_nominal": 0.8139965419914765
+          }
+        }
+      },
+      "pooled_independent_models_raw_intervals": {
+        "median_bias": -0.0081525603630066,
+        "coverage68": {
+          "covered": 157,
+          "total": 254,
+          "fraction": 0.6181102362204725,
+          "exact_95pct_interval": [
+            0.5552940481928951,
+            0.6781353616800978
+          ],
+          "two_sided_pvalue_against_nominal": 0.03702945013345841,
+          "one_sided_pvalue_below_nominal": 0.021453424119417752,
+          "one_sided_pvalue_above_nominal": 0.9844301015996016
+        },
+        "coverage95": {
+          "covered": 234,
+          "total": 254,
+          "fraction": 0.9212598425196851,
+          "exact_95pct_interval": [
+            0.8810106678470242,
+            0.9512414931390265
+          ],
+          "two_sided_pvalue_against_nominal": 0.042818284056080756,
+          "one_sided_pvalue_below_nominal": 0.03135876371903679,
+          "one_sided_pvalue_above_nominal": 0.9825650950091943
+        }
+      }
+    },
+    "h_Neplus": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": -0.026939823452853062,
+          "raw_coverage68": {
+            "covered": 75,
+            "total": 127,
+            "fraction": 0.5905511811023622,
+            "exact_95pct_interval": [
+              0.4998157987896704,
+              0.6769643785194165
+            ],
+            "two_sided_pvalue_against_nominal": 0.036019771723803634,
+            "one_sided_pvalue_below_nominal": 0.020935027476407936,
+            "one_sided_pvalue_above_nominal": 0.9867149002692693
+          },
+          "raw_coverage95": {
+            "covered": 116,
+            "total": 127,
+            "fraction": 0.9133858267716536,
+            "exact_95pct_interval": [
+              0.8503079212303863,
+              0.955967300364865
+            ],
+            "two_sided_pvalue_against_nominal": 0.06543527539947028,
+            "one_sided_pvalue_below_nominal": 0.05404597293763412,
+            "one_sided_pvalue_above_nominal": 0.9742552300526209
+          }
+        },
+        "confirmation": {
+          "median_bias": -0.014560612932534411,
+          "raw_coverage68": {
+            "covered": 88,
+            "total": 127,
+            "fraction": 0.6929133858267716,
+            "exact_95pct_interval": [
+              0.6049080247225567,
+              0.7716780743338929
+            ],
+            "two_sided_pvalue_against_nominal": 0.849173612046276,
+            "one_sided_pvalue_below_nominal": 0.6544089830239982,
+            "one_sided_pvalue_above_nominal": 0.4184855982779532
+          },
+          "raw_coverage95": {
+            "covered": 117,
+            "total": 127,
+            "fraction": 0.9212598425196851,
+            "exact_95pct_interval": [
+              0.8599603070921813,
+              0.9615954049368609
+            ],
+            "two_sided_pvalue_against_nominal": 0.14884038297813082,
+            "one_sided_pvalue_below_nominal": 0.10460111332193592,
+            "one_sided_pvalue_above_nominal": 0.9459540270623659
+          }
+        }
+      },
+      "pooled_independent_models_raw_intervals": {
+        "median_bias": -0.017293950601068975,
+        "coverage68": {
+          "covered": 163,
+          "total": 254,
+          "fraction": 0.6417322834645669,
+          "exact_95pct_interval": [
+            0.5794102326523932,
+            0.7007032824374473
+          ],
+          "two_sided_pvalue_against_nominal": 0.20125871269883305,
+          "one_sided_pvalue_below_nominal": 0.10817956782464258,
+          "one_sided_pvalue_above_nominal": 0.9143760005737175
+        },
+        "coverage95": {
+          "covered": 233,
+          "total": 254,
+          "fraction": 0.9173228346456693,
+          "exact_95pct_interval": [
+            0.876395451215156,
+            0.9480935782593254
+          ],
+          "two_sided_pvalue_against_nominal": 0.028894425327849624,
+          "one_sided_pvalue_below_nominal": 0.01743490499080566,
+          "one_sided_pvalue_above_nominal": 0.9907309670452998
+        }
+      }
+    },
+    "h_Heplus": {
+      "halves": {
+        "calibration_replicate0": {
+          "median_bias": 0.0048575724185093705,
+          "raw_coverage68": {
+            "covered": 74,
+            "total": 127,
+            "fraction": 0.5826771653543307,
+            "exact_95pct_interval": [
+              0.491893861631452,
+              0.6695147215597247
+            ],
+            "two_sided_pvalue_against_nominal": 0.022157354587753315,
+            "one_sided_pvalue_below_nominal": 0.013285099730730636,
+            "one_sided_pvalue_above_nominal": 0.9918091917758247
+          },
+          "raw_coverage95": {
+            "covered": 123,
+            "total": 127,
+            "fraction": 0.968503937007874,
+            "exact_95pct_interval": [
+              0.9213208727572215,
+              0.991352996255045
+            ],
+            "two_sided_pvalue_against_nominal": 0.5367932178246967,
+            "one_sided_pvalue_below_nominal": 0.8837213286017902,
+            "one_sided_pvalue_above_nominal": 0.23381664266149726
+          }
+        },
+        "confirmation": {
+          "median_bias": 0.0980334142082615,
+          "raw_coverage68": {
+            "covered": 88,
+            "total": 127,
+            "fraction": 0.6929133858267716,
+            "exact_95pct_interval": [
+              0.6049080247225567,
+              0.7716780743338929
+            ],
+            "two_sided_pvalue_against_nominal": 0.849173612046276,
+            "one_sided_pvalue_below_nominal": 0.6544089830239982,
+            "one_sided_pvalue_above_nominal": 0.4184855982779532
+          },
+          "raw_coverage95": {
+            "covered": 122,
+            "total": 127,
+            "fraction": 0.9606299212598425,
+            "exact_95pct_interval": [
+              0.9105148521027445,
+              0.9870950448982804
+            ],
+            "two_sided_pvalue_against_nominal": 0.8371399079615078,
+            "one_sided_pvalue_below_nominal": 0.7661833573385027,
+            "one_sided_pvalue_above_nominal": 0.3859973844023854
+          }
+        }
+      },
+      "pooled_independent_models_raw_intervals": {
+        "median_bias": 0.06425441809421972,
+        "coverage68": {
+          "covered": 162,
+          "total": 254,
+          "fraction": 0.6377952755905512,
+          "exact_95pct_interval": [
+            0.5753803787803692,
+            0.6969525200112869
+          ],
+          "two_sided_pvalue_against_nominal": 0.15778329654137158,
+          "one_sided_pvalue_below_nominal": 0.08562399942628253,
+          "one_sided_pvalue_above_nominal": 0.9331819220516333
+        },
+        "coverage95": {
+          "covered": 245,
+          "total": 254,
+          "fraction": 0.9645669291338582,
+          "exact_95pct_interval": [
+            0.9338048949871574,
+            0.9836720383688201
+          ],
+          "two_sided_pvalue_against_nominal": 0.38518695292154204,
+          "one_sided_pvalue_below_nominal": 0.8918076440601848,
+          "one_sided_pvalue_above_nominal": 0.17972460811778662
+        }
+      }
+    }
+  },
+  "provenance": {
+    "settings_sha256": "5FEC575BB1C04BA9AF96A1F2F86C80406951B826DC2B328672F751DD5EEB9892",
+    "recovery_summary_sha256": "879507D1A9F1CBE1AE5859201AAF7FEB25F5AE9B1D177140DB0613A95E2E3CD5",
+    "confirmation_summary_sha256": "B1DDB83BA3D04136598EBE652C1037AC05AB77E2A3DF5916032ECD42DE5953C9",
+    "diagnostic_code_sha256": "C3DC4BF22B98E6429D74413E1AB5497FFB654B4D63647F93C35030F8CCD50FFD"
+  }
+}

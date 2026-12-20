@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "scientific_role": "dex-to-linear-flux discrepancy mapping audit",
+  "mapping_used_by_likelihood": "exact_mean_one_correlated_lognormal_moments",
+  "unlike_covariance_matrices_added_numerically": false,
+  "exact_correlated_lognormal_first_two_moments_used": true,
+  "first_order_jacobian_is_not_used": true,
+  "maximum_jacobian_variance_relative_error": 0.03480210742818324,
+  "by_line": {
+    "Ha_Hb": {
+      "structural_sigma_dex": 0.0014170564261754208,
+      "lognormal_multiplier_skewness": 0.009788739800880084,
+      "jacobian_variance_relative_error": 5.3232259282776084e-06
+    },
+    "Hg_Hb": {
+      "structural_sigma_dex": 0.003020536542895566,
+      "lognormal_multiplier_skewness": 0.020865716023075215,
+      "jacobian_variance_relative_error": 2.4186112515311997e-05
+    },
+    "Hd_Hb": {
+      "structural_sigma_dex": 0.003227017239790562,
+      "lognormal_multiplier_skewness": 0.02229216333541421,
+      "jacobian_variance_relative_error": 2.7605775793526632e-05
+    },
+    "OIII5007_Hb": {
+      "structural_sigma_dex": 0.05818506234946824,
+      "lognormal_multiplier_skewness": 0.4061760017742048,
+      "jacobian_variance_relative_error": 0.008947943132185943
+    },
+    "OIII4363_Hb": {
+      "structural_sigma_dex": 0.08615811383615025,
+      "lognormal_multiplier_skewness": 0.6091060209423266,
+      "jacobian_variance_relative_error": 0.019549500750379534
+    },
+    "NII6584_Hb": {
+      "structural_sigma_dex": 0.0324683957147903,
+      "lognormal_multiplier_skewness": 0.2250171061685635,
+      "jacobian_variance_relative_error": 0.0027920184973824203
+    },
+    "OII3726_Hb": {
+      "structural_sigma_dex": 0.03511204664937157,
+      "lognormal_multiplier_skewness": 0.24347337655736945,
+      "jacobian_variance_relative_error": 0.003264677513754033
+    },
+    "OII3729_Hb": {
+      "structural_sigma_dex": 0.033570836875119726,
+      "lognormal_multiplier_skewness": 0.23270993105886167,
+      "jacobian_variance_relative_error": 0.0029846471765628824
+    },
+    "SII6717_Hb": {
+      "structural_sigma_dex": 0.11072623691447077,
+      "lognormal_multiplier_skewness": 0.7948748929554474,
+      "jacobian_variance_relative_error": 0.03214933997399405
+    },
+    "SII6731_Hb": {
+      "structural_sigma_dex": 0.11124895761391104,
+      "lognormal_multiplier_skewness": 0.7989225604818021,
+      "jacobian_variance_relative_error": 0.032450236940861465
+    },
+    "OI6300_Hb": {
+      "structural_sigma_dex": 0.07689884586650832,
+      "lognormal_multiplier_skewness": 0.5410732066653601,
+      "jacobian_variance_relative_error": 0.015594295127309477
+    },
+    "HeI5876_Hb": {
+      "structural_sigma_dex": 0.010286231679942538,
+      "lognormal_multiplier_skewness": 0.07107802960724664,
+      "jacobian_variance_relative_error": 0.0002804615815621414
+    },
+    "ArIII7135_Hb": {
+      "structural_sigma_dex": 0.07098522813488556,
+      "lognormal_multiplier_skewness": 0.49809714483319356,
+      "jacobian_variance_relative_error": 0.01329839722948245
+    },
+    "NeIII3869_Hb": {
+      "structural_sigma_dex": 0.11525663223127307,
+      "lognormal_multiplier_skewness": 0.8301026721663425,
+      "jacobian_variance_relative_error": 0.03480210742818324
+    }
+  },
+  "validation_gate_passed": true,
+  "important_limit": "The Gaussian likelihood is a moment-matched convolution, not the full Gaussian-lognormal convolution. Same-family recovery and SBC are therefore required to validate posterior calibration.",
+  "structural_envelope_sha256": "ABFDD1AC72CF3C474EE2442369C664BDC635B54D3285A796589A0300ED52CB96"
+}

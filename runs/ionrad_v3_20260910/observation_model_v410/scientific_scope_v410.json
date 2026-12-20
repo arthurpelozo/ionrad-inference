@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "scientific_role": "freeze the post-DIG reporting scope before the representative reference-posterior stage",
+  "scientific_scope_frozen": true,
+  "reporting_scope": {
+    "robust_primary_parameters": [
+      "oh12",
+      "logNO",
+      "ebv"
+    ],
+    "inferred_but_not_population_reportable": [
+      "logU",
+      "lognH"
+    ],
+    "conditional_posterior_only_outputs": [
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ],
+    "latent_generator_coordinates_not_reported": [
+      "source_logAgeYr",
+      "stellar_logZ_absolute"
+    ],
+    "nuisance_parameters_not_reported": [
+      "delta_logSII",
+      "log_flux_scale"
+    ],
+    "prohibited_primary_claims": [
+      "population O/H-logU relation",
+      "robust gas-density distribution",
+      "per-galaxy DIG fraction",
+      "stellar age or stellar metallicity from latent BPASS generator coordinates",
+      "unconditional population hardness distribution"
+    ]
+  },
+  "model_decision": {
+    "production_candidate": "sii_amp_sigma0p25_v406",
+    "rejected_candidates": [
+      "dig_plus_sii_v407",
+      "dig_only_v408"
+    ],
+    "rationale": "The frozen v4.0.6 expanded recovery passed the predeclared O/H, N/O, and E(B-V) bias gates.  logU failed under fDIG=0.40.  Explicit DIG candidates did not identify fDIG or restore logU coverage in exact posterior tests, including a broad and uniform fDIG-prior sensitivity.  Adding an unidentifiable nuisance is therefore not justified for production."
+  },
+  "authorization": {
+    "representative_1000_reference_posterior_stage": true,
+    "scope_of_authorization": [
+      "oh12",
+      "logNO",
+      "ebv",
+      "posterior_predictive_checks"
+    ],
+    "full_168211_catalog": false,
+    "accelerated_full_catalog_method": false,
+    "manuscript_results_before_stage_completion": "exploratory_only"
+  },
+  "checks": {
+    "expanded_completion_and_sampler_gate_passed": true,
+    "oh12_gate_passed": true,
+    "logNO_gate_passed": true,
+    "ebv_gate_passed": true,
+    "logU_gate_failure_preserved": true,
+    "lognH_gate_failure_preserved": true,
+    "expanded_composite_failure_preserved": true,
+    "dig_exact_pilot_complete": true,
+    "dig_candidates_not_production_authorized": true,
+    "logU_prior_nonrobustness_preserved": true
+  },
+  "frozen_evidence": {
+    "oh12_maximum_absolute_nonadversarial_variant_median_bias": 0.10621697544121744,
+    "logNO_maximum_absolute_nonadversarial_variant_median_bias": 0.15719324384183236,
+    "ebv_maximum_absolute_nonadversarial_variant_median_bias": 0.05806181636533611,
+    "logU_failed_bias": 0.3254556715198169,
+    "lognH_failed_bias": 0.6212648758668354,
+    "best_DIG_candidate_exact_logU_median_absolute_bias": 0.42332361004463137,
+    "uniform_fDIG_prior_logU_median_absolute_bias": 0.34260692517435287
+  },
+  "provenance": {
+    "settings_sha256": "8A1A832773A7ABEC69F43205D00A987DC8FA12886EF6E3867CF1B973EDCA0A24",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "selected_likelihood_sha256": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+    "expanded_recovery_sha256": "BE775F49ADE3158887FDC7F11AB2C2547F3EC8CDA909328DFB03195C7EF498AA",
+    "dig_exact_pilot_sha256": "C860DB441AEAC732A9E0A41E78DBFEBB1499FCD7D272B7ACE03D41254969140A",
+    "dig_prior_sensitivity_sha256": "DFFB2C579B3B52DCD1839698C7940D2E6BF675ADBDECB354EE00E0BF8386DCFF",
+    "script_sha256": "709D8E146A3444969B6117F3B3D6435D4FE54684D9C618026E04E57F515F21F1"
+  }
+}

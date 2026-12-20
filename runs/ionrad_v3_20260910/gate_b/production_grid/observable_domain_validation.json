@@ -1,0 +1,243 @@
+{
+  "observable_domain_gate_passed": false,
+  "comparison_space": "observed_flux_ratios_with_extinction_grid",
+  "extinction_grid_ebv": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.45,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "range_gate_passed": false,
+  "range_target_pass_fraction": 0.6428571428571429,
+  "range_results": {
+    "Ha_Hb": {
+      "high_snr_observations": 179858,
+      "observed_log_ratio_quantiles": [
+        0.41865846795929895,
+        0.8262903968504172
+      ],
+      "attenuated_model_log_ratio_range": [
+        0.4385342202047276,
+        0.8947020401678776
+      ],
+      "passed": false
+    },
+    "Hg_Hb": {
+      "high_snr_observations": 177228,
+      "observed_log_ratio_quantiles": [
+        -0.5842554806662705,
+        -0.1798084749101441
+      ],
+      "attenuated_model_log_ratio_range": [
+        -0.556756176134175,
+        -0.262244398695559
+      ],
+      "passed": false
+    },
+    "Hd_Hb": {
+      "high_snr_observations": 154544,
+      "observed_log_ratio_quantiles": [
+        -0.880165585963069,
+        -0.32615085928636495
+      ],
+      "attenuated_model_log_ratio_range": [
+        -0.9319049224356107,
+        -0.519130397727174
+      ],
+      "passed": false
+    },
+    "OIII5007_Hb": {
+      "high_snr_observations": 179858,
+      "observed_log_ratio_quantiles": [
+        -0.8220021576693952,
+        0.6629840062681077
+      ],
+      "attenuated_model_log_ratio_range": [
+        -3.506356600654635,
+        1.4274056970111746
+      ],
+      "passed": true
+    },
+    "OIII4363_Hb": {
+      "high_snr_observations": 5532,
+      "observed_log_ratio_quantiles": [
+        -2.0396155823414044,
+        -0.43335067964125173
+      ],
+      "attenuated_model_log_ratio_range": [
+        -6.18058465379701,
+        -0.6162502742072384
+      ],
+      "passed": false
+    },
+    "NII6584_Hb": {
+      "high_snr_observations": 179858,
+      "observed_log_ratio_quantiles": [
+        -0.9764464757229744,
+        0.4731218497116981
+      ],
+      "attenuated_model_log_ratio_range": [
+        -3.4279886596535976,
+        1.448691770669845
+      ],
+      "passed": true
+    },
+    "OII3726_Hb": {
+      "high_snr_observations": 164526,
+      "observed_log_ratio_quantiles": [
+        -0.6181166584992596,
+        0.345958942915321
+      ],
+      "attenuated_model_log_ratio_range": [
+        -2.3855015520537974,
+        0.6447954480356014
+      ],
+      "passed": true
+    },
+    "OII3729_Hb": {
+      "high_snr_observations": 166041,
+      "observed_log_ratio_quantiles": [
+        -0.5995024876401094,
+        0.4022211604515077
+      ],
+      "attenuated_model_log_ratio_range": [
+        -2.350722361479288,
+        0.7426299965792138
+      ],
+      "passed": true
+    },
+    "SII6717_Hb": {
+      "high_snr_observations": 177015,
+      "observed_log_ratio_quantiles": [
+        -0.6969426409128614,
+        0.13953974548017542
+      ],
+      "attenuated_model_log_ratio_range": [
+        -2.8604373088738155,
+        0.7812808657938037
+      ],
+      "passed": true
+    },
+    "SII6731_Hb": {
+      "high_snr_observations": 175898,
+      "observed_log_ratio_quantiles": [
+        -0.8364706475187581,
+        0.0005513351804331491
+      ],
+      "attenuated_model_log_ratio_range": [
+        -2.898742349558095,
+        0.6978080973825026
+      ],
+      "passed": true
+    },
+    "OI6300_Hb": {
+      "high_snr_observations": 144606,
+      "observed_log_ratio_quantiles": [
+        -1.4634132447571273,
+        -0.4354930605212197
+      ],
+      "attenuated_model_log_ratio_range": [
+        -3.691745420871774,
+        0.3618473216986708
+      ],
+      "passed": true
+    },
+    "HeI5876_Hb": {
+      "high_snr_observations": 121261,
+      "observed_log_ratio_quantiles": [
+        -1.1798771849344287,
+        -0.5352980426844026
+      ],
+      "attenuated_model_log_ratio_range": [
+        -1.4217652164373018,
+        -0.5920536880772731
+      ],
+      "passed": false
+    },
+    "ArIII7135_Hb": {
+      "high_snr_observations": 46304,
+      "observed_log_ratio_quantiles": [
+        -1.544704840294406,
+        -0.397791223478958
+      ],
+      "attenuated_model_log_ratio_range": [
+        -2.504582996540332,
+        -0.23771906187571423
+      ],
+      "passed": true
+    },
+    "NeIII3869_Hb": {
+      "high_snr_observations": 40693,
+      "observed_log_ratio_quantiles": [
+        -1.5003062639541214,
+        -0.3030104778253669
+      ],
+      "attenuated_model_log_ratio_range": [
+        -4.36105494575715,
+        0.1652126640640425
+      ],
+      "passed": true
+    }
+  },
+  "multivariate_gate": {
+    "core_targets": [
+      "Ha_Hb",
+      "OIII5007_Hb",
+      "NII6584_Hb",
+      "OII3726_Hb",
+      "OII3729_Hb",
+      "SII6717_Hb",
+      "SII6731_Hb"
+    ],
+    "core_complete_observations": 158366,
+    "validation_to_training_nn_threshold": 0.9004016242176658,
+    "observed_in_domain_fraction": 0.9906735031509288,
+    "observed_nn_distance_quantiles_50_90_95_99": [
+      0.41373469372514027,
+      0.6885657706904127,
+      0.7642219317527732,
+      0.8948916391909282
+    ],
+    "passed": true
+  },
+  "thresholds": {
+    "comparison_space": "observed_flux_ratios_with_extinction_grid",
+    "extinction_grid_ebv": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.45,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "observed_quantiles": [
+      0.005,
+      0.995
+    ],
+    "minimum_high_snr_observations_per_target": 100,
+    "minimum_target_range_pass_fraction": 0.9,
+    "core_targets": [
+      "Ha_Hb",
+      "OIII5007_Hb",
+      "NII6584_Hb",
+      "OII3726_Hb",
+      "OII3729_Hb",
+      "SII6717_Hb",
+      "SII6731_Hb"
+    ],
+    "minimum_core_complete_observations": 10000,
+    "validation_nn_quantile": 0.99,
+    "validation_nn_distance_multiplier": 2.0,
+    "minimum_core_observed_in_domain_fraction": 0.9
+  },
+  "grid_sha256": "1744EE1C3BD36E52152AEDAC68BBCA6BD0B5635B9FECD356FE7206718E98B3EA",
+  "selected_catalog_sha256": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+  "config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+  "code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "stage": "1000",
+  "rows": 1000,
+  "unique_physical_targets": true,
+  "nested_stage": true,
+  "stress_panel_rows": 100,
+  "probability_panel_rows": 900,
+  "population_reporting_allowed_by_design": true,
+  "population_estimator": "certainty stress stratum plus inverse-probability-weighted simple random sample of remaining targets",
+  "rows_sha256": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+  "analysis_order_sha256": "60DD0F7C0591F5D2689AD769EFCC9C16DDD5F6EBE7B632EB3D27B363C1E5675C",
+  "canonical_rows_sha256": "7625A790787E8E66B649616E1ED6D928F0686E3E56CB78FFE7E66996A4988A9C",
+  "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+  "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+  "survey_amendment_sha256": "0BA60025C3C47CF12CCEF3B6751E34E610B4BC3207DD03B553C3E8AC8C54E8BB"
+}

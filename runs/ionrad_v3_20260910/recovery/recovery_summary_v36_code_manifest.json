@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Python-3.14-safe provenance-preserving same-family recovery summary",
+  "runtime_v35_manifest_sha256": "24E609A8D1254A6C81A892FF083CB77B00FBA4B692DFC87BBD5D8C5175E37A20",
+  "files": {
+    "config/recovery_summary_v36.yaml": "E05B33A62413A7D5802A59B584BA8CF984AB899B96C3574504D4B05E39BCC6C8",
+    "src/summarize_recovery_v36.py": "8B5A7F4D501DD34487F8DCF1FBCBFCB084AE352B734AF38EE5D9DB54E9CFD7D0"
+  }
+}

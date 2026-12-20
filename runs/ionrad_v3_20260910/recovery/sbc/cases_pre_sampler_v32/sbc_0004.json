@@ -1,0 +1,92 @@
+{
+  "case_id": 4,
+  "status": "success",
+  "valid": false,
+  "parameter_names": [
+    "oh12",
+    "logU",
+    "logNO",
+    "lognH",
+    "source_logAgeYr",
+    "stellar_logZ_absolute",
+    "ebv",
+    "log_flux_scale"
+  ],
+  "truth": [
+    8.893570810410132,
+    -2.875848853311096,
+    -1.6865186564810557,
+    1.356972712085038,
+    6.533199845614196,
+    -1.6672440791267844,
+    0.8469704697767888,
+    2.0
+  ],
+  "ranks": [
+    382,
+    313,
+    70,
+    143,
+    109,
+    316,
+    235,
+    249
+  ],
+  "posterior_draws": 480,
+  "covered68": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "covered95": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "derived_names": [
+    "h_He",
+    "h_Oplus",
+    "h_Neplus",
+    "h_Heplus"
+  ],
+  "derived_truth": [
+    -0.777849624992065,
+    -1.648551153113523,
+    -2.5154160338904195,
+    -6.315029845094656
+  ],
+  "derived_ranks": [
+    39,
+    69,
+    53,
+    187
+  ],
+  "derived_covered68": [
+    false,
+    false,
+    false,
+    true
+  ],
+  "derived_covered95": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "provenance": {
+    "config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "emulator_metrics_sha256": "68EA19FA7F8496F10DB0F7275EFA9FBA43E18069CC680E375BEC45EA88EC57EB",
+    "structural_envelope_sha256": "ABFDD1AC72CF3C474EE2442369C664BDC635B54D3285A796589A0300ED52CB96"
+  }
+}

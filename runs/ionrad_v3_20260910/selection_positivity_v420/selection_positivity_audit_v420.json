@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "scientific_role": "truth-level selection-correction and positivity audit for the O/H--N/O relation",
+  "status": "selection_positivity_audit_complete",
+  "simulated_parent": {
+    "draws_before_EW_condition": 300000,
+    "draws_after_EW_condition": 98992,
+    "selected_after_EW_condition": 8041,
+    "conditional_selection_fraction": 0.08122878616453855,
+    "original_full_parent_summary": {
+      "requested_latent_gaussian_correlation": 0.0,
+      "parent_spearman_oh12_logU": 0.0038836785964009297,
+      "selected_spearman_oh12_logU": -0.20061064246403829,
+      "parent_rows": 300000,
+      "selected_rows": 8041,
+      "selected_fraction": 0.026803333333333332,
+      "noise_generation": "formal errors multiplied by MPA/JHU repeat-spectrum factors plus the configured calibration floor"
+    }
+  },
+  "propensity_surface": {
+    "shape": [
+      12,
+      12
+    ],
+    "minimum": 0.0013623978201634877,
+    "median": 0.061050386563583046,
+    "maximum": 0.27046783625730997,
+    "training_bins_with_at_least_30_parents": 144,
+    "such_bins_with_zero_selected": 8,
+    "interpretation": "Selection has near-zero support over a material part of O/H--N/O space; correction depends on extrapolation and weight regularization."
+  },
+  "independent_truth_level_validation": {
+    "latent_rho_m0p6": {
+      "latent_gaussian_copula_correlation": -0.6,
+      "parent_weighted_spearman": -0.5834085898162726,
+      "selected_weighted_spearman": -0.8638279498952818,
+      "inverse_propensity_corrected_spearman": -0.6276264177363663,
+      "correction_error": -0.044217827920093655,
+      "corrected_effective_sample_size": 2245.1190430535266,
+      "passed": true
+    },
+    "latent_rho_p0p0": {
+      "latent_gaussian_copula_correlation": 0.0,
+      "parent_weighted_spearman": 0.0017250571623516951,
+      "selected_weighted_spearman": -0.7231217265547358,
+      "inverse_propensity_corrected_spearman": -0.16620157859064735,
+      "correction_error": -0.16792663575299904,
+      "corrected_effective_sample_size": 1201.1284170360975,
+      "passed": false
+    },
+    "latent_rho_p0p6": {
+      "latent_gaussian_copula_correlation": 0.6,
+      "parent_weighted_spearman": 0.582023176922397,
+      "selected_weighted_spearman": -0.37186386007012157,
+      "inverse_propensity_corrected_spearman": 0.4275016418560928,
+      "correction_error": -0.15452153506630423,
+      "corrected_effective_sample_size": 405.291281537074,
+      "passed": false
+    }
+  },
+  "truth_level_gate_passed": false,
+  "real_posterior_diagnostic_only": {
+    "uncapped": {
+      "spearman": {
+        "q025": -0.7608388478266966,
+        "q16": -0.7314492084844778,
+        "q50": -0.6791427619233428,
+        "q84": -0.6221334721526515,
+        "q975": -0.5575680702355978
+      },
+      "effective_sample_size": {
+        "q025": 89.72732168089426,
+        "q16": 96.69898569555895,
+        "q50": 363.6354739354386,
+        "q84": 447.4884583341247,
+        "q975": 498.6462666025415
+      },
+      "propensity_floor": 1e-08,
+      "cap_quantile": null
+    },
+    "cap_99p5": {
+      "spearman": {
+        "q025": -0.8191111298995924,
+        "q16": -0.7859671342269224,
+        "q50": -0.7444134724834395,
+        "q84": -0.7026363703834334,
+        "q975": -0.6318093950077532
+      },
+      "effective_sample_size": {
+        "q025": 362.1587352930184,
+        "q16": 456.4673096896316,
+        "q50": 520.553135700573,
+        "q84": 583.5043958106218,
+        "q975": 629.0074686053267
+      },
+      "propensity_floor": 1e-08,
+      "cap_quantile": 0.995
+    },
+    "cap_99": {
+      "spearman": {
+        "q025": -0.8295536404858168,
+        "q16": -0.812293283445045,
+        "q50": -0.7889764996458539,
+        "q84": -0.745448708990877,
+        "q975": -0.688842902719589
+      },
+      "effective_sample_size": {
+        "q025": 473.19604299791393,
+        "q16": 559.0408085814901,
+        "q50": 612.5408292468285,
+        "q84": 635.6616768580241,
+        "q975": 654.7660350968453
+      },
+      "propensity_floor": 1e-08,
+      "cap_quantile": 0.99
+    },
+    "floor_0p005_cap_99p5": {
+      "spearman": {
+        "q025": -0.8191111298995924,
+        "q16": -0.7859671342269224,
+        "q50": -0.7444134724834395,
+        "q84": -0.7026363703834334,
+        "q975": -0.6318093950077532
+      },
+      "effective_sample_size": {
+        "q025": 362.1587352930184,
+        "q16": 456.4673096896316,
+        "q50": 520.553135700573,
+        "q84": 583.5043958106218,
+        "q975": 629.0074686053267
+      },
+      "propensity_floor": 0.005,
+      "cap_quantile": 0.995
+    }
+  },
+  "scientific_verdict": {
+    "real_parent_relation_authorized": false,
+    "reason": "Truth-level correction works only under the declared uniform-nuisance simulator population. Real-data results require final-model posterior-level recovery and nuisance-distribution sensitivity, and remain dependent on inverse-weight regularization.",
+    "next_required_test": "final-v4.0.6 joint-posterior selection-forward recovery for null, negative, and positive O/H--N/O parent relations"
+  },
+  "artifacts": {
+    "surface": "runs\\ionrad_v3_20260910\\selection_positivity_v420\\selection_propensity_surface_v420.npz",
+    "figure": "runs\\ionrad_v3_20260910\\selection_positivity_v420\\selection_positivity_audit_v420.png"
+  },
+  "provenance": {
+    "settings_sha256": "DA27022E939E1E83A6E71AF77D7101DA650D056DA4320D3E188ADDF168AB4337",
+    "runner_sha256": "121096139333A18F35986991D206D4FB1EABED24D4362667236E7E1B0707D532",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "raw_line_catalog_sha256": "F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C",
+    "reference_settings_sha256": "F30912FF2E5EAF5F598D788E17FD538F231A9BA4F73E9F868F65B4E8DD3AFAC8",
+    "surface_sha256": "77A72F368A5825F2DC060836C7ADD04528D09886DFD213B74289F2174F72A3C2",
+    "figure_sha256": "49FF002486BE492F4FFB244D0B624F0C9578EADBC843081E69F90B2515D2535F"
+  }
+}

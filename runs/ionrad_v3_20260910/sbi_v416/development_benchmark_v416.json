@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "scientific_role": "simulator-trained conditional O/H quantile pilot on the frozen development set",
+  "status": "development_SBI_OH_pilot_complete_final_holdout_untouched",
+  "simulations": 25600,
+  "features": 54,
+  "raw_quantile_crossing_cases": 43,
+  "monotone_rearrangement": "rowwise quantile sorting",
+  "training_seconds": 46.24684970002272,
+  "metrics": {
+    "cases": 800,
+    "finite_cases": 800,
+    "raw_quantile_crossing_cases_summed_across_parameters": 0,
+    "per_parameter": {
+      "oh12": {
+        "probability_cases": 720,
+        "median_bias": 0.08380353503031213,
+        "median_absolute_q50_error": 0.11452747788171935,
+        "p90_absolute_q50_error": 0.3374274968517453,
+        "median_absolute_q16_q84_endpoint_error": 0.1348378281882896,
+        "p90_absolute_q16_q84_endpoint_error": 0.5402537033573797,
+        "median_68_interval_iou": 0.34280916056491473,
+        "median_68_width_ratio": 2.1263725382750382,
+        "q50_spearman": 0.8987822443073128,
+        "stress_p90_absolute_q50_error": 0.4196158378847869,
+        "gates": {
+          "median_bias": false,
+          "median_absolute_q50_error": false,
+          "p90_absolute_q50_error": false,
+          "median_endpoint_error": false,
+          "p90_endpoint_error": false,
+          "interval_iou": false,
+          "width_ratio": false,
+          "spearman": false,
+          "stress_p90": false
+        },
+        "passed": false
+      },
+      "logNO": {
+        "probability_cases": 720,
+        "median_bias": 0.0024189478074082005,
+        "median_absolute_q50_error": 0.03820581310984236,
+        "p90_absolute_q50_error": 0.11308192433659868,
+        "median_absolute_q16_q84_endpoint_error": 0.03876323654770425,
+        "p90_absolute_q16_q84_endpoint_error": 0.11172475373669084,
+        "median_68_interval_iou": 0.7174085128002996,
+        "median_68_width_ratio": 1.009779236311322,
+        "q50_spearman": 0.9802808583092688,
+        "stress_p90_absolute_q50_error": 0.24108054869478984,
+        "gates": {
+          "median_bias": true,
+          "median_absolute_q50_error": true,
+          "p90_absolute_q50_error": true,
+          "median_endpoint_error": true,
+          "p90_endpoint_error": true,
+          "interval_iou": true,
+          "width_ratio": true,
+          "spearman": true,
+          "stress_p90": true
+        },
+        "passed": true
+      },
+      "ebv": {
+        "probability_cases": 720,
+        "median_bias": 0.0005289265925395303,
+        "median_absolute_q50_error": 0.010157998359013307,
+        "p90_absolute_q50_error": 0.033572493001006426,
+        "median_absolute_q16_q84_endpoint_error": 0.01027187962050774,
+        "p90_absolute_q16_q84_endpoint_error": 0.034566009078768986,
+        "median_68_interval_iou": 0.8506605072870457,
+        "median_68_width_ratio": 1.0000441202125012,
+        "q50_spearman": 0.985009133891076,
+        "stress_p90_absolute_q50_error": 0.10557273286167781,
+        "gates": {
+          "median_bias": true,
+          "median_absolute_q50_error": true,
+          "p90_absolute_q50_error": true,
+          "median_endpoint_error": true,
+          "p90_endpoint_error": true,
+          "interval_iou": true,
+          "width_ratio": true,
+          "spearman": true,
+          "stress_p90": true
+        },
+        "passed": true
+      }
+    },
+    "normalized_error_score": 12.189410772158295,
+    "gates": {
+      "finite": true,
+      "raw_quantile_monotonicity": true,
+      "per_parameter": false
+    },
+    "passed": false
+  },
+  "development_gate_passed": false,
+  "final_holdout_targets_read": false,
+  "full_catalog_authorized": false,
+  "provenance": {
+    "settings_sha256": "6E08F4C475F5B5527F1CBE81D9E44F97626C0FA45B23A82313E3EE332F684586",
+    "bank_manifest_sha256": "793C5B17D09D77A38C145E4865D409609CCE5D9FC67F75289CB66BDF031107C1",
+    "bank_sha256": "51E76A1FE6E1A134E8DB1B85BCF1C39C420311A2312F84036A3063A8575B3B20",
+    "base_oof_predictions_sha256": "A3DB60211888477F69AB8786572AADC10C08019DEE17BEB4B08FEF5EB13F89B1",
+    "model_sha256": "7A8BC6136B19A2EE0318993FCCB0FA1AAC637A7324A421D4DCF4A0733F3CBA92",
+    "predictions_sha256": "2B305ECBA8240C46103D184E2E293CCB542F050F52D1831E4A24CD7BAD0BE3E8",
+    "runner_sha256": "4D782EACA6F45948B5C95714F9369199B274C15057F1DB6B6D8794485A8CA47D"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "scientific_role": "global abundance sensitivities and explicit DIG/multi-HII out-of-family spectra",
+  "models": 120,
+  "anchors": 8,
+  "all_models_successful": true,
+  "materiality_threshold_dex": 0.05,
+  "abundance_sensitivity_decisions": {
+    "C_minus": {
+      "maximum_absolute_line_shift_dex": 0.03782031589744883,
+      "material_at_configured_threshold": false,
+      "maximum_absolute_shift_by_line_dex": {
+        "Ha_Hb": 0.00017794486490407824,
+        "Hg_Hb": 8.970611548336782e-05,
+        "Hd_Hb": 0.0008029069070107919,
+        "OIII5007_Hb": 0.020195719470864182,
+        "OIII4363_Hb": 0.03782031589744883,
+        "NII6584_Hb": 0.007485829596713511,
+        "OII3726_Hb": 0.012623954606896692,
+        "OII3729_Hb": 0.012609287041506878,
+        "SII6717_Hb": 0.007057998106454383,
+        "SII6731_Hb": 0.007052190217831322,
+        "OI6300_Hb": 0.016718332284338278,
+        "HeI5876_Hb": 0.0048924041727160805,
+        "ArIII7135_Hb": 0.010347016960848832,
+        "NeIII3869_Hb": 0.023661479346006042
+      },
+      "family": "C/O",
+      "family_material_at_configured_threshold": true
+    },
+    "C_plus": {
+      "maximum_absolute_line_shift_dex": 0.06045144023703097,
+      "material_at_configured_threshold": true,
+      "maximum_absolute_shift_by_line_dex": {
+        "Ha_Hb": 0.00024355362615036125,
+        "Hg_Hb": 0.0001934012936506968,
+        "Hd_Hb": 0.0011332653373329338,
+        "OIII5007_Hb": 0.03235980229946156,
+        "OIII4363_Hb": 0.06045144023703097,
+        "NII6584_Hb": 0.014935288751997206,
+        "OII3726_Hb": 0.02507322542327528,
+        "OII3729_Hb": 0.025058014481907587,
+        "SII6717_Hb": 0.014111906520085454,
+        "SII6731_Hb": 0.01408476976291792,
+        "OI6300_Hb": 0.03190244293201694,
+        "HeI5876_Hb": 0.010407381711030173,
+        "ArIII7135_Hb": 0.017965059885900025,
+        "NeIII3869_Hb": 0.03777779061282588
+      },
+      "family": "C/O",
+      "family_material_at_configured_threshold": true
+    },
+    "He_minus": {
+      "maximum_absolute_line_shift_dex": 0.05182665706942535,
+      "material_at_configured_threshold": true,
+      "maximum_absolute_shift_by_line_dex": {
+        "Ha_Hb": 0.00018514153534510136,
+        "Hg_Hb": 8.527180481515684e-05,
+        "Hd_Hb": 0.0003768091242787319,
+        "OIII5007_Hb": 0.007330055780523037,
+        "OIII4363_Hb": 0.009844974160967856,
+        "NII6584_Hb": 0.025830793456310397,
+        "OII3726_Hb": 0.005669715807425521,
+        "OII3729_Hb": 0.005844043286234835,
+        "SII6717_Hb": 0.009803734428426303,
+        "SII6731_Hb": 0.01036401345493454,
+        "OI6300_Hb": 0.028030386644080973,
+        "HeI5876_Hb": 0.05182665706942535,
+        "ArIII7135_Hb": 0.020233541833803548,
+        "NeIII3869_Hb": 0.01593237095013178
+      },
+      "family": "He/H",
+      "family_material_at_configured_threshold": true
+    },
+    "He_plus": {
+      "maximum_absolute_line_shift_dex": 0.05193576470315642,
+      "material_at_configured_threshold": true,
+      "maximum_absolute_shift_by_line_dex": {
+        "Ha_Hb": 0.00022590472158201536,
+        "Hg_Hb": 3.4040780893029865e-05,
+        "Hd_Hb": 0.000396436981575099,
+        "OIII5007_Hb": 0.009232914878306464,
+        "OIII4363_Hb": 0.012016535234413483,
+        "NII6584_Hb": 0.03662801641175298,
+        "OII3726_Hb": 0.00485117174483863,
+        "OII3729_Hb": 0.005003851795265898,
+        "SII6717_Hb": 0.01238096602548655,
+        "SII6731_Hb": 0.012311665112529013,
+        "OI6300_Hb": 0.019905786114500335,
+        "HeI5876_Hb": 0.05193576470315642,
+        "ArIII7135_Hb": 0.022755829001719352,
+        "NeIII3869_Hb": 0.01881573445485274
+      },
+      "family": "He/H",
+      "family_material_at_configured_threshold": true
+    },
+    "Ar_minus": {
+      "maximum_absolute_line_shift_dex": 0.1999663986643332,
+      "material_at_configured_threshold": true,
+      "maximum_absolute_shift_by_line_dex": {
+        "Ha_Hb": 4.0387361162352864e-05,
+        "Hg_Hb": 4.950860482627606e-05,
+        "Hd_Hb": 6.591082697582351e-05,
+        "OIII5007_Hb": 0.006607640455497242,
+        "OIII4363_Hb": 0.012796535595308356,
+        "NII6584_Hb": 0.002857470501652082,
+        "OII3726_Hb": 0.0061133001208453774,
+        "OII3729_Hb": 0.006141820276023738,
+        "SII6717_Hb": 0.0025301680776201874,
+        "SII6731_Hb": 0.002522182650847693,
+        "OI6300_Hb": 0.0028413103883830892,
+        "HeI5876_Hb": 0.00012007002829395041,
+        "ArIII7135_Hb": 0.1999663986643332,
+        "NeIII3869_Hb": 0.008133310473245725
+      },
+      "family": "Ar/O",
+      "family_material_at_configured_threshold": true
+    },
+    "Ar_plus": {
+      "maximum_absolute_line_shift_dex": 0.19994997559316552,
+      "material_at_configured_threshold": true,
+      "maximum_absolute_shift_by_line_dex": {
+        "Ha_Hb": 8.07707601466201e-05,
+        "Hg_Hb": 8.541109054960305e-05,
+        "Hd_Hb": 0.00012037349477755921,
+        "OIII5007_Hb": 0.010513052203183396,
+        "OIII4363_Hb": 0.020372177386819068,
+        "NII6584_Hb": 0.004597279916089575,
+        "OII3726_Hb": 0.009751828044448331,
+        "OII3729_Hb": 0.00978789536302381,
+        "SII6717_Hb": 0.0040414161566340034,
+        "SII6731_Hb": 0.0040268355821913016,
+        "OI6300_Hb": 0.004527476288159082,
+        "HeI5876_Hb": 0.00015718541529397,
+        "ArIII7135_Hb": 0.19994997559316552,
+        "NeIII3869_Hb": 0.013012694801716185
+      },
+      "family": "Ar/O",
+      "family_material_at_configured_threshold": true
+    }
+  },
+  "abundance_family_decisions": {
+    "C/O": {
+      "variants": [
+        "C_minus",
+        "C_plus"
+      ],
+      "maximum_absolute_line_shift_dex": 0.06045144023703097,
+      "material_at_configured_threshold": true
+    },
+    "He/H": {
+      "variants": [
+        "He_minus",
+        "He_plus"
+      ],
+      "maximum_absolute_line_shift_dex": 0.05193576470315642,
+      "material_at_configured_threshold": true
+    },
+    "Ar/O": {
+      "variants": [
+        "Ar_minus",
+        "Ar_plus"
+      ],
+      "maximum_absolute_line_shift_dex": 0.1999663986643332,
+      "material_at_configured_threshold": true
+    }
+  },
+  "material_abundance_variants_to_include_in_envelope": [
+    "C_minus",
+    "C_plus",
+    "He_minus",
+    "He_plus",
+    "Ar_minus",
+    "Ar_plus"
+  ],
+  "mixture_cases": 40,
+  "extended_physical_out_of_family_cases": 48,
+  "dig_cases": 24,
+  "multi_hii_cases": 16,
+  "robustness_cases_ready": true,
+  "validation_gate_passed": true,
+  "manifest_sha256": "2C4408931014ABCB060CFCFDC3F23D54F2804BC9EB7AA2A7462DAB2BA7771771",
+  "abundance_line_shifts_sha256": "505DCEC58667EA841AF16A2E5E161D1160C3F366631C3D3F99879F6CD7D36391",
+  "mixture_cases_sha256": "1EEA3BE8548EAA068101C23C9A4D324990A81AF5C522A56BD79E256A74C504F2",
+  "physical_alternative_cases_sha256": "F6969FF17B800155858A16A82877AB5C6862EB5FC2735C2A349AE61A7B904E88"
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "fixed_seed": 34001,
+  "posterior_evaluations": 256,
+  "finite_mask_exact": true,
+  "maximum_absolute_log_posterior_difference": 7.62939453125e-06,
+  "maximum_relative_log_posterior_difference": 1.483013213783919e-15,
+  "absolute_log_posterior_tolerance": 1e-05,
+  "relative_log_posterior_tolerance": 1e-12,
+  "posterior_equivalence_passed": true,
+  "benchmark_batches": 40,
+  "walkers_per_batch": 48,
+  "scalar_seconds": 1.5616424000181723,
+  "vectorized_seconds": 0.3426376999996137,
+  "speedup": 4.557707456067832,
+  "chain_steps": 1000,
+  "chain_exact": true,
+  "flat_chain_exact": true,
+  "maximum_chain_difference": 0.0,
+  "scalar_diagnostics": {
+    "steps": 1000,
+    "burn_in": 283,
+    "tau": [
+      68.45860106831734,
+      82.5184061800619,
+      65.09657476751379,
+      77.96540567805103,
+      86.18473450716311,
+      94.32228092506624,
+      67.51275056677095,
+      67.3677596678529
+    ],
+    "ess": [
+      502.72718786139114,
+      417.07058574182196,
+      528.6914115360672,
+      441.4265493867476,
+      399.3282591958274,
+      364.8766724305743,
+      509.77037242708917,
+      510.8675154062294
+    ],
+    "acceptance_fraction": 0.3173125,
+    "iat_ess_converged": false,
+    "acceptance_passed": true,
+    "ensemble_passed": false,
+    "backend": "preallocated_memory_v33",
+    "backend_capacity_steps": 1000
+  },
+  "vectorized_diagnostics": {
+    "steps": 1000,
+    "burn_in": 283,
+    "tau": [
+      68.45860106831734,
+      82.5184061800619,
+      65.09657476751379,
+      77.96540567805103,
+      86.18473450716311,
+      94.32228092506624,
+      67.51275056677095,
+      67.3677596678529
+    ],
+    "ess": [
+      502.72718786139114,
+      417.07058574182196,
+      528.6914115360672,
+      441.4265493867476,
+      399.3282591958274,
+      364.8766724305743,
+      509.77037242708917,
+      510.8675154062294
+    ],
+    "acceptance_fraction": 0.3173125,
+    "iat_ess_converged": false,
+    "acceptance_passed": true,
+    "ensemble_passed": false,
+    "backend": "preallocated_vectorized_v34",
+    "backend_capacity_steps": 1000,
+    "walker_evaluation": "single_numpy_batch"
+  },
+  "sampler_equivalence_passed": true,
+  "accepted_for_use": true
+}

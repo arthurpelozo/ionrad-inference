@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "scientific_role": "cross-validated uncertainty calibration around a fixed emulator mean",
+  "passed": true,
+  "mean_emulator_refit": false,
+  "original_relative_heteroscedasticity_gate_passed": false,
+  "original_relative_distance_gate_passed": false,
+  "interpretation": "Relative RMSE ratios are retained as warnings; scientific use requires absolute tail accuracy plus out-of-fold multivariate covariance coverage.",
+  "q95_absolute_error_by_line": {
+    "Ha_Hb": {
+      "q95_dex": 0.000511728105576961,
+      "limit_dex": 0.02,
+      "passed": true
+    },
+    "Hg_Hb": {
+      "q95_dex": 0.0008022305235248629,
+      "limit_dex": 0.03,
+      "passed": true
+    },
+    "Hd_Hb": {
+      "q95_dex": 0.001011001424238128,
+      "limit_dex": 0.03,
+      "passed": true
+    },
+    "OIII5007_Hb": {
+      "q95_dex": 0.04534395490587292,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "OIII4363_Hb": {
+      "q95_dex": 0.05652493387557258,
+      "limit_dex": 0.1,
+      "passed": true
+    },
+    "NII6584_Hb": {
+      "q95_dex": 0.027668905502170157,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "OII3726_Hb": {
+      "q95_dex": 0.02702902350971263,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "OII3729_Hb": {
+      "q95_dex": 0.027873168073129232,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "SII6717_Hb": {
+      "q95_dex": 0.022966957258700228,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "SII6731_Hb": {
+      "q95_dex": 0.020911035403107913,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "OI6300_Hb": {
+      "q95_dex": 0.02870717737392338,
+      "limit_dex": 0.11,
+      "passed": true
+    },
+    "HeI5876_Hb": {
+      "q95_dex": 0.007652796090897047,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "ArIII7135_Hb": {
+      "q95_dex": 0.021927991653407933,
+      "limit_dex": 0.11,
+      "passed": true
+    },
+    "NeIII3869_Hb": {
+      "q95_dex": 0.0619007532795641,
+      "limit_dex": 0.11,
+      "passed": true
+    }
+  },
+  "heteroscedasticity_absolute_gate": {
+    "Ha_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.00037224688498996034,
+      "limit_dex": 0.02,
+      "passed": true
+    },
+    "Hg_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.0006000145014099413,
+      "limit_dex": 0.03,
+      "passed": true
+    },
+    "Hd_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.0006512193781695374,
+      "limit_dex": 0.03,
+      "passed": true
+    },
+    "OIII5007_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.035146579194232974,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "OIII4363_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.04553784997302414,
+      "limit_dex": 0.1,
+      "passed": true
+    },
+    "NII6584_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.021971765605316225,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "OII3726_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.01916775079514746,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "OII3729_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.019546919190327163,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "SII6717_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.015508771467104974,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "SII6731_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.014549914510367589,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "OI6300_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.02049911784511578,
+      "limit_dex": 0.11,
+      "passed": true
+    },
+    "HeI5876_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.010585136927321022,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "ArIII7135_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.016123861332781764,
+      "limit_dex": 0.11,
+      "passed": true
+    },
+    "NeIII3869_Hb": {
+      "maximum_local_quartile_rmse_dex": 0.0411256740133026,
+      "limit_dex": 0.11,
+      "passed": true
+    }
+  },
+  "distance_absolute_gate": {
+    "Ha_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.00035953715117615894,
+      "limit_dex": 0.02,
+      "passed": true
+    },
+    "Hg_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.00045681575257684775,
+      "limit_dex": 0.03,
+      "passed": true
+    },
+    "Hd_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.0004987014197086521,
+      "limit_dex": 0.03,
+      "passed": true
+    },
+    "OIII5007_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.032636917304537515,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "OIII4363_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.04253363434960531,
+      "limit_dex": 0.1,
+      "passed": true
+    },
+    "NII6584_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.020836363094501757,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "OII3726_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.017042514386467512,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "OII3729_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.01778329171994623,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "SII6717_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.01520423098588751,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "SII6731_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.014554136896293942,
+      "limit_dex": 0.09,
+      "passed": true
+    },
+    "OI6300_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.017969047770137872,
+      "limit_dex": 0.11,
+      "passed": true
+    },
+    "HeI5876_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.008727707049508086,
+      "limit_dex": 0.07,
+      "passed": true
+    },
+    "ArIII7135_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.017105468697960598,
+      "limit_dex": 0.11,
+      "passed": true
+    },
+    "NeIII3869_Hb": {
+      "maximum_distance_quartile_rmse_dex": 0.03729448719023788,
+      "limit_dex": 0.11,
+      "passed": true
+    }
+  },
+  "nested_cross_validation": {
+    "folds": [
+      {
+        "fold": 0,
+        "training_cases": 409,
+        "heldout_cases": 103,
+        "training_q95_mahalanobis_inflation": 1.7612740350202476,
+        "heldout_coverage": 0.912621359223301,
+        "heldout_median_mahalanobis": 6.031504389611751,
+        "heldout_q95_mahalanobis": 34.8667689118013
+      },
+      {
+        "fold": 1,
+        "training_cases": 409,
+        "heldout_cases": 103,
+        "training_q95_mahalanobis_inflation": 1.9220144991292034,
+        "heldout_coverage": 0.9805825242718447,
+        "heldout_median_mahalanobis": 5.363474454140604,
+        "heldout_q95_mahalanobis": 16.77504971319887
+      },
+      {
+        "fold": 2,
+        "training_cases": 410,
+        "heldout_cases": 102,
+        "training_q95_mahalanobis_inflation": 1.935000817687151,
+        "heldout_coverage": 0.9509803921568627,
+        "heldout_median_mahalanobis": 4.462796267680137,
+        "heldout_q95_mahalanobis": 22.46782614536361
+      },
+      {
+        "fold": 3,
+        "training_cases": 410,
+        "heldout_cases": 102,
+        "training_q95_mahalanobis_inflation": 1.768700028758155,
+        "heldout_coverage": 0.9313725490196079,
+        "heldout_median_mahalanobis": 6.0014616702203085,
+        "heldout_q95_mahalanobis": 28.70739513893637
+      },
+      {
+        "fold": 4,
+        "training_cases": 410,
+        "heldout_cases": 102,
+        "training_q95_mahalanobis_inflation": 2.0005518633473414,
+        "heldout_coverage": 0.9607843137254902,
+        "heldout_median_mahalanobis": 4.9692422742638485,
+        "heldout_q95_mahalanobis": 22.30419382206578
+      }
+    ],
+    "chi_square_degrees_of_freedom": 14,
+    "chi_square_reference_quantile": 23.684791304840576,
+    "target_coverage": 0.95,
+    "acceptable_coverage": [
+      0.9,
+      0.99
+    ],
+    "pooled_heldout_coverage": 0.947265625,
+    "each_fold_passed": true,
+    "pooled_passed": true,
+    "final_covariance_inflation": 2.0005518633473414
+  },
+  "method": {
+    "covariance": "uncentered_second_moment_about_fixed_emulator_mean",
+    "neighbors": 48,
+    "global_shrinkage": 0.25,
+    "final_inflation_rule": "maximum_nested_training_fold_q95_mahalanobis_factor",
+    "references": [
+      "https://doi.org/10.1198/TECH.2009.08019",
+      "https://doi.org/10.1111/1467-9868.00294"
+    ]
+  },
+  "provenance": {
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "amendment_manifest_sha256": "7721E8139BFF2A76C476512E8BC7194CF97B0F19F2A68B62C6525DDA28DD2C91",
+    "calibration_config_sha256": "D4E79C9A3C50EAFD615C3A1133AB533E5F6648DC90DBC2FF16EE5919C9668A9F",
+    "original_failed_metrics_sha256": "CFF0C903EFCAC2CE0B8994BFFFB66285DD8D7481AA2F5D62F83C86FCF9C4D74B",
+    "original_local_residual_model_sha256": "F8B0F1E2C48872C00E85675C022AEDA9FC7A9F6DD4FD4408920AE2219DCA3EF2",
+    "grid_sha256": "1744EE1C3BD36E52152AEDAC68BBCA6BD0B5635B9FECD356FE7206718E98B3EA"
+  },
+  "calibrated_local_residual_model_sha256": "D724ED3BD9CCF80B832072B6D8F3F6627F9AAB594745BBB3BEA8B5F655C5BB36",
+  "calibrated_global_residual_covariance_dex2": [
+    [
+      1.3015887725661464e-07,
+      8.098176767475762e-08,
+      1.9155686314826995e-08,
+      -3.1300184557688245e-06,
+      -5.249601488300482e-06,
+      -1.1104221276563706e-06,
+      -2.018201818139401e-06,
+      -2.341863751810779e-06,
+      -1.2815083802884825e-06,
+      -1.6288497219064335e-06,
+      -1.2184491485990323e-06,
+      -2.7292340878185277e-07,
+      -2.4814105565210356e-06,
+      -3.7643594077283955e-06
+    ],
+    [
+      8.098176767475762e-08,
+      2.644268549200753e-07,
+      1.9067723004566545e-07,
+      -4.2034009482642796e-07,
+      -9.967855277251951e-07,
+      1.2499424037985336e-06,
+      1.4944008415448423e-06,
+      1.1447409771406023e-06,
+      1.093472830853619e-06,
+      5.996139187102595e-07,
+      9.926113173534843e-08,
+      -8.392679135653876e-07,
+      -4.470747364800137e-07,
+      -1.1429936374299419e-06
+    ],
+    [
+      1.9155686314826995e-08,
+      1.9067723004566545e-07,
+      4.216725048099674e-07,
+      -2.019084955757105e-06,
+      -3.384584597805245e-06,
+      2.277951905834828e-06,
+      3.187540071794516e-06,
+      2.855664627396205e-06,
+      6.384507408175919e-07,
+      4.532334809004452e-07,
+      -1.617522113580878e-06,
+      -5.831296661022638e-07,
+      3.225984037675861e-08,
+      -3.1574460866322696e-06
+    ],
+    [
+      -3.1300184557688245e-06,
+      -4.2034009482642796e-07,
+      -2.019084955757105e-06,
+      0.0010588311105613388,
+      0.0012594313047898792,
+      0.00016852562771431633,
+      0.00019063099108342644,
+      0.00021687845165220806,
+      0.0001451777872763495,
+      0.0001256773685059745,
+      0.00028583655403903566,
+      0.00012106334590932807,
+      0.00037800542706042413,
+      0.0010846592251934433
+    ],
+    [
+      -5.249601488300482e-06,
+      -9.967855277251951e-07,
+      -3.384584597805245e-06,
+      0.0012594313047898792,
+      0.001828816448992227,
+      0.00023923308625301414,
+      0.00028223026136291353,
+      0.0003139722623374897,
+      0.00020919378882153995,
+      0.00020977434545802246,
+      0.0004280224941805079,
+      0.00012228879919463315,
+      0.00045866795922661833,
+      0.0013810590202342462
+    ],
+    [
+      -1.1104221276563706e-06,
+      1.2499424037985336e-06,
+      2.277951905834828e-06,
+      0.00016852562771431633,
+      0.00023923308625301414,
+      0.0004256897801271774,
+      0.0002381614281800112,
+      0.00023482126144549375,
+      0.00013513670345636553,
+      0.0001390327254825291,
+      8.522394246584956e-05,
+      4.9962411312023425e-06,
+      9.862476158476352e-05,
+      0.00012667223125163355
+    ],
+    [
+      -2.018201818139401e-06,
+      1.4944008415448423e-06,
+      3.187540071794516e-06,
+      0.00019063099108342644,
+      0.00028223026136291353,
+      0.0002381614281800112,
+      0.00032970155893853544,
+      0.0003119148179900042,
+      0.00012991457715269122,
+      0.00012650676452731792,
+      9.659842924907171e-05,
+      1.7192363046948516e-06,
+      0.00011840838320517871,
+      0.00017192212611360762
+    ],
+    [
+      -2.341863751810779e-06,
+      1.1447409771406023e-06,
+      2.855664627396205e-06,
+      0.00021687845165220806,
+      0.0003139722623374897,
+      0.00023482126144549375,
+      0.0003119148179900042,
+      0.0003527030260604396,
+      0.00014063507509816365,
+      0.00012460151594480807,
+      9.43903711761528e-05,
+      1.2726881165481613e-05,
+      0.0001320220978984719,
+      0.00019507184328987465
+    ],
+    [
+      -1.2815083802884825e-06,
+      1.093472830853619e-06,
+      6.384507408175919e-07,
+      0.0001451777872763495,
+      0.00020919378882153995,
+      0.00013513670345636553,
+      0.00012991457715269122,
+      0.00014063507509816365,
+      0.00023589264123781127,
+      0.00019755031132594547,
+      0.00013723375761335758,
+      9.075803903476894e-07,
+      8.071054650634134e-05,
+      0.00014631113398847205
+    ],
+    [
+      -1.6288497219064335e-06,
+      5.996139187102595e-07,
+      4.532334809004452e-07,
+      0.0001256773685059745,
+      0.00020977434545802246,
+      0.0001390327254825291,
+      0.00012650676452731792,
+      0.00012460151594480807,
+      0.00019755031132594547,
+      0.00022049111312512923,
+      0.00013988399245300518,
+      -7.40741515031891e-06,
+      7.463370460731636e-05,
+      0.00013210441068193312
+    ],
+    [
+      -1.2184491485990323e-06,
+      9.926113173534843e-08,
+      -1.617522113580878e-06,
+      0.00028583655403903566,
+      0.0004280224941805079,
+      8.522394246584956e-05,
+      9.659842924907171e-05,
+      9.43903711761528e-05,
+      0.00013723375761335758,
+      0.00013988399245300518,
+      0.00042380934107378644,
+      5.174745161083495e-06,
+      9.47699951267093e-05,
+      0.00036383557628208993
+    ],
+    [
+      -2.7292340878185277e-07,
+      -8.392679135653876e-07,
+      -5.831296661022638e-07,
+      0.00012106334590932807,
+      0.00012228879919463315,
+      4.9962411312023425e-06,
+      1.7192363046948516e-06,
+      1.2726881165481613e-05,
+      9.075803903476894e-07,
+      -7.40741515031891e-06,
+      5.174745161083495e-06,
+      5.924953468735079e-05,
+      6.616562378633959e-05,
+      0.00012962123798119826
+    ],
+    [
+      -2.4814105565210356e-06,
+      -4.470747364800137e-07,
+      3.225984037675861e-08,
+      0.00037800542706042413,
+      0.00045866795922661833,
+      9.862476158476352e-05,
+      0.00011840838320517871,
+      0.0001320220978984719,
+      8.071054650634134e-05,
+      7.463370460731636e-05,
+      9.47699951267093e-05,
+      6.616562378633959e-05,
+      0.0002660973625285769,
+      0.0004053564325991222
+    ],
+    [
+      -3.7643594077283955e-06,
+      -1.1429936374299419e-06,
+      -3.1574460866322696e-06,
+      0.0010846592251934433,
+      0.0013810590202342462,
+      0.00012667223125163355,
+      0.00017192212611360762,
+      0.00019507184328987465,
+      0.00014631113398847205,
+      0.00013210441068193312,
+      0.00036383557628208993,
+      0.00012962123798119826,
+      0.0004053564325991222,
+      0.0014347750299889262
+    ]
+  ]
+}

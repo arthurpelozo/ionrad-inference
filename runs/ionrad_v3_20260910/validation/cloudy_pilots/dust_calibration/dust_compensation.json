@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Jenkins depletion compensation at fixed realized gas O/H and N/O",
+  "config": "config\\scientific_validation_v3.yaml",
+  "config_sha256": "8EE6BA2A9B73FBBAF93AF12455ABF0E3A01316F5516DE8A6CBD21B7DA1C85041",
+  "tolerance_dex": 0.003,
+  "compensation": {
+    "0.000": {
+      "metal_scale_compensation_dex": 0.010500000000000842,
+      "nitrogen_compensation_dex": 0.09850000000000003,
+      "realized_gas_logOH_error_dex": -8.881784197001252e-16,
+      "realized_gas_logNO_error_dex": 0.0,
+      "iterations": 2
+    },
+    "0.500": {
+      "metal_scale_compensation_dex": 0.12300000000000066,
+      "nitrogen_compensation_dex": -0.01399999999999979,
+      "realized_gas_logOH_error_dex": -8.881784197001252e-16,
+      "realized_gas_logNO_error_dex": 0.0,
+      "iterations": 2
+    },
+    "1.000": {
+      "metal_scale_compensation_dex": 0.23550000000000093,
+      "nitrogen_compensation_dex": -0.12650000000000006,
+      "realized_gas_logOH_error_dex": -8.881784197001252e-16,
+      "realized_gas_logNO_error_dex": 0.0,
+      "iterations": 2
+    }
+  }
+}

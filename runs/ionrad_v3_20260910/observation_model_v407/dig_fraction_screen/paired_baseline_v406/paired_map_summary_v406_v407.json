@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scientific_role": "paired MAP attribution of the apparent v4.0.7 improvement",
+  "diagnostic_only": true,
+  "cases": 22,
+  "DIG_f0p40": {
+    "median_logU_bias_v406_MAP": -0.3921835673556473,
+    "median_logU_bias_v407_MAP": -0.1560911353501648,
+    "absolute_bias_improvement_dex": 0.2360924320054825,
+    "median_map_fDIG_v407": 0.0038385192074679914
+  },
+  "same_family": {
+    "oh12": {
+      "median_absolute_bias_v406_MAP": 0.08476113860581158,
+      "median_absolute_bias_v407_MAP": 0.11143743584776811
+    },
+    "logU": {
+      "median_absolute_bias_v406_MAP": 0.1967123151178427,
+      "median_absolute_bias_v407_MAP": 0.10384603562075276
+    },
+    "logNO": {
+      "median_absolute_bias_v406_MAP": 0.10186646846436548,
+      "median_absolute_bias_v407_MAP": 0.09523351935660475
+    },
+    "lognH": {
+      "median_absolute_bias_v406_MAP": 0.2550807121510156,
+      "median_absolute_bias_v407_MAP": 0.2631618861084425
+    },
+    "ebv": {
+      "median_absolute_bias_v406_MAP": 0.02292256692941448,
+      "median_absolute_bias_v407_MAP": 0.056014812995681645
+    }
+  },
+  "interpretation": "A candidate effect requires paired MAP improvement; comparison with the v4.0.6 posterior median alone is not causal attribution.",
+  "production_authorized": false,
+  "provenance": {
+    "screen_settings_sha256": "48EA35E2505D80B20619D2BDF4D604193B7E5AE538B5C01E85434EDF0E52C505",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_v405_sha256": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+    "likelihood_v406_sha256": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+    "expanded_summary_sha256": "BE775F49ADE3158887FDC7F11AB2C2547F3EC8CDA909328DFB03195C7EF498AA",
+    "supplemental_manifest_sha256": "2C4408931014ABCB060CFCFDC3F23D54F2804BC9EB7AA2A7462DAB2BA7771771",
+    "inference_v406_sha256": "6002EC7A68C7A6D56D7E6CC0E7BAC2F61CF5F052949BDB9D700D7240C67C46EE",
+    "runner_sha256": "64BA6590AB5C1F061662BFCD6473C0CE188F8C256829D6373E8BDC21FFF804D5"
+  },
+  "rows_sha256": "F0954E5F96820ACA67E77A1EC59FB961D96B1BE14D6CA675006CF1351BC60884"
+}

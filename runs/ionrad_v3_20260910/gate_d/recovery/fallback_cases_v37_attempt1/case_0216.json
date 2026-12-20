@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "case_id": 216,
+  "model_id": "va00671",
+  "replicate": 0,
+  "status": "success",
+  "valid": false,
+  "truth": [
+    7.369991205632687,
+    -3.0551539547741413,
+    -1.5737016964703798,
+    2.289848504588008,
+    6.777514709159732,
+    -2.909659775905311,
+    0.03590194671527489,
+    2.0
+  ],
+  "derived_truth": [
+    -0.6249608199096137,
+    -1.1446244390459483,
+    -1.5537355451450647,
+    -3.370836426397161
+  ],
+  "result": {
+    "valid": false,
+    "likelihood_space": "catalog_flux",
+    "targets_used": [
+      "Hb",
+      "Hg_Hb",
+      "Hd_Hb",
+      "OIII5007_Hb",
+      "OIII4363_Hb",
+      "OII3726_Hb",
+      "SII6717_Hb",
+      "OI6300_Hb",
+      "ArIII7135_Hb",
+      "NeIII3869_Hb"
+    ],
+    "parameter_names": [
+      "oh12",
+      "logU",
+      "logNO",
+      "lognH",
+      "source_logAgeYr",
+      "stellar_logZ_absolute",
+      "ebv",
+      "log_flux_scale"
+    ],
+    "map": [
+      8.790871249130603,
+      -2.0312276685901707,
+      -0.15883251718395233,
+      1.0000011790456402,
+      6.042931100493737,
+      -1.5409867660101404,
+      0.043366057722481255,
+      2.0095693285176996
+    ],
+    "map_log_probability": -28.950658937966086,
+    "q025": [
+      7.31731416495831,
+      -3.272009361739401,
+      -1.946706747979056,
+      1.0622589069297255,
+      6.022550567565697,
+      -3.589242876400596,
+      0.028134674681221834,
+      1.9879129557909037
+    ],
+    "q16": [
+      7.352908231703816,
+      -3.2155216846571504,
+      -1.6680873433902594,
+      1.3793549658206874,
+      6.131983117486056,
+      -3.1859911595581556,
+      0.08722576738677065,
+      2.079833329189184
+    ],
+    "q50": [
+      7.394328049775768,
+      -3.1439690952130555,
+      -0.9991440554476291,
+      2.0834366246720117,
+      6.387757193773046,
+      -2.5973177329923103,
+      0.15902656542037738,
+      2.190632153432862
+    ],
+    "q84": [
+      7.436949945771123,
+      -3.036282439748842,
+      -0.3281711150276122,
+      2.6987814616560155,
+      6.717427383271785,
+      -2.169174203079076,
+      0.23381502087394632,
+      2.3056910295788984
+    ],
+    "q975": [
+      7.481985478664082,
+      -2.8652673582057835,
+      -0.05283882325032496,
+      2.949667176992193,
+      6.864167559356757,
+      -1.877393355302783,
+      0.30903286414298453,
+      2.4206557948089498
+    ],
+    "diagnostics": [
+      {
+        "steps": 350000,
+        "burn_in": 22059,
+        "tau": [
+          7352.7129564622,
+          6154.55038526094,
+          101.49309263032367,
+          73.36663416344656,
+          73.2515287318847,
+          437.74606524652194,
+          67.16170404912303,
+          66.63291360692918
+        ],
+        "ess": [
+          2140.8652960082304,
+          2557.647108990661,
+          155095.95374470757,
+          214554.86106847625,
+          214892.00665853452,
+          35959.58764617375,
+          234377.13832404677,
+          236237.12588733432
+        ],
+        "acceptance_fraction": 0.16198630952380952,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 350000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 2000,
+        "autocorr_checks_performed": 203
+      }
+    ],
+    "restart_max_median_difference_sigma": 0.0,
+    "restart_consistency_passed": true,
+    "posterior_predictive_draws": 128,
+    "posterior_predictive_chi2": 11.205594196446484,
+    "posterior_predictive_dof": 10,
+    "posterior_predictive_p_value": 0.3488372093023256,
+    "posterior_predictive_residual_names": [
+      "Hb",
+      "Hg_Hb",
+      "Hd_Hb",
+      "OIII5007_Hb",
+      "OIII4363_Hb",
+      "OII3726_Hb",
+      "SII6717_Hb",
+      "OI6300_Hb",
+      "ArIII7135_Hb",
+      "NeIII3869_Hb"
+    ],
+    "posterior_predictive_standardized_residuals": [
+      0.39867720622639724,
+      -0.6130509336074066,
+      -0.0741056549949117,
+      -0.08748582943487372,
+      -1.3665900492675682,
+      0.200661886617307,
+      -0.32986749377368974,
+      -1.897687590797074,
+      0.8838825793474334,
+      0.6315555700473234
+    ],
+    "boundary_fraction": [
+      0.024348002638686025,
+      0.0,
+      0.018645566834684695,
+      0.017950955100663434,
+      0.01562971693078938,
+      0.005430346718871179,
+      0.011095428242681865,
+      0.0
+    ],
+    "information": {
+      "histogram_bins": 30,
+      "marginals": [
+        {
+          "kl_to_prior_nats": 2.2244559096318786,
+          "central68_fraction_of_bound_span": 0.04943630239253332,
+          "variance_shrinkage": 0.9714252799491268
+        },
+        {
+          "kl_to_prior_nats": 1.9996088405875847,
+          "central68_fraction_of_bound_span": 0.05974641496943608,
+          "variance_shrinkage": 0.9776429809998914
+        },
+        {
+          "kl_to_prior_nats": 0.00033427244515613964,
+          "central68_fraction_of_bound_span": 0.6699581141813236,
+          "variance_shrinkage": 0.021183066961668717
+        },
+        {
+          "kl_to_prior_nats": 0.005289885842069269,
+          "central68_fraction_of_bound_span": 0.6597132479176641,
+          "variance_shrinkage": 0.03980211492288499
+        },
+        {
+          "kl_to_prior_nats": 0.01373578011445298,
+          "central68_fraction_of_bound_span": 0.6504936286508091,
+          "variance_shrinkage": 0.053403720030808066
+        },
+        {
+          "kl_to_prior_nats": 0.2266986018343426,
+          "central68_fraction_of_bound_span": 0.4420943289039475,
+          "variance_shrinkage": 0.4972506912628242
+        },
+        {
+          "kl_to_prior_nats": 0.4060871640170374,
+          "central68_fraction_of_bound_span": 0.09772616899145044,
+          "variance_shrinkage": 0.840413865755581
+        },
+        {
+          "kl_to_prior_nats": 2.462973561199267,
+          "central68_fraction_of_bound_span": 0.037642950064952364,
+          "variance_shrinkage": 0.9958726729490611
+        }
+      ]
+    },
+    "derived_source": {
+      "names": [
+        "h_He",
+        "h_Oplus",
+        "h_Neplus",
+        "h_Heplus"
+      ],
+      "q025": [
+        -0.7847186571744215,
+        -1.736065286966216,
+        -2.282504425820413,
+        -5.657931975778864
+      ],
+      "q16": [
+        -0.6795028616620993,
+        -1.3854259645385714,
+        -1.87141880328784,
+        -4.489577708920622
+      ],
+      "q50": [
+        -0.6031861168022061,
+        -1.1690114622669192,
+        -1.5747006631373281,
+        -3.837896053827156
+      ],
+      "q84": [
+        -0.5343340288137455,
+        -1.040893606776141,
+        -1.3983962860697474,
+        -3.0517692671508576
+      ],
+      "q975": [
+        -0.4846212610474083,
+        -0.9683959206507708,
+        -1.304341308815161,
+        -2.6075485420898303
+      ],
+      "information": [
+        {
+          "name": "h_He",
+          "kl_to_prior_nats": 0.14455835113419224,
+          "variance_shrinkage": 0.7592410716699121
+        },
+        {
+          "name": "h_Oplus",
+          "kl_to_prior_nats": 0.14320858739724684,
+          "variance_shrinkage": 0.7604222707740234
+        },
+        {
+          "name": "h_Neplus",
+          "kl_to_prior_nats": 0.19317135815620695,
+          "variance_shrinkage": 0.7510310644722407
+        },
+        {
+          "name": "h_Heplus",
+          "kl_to_prior_nats": 0.16716198784276015,
+          "variance_shrinkage": 0.6037349580465226
+        }
+      ]
+    }
+  },
+  "primary_case_sha256": "BE2BC4817413576D80DA3A0BF5301A4DC4FA921620C2B1C9E0BAAEF271D2665F",
+  "provenance": {
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "runtime_v35_manifest_sha256": "24E609A8D1254A6C81A892FF083CB77B00FBA4B692DFC87BBD5D8C5175E37A20",
+    "fallback_v37_amendment_sha256": "948767A5362C599EE572517D9BCEE966584AF5D0EEE5B45B7154E3E51851F7EF",
+    "fallback_v37_manifest_sha256": "37B309C5D4D2486A3CE71484062F1821C44FB6C4D5525C5694F259A6FDF92A12"
+  },
+  "elapsed_seconds": 13815.040026700008
+}

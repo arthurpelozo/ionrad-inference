@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "pilot_not_a_full_sbc_gate": true,
+  "coverage_and_ranks_are_descriptive_at_n8": true,
+  "candidates": {
+    "corrected_gaussian": {
+      "expected": 8,
+      "completed": 8,
+      "successful": 8,
+      "valid": 7,
+      "valid_fraction": 0.875,
+      "numerical_pilot_passed": true,
+      "descriptive_only_at_pilot_n": {
+        "oh12": {
+          "median_bias": -0.016307327349614376,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 1.0
+        },
+        "logU": {
+          "median_bias": 0.010043689272507095,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 1.0
+        },
+        "logNO": {
+          "median_bias": -0.027995082881514664,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 0.8571428571428571
+        },
+        "lognH": {
+          "median_bias": -0.24944507121674464,
+          "coverage68": 0.42857142857142855,
+          "coverage95": 1.0
+        },
+        "source_logAgeYr": {
+          "median_bias": -0.10045490615620256,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 0.8571428571428571
+        },
+        "stellar_logZ_absolute": {
+          "median_bias": 0.09562201821990213,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 1.0
+        },
+        "ebv": {
+          "median_bias": -0.011674586095107298,
+          "coverage68": 0.42857142857142855,
+          "coverage95": 0.7142857142857143
+        },
+        "log_flux_scale": {
+          "median_bias": -0.01876224208393462,
+          "coverage68": 0.14285714285714285,
+          "coverage95": 0.7142857142857143
+        }
+      }
+    },
+    "corrected_student_t5": {
+      "expected": 8,
+      "completed": 8,
+      "successful": 8,
+      "valid": 7,
+      "valid_fraction": 0.875,
+      "numerical_pilot_passed": true,
+      "descriptive_only_at_pilot_n": {
+        "oh12": {
+          "median_bias": -0.007656267766503078,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 0.8571428571428571
+        },
+        "logU": {
+          "median_bias": 0.02817019621559247,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 1.0
+        },
+        "logNO": {
+          "median_bias": -0.018045822603897466,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 1.0
+        },
+        "lognH": {
+          "median_bias": -0.05858403294476977,
+          "coverage68": 0.42857142857142855,
+          "coverage95": 0.8571428571428571
+        },
+        "source_logAgeYr": {
+          "median_bias": -0.11750430967050995,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 0.8571428571428571
+        },
+        "stellar_logZ_absolute": {
+          "median_bias": 0.0765251578945585,
+          "coverage68": 0.5714285714285714,
+          "coverage95": 1.0
+        },
+        "ebv": {
+          "median_bias": -0.007205074185158644,
+          "coverage68": 0.2857142857142857,
+          "coverage95": 0.7142857142857143
+        },
+        "log_flux_scale": {
+          "median_bias": -0.011501280262713909,
+          "coverage68": 0.2857142857142857,
+          "coverage95": 0.7142857142857143
+        }
+      }
+    }
+  },
+  "provenance": {
+    "settings_sha256": "15A4ECEF211AC60A08D743BE68F88643638B2651016D87614A717BBA800BC6CB",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_amendment_sha256": "6B117BAB04D16AD673E7F7AFEF10EEE770A0ED77DA88E4EE11062389D383F85E",
+    "sampler_preflight_sha256": "959C01308E1B76E1296B89F6DC50B9B17B25D10B1CFCF42228251229B1577555",
+    "vectorization_diagnostic_sha256": "ED8D2E3816CC04DFD0D4136A8EFEF2512AD327A85AE636D49C47B3916E2AC9D5",
+    "scalar_likelihood_sha256": "9675563AF2DF468F7CC272BDF1DF8801130CDF822DDA7DC84EB17933E7C12C6E",
+    "vector_likelihood_sha256": "76B46B8028456749DEA51F83961172E6B2C3910AC2E710CBC69B5324327C6D09",
+    "sampler_sha256": "41B1B0E685092FAD9A6CD0FA07871747C22A8E38049C71E50E2D40B1F0785169",
+    "sbc_pilot_sha256": "AD96B58D482988243DAF20AEFDEB505AF0C524935703FC5F85A6E4FA687622C6",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "incident_date": "2026-09-17",
+  "incident_phase": "run_grid",
+  "incident_summary": "The first production-grid process stopped after a transient Windows reader lock prevented atomic replacement of manifest.csv.",
+  "scientific_model_changed": false,
+  "config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+  "prior_code_manifest_sha256": "F86DB3199B446E8919A2C3D1FF1C63F9004ABFF27B9DD89D0D7DE96E24C56FD6",
+  "recovery_code_manifest_sha256": "F501B56B3AA67CFE9E671D74317FB7F3946A5EF74E4B4F3BE662C6414815D015",
+  "recovery_changes": [
+    "Retry atomic file replacement only when Windows reports a transient PermissionError.",
+    "Retry a timed-out CLOUDY model once with an unchanged input and a three-times-longer wall-time limit.",
+    "Retain the code-manifest hash that originally produced each reused result while linking every row to the active recovery code manifest."
+  ],
+  "checkpoint_recovery": {
+    "temporary_manifest_rows": 4877,
+    "verified_successful_models": 433,
+    "recovered_additional_success_model_id": "tr00434",
+    "input_checksum_failures": 0,
+    "successful_output_checksum_failures": 0,
+    "active_manifest_sha256_after_prepare": "9AC735FCF971192BD0BF9145C267B2D256E6D90C451694EA6F6F90517A8FA743",
+    "prior_canonical_manifest_backup": "manifest.before_atomic_repair_20260917T0450.csv",
+    "prior_canonical_manifest_backup_sha256": "4B0381FD8319393E1ACCE882815410759CE68D10CAE61B162F3545877C7EE4EE"
+  },
+  "status_before_relaunch": {
+    "total": 4877,
+    "success_reused_by_checksum": 433,
+    "failed_timeouts_queued_for_extended_retry": 3,
+    "prepared": 4441
+  },
+  "verification": {
+    "python_compilation_passed": true,
+    "unit_tests_passed": 23,
+    "unit_tests_failed": 0,
+    "preflight_passed": true
+  }
+}

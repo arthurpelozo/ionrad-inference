@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Prospective observable-stratified selection for external direct-Te validation; the design is blind to new IonRad posterior outputs and is not a population sample.",
+  "candidate_cases": 1712,
+  "selected_cases": 72,
+  "cell_candidate_counts": {
+    "e0_n0": 9,
+    "e0_n1": 124,
+    "e0_n2": 438,
+    "e1_n0": 134,
+    "e1_n1": 328,
+    "e1_n2": 108,
+    "e2_n0": 428,
+    "e2_n1": 118,
+    "e2_n2": 25
+  },
+  "metrics": {
+    "scaled_SN_OIII4363": {
+      "candidate_n": 1712,
+      "selected_n": 72,
+      "candidate_q16_q50_q84": [
+        3.3342905099958373,
+        4.56027190751035,
+        9.774212323430877
+      ],
+      "selected_q16_q50_q84": [
+        3.373099520018272,
+        4.481270678815443,
+        9.750648292103577
+      ],
+      "standardized_mean_difference": 0.09873369165028441,
+      "ks_distance": 0.06133177570093458
+    },
+    "log_OIII5007_Hb": {
+      "candidate_n": 1712,
+      "selected_n": 72,
+      "candidate_q16_q50_q84": [
+        0.44291062459667574,
+        0.582259601538381,
+        0.7043445813108588
+      ],
+      "selected_q16_q50_q84": [
+        0.47533807687564467,
+        0.5875805598988348,
+        0.6922159907315348
+      ],
+      "standardized_mean_difference": 0.004352115054892416,
+      "ks_distance": 0.053868120456905505
+    },
+    "log_NII6584_Ha": {
+      "candidate_n": 1712,
+      "selected_n": 72,
+      "candidate_q16_q50_q84": [
+        -1.4236108767876752,
+        -1.1864580927798685,
+        -0.9212168739905607
+      ],
+      "selected_q16_q50_q84": [
+        -1.4197810324233155,
+        -1.1625953423922257,
+        -1.0069099793899423
+      ],
+      "standardized_mean_difference": -0.10522100450893115,
+      "ks_distance": 0.09008307372793355
+    },
+    "log_OIII5007_OII_sum": {
+      "candidate_n": 1712,
+      "selected_n": 72,
+      "candidate_q16_q50_q84": [
+        0.03558464336631404,
+        0.23231632576433997,
+        0.46655867718595184
+      ],
+      "selected_q16_q50_q84": [
+        0.05518057068729697,
+        0.2947904712090603,
+        0.5640540261435618
+      ],
+      "standardized_mean_difference": 0.22536183729119835,
+      "ks_distance": 0.15556853582554517
+    },
+    "redshift": {
+      "candidate_n": 1712,
+      "selected_n": 72,
+      "candidate_q16_q50_q84": [
+        0.032599380761384925,
+        0.06671116873621935,
+        0.14301906108856197
+      ],
+      "selected_q16_q50_q84": [
+        0.029184089004993415,
+        0.0734975822269916,
+        0.19811668455600734
+      ],
+      "standardized_mean_difference": 0.33317739834314913,
+      "ks_distance": 0.15251817237798546
+    },
+    "total_logMstar": {
+      "candidate_n": 1549,
+      "selected_n": 59,
+      "candidate_q16_q50_q84": [
+        8.402261734008789,
+        9.040844917297363,
+        9.598059844970702
+      ],
+      "selected_q16_q50_q84": [
+        8.158183326721192,
+        8.820483207702637,
+        9.839096298217774
+      ],
+      "standardized_mean_difference": -0.1196521683933238,
+      "ks_distance": 0.1974483264216389
+    }
+  },
+  "interpretation": "coverage design for external validation, not population representativeness"
+}

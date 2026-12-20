@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "diagnostic_only": true,
+  "cases": 4,
+  "runs": 12,
+  "successful_runs": 12,
+  "aggregate": {
+    "baseline_v405": {
+      "cases": 4,
+      "all_completed_declared_stopping_rule": true,
+      "minimum_weighted_ess": 5966.344661772539,
+      "posterior_predictive_p_value_range": [
+        0.3178294573643411,
+        0.49612403100775193
+      ],
+      "median_standardized_residual_across_cases": {
+        "OII3727sum_Hb": -1.3197277066592608,
+        "SII6717_Hb": 1.038630887124118,
+        "SII6731_Hb": 0.9089384317360198
+      }
+    },
+    "sii_amp_sigma0p15": {
+      "cases": 4,
+      "all_completed_declared_stopping_rule": true,
+      "minimum_weighted_ess": 5936.750346297749,
+      "posterior_predictive_p_value_range": [
+        0.31007751937984496,
+        0.6201550387596899
+      ],
+      "median_standardized_residual_across_cases": {
+        "OII3727sum_Hb": -1.0821640979959104,
+        "SII6717_Hb": 0.8197539485936634,
+        "SII6731_Hb": 0.8925450058440442
+      }
+    },
+    "sii_amp_sigma0p25": {
+      "cases": 4,
+      "all_completed_declared_stopping_rule": true,
+      "minimum_weighted_ess": 5566.934746407898,
+      "posterior_predictive_p_value_range": [
+        0.37209302325581395,
+        0.6744186046511628
+      ],
+      "median_standardized_residual_across_cases": {
+        "OII3727sum_Hb": -0.5997775824657513,
+        "SII6717_Hb": 0.5819386046162072,
+        "SII6731_Hb": 0.6283478762750977
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "case_label": "extreme_switch",
+      "row_index": 181114,
+      "candidate": "sii_amp_sigma0p15",
+      "delta_log_evidence_vs_baseline": 0.5890439679792152,
+      "bayes_factor_vs_baseline": 1.802264568865153,
+      "posterior_median_shifts_vs_baseline": {
+        "oh12": -0.12852684123668645,
+        "logU": 0.009748988553495597,
+        "logNO": 0.11568186452428708,
+        "lognH": 0.1278341675465553,
+        "ebv": -0.02361366082082539
+      },
+      "delta_logSII": {
+        "q16": 0.03208489620885568,
+        "q50": 0.15682177044473564,
+        "q84": 0.26917259593785886
+      }
+    },
+    {
+      "case_label": "extreme_switch",
+      "row_index": 181114,
+      "candidate": "sii_amp_sigma0p25",
+      "delta_log_evidence_vs_baseline": 0.9504195798928663,
+      "bayes_factor_vs_baseline": 2.5867947987331057,
+      "posterior_median_shifts_vs_baseline": {
+        "oh12": -0.18771889374454176,
+        "logU": 0.041433934324852206,
+        "logNO": 0.16860960949370263,
+        "lognH": 0.14704638534639347,
+        "ebv": -0.04607442444969212
+      },
+      "delta_logSII": {
+        "q16": 0.11671571434163301,
+        "q50": 0.2656502592065614,
+        "q84": 0.4128285999021956
+      }
+    },
+    {
+      "case_label": "mode_switch",
+      "row_index": 2426,
+      "candidate": "sii_amp_sigma0p15",
+      "delta_log_evidence_vs_baseline": 0.5345397492876884,
+      "bayes_factor_vs_baseline": 1.7066625688017312,
+      "posterior_median_shifts_vs_baseline": {
+        "oh12": -0.250845932817489,
+        "logU": -0.09114587609168501,
+        "logNO": 0.1412249083976681,
+        "lognH": 0.05853674766054584,
+        "ebv": -0.016079010654679593
+      },
+      "delta_logSII": {
+        "q16": 0.03265360349239404,
+        "q50": 0.15313856365640907,
+        "q84": 0.2663197834198651
+      }
+    },
+    {
+      "case_label": "mode_switch",
+      "row_index": 2426,
+      "candidate": "sii_amp_sigma0p25",
+      "delta_log_evidence_vs_baseline": 0.8460831626827741,
+      "bayes_factor_vs_baseline": 2.330500759398479,
+      "posterior_median_shifts_vs_baseline": {
+        "oh12": -0.31699991750691137,
+        "logU": -0.08172478326753518,
+        "logNO": 0.20129234165852838,
+        "lognH": 0.09044480940261623,
+        "ebv": -0.03391850709633665
+      },
+      "delta_logSII": {
+        "q16": 0.10955793251379853,
+        "q50": 0.25367880588788644,
+        "q84": 0.3888296026178024
+      }
+    },
+    {
+      "case_label": "physical_shift",
+      "row_index": 14134,
+      "candidate": "sii_amp_sigma0p15",
+      "delta_log_evidence_vs_baseline": 1.229819040390808,
+      "bayes_factor_vs_baseline": 3.420610487942893,
+      "posterior_median_shifts_vs_baseline": {
+        "oh12": -1.2954704128631578,
+        "logU": -0.9782774343731839,
+        "logNO": 0.40462296730237346,
+        "lognH": 0.18061741820416932,
+        "ebv": 0.00631192857569457
+      },
+      "delta_logSII": {
+        "q16": 0.12258229194092958,
+        "q50": 0.264886463621666,
+        "q84": 0.37671089510998274
+      }
+    },
+    {
+      "case_label": "physical_shift",
+      "row_index": 14134,
+      "candidate": "sii_amp_sigma0p25",
+      "delta_log_evidence_vs_baseline": 2.6268191203146145,
+      "bayes_factor_vs_baseline": 13.82970922229968,
+      "posterior_median_shifts_vs_baseline": {
+        "oh12": -1.387242943280361,
+        "logU": -0.9538662492151557,
+        "logNO": 0.4877245294024446,
+        "lognH": 0.26532709691493284,
+        "ebv": -0.005175479673257211
+      },
+      "delta_logSII": {
+        "q16": 0.30929250881345677,
+        "q50": 0.4338416190881992,
+        "q84": 0.563313113488381
+      }
+    },
+    {
+      "case_label": "stable_control",
+      "row_index": 197549,
+      "candidate": "sii_amp_sigma0p15",
+      "delta_log_evidence_vs_baseline": 0.39860811067229207,
+      "bayes_factor_vs_baseline": 1.4897496871932638,
+      "posterior_median_shifts_vs_baseline": {
+        "oh12": -0.8874535096549501,
+        "logU": -0.6373595518108126,
+        "logNO": 0.15647868113213748,
+        "lognH": 0.06243381114570723,
+        "ebv": -0.00575067154849751
+      },
+      "delta_logSII": {
+        "q16": 0.007561135822983562,
+        "q50": 0.14102249403867553,
+        "q84": 0.2716917202847834
+      }
+    },
+    {
+      "case_label": "stable_control",
+      "row_index": 197549,
+      "candidate": "sii_amp_sigma0p25",
+      "delta_log_evidence_vs_baseline": 0.8553982537028944,
+      "bayes_factor_vs_baseline": 2.35231101062467,
+      "posterior_median_shifts_vs_baseline": {
+        "oh12": -1.1020936284043588,
+        "logU": -0.6954473984002125,
+        "logNO": 0.32643740669550375,
+        "lognH": 0.14417117866399365,
+        "ebv": -0.03421079065729893
+      },
+      "delta_logSII": {
+        "q16": 0.11457131998333857,
+        "q50": 0.30514418972917806,
+        "q84": 0.47728350095000505
+      }
+    }
+  ],
+  "candidate_selected_for_independent_holdout": "sii_amp_sigma0p25",
+  "candidate_selection_passed": true,
+  "selection_reason": "sigma=0.25 completed with adequate ESS, improved evidence over the baseline and sigma=0.15 in every diagnostic case, and reduced the joint OII/SII tension",
+  "scientific_limit": "The four cases were chosen to span MAP behavior. This selects a candidate only; it does not validate population use. Independent probability-sample confirmation and synthetic recovery remain required.",
+  "provenance": {
+    "manifest_sha256": "5A4A0CEE5CD377AA596F5D96EF1DEB9E39D761D621A89C7692D4C8A90492054D",
+    "script_sha256": "F1F11E3CB8FA068741BA687C9A26D098676DE108E64AC3CCA0C985E7B5595C31"
+  }
+}

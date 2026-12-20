@@ -1,0 +1,1509 @@
+{
+  "schema_version": 1,
+  "fixed_budget_sampler_screen_not_a_scientific_gate": true,
+  "summary": {
+    "corrected_gaussian": {
+      "strategies": {
+        "local_stretch": {
+          "cases": 4,
+          "ensemble_passed": 1,
+          "median_maximum_tau": 616.563926187144,
+          "median_minimum_ess": 1547.7125654309232,
+          "median_acceptance_fraction": 0.29383437500000004
+        },
+        "mixed_differential_evolution": {
+          "cases": 4,
+          "ensemble_passed": 2,
+          "median_maximum_tau": 123.98758385841404,
+          "median_minimum_ess": 8301.109192264605,
+          "median_acceptance_fraction": 0.1715130208333333
+        }
+      },
+      "preferred_for_sbc_preflight": "mixed_differential_evolution"
+    },
+    "corrected_student_t5": {
+      "strategies": {
+        "local_stretch": {
+          "cases": 4,
+          "ensemble_passed": 1,
+          "median_maximum_tau": 1534.9712896968667,
+          "median_minimum_ess": 488.867182473148,
+          "median_acceptance_fraction": 0.268728125
+        },
+        "mixed_differential_evolution": {
+          "cases": 4,
+          "ensemble_passed": 3,
+          "median_maximum_tau": 91.15224241311097,
+          "median_minimum_ess": 10394.63193152002,
+          "median_acceptance_fraction": 0.20094531249999997
+        }
+      },
+      "preferred_for_sbc_preflight": "mixed_differential_evolution"
+    }
+  },
+  "records": [
+    {
+      "status": "success",
+      "candidate": "corrected_gaussian",
+      "strategy": "local_stretch",
+      "row_index": 11393,
+      "case_role": "probability_OH_upper_boundary",
+      "seed": 20260934,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        8.452646497422629,
+        -3.114824307207397,
+        -0.8410010008631813,
+        1.1386716216409294,
+        6.24940162420278,
+        -1.8664059571903406,
+        0.5558574467656549,
+        2.5265949255254117
+      ],
+      "q50": [
+        8.891540435362705,
+        -2.7454338283169566,
+        -0.7507879601169004,
+        1.4957843223316427,
+        6.4137998394773135,
+        -1.5929261041733642,
+        0.6537691368235992,
+        2.637827540455212
+      ],
+      "q84": [
+        8.974470889758454,
+        -2.515401626132661,
+        -0.6361004429218526,
+        2.0394143374758227,
+        6.500584208119044,
+        -1.4615050989926692,
+        0.7592292222146795,
+        2.7555805028844174
+      ],
+      "maximum_tau": 1298.3039329772823,
+      "minimum_ess": 595.4229825271019,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 3895,
+        "tau": [
+          1298.3039329772823,
+          1185.2168187855293,
+          806.5656726535589,
+          384.48262460968056,
+          585.7559719806643,
+          1137.1274860658011,
+          405.38391459047074,
+          408.2454963384754
+        ],
+        "ess": [
+          595.4229825271019,
+          652.2350912908242,
+          958.4340447526596,
+          2010.59801020859,
+          1319.7304628172326,
+          679.8182345187523,
+          1906.9330878136714,
+          1893.566510673946
+        ],
+        "acceptance_fraction": 0.279871875,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_v34",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch"
+      },
+      "elapsed_seconds": 364.5514673999278
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_gaussian",
+      "strategy": "local_stretch",
+      "row_index": 29737,
+      "case_role": "probability_interior_good_fit",
+      "seed": 20260930,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        8.32640854208118,
+        -3.2983623484922613,
+        -1.820274857073184,
+        1.169295464952179,
+        6.201644514558891,
+        -3.053881053749209,
+        0.1370881706617095,
+        1.4843052211109817
+      ],
+      "q50": [
+        8.628586282300251,
+        -3.1195355095844888,
+        -1.6297445626025442,
+        1.5623072520632366,
+        6.564327604725658,
+        -2.364570676478103,
+        0.24533875457065632,
+        1.6068762447510336
+      ],
+      "q84": [
+        8.893718790782676,
+        -2.9147936955567437,
+        -1.4584483590703872,
+        2.078246384182654,
+        6.790864451619044,
+        -1.9160662173262604,
+        0.35426121463867194,
+        1.730048423076214
+      ],
+      "maximum_tau": 309.96781799624625,
+      "minimum_ess": 2953.080761471454,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 930,
+        "tau": [
+          309.96781799624625,
+          298.2298366182084,
+          224.15352778890872,
+          242.815569873817,
+          271.5881994599586,
+          273.0526229645472,
+          229.35459354884998,
+          227.42247090050353
+        ],
+        "ess": [
+          2953.080761471454,
+          3069.310604129247,
+          4083.6296846597866,
+          3769.7747326321846,
+          3370.396805973727,
+          3352.320845930307,
+          3991.02536311329,
+          4024.9320850993063
+        ],
+        "acceptance_fraction": 0.300928125,
+        "iat_ess_converged": true,
+        "acceptance_passed": true,
+        "ensemble_passed": true,
+        "backend": "preallocated_vectorized_v34",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch"
+      },
+      "elapsed_seconds": 416.4609047000995
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_gaussian",
+      "strategy": "local_stretch",
+      "row_index": 44499,
+      "case_role": "probability_line_conflict",
+      "seed": 20260938,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.654566961002384,
+        -3.7641736389279994,
+        -0.4407870213119533,
+        1.0498672121725643,
+        6.609030337239448,
+        -3.4355657969689974,
+        0.3687418902192289,
+        10.173331421278744
+      ],
+      "q50": [
+        7.704258854522247,
+        -3.7095211868986953,
+        -0.3894689675704237,
+        1.1792856648323007,
+        6.829215448496186,
+        -2.693886352795639,
+        0.41057035450365903,
+        10.227150235866642
+      ],
+      "q84": [
+        7.75996625585759,
+        -3.6488559068037665,
+        -0.3367707614275032,
+        1.4010071594112117,
+        6.8840925685888035,
+        -1.5824707915334548,
+        0.4526611888634544,
+        10.281740917459343
+      ],
+      "maximum_tau": 442.5713536339845,
+      "minimum_ess": 2025.110736699922,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 1328,
+        "tau": [
+          260.63013750095894,
+          219.05437248000646,
+          221.3064784429473,
+          246.10360272832008,
+          415.7991929657862,
+          442.5713536339845,
+          201.24352911635816,
+          201.17878100178683
+        ],
+        "ess": [
+          3438.8041559342014,
+          4091.4773343855672,
+          4049.840774232257,
+          3641.783338659204,
+          2155.5020191531444,
+          2025.110736699922,
+          4453.589161029811,
+          4455.022520451795
+        ],
+        "acceptance_fraction": 0.2966572916666667,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_v34",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch"
+      },
+      "elapsed_seconds": 292.37384910008404
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_gaussian",
+      "strategy": "local_stretch",
+      "row_index": 82996,
+      "case_role": "probability_large_candidate_shift",
+      "seed": 20260942,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.930865597482944,
+        -3.6525522688493663,
+        -0.8707231416264143,
+        1.092609852432129,
+        6.204742888279225,
+        -3.5377313387563554,
+        0.2535658474999301,
+        2.378537836435713
+      ],
+      "q50": [
+        7.986151055727648,
+        -3.5995471847541944,
+        -0.8016740501707231,
+        1.3574601094524905,
+        6.592991656034018,
+        -3.059805596878487,
+        0.30435162524179293,
+        2.4425654465978646
+      ],
+      "q84": [
+        8.067274518354209,
+        -3.5232678235044603,
+        -0.7424389793791277,
+        1.7612259020570522,
+        6.851267383129166,
+        -2.2016135787157003,
+        0.3567203461011636,
+        2.506329765599119
+      ],
+      "maximum_tau": 790.5564987403035,
+      "minimum_ess": 1070.3143941619244,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 2372,
+        "tau": [
+          790.5564987403035,
+          692.5103688205916,
+          583.3373436559776,
+          272.4792399674501,
+          294.3119190820128,
+          710.7770253241864,
+          266.52074876570515,
+          263.30236728420897
+        ],
+        "ess": [
+          1070.3143941619244,
+          1221.85029726134,
+          1450.522599319498,
+          3105.3521732557642,
+          2874.9905971841185,
+          1190.449282760754,
+          3174.7772131010856,
+          3213.5829568393924
+        ],
+        "acceptance_fraction": 0.29101145833333336,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_v34",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch"
+      },
+      "elapsed_seconds": 465.6166755000595
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_gaussian",
+      "strategy": "mixed_differential_evolution",
+      "row_index": 11393,
+      "case_role": "probability_OH_upper_boundary",
+      "seed": 20260935,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        8.7365215780711,
+        -2.9360681189377,
+        -0.8298335909923922,
+        1.1577465364344914,
+        6.304795684233487,
+        -1.7650356058270222,
+        0.5519242412073463,
+        2.5236181271603977
+      ],
+      "q50": [
+        8.902787010158377,
+        -2.708951956970991,
+        -0.7561977376267018,
+        1.4974858410285887,
+        6.422450305596967,
+        -1.5733659827418682,
+        0.6348598914201657,
+        2.617339506551739
+      ],
+      "q84": [
+        8.972651071365812,
+        -2.5184705187932344,
+        -0.6679687439141201,
+        1.9660601606578187,
+        6.481111607992875,
+        -1.459054181825935,
+        0.7264645713354831,
+        2.719338788621277
+      ],
+      "maximum_tau": 832.2801893827353,
+      "minimum_ess": 1009.4485135145376,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 2497,
+        "tau": [
+          832.2801893827353,
+          723.9584347258661,
+          399.0832121151858,
+          83.92360708041963,
+          255.53115143111773,
+          730.3872957712383,
+          147.29773152835446,
+          127.76718616640613
+        ],
+        "ess": [
+          1009.4485135145376,
+          1160.486513729381,
+          2105.1850203047693,
+          10010.818519691768,
+          3287.833969732154,
+          1150.2719240384188,
+          5703.713093763934,
+          6575.585055976598
+        ],
+        "acceptance_fraction": 0.17405104166666666,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 500,
+        "autocorr_checks_performed": 1
+      },
+      "elapsed_seconds": 387.0871067000553
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_gaussian",
+      "strategy": "mixed_differential_evolution",
+      "row_index": 29737,
+      "case_role": "probability_interior_good_fit",
+      "seed": 20260931,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        8.354125697492753,
+        -3.2840603438528366,
+        -1.8055692261028042,
+        1.1763075718110243,
+        6.240849528094699,
+        -2.972126750835186,
+        0.14122101551420774,
+        1.4895063104377728
+      ],
+      "q50": [
+        8.651955257410824,
+        -3.105626971798627,
+        -1.6280419554637715,
+        1.5444009475202494,
+        6.590988042753963,
+        -2.3295718068355225,
+        0.24025305393565027,
+        1.6023540996537853
+      ],
+      "q84": [
+        8.892901310594295,
+        -2.92412058955852,
+        -1.4744730030377646,
+        2.0131602701231723,
+        6.791010123975387,
+        -1.9151807020198395,
+        0.34206017190200605,
+        1.717286726502384
+      ],
+      "maximum_tau": 77.53196534808218,
+      "minimum_ess": 12237.739566387372,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 233,
+        "tau": [
+          77.53196534808218,
+          74.49828252266015,
+          57.241761737393006,
+          58.455729313384616,
+          70.35113570680176,
+          70.086175066674,
+          56.38272076331093,
+          53.971375942661034
+        ],
+        "ess": [
+          12237.739566387372,
+          12736.078844655225,
+          16575.590464054305,
+          16231.360230121181,
+          13486.861163895406,
+          13537.848214678252,
+          16828.13434958266,
+          17579.985379806105
+        ],
+        "acceptance_fraction": 0.168975,
+        "iat_ess_converged": true,
+        "acceptance_passed": true,
+        "ensemble_passed": true,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 500,
+        "autocorr_checks_performed": 1
+      },
+      "elapsed_seconds": 404.38366719998885
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_gaussian",
+      "strategy": "mixed_differential_evolution",
+      "row_index": 44499,
+      "case_role": "probability_line_conflict",
+      "seed": 20260939,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.658649078812953,
+        -3.760614550153808,
+        -0.4339012962090727,
+        1.0470713460299488,
+        6.7192389714396,
+        -3.412157094795487,
+        0.3720918051052391,
+        10.177192503296117
+      ],
+      "q50": [
+        7.705576969963907,
+        -3.7110048983024053,
+        -0.3871452727927333,
+        1.1605086583096202,
+        6.8442665977687795,
+        -2.627502804472732,
+        0.4094339148807408,
+        10.22575624296103
+      ],
+      "q84": [
+        7.7566886046068175,
+        -3.658683098223191,
+        -0.34009469066697484,
+        1.3460993864755972,
+        6.885510442743877,
+        -1.5468093894935993,
+        0.44759800277748885,
+        10.275357202754998
+      ],
+      "maximum_tau": 159.7497860322326,
+      "minimum_ess": 5865.172175009676,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 480,
+        "tau": [
+          98.58671005281857,
+          99.74419887742391,
+          73.50522846500222,
+          86.43730885851954,
+          159.7497860322326,
+          141.6134985148569,
+          71.5983531467884,
+          70.77775570557976
+        ],
+        "ess": [
+          9503.917916502302,
+          9393.62900845426,
+          12746.848347612597,
+          10839.763666562256,
+          5865.172175009676,
+          6616.3184288657485,
+          13086.334514972403,
+          13238.05750351215
+        ],
+        "acceptance_fraction": 0.14296458333333334,
+        "iat_ess_converged": true,
+        "acceptance_passed": false,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 500,
+        "autocorr_checks_performed": 1
+      },
+      "elapsed_seconds": 278.1527429999551
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_gaussian",
+      "strategy": "mixed_differential_evolution",
+      "row_index": 82996,
+      "case_role": "probability_large_candidate_shift",
+      "seed": 20260943,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.9287948823423315,
+        -3.6502928553556915,
+        -0.8450670169955686,
+        1.1088634943418616,
+        6.21537282612317,
+        -3.5560622694448196,
+        0.25763961816947667,
+        2.3837684160567414
+      ],
+      "q50": [
+        7.974157541352212,
+        -3.6055428682263235,
+        -0.7944729120586183,
+        1.3632307644177097,
+        6.614619902191897,
+        -3.173455511242409,
+        0.30353643133348546,
+        2.441557643239667
+      ],
+      "q84": [
+        8.027138439878378,
+        -3.554635631658597,
+        -0.744208261090962,
+        1.7263780844165573,
+        6.846681673359683,
+        -2.6235430259361645,
+        0.34988103033872914,
+        2.499324615372302
+      ],
+      "maximum_tau": 88.22538168459549,
+      "minimum_ess": 10737.046209519533,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 265,
+        "tau": [
+          57.38119973198343,
+          53.756089168246675,
+          48.70696545763046,
+          51.85271660987132,
+          57.919948200466976,
+          88.22538168459549,
+          46.0823392417584,
+          44.47251904027717
+        ],
+        "ess": [
+          16508.542944807064,
+          17621.817633258026,
+          19448.553017001774,
+          18268.66675331846,
+          16354.987002429029,
+          10737.046209519533,
+          20556.248132942088,
+          21300.345031997902
+        ],
+        "acceptance_fraction": 0.20581979166666667,
+        "iat_ess_converged": true,
+        "acceptance_passed": true,
+        "ensemble_passed": true,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 500,
+        "autocorr_checks_performed": 1
+      },
+      "elapsed_seconds": 450.08385699999053
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_student_t5",
+      "strategy": "local_stretch",
+      "row_index": 11393,
+      "case_role": "probability_OH_upper_boundary",
+      "seed": 20260936,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.890603249356066,
+        -3.6024541474687046,
+        -0.8227238113182506,
+        1.1634480095345014,
+        6.219696368582496,
+        -3.069245999107067,
+        0.545663223959312,
+        2.513710167234428
+      ],
+      "q50": [
+        8.737367391717076,
+        -2.9188797471059504,
+        -0.6976395522192479,
+        1.57565516187926,
+        6.424279737419753,
+        -1.7044012660722503,
+        0.6593647834828933,
+        2.6432831398166146
+      ],
+      "q84": [
+        8.956465270861097,
+        -2.5775541434507057,
+        -0.522548821042362,
+        2.197230135697246,
+        6.670411942790327,
+        -1.4888239367739053,
+        0.7714028075724371,
+        2.7671912582088294
+      ],
+      "maximum_tau": 1368.2575676588067,
+      "minimum_ess": 557.6143103710239,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 4105,
+        "tau": [
+          1368.2575676588067,
+          1282.613265946692,
+          862.550946739607,
+          367.34491492528747,
+          575.9251729232253,
+          1196.9235977721978,
+          360.33107187594896,
+          362.71140549629655
+        ],
+        "ess": [
+          557.6143103710239,
+          594.8480498810856,
+          884.5390557902058,
+          2076.958109397471,
+          1324.7554298198868,
+          637.4341699170083,
+          2117.3860917069733,
+          2103.4905118465877
+        ],
+        "acceptance_fraction": 0.24907395833333332,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_v34",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch"
+      },
+      "elapsed_seconds": 343.81736859993543
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_student_t5",
+      "strategy": "local_stretch",
+      "row_index": 29737,
+      "case_role": "probability_interior_good_fit",
+      "seed": 20260932,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        8.404891061617544,
+        -3.2581846776724483,
+        -1.7667650075223194,
+        1.139129247824668,
+        6.220572244197403,
+        -2.8421139167800984,
+        0.15061206063602917,
+        1.5025439065320507
+      ],
+      "q50": [
+        8.70218805489923,
+        -3.0785743577931015,
+        -1.6219104600393317,
+        1.4563700240880997,
+        6.602820780294858,
+        -2.266300312436277,
+        0.23971276546759487,
+        1.603357779745881
+      ],
+      "q84": [
+        8.904994174098068,
+        -2.9322081064401075,
+        -1.4975672894942358,
+        1.907840498857536,
+        6.800244614586887,
+        -1.9159461248165213,
+        0.3319412091609331,
+        1.7070236208421654
+      ],
+      "maximum_tau": 307.2767918355678,
+      "minimum_ess": 2980.1925310715937,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 922,
+        "tau": [
+          307.2767918355678,
+          267.0233552882434,
+          176.59942870701786,
+          224.07378136213256,
+          288.72195010921007,
+          265.53457162523836,
+          211.16729789838226,
+          208.78831899396403
+        ],
+        "ess": [
+          2980.1925310715937,
+          3429.4528244972535,
+          5185.430138164481,
+          4086.796743613827,
+          3171.7159005528215,
+          3448.680879461652,
+          4336.580564859401,
+          4385.992494275859
+        ],
+        "acceptance_fraction": 0.31107395833333334,
+        "iat_ess_converged": true,
+        "acceptance_passed": true,
+        "ensemble_passed": true,
+        "backend": "preallocated_vectorized_v34",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch"
+      },
+      "elapsed_seconds": 429.91876710008364
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_student_t5",
+      "strategy": "local_stretch",
+      "row_index": 44499,
+      "case_role": "probability_line_conflict",
+      "seed": 20260940,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.626539251331571,
+        -3.781293577362332,
+        -0.6523631591438137,
+        1.0851485540217587,
+        6.242943395485723,
+        -3.3578979828442814,
+        0.3093855319671183,
+        10.09865992437063
+      ],
+      "q50": [
+        7.7321122045566595,
+        -3.6569809715576223,
+        -0.41727057646709564,
+        1.3361320520173392,
+        6.454441589434466,
+        -2.4618820369160654,
+        0.3902496340148106,
+        10.202559927803879
+      ],
+      "q84": [
+        8.886801034720023,
+        -2.6698720206069475,
+        -0.29340669788828344,
+        1.7532666444608933,
+        6.802478944560112,
+        -1.4763408031033871,
+        0.4677482572306128,
+        10.302839051813752
+      ],
+      "maximum_tau": 1701.6850117349268,
+      "minimum_ess": 420.1200545752721,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 5106,
+        "tau": [
+          1701.6850117349268,
+          1666.9236011524886,
+          1322.9816155415417,
+          367.9009842613503,
+          443.4351853874128,
+          1180.0980804447127,
+          215.23479006167034,
+          210.3194012064762
+        ],
+        "ess": [
+          420.1200545752721,
+          428.8810833956154,
+          540.3793912187979,
+          1943.2185033028868,
+          1612.2130664381268,
+          605.8072730112312,
+          3321.544810646825,
+          3399.1728575632055
+        ],
+        "acceptance_fraction": 0.2883822916666667,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_v34",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch"
+      },
+      "elapsed_seconds": 276.5673814000329
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_student_t5",
+      "strategy": "local_stretch",
+      "row_index": 82996,
+      "case_role": "probability_large_candidate_shift",
+      "seed": 20260944,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.981734703874501,
+        -3.603256841479989,
+        -1.0899248190951933,
+        1.0766051591628787,
+        6.227395823835738,
+        -3.090059274155914,
+        0.20134737295603206,
+        2.3132029451653464
+      ],
+      "q50": [
+        8.897272076950603,
+        -2.999714949755396,
+        -1.0127605398621873,
+        1.2841545058372916,
+        6.430521065466003,
+        -1.793649805570959,
+        0.2595558035332874,
+        2.386771137844291
+      ],
+      "q84": [
+        8.979908876065087,
+        -2.809257465483219,
+        -0.7877239900099392,
+        1.6676069187697269,
+        6.647233374066883,
+        -1.5376619477904163,
+        0.33029233214069187,
+        2.472544731302923
+      ],
+      "maximum_tau": 1842.739321802455,
+      "minimum_ess": 376.94316921645594,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 5529,
+        "tau": [
+          1842.739321802455,
+          1723.988412752396,
+          1641.892563240913,
+          566.2341784971558,
+          543.8662285099424,
+          1589.8643972845148,
+          509.6013826726613,
+          484.1542983548794
+        ],
+        "ess": [
+          376.94316921645594,
+          402.90758038857047,
+          423.05325911758877,
+          1226.7150701562412,
+          1277.167000979363,
+          436.89763805415674,
+          1363.041827628196,
+          1434.6831213937928
+        ],
+        "acceptance_fraction": 0.2323697916666667,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_v34",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch"
+      },
+      "elapsed_seconds": 445.0473898999626
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_student_t5",
+      "strategy": "mixed_differential_evolution",
+      "row_index": 11393,
+      "case_role": "probability_OH_upper_boundary",
+      "seed": 20260937,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        8.77665488755676,
+        -2.8963281195473183,
+        -0.8302752458898498,
+        1.156834819631694,
+        6.312000328075399,
+        -1.731692416533107,
+        0.5508653342792057,
+        2.5221864506658935
+      ],
+      "q50": [
+        8.908785928707356,
+        -2.6964164565345077,
+        -0.7610623007312551,
+        1.4914724887968638,
+        6.422870721477566,
+        -1.5639603933654775,
+        0.6302397927026132,
+        2.6128748906230936
+      ],
+      "q84": [
+        8.974353493105015,
+        -2.515793016059321,
+        -0.682446700373675,
+        1.956530067269347,
+        6.4750730704525905,
+        -1.4556901064280465,
+        0.7150524732867121,
+        2.7074337648747657
+      ],
+      "maximum_tau": 499.5184852009872,
+      "minimum_ess": 1777.8080818023848,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 1499,
+        "tau": [
+          499.5184852009872,
+          416.8592025536223,
+          204.65059237902295,
+          78.37378995808155,
+          159.86435432665576,
+          444.18740618955496,
+          76.93999510374529,
+          74.04699812412922
+        ],
+        "ess": [
+          1777.8080818023848,
+          2130.330803686088,
+          4339.337549315721,
+          11330.930920591885,
+          5555.009456238282,
+          1999.26424663429,
+          11542.085475864185,
+          11993.03175682172
+        ],
+        "acceptance_fraction": 0.19339270833333333,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 500,
+        "autocorr_checks_performed": 1
+      },
+      "elapsed_seconds": 397.74384430004284
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_student_t5",
+      "strategy": "mixed_differential_evolution",
+      "row_index": 29737,
+      "case_role": "probability_interior_good_fit",
+      "seed": 20260933,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        8.451072950283724,
+        -3.228071070223056,
+        -1.7376039191395345,
+        1.1472792482935221,
+        6.245639061533618,
+        -2.6986920869637974,
+        0.1550166167516462,
+        1.5084668284246359
+      ],
+      "q50": [
+        8.719800696536945,
+        -3.0624764397082775,
+        -1.6168397565566728,
+        1.4344799878240249,
+        6.60729422862604,
+        -2.2371344572661114,
+        0.23247999876741324,
+        1.5953010195484572
+      ],
+      "q84": [
+        8.895175373776805,
+        -2.9416587775750433,
+        -1.5123895438551902,
+        1.820421995190176,
+        6.790352434987518,
+        -1.9384878993894905,
+        0.31422014351731875,
+        1.6872479208984819
+      ],
+      "maximum_tau": 93.5162537755824,
+      "minimum_ess": 10121.363525440316,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 281,
+        "tau": [
+          90.0808713772805,
+          91.96698697334361,
+          61.01141081228392,
+          63.398041207142626,
+          89.89943044357749,
+          93.5162537755824,
+          68.72471090721635,
+          63.54566230323893
+        ],
+        "ess": [
+          10507.358393945575,
+          10291.86701826324,
+          15513.688134702683,
+          14929.672620443089,
+          10528.565034614408,
+          10121.363525440316,
+          13772.513372633377,
+          14894.989928396044
+        ],
+        "acceptance_fraction": 0.16932916666666667,
+        "iat_ess_converged": true,
+        "acceptance_passed": true,
+        "ensemble_passed": true,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 500,
+        "autocorr_checks_performed": 1
+      },
+      "elapsed_seconds": 435.5559016999323
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_student_t5",
+      "strategy": "mixed_differential_evolution",
+      "row_index": 44499,
+      "case_role": "probability_line_conflict",
+      "seed": 20260941,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.6159463870396875,
+        -3.7892199933242443,
+        -0.46550460356195444,
+        1.1081349957476674,
+        6.2485293385139,
+        -3.437754026644779,
+        0.32388781048852355,
+        10.11547098097563
+      ],
+      "q50": [
+        7.686321012625137,
+        -3.7041679891459416,
+        -0.3838849991892744,
+        1.3489504454422592,
+        6.624022548867658,
+        -2.864056685508328,
+        0.39367008511988305,
+        10.206133660294476
+      ],
+      "q84": [
+        7.765452895320598,
+        -3.6082917336770044,
+        -0.294786800250815,
+        1.7076863915586313,
+        6.833204029995099,
+        -2.1006035555449127,
+        0.4628519415566114,
+        10.294991674575675
+      ],
+      "maximum_tau": 57.30557582077297,
+      "minimum_ess": 16608.226797626867,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 172,
+        "tau": [
+          47.97675202708315,
+          48.46215162032027,
+          45.295960023554755,
+          48.30841545906909,
+          51.840194666440446,
+          57.30557582077297,
+          45.65391561351836,
+          45.35020543741455
+        ],
+        "ess": [
+          19837.608003616733,
+          19638.913423747614,
+          21011.675202492122,
+          19701.412082257113,
+          18359.190317935405,
+          16608.226797626867,
+          20846.930371908424,
+          20986.542195788996
+        ],
+        "acceptance_fraction": 0.20849791666666664,
+        "iat_ess_converged": true,
+        "acceptance_passed": true,
+        "ensemble_passed": true,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 500,
+        "autocorr_checks_performed": 1
+      },
+      "elapsed_seconds": 312.20068040001206
+    },
+    {
+      "status": "success",
+      "candidate": "corrected_student_t5",
+      "strategy": "mixed_differential_evolution",
+      "row_index": 82996,
+      "case_role": "probability_large_candidate_shift",
+      "seed": 20260945,
+      "parameter_names": [
+        "oh12",
+        "logU",
+        "logNO",
+        "lognH",
+        "source_logAgeYr",
+        "stellar_logZ_absolute",
+        "ebv",
+        "log_flux_scale"
+      ],
+      "q16": [
+        7.92169197316831,
+        -3.6521586756765116,
+        -0.8531273975382727,
+        1.12803081656908,
+        6.215433802666531,
+        -3.5224682698063825,
+        0.24465998280785772,
+        2.3672028460294725
+      ],
+      "q50": [
+        7.977132031133076,
+        -3.600602652445075,
+        -0.7932337786522642,
+        1.420305556612297,
+        6.5881889709215,
+        -3.08503248300228,
+        0.30055921129171626,
+        2.4371904893508294
+      ],
+      "q84": [
+        8.042296390292996,
+        -3.5389224910263897,
+        -0.7321235132624015,
+        1.8321764344449727,
+        6.838524452197208,
+        -2.4801973836048523,
+        0.3558560000698156,
+        2.505998805698931
+      ],
+      "maximum_tau": 88.78823105063955,
+      "minimum_ess": 10667.900337599724,
+      "diagnostics": {
+        "steps": 20000,
+        "burn_in": 267,
+        "tau": [
+          61.95034833158704,
+          64.46438395399892,
+          48.286673469336634,
+          50.16267751778469,
+          58.21719995346045,
+          88.78823105063955,
+          47.391003341056845,
+          45.58645710730921
+        ],
+        "ess": [
+          15289.405556369617,
+          14693.13661130928,
+          19615.847022501723,
+          18882.245662907153,
+          16269.83092208472,
+          10667.900337599724,
+          19986.578321278423,
+          20777.749799032554
+        ],
+        "acceptance_fraction": 0.20969479166666669,
+        "iat_ess_converged": true,
+        "acceptance_passed": true,
+        "ensemble_passed": true,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 20000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 500,
+        "autocorr_checks_performed": 1
+      },
+      "elapsed_seconds": 404.8453310999321
+    }
+  ],
+  "provenance": {
+    "config_sha256": "EEB101C3430283CA12C46E5C540F4FB73F71481F1A82EB75CB1C2C3704F82341",
+    "likelihood_amendment_sha256": "6B117BAB04D16AD673E7F7AFEF10EEE770A0ED77DA88E4EE11062389D383F85E",
+    "vectorization_diagnostic_sha256": "ED8D2E3816CC04DFD0D4136A8EFEF2512AD327A85AE636D49C47B3916E2AC9D5",
+    "map_screen_sha256": "382A08935AEC759AA11D4A435C8E8CA787766AE179184FC5BFEC5676171A2174",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D"
+  }
+}

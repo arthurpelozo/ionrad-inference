@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "scientific_role": "IonRad v3 production plus independent-validation Cloudy grid",
+  "full_design_complete": true,
+  "all_models_successful": true,
+  "counts_by_role": {
+    "training": 4109,
+    "validation": 768
+  },
+  "counts_by_validation_purpose": {
+    "training_or_cell_holdout": 4109,
+    "emulator_validation": 512,
+    "posterior_recovery": 256
+  },
+  "generator_features": [
+    "oh12",
+    "logU",
+    "logNO",
+    "lognH",
+    "source_logAgeYr",
+    "stellar_logZ_absolute"
+  ],
+  "emulator_features": [
+    "oh12",
+    "logU",
+    "logNO",
+    "lognH",
+    "source_logAgeYr",
+    "stellar_logZ_absolute"
+  ],
+  "targets": [
+    "Ha_Hb",
+    "Hg_Hb",
+    "Hd_Hb",
+    "OIII5007_Hb",
+    "OIII4363_Hb",
+    "NII6584_Hb",
+    "OII3726_Hb",
+    "OII3729_Hb",
+    "SII6717_Hb",
+    "SII6731_Hb",
+    "OI6300_Hb",
+    "HeI5876_Hb",
+    "ArIII7135_Hb",
+    "NeIII3869_Hb"
+  ],
+  "maximum_gas_logOH_error_dex": 9.605084657682283e-05,
+  "maximum_gas_logNO_error_dex": 0.00014335879385463102,
+  "runtime_seconds": {
+    "sum": 2248006.5350784003,
+    "median": 412.4630043999932,
+    "maximum": 3149.2237510000123
+  },
+  "manifest_sha256": "07689BCDCD4CBB58F1000F1D2EB4878566547AD07CE0212DF345142204290C7C",
+  "grid_sha256": "1744EE1C3BD36E52152AEDAC68BBCA6BD0B5635B9FECD356FE7206718E98B3EA",
+  "source_support": "latent BPASS binary-burst generator coordinates",
+  "config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+  "code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+  "observable_domain_validation_required": true,
+  "production_grid_authorized_for_emulator_training": true,
+  "observable_domain_gate_passed": true,
+  "observable_domain_validation_sha256": "CE58EBD96049811DF4BDFB32A7BC08666C83907A8D0A6830842B6269A5144727",
+  "legacy_observable_domain_validation_sha256": "4F0188F99ACCF0C2478A6F19EC5A8603283046F5CA09C2721D2990ECD70D9859",
+  "observable_domain_validation_path": "runs\\ionrad_v3_20260910\\gate_b\\production_grid\\observable_domain_validation_v32.json",
+  "observable_domain_amendment_manifest_sha256": "7721E8139BFF2A76C476512E8BC7194CF97B0F19F2A68B62C6525DDA28DD2C91",
+  "full_survey_authorized_by_domain_amendment": false
+}

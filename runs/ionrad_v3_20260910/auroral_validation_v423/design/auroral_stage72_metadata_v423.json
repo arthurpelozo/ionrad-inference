@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Prospective observable-stratified selection for external direct-Te validation; the design is blind to new IonRad posterior outputs and is not a population sample.",
+  "status": "auroral_stage72_design_complete",
+  "candidate_cases": 1712,
+  "selected_cases": 72,
+  "selection_blind_to_new_ionrad_outputs": true,
+  "population_reporting_allowed": false,
+  "full_catalog_authorized": false,
+  "prohibitions": [
+    "no population weights or population prevalence claims",
+    "no selection on unseen IonRad posterior values",
+    "no reuse as a random survey sample",
+    "no full-catalog authorization"
+  ],
+  "artifacts": {
+    "root": "runs/ionrad_v3_20260910/auroral_validation_v423/design",
+    "selected_rows": "runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv",
+    "metadata": "runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_metadata_v423.json",
+    "balance": "runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_balance_v423.json"
+  },
+  "provenance": {
+    "config_sha256": "342421E9169032ED61FE76D7B9183B8F09958B2890E115CD171ACD908B56CFF2",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "canonical_targets_sha256": "7625A790787E8E66B649616E1ED6D928F0686E3E56CB78FFE7E66996A4988A9C",
+    "observation_table_sha256": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+    "previous_exact_stage_sha256": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+    "selected_rows_sha256": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3"
+  }
+}

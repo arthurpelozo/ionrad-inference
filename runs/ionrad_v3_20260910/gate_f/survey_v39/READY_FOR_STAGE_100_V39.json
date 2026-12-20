@@ -1,0 +1,6 @@
+{
+  "ready": true,
+  "scope": "exact-MCMC observed stages 100 and 1000 only",
+  "prebatch_summary_sha256": "1F2921E84710FCB71A066D2B9B50D2F9F208B626F07401E105E24F002D0253BE",
+  "full_catalog_authorized": false
+}

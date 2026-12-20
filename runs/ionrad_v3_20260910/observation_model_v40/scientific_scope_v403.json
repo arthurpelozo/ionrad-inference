@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "scientific_scope_frozen": true,
+  "checks": {
+    "interval_calibration_passed": true,
+    "v401_raw_failure_preserved": true,
+    "out_of_family_case_count": true,
+    "out_of_family_success_fraction": true,
+    "out_of_family_sampler_valid_fraction": true,
+    "global_out_of_family_failure_preserved": true,
+    "primary_parameter_gates_pass": true,
+    "density_gate_failure_preserved": true
+  },
+  "reporting_scope": {
+    "robust_primary_parameters": [
+      "oh12",
+      "logU",
+      "logNO",
+      "ebv"
+    ],
+    "model_dependent_diagnostics": [
+      "lognH"
+    ],
+    "conditional_posterior_only_outputs": [
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ],
+    "latent_generator_coordinates_not_reported": [
+      "source_logAgeYr",
+      "stellar_logZ_absolute"
+    ],
+    "nuisance_parameters_not_reported": [
+      "log_flux_scale"
+    ],
+    "exploratory_MAP_outputs": [
+      "oh12",
+      "logU",
+      "logNO",
+      "ebv"
+    ],
+    "exploratory_MAP_excludes_hardness": true,
+    "exploratory_MAP_has_no_reported_parameter_uncertainty": true,
+    "density_interpretation": "single-zone constant-density equivalent constrained by the adopted forward model; not robust to pressure-law mismatch"
+  },
+  "authorization": {
+    "exploratory_MAP_1000": true,
+    "full_catalog": false,
+    "exact_posterior_stage_validation_still_required": true
+  },
+  "preserved_failures": {
+    "v401_raw_same_family_confirmation": true,
+    "v402_global_out_of_family_gate": true,
+    "v402_lognH_out_of_family_gate": true
+  },
+  "out_of_family_evidence": {
+    "cases_successful": 118,
+    "cases_sampler_valid": 117,
+    "parameter_gates": {
+      "oh12": {
+        "maximum_absolute_required_variant_median_bias": 0.1365659617145174,
+        "maximum_allowed": 0.2,
+        "missing_valid_variants": [],
+        "median_bias_by_variant": {
+          "DIG_f0.10": -0.03902776115594042,
+          "DIG_f0.20": -0.04507176866174856,
+          "DIG_f0.40": -0.03567861531437089,
+          "Ne_over_O_minus0p15": 0.048264894460758434,
+          "Ne_over_O_plus0p15": -0.13600924181927976,
+          "S_over_O_minus0p15": -0.027438082176958645,
+          "S_over_O_plus0p15": -0.04439841763992103,
+          "burst_single": -0.1242120170262484,
+          "closed_sphere": -0.011874405162012103,
+          "closed_sphere_extended": -0.03323455284482302,
+          "constant_binary_100Myr": -0.026853220358304064,
+          "constant_binary_10Myr": -0.026011066457617193,
+          "constant_binary_30Myr": -0.03468079306462002,
+          "constant_gas_pressure": 0.011951295703310993,
+          "constant_single_30Myr": -0.03283612235771827,
+          "constant_total_pressure": -0.0494694419947419,
+          "dust_F0": 0.03420172540177013,
+          "dust_F0_extended": 0.03428470476996459,
+          "dust_F1": -0.008309826467565617,
+          "dust_F1_extended": -0.1365659617145174,
+          "gas_pressure_extended": 0.0034402156564703468,
+          "lyman_tau_1": -0.39395263549941584,
+          "multi_HII_f0.25": 0.030249745437030295,
+          "multi_HII_f0.50": -0.040196792774779055,
+          "source_single": 0.019096712373268154,
+          "tauLy1_adversarial": -0.15503120015155147
+        },
+        "passed": true
+      },
+      "logU": {
+        "maximum_absolute_required_variant_median_bias": 0.2235362753678608,
+        "maximum_allowed": 0.3,
+        "missing_valid_variants": [],
+        "median_bias_by_variant": {
+          "DIG_f0.10": -0.02717017067873817,
+          "DIG_f0.20": -0.07307517735843305,
+          "DIG_f0.40": -0.19405971623520746,
+          "Ne_over_O_minus0p15": 0.13405754340825793,
+          "Ne_over_O_plus0p15": -0.2235362753678608,
+          "S_over_O_minus0p15": 0.11032698731434543,
+          "S_over_O_plus0p15": -0.19631942922153478,
+          "burst_single": -0.11915739409417203,
+          "closed_sphere": 0.09693217785740671,
+          "closed_sphere_extended": -0.008169637005340347,
+          "constant_binary_100Myr": 0.16680773620530176,
+          "constant_binary_10Myr": 0.02030879828123955,
+          "constant_binary_30Myr": -0.00037821196090537246,
+          "constant_gas_pressure": 0.15377875971474786,
+          "constant_single_30Myr": -0.0012874408372591795,
+          "constant_total_pressure": -0.20374103166918034,
+          "dust_F0": 0.11381556116379632,
+          "dust_F0_extended": 0.004896647100544715,
+          "dust_F1": 0.20482699047653197,
+          "dust_F1_extended": -0.02087015687097049,
+          "gas_pressure_extended": -0.01694355688300342,
+          "lyman_tau_1": 0.435071840517093,
+          "multi_HII_f0.25": 0.05941990463351976,
+          "multi_HII_f0.50": -0.07000402025478158,
+          "source_single": -0.02906785182709104,
+          "tauLy1_adversarial": 0.27780136081935614
+        },
+        "passed": true
+      },
+      "logNO": {
+        "maximum_absolute_required_variant_median_bias": 0.21754219998270458,
+        "maximum_allowed": 0.25,
+        "missing_valid_variants": [],
+        "median_bias_by_variant": {
+          "DIG_f0.10": -0.0015682505876793984,
+          "DIG_f0.20": 0.018659682892719798,
+          "DIG_f0.40": 0.0249027713018328,
+          "Ne_over_O_minus0p15": -0.015373069025207242,
+          "Ne_over_O_plus0p15": -0.07994919969776937,
+          "S_over_O_minus0p15": -0.05733768113310145,
+          "S_over_O_plus0p15": -0.08454058804701631,
+          "burst_single": 0.016575312300866507,
+          "closed_sphere": 0.08889582461311091,
+          "closed_sphere_extended": 0.024724938202466684,
+          "constant_binary_100Myr": 0.21754219998270458,
+          "constant_binary_10Myr": -0.03223988037997977,
+          "constant_binary_30Myr": -0.041909144198026105,
+          "constant_gas_pressure": -0.05470600140581555,
+          "constant_single_30Myr": 0.00957755523138637,
+          "constant_total_pressure": 0.11373181930425547,
+          "dust_F0": 0.024476973109511024,
+          "dust_F0_extended": -0.024724013339104983,
+          "dust_F1": -0.01746315866809678,
+          "dust_F1_extended": 0.15614084520692972,
+          "gas_pressure_extended": -0.016645097233659367,
+          "lyman_tau_1": 0.05967154424464771,
+          "multi_HII_f0.25": 0.022570022797884393,
+          "multi_HII_f0.50": 0.018743748953660933,
+          "source_single": -0.03716653279891616,
+          "tauLy1_adversarial": 0.05579501632271455
+        },
+        "passed": true
+      },
+      "lognH": {
+        "maximum_absolute_required_variant_median_bias": 0.39594291776112656,
+        "maximum_allowed": 0.35,
+        "missing_valid_variants": [],
+        "median_bias_by_variant": {
+          "DIG_f0.10": 0.1551912052683163,
+          "DIG_f0.20": -0.053802885247190346,
+          "DIG_f0.40": 0.1497691072381494,
+          "Ne_over_O_minus0p15": -0.20430314750754752,
+          "Ne_over_O_plus0p15": -0.388317499568431,
+          "S_over_O_minus0p15": 0.15093228009005377,
+          "S_over_O_plus0p15": -0.15800609782725716,
+          "burst_single": 0.1563911864043933,
+          "closed_sphere": -0.25676793152095556,
+          "closed_sphere_extended": -0.13861684354337833,
+          "constant_binary_100Myr": -0.11139481360514047,
+          "constant_binary_10Myr": -0.2209744768254538,
+          "constant_binary_30Myr": -0.20287053760246654,
+          "constant_gas_pressure": -0.1649069903894934,
+          "constant_single_30Myr": -0.16259518779426796,
+          "constant_total_pressure": 0.39594291776112656,
+          "dust_F0": -0.21174540495256566,
+          "dust_F0_extended": 0.15318437329531698,
+          "dust_F1": -0.02760815866967703,
+          "dust_F1_extended": 0.062121526165925256,
+          "gas_pressure_extended": -0.0202615252533499,
+          "lyman_tau_1": -0.25251547251564044,
+          "multi_HII_f0.25": 0.12533537045631982,
+          "multi_HII_f0.50": -0.011243090224827723,
+          "source_single": 0.2030741614971494,
+          "tauLy1_adversarial": -0.5429221372283902
+        },
+        "passed": false
+      },
+      "ebv": {
+        "maximum_absolute_required_variant_median_bias": 0.07079180849483671,
+        "maximum_allowed": 0.12,
+        "missing_valid_variants": [],
+        "median_bias_by_variant": {
+          "DIG_f0.10": 0.004999696016715308,
+          "DIG_f0.20": -0.027840754986329264,
+          "DIG_f0.40": -0.02927469269148171,
+          "Ne_over_O_minus0p15": 0.07079180849483671,
+          "Ne_over_O_plus0p15": 0.043202295061909424,
+          "S_over_O_minus0p15": 0.03658792822831371,
+          "S_over_O_plus0p15": 0.0332470313651943,
+          "burst_single": 0.012908293703303639,
+          "closed_sphere": 0.01618558307259571,
+          "closed_sphere_extended": 0.0019491168566963812,
+          "constant_binary_100Myr": -0.024055936554125593,
+          "constant_binary_10Myr": 0.006928370828165636,
+          "constant_binary_30Myr": -0.06451945376507626,
+          "constant_gas_pressure": -0.03764461940515777,
+          "constant_single_30Myr": 0.020941448281739453,
+          "constant_total_pressure": -0.025759192420819033,
+          "dust_F0": 0.0068532872536608,
+          "dust_F0_extended": -0.010152848503330855,
+          "dust_F1": -0.013699436371199372,
+          "dust_F1_extended": -0.021107139747581535,
+          "gas_pressure_extended": 0.03383770278851854,
+          "lyman_tau_1": 0.028285454685371844,
+          "multi_HII_f0.25": 0.011644492649207305,
+          "multi_HII_f0.50": 0.01763407008502825,
+          "source_single": -0.014017864686160453,
+          "tauLy1_adversarial": -0.033236937768345645
+        },
+        "passed": true
+      }
+    }
+  },
+  "interpretation": {
+    "interval_calibration_scope": "marginal same-family coverage under exchangeability only",
+    "out_of_family_result": "primary chemistry, ionization and attenuation passed declared bias gates; density did not",
+    "MAP_role": "rapid selected-sample exploration and pipeline triage only",
+    "MAP_prohibitions": [
+      "no Bayesian credible or calibrated intervals",
+      "no hardness identifiability claim",
+      "no robust gas-density population claim",
+      "no causal or selection-corrected O/H-U claim",
+      "no substitution for exact posterior stage validation"
+    ]
+  },
+  "provenance": {
+    "settings_sha256": "BF37AF88B93A9C7EC4961E0AF636386AEDE8B205185729B497058605209504DA",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_amendment_sha256": "6B117BAB04D16AD673E7F7AFEF10EEE770A0ED77DA88E4EE11062389D383F85E",
+    "interval_calibration_sha256": "75C48CD90D19C40B72D5865EAF7374083FA372B30DDAC4635CC311ACB2990361",
+    "out_of_family_summary_sha256": "BFB77C3F1AA683C1A82EF88ECC021BD0F5D05A3B827D6F4E0E629CEDCB52B728",
+    "script_sha256": "8CA176F12CBD2F70CAD5BAC5F06A7A2EBD9D327435F07643225EAC2FAB943949"
+  }
+}

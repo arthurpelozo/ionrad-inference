@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "scientific_role": "pre-Cloudy BPASS hardness and dimensionality audit",
+  "thresholds_eV": {
+    "H": 13.5984,
+    "He": 24.5874,
+    "Oplus": 35.1211,
+    "Neplus": 40.962,
+    "Heplus": 54.4178
+  },
+  "inputs": [
+    {
+      "path": "\\\\wsl.localhost\\Ubuntu\\home\\arthu\\.local\\share\\ionrad-cloudy\\c25.00\\data\\BPASSv2.3_imf135_300.a+00_burst_binary.ascii",
+      "family": "binary_burst",
+      "header": {
+        "version": 20060612,
+        "dimensions": 2,
+        "parameters": 2,
+        "labels": [
+          "Age",
+          "log(Z)"
+        ],
+        "models": 663,
+        "wavelengths": 100000,
+        "wavelength_type": "lambda",
+        "wavelength_conversion": 1.0,
+        "flux_type": "F_lambda",
+        "flux_conversion": 1.0
+      },
+      "rows": 663,
+      "age_range_yr": [
+        1000000.0,
+        100000000000.0
+      ],
+      "stellar_logZ_range": [
+        -5.0,
+        -1.39794000867204
+      ]
+    },
+    {
+      "path": "\\\\wsl.localhost\\Ubuntu\\home\\arthu\\.local\\share\\ionrad-cloudy\\c25.00\\data\\BPASSv2.3_imf135_300.a+00_burst_single.ascii",
+      "family": "single_burst",
+      "header": {
+        "version": 20060612,
+        "dimensions": 2,
+        "parameters": 2,
+        "labels": [
+          "Age",
+          "log(Z)"
+        ],
+        "models": 663,
+        "wavelengths": 100000,
+        "wavelength_type": "lambda",
+        "wavelength_conversion": 1.0,
+        "flux_type": "F_lambda",
+        "flux_conversion": 1.0
+      },
+      "rows": 663,
+      "age_range_yr": [
+        1000000.0,
+        100000000000.0
+      ],
+      "stellar_logZ_range": [
+        -5.0,
+        -1.39794000867204
+      ]
+    }
+  ],
+  "dimensionality": {
+    "sample_definition": "burst spectra with 6.0 <= logAgeYr <= 7.0",
+    "rows": 286,
+    "features": [
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ],
+    "pca_explained_variance_fraction": [
+      0.9303794919204968,
+      0.06181506279210328,
+      0.006788067123328124,
+      0.0010173781640718275
+    ],
+    "pca_interpretation": "Descriptive variance of four integrated photon ratios only; it is not a sufficiency test for the full SED or for Cloudy line predictions.",
+    "raw_hHe_hOplus_sufficiency_claim_allowed": false,
+    "spearman_logAge_h_Oplus_by_family_and_logZ": {
+      "binary_burst|-5.000000": -0.07272727272727274,
+      "binary_burst|-4.000000": -0.15454545454545454,
+      "binary_burst|-3.000000": -0.5454545454545455,
+      "binary_burst|-2.698970": -0.23636363636363636,
+      "binary_burst|-2.522879": 0.13636363636363638,
+      "binary_burst|-2.397940": -0.15454545454545454,
+      "binary_burst|-2.221849": 0.3545454545454546,
+      "binary_burst|-2.096910": 0.6636363636363638,
+      "binary_burst|-2.000000": 0.690909090909091,
+      "binary_burst|-1.853872": 0.790909090909091,
+      "binary_burst|-1.698970": 0.8454545454545455,
+      "binary_burst|-1.522879": 0.8727272727272729,
+      "binary_burst|-1.397940": 0.8727272727272729,
+      "single_burst|-5.000000": -0.990909090909091,
+      "single_burst|-4.000000": -1.0,
+      "single_burst|-3.000000": -0.9727272727272729,
+      "single_burst|-2.698970": -0.9545454545454546,
+      "single_burst|-2.522879": -0.9272727272727275,
+      "single_burst|-2.397940": -0.8727272727272729,
+      "single_burst|-2.221849": -0.6818181818181819,
+      "single_burst|-2.096910": -0.6090909090909091,
+      "single_burst|-2.000000": -0.5454545454545455,
+      "single_burst|-1.853872": -0.29090909090909095,
+      "single_burst|-1.698970": -0.14545454545454548,
+      "single_burst|-1.522879": -0.1272727272727273,
+      "single_burst|-1.397940": -0.14545454545454548
+    },
+    "nonmonotonic_family_metallicity_tracks": 25,
+    "tracks_tested": 26,
+    "one_coordinate_adequate_at_99pct_variance": false
+  },
+  "continuous_sfh": {
+    "durations_Myr": [
+      10.0,
+      30.0,
+      100.0
+    ],
+    "construction": "time integral of burst SSP photon rates at constant SFR",
+    "youngest_age_approximation": "the 1 Myr BPASS value is extended from 0 to 1 Myr",
+    "rows": 78
+  }
+}

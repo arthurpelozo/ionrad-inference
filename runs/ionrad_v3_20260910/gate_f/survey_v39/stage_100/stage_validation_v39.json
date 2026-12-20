@@ -1,0 +1,293 @@
+{
+  "schema_version": 2,
+  "stage": "100",
+  "stage_gate_passed": false,
+  "scientific_diagnostics_use_only_sampler_valid_records": true,
+  "population_reporting_allowed_by_design": false,
+  "population_reporting_allowed_after_sampler_response": false,
+  "population_weights_required": false,
+  "criteria": {
+    "complete_and_integral": true,
+    "failed_fraction": true,
+    "valid_fraction": false,
+    "median_reduced_ppc": true,
+    "posterior_predictive_complete_for_valid_records": true,
+    "posterior_predictive_p_value_extremes": false,
+    "per_line_residuals_and_context_trends": false,
+    "high_boundary_fraction": false
+  },
+  "thresholds": {
+    "maximum_failed_fraction": 0.02,
+    "minimum_valid_fraction": 0.9,
+    "maximum_median_reduced_ppc_chi2": 3.0,
+    "posterior_predictive_p_value_bounds": [
+      0.01,
+      0.99
+    ],
+    "maximum_extreme_posterior_predictive_p_value_fraction": 0.1,
+    "maximum_absolute_median_standardized_line_residual": 0.5,
+    "maximum_absolute_spearman_line_residual_context": 0.2,
+    "minimum_line_residual_pairs": 30,
+    "maximum_line_residual_failure_fraction": 0.2,
+    "maximum_high_boundary_fraction": 0.1,
+    "maximum_prior_dominated_hardness_fraction_for_population_claims": 0.25
+  },
+  "counts": {
+    "expected": 100,
+    "database_records": 100,
+    "success": 100,
+    "failed": 0,
+    "valid": 81,
+    "invalid_success": 19,
+    "missing": 0,
+    "unexpected": 0,
+    "duplicates": 0,
+    "databases": 6
+  },
+  "metrics": {
+    "failed_fraction": 0.0,
+    "valid_fraction": 0.81,
+    "median_reduced_ppc_chi2": 2.2512230559765993,
+    "extreme_posterior_predictive_p_value_fraction": 0.4444444444444444,
+    "high_boundary_fraction": 0.1111111111111111,
+    "prior_dominated_hardness_fraction": 0.20987654320987653,
+    "hardness_population_reporting_allowed": true
+  },
+  "line_residual_diagnostics": {
+    "passed": false,
+    "parse_errors": 0,
+    "expected_lines": [
+      "ArIII7135_Hb",
+      "Ha_Hb",
+      "Hb",
+      "Hd_Hb",
+      "HeI5876_Hb",
+      "Hg_Hb",
+      "NII6584_Hb",
+      "NeIII3869_Hb",
+      "OI6300_Hb",
+      "OII3726_Hb",
+      "OII3729_Hb",
+      "OIII4363_Hb",
+      "OIII5007_Hb",
+      "SII6717_Hb",
+      "SII6731_Hb"
+    ],
+    "failed_lines": [
+      "ArIII7135_Hb",
+      "Hb",
+      "Hd_Hb",
+      "HeI5876_Hb",
+      "Hg_Hb",
+      "NII6584_Hb",
+      "OII3729_Hb",
+      "OIII4363_Hb",
+      "OIII5007_Hb",
+      "SII6717_Hb",
+      "SII6731_Hb"
+    ],
+    "failure_fraction": 0.7333333333333333,
+    "thresholds": {
+      "minimum_pairs": 30,
+      "maximum_absolute_median_standardized_residual": 0.5,
+      "maximum_absolute_spearman_with_context": 0.2,
+      "maximum_line_failure_fraction": 0.2
+    },
+    "by_line": {
+      "ArIII7135_Hb": {
+        "pairs": 79,
+        "median_standardized_residual": 0.22627790309175655,
+        "absolute_standardized_residual_q95": 3.5271602406808418,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.5709834469328141,
+          "log_OIII_Hb": 0.5787731256085686,
+          "log_Ha_EW": 0.6882424537487829,
+          "log_min_primary_SN": 0.5799659201557936
+        },
+        "passed": false
+      },
+      "Ha_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": 0.04486269918608624,
+        "absolute_standardized_residual_q95": 4.56636019442667,
+        "spearman_by_context": {
+          "log_NII_Ha": 0.12956187895212287,
+          "log_OIII_Hb": -0.15420054200542005,
+          "log_Ha_EW": -0.10153568202348691,
+          "log_min_primary_SN": -0.13624661246612468
+        },
+        "passed": true
+      },
+      "Hb": {
+        "pairs": 81,
+        "median_standardized_residual": -0.6623919845087043,
+        "absolute_standardized_residual_q95": 3.166022105025613,
+        "spearman_by_context": {
+          "log_NII_Ha": 0.13351400180668474,
+          "log_OIII_Hb": -0.2856142728093947,
+          "log_Ha_EW": -0.2417795844625113,
+          "log_min_primary_SN": -0.44771906052393856
+        },
+        "passed": false
+      },
+      "Hd_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": 1.022765503326044,
+        "absolute_standardized_residual_q95": 2.9677847914859568,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.0824751580849142,
+          "log_OIII_Hb": 0.0314137308039747,
+          "log_Ha_EW": 0.1929539295392954,
+          "log_min_primary_SN": 0.31059168925022584
+        },
+        "passed": false
+      },
+      "HeI5876_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": 0.31618638965314655,
+        "absolute_standardized_residual_q95": 4.05270484514946,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.3161472448057814,
+          "log_OIII_Hb": 0.5113143631436314,
+          "log_Ha_EW": 0.391260162601626,
+          "log_min_primary_SN": 0.6064363143631436
+        },
+        "passed": false
+      },
+      "Hg_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": 0.07517301128640008,
+        "absolute_standardized_residual_q95": 2.0341748633901684,
+        "spearman_by_context": {
+          "log_NII_Ha": 0.46303071364046977,
+          "log_OIII_Hb": -0.39808039747064133,
+          "log_Ha_EW": -0.5121047877145437,
+          "log_min_primary_SN": -0.44137308039747064
+        },
+        "passed": false
+      },
+      "NII6584_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": -0.4431440648171875,
+        "absolute_standardized_residual_q95": 2.5962736707203415,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.223193315266486,
+          "log_OIII_Hb": 0.13421409214092142,
+          "log_Ha_EW": 0.141576332429991,
+          "log_min_primary_SN": -0.1252710027100271
+        },
+        "passed": false
+      },
+      "NeIII3869_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": -0.45335587710732617,
+        "absolute_standardized_residual_q95": 1.4924247802922483,
+        "spearman_by_context": {
+          "log_NII_Ha": 0.18224932249322492,
+          "log_OIII_Hb": -0.1762646793134598,
+          "log_Ha_EW": -0.10277777777777777,
+          "log_min_primary_SN": -0.1492095754290876
+        },
+        "passed": true
+      },
+      "OI6300_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": -0.29774171253531356,
+        "absolute_standardized_residual_q95": 4.52166501287226,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.1616305329719964,
+          "log_OIII_Hb": 0.08514001806684733,
+          "log_Ha_EW": 0.13100722673893406,
+          "log_min_primary_SN": -0.1984643179765131
+        },
+        "passed": true
+      },
+      "OII3726_Hb": {
+        "pairs": 50,
+        "median_standardized_residual": -0.3868405449387937,
+        "absolute_standardized_residual_q95": 5.428107602566125,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.15178871548619446,
+          "log_OIII_Hb": 0.173781512605042,
+          "log_Ha_EW": 0.08360144057623049,
+          "log_min_primary_SN": -0.07812725090036014
+        },
+        "passed": true
+      },
+      "OII3729_Hb": {
+        "pairs": 51,
+        "median_standardized_residual": -1.538434595367425,
+        "absolute_standardized_residual_q95": 5.868846137913772,
+        "spearman_by_context": {
+          "log_NII_Ha": 0.14316742081447964,
+          "log_OIII_Hb": -0.08108597285067874,
+          "log_Ha_EW": -0.2411764705882353,
+          "log_min_primary_SN": -0.4029864253393665
+        },
+        "passed": false
+      },
+      "OIII4363_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": 0.09417013728689438,
+        "absolute_standardized_residual_q95": 1.9576457261341598,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.02883920505871725,
+          "log_OIII_Hb": -0.044467028003613365,
+          "log_Ha_EW": 0.02393857271906052,
+          "log_min_primary_SN": -0.24656729900632338
+        },
+        "passed": false
+      },
+      "OIII5007_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": -0.06226507962419611,
+        "absolute_standardized_residual_q95": 3.076403952524487,
+        "spearman_by_context": {
+          "log_NII_Ha": 0.13785004516711832,
+          "log_OIII_Hb": -0.2302168021680217,
+          "log_Ha_EW": -0.2139114724480578,
+          "log_min_primary_SN": -0.5107723577235772
+        },
+        "passed": false
+      },
+      "SII6717_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": 0.9856823669158774,
+        "absolute_standardized_residual_q95": 3.0445311163780753,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.08611111111111111,
+          "log_OIII_Hb": 0.0235546522131888,
+          "log_Ha_EW": 0.04067299006323397,
+          "log_min_primary_SN": -0.13489159891598917
+        },
+        "passed": false
+      },
+      "SII6731_Hb": {
+        "pairs": 81,
+        "median_standardized_residual": 0.7976821727256105,
+        "absolute_standardized_residual_q95": 3.4066431347832538,
+        "spearman_by_context": {
+          "log_NII_Ha": -0.13983739837398373,
+          "log_OIII_Hb": 0.04622854561878952,
+          "log_Ha_EW": 0.21720867208672087,
+          "log_min_primary_SN": -0.05115176151761517
+        },
+        "passed": false
+      }
+    }
+  },
+  "population_response_audit": null,
+  "integrity": {
+    "preparation_metadata_passed": true,
+    "shard_layout_passed": true,
+    "metadata_errors": [],
+    "first_missing_row_indices": [],
+    "first_unexpected_row_indices": [],
+    "runtime_v39_manifest_sha256": "F8B66E15A852450B931C7CA833EB3770F5FA9ADDBC5190AEB21A358A6347967A",
+    "survey_amendment_sha256": "0BA60025C3C47CF12CCEF3B6751E34E610B4BC3207DD03B553C3E8AC8C54E8BB",
+    "prebatch_summary_sha256": "1F2921E84710FCB71A066D2B9B50D2F9F208B626F07401E105E24F002D0253BE",
+    "survey_ready_sha256": "25EC557ABE7AACBF61C7EBBD08A0E5927AA61BA2C6A28E0313EDC8E3F468BCA5",
+    "emulator_metrics_sha256": "68EA19FA7F8496F10DB0F7275EFA9FBA43E18069CC680E375BEC45EA88EC57EB",
+    "row_list_sha256": "E01D6697503B3DE3F04B3080B1B0CBAED172ECACB7243A0A138C39033FE34554"
+  }
+}

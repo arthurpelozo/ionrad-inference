@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "scientific_role": "exact posterior model-development comparison of DIG-plus-SII and DIG-only candidates",
+  "diagnostic_only": true,
+  "cases": 8,
+  "fits": 16,
+  "candidate_metrics": {
+    "dig_plus_sii_v407": {
+      "same_family": {
+        "oh12": {
+          "median_bias": -0.09010475159653186,
+          "median_absolute_bias": 0.09010475159653186,
+          "median_68pct_width": 0.23923220539913803,
+          "coverage68": 4,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "logU": {
+          "median_bias": -0.16377376302675228,
+          "median_absolute_bias": 0.300370713441345,
+          "median_68pct_width": 0.603861677348536,
+          "coverage68": 2,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "logNO": {
+          "median_bias": -0.08505058744078547,
+          "median_absolute_bias": 0.16761886464044318,
+          "median_68pct_width": 0.4226079366376717,
+          "coverage68": 3,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "ebv": {
+          "median_bias": 0.0021474191409684568,
+          "median_absolute_bias": 0.014734440077638841,
+          "median_68pct_width": 0.09720442668561657,
+          "coverage68": 4,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "fDIG": {
+          "median_posterior_median": 0.11125702164942364,
+          "coverage95": 0,
+          "cases": 4
+        }
+      },
+      "DIG": {
+        "oh12": {
+          "median_bias": -0.04257365397838697,
+          "median_absolute_bias": 0.04257365397838697,
+          "median_68pct_width": 0.22269038932904817,
+          "coverage68": 3,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "logU": {
+          "median_bias": -0.5601006721768406,
+          "median_absolute_bias": 0.5601006721768406,
+          "median_68pct_width": 0.590259592735345,
+          "coverage68": 1,
+          "coverage95": 2,
+          "cases": 4
+        },
+        "logNO": {
+          "median_bias": -0.03799354566887986,
+          "median_absolute_bias": 0.16494091836557168,
+          "median_68pct_width": 0.31597615707294596,
+          "coverage68": 1,
+          "coverage95": 3,
+          "cases": 4
+        },
+        "ebv": {
+          "median_bias": 0.01548858047850496,
+          "median_absolute_bias": 0.027933952629344533,
+          "median_68pct_width": 0.09756468749744182,
+          "coverage68": 3,
+          "coverage95": 3,
+          "cases": 4
+        },
+        "fDIG": {
+          "median_posterior_median": 0.13916157256732903,
+          "coverage95": 2,
+          "cases": 4
+        }
+      }
+    },
+    "dig_only_v408": {
+      "same_family": {
+        "oh12": {
+          "median_bias": -0.1065129072961728,
+          "median_absolute_bias": 0.1065129072961728,
+          "median_68pct_width": 0.26712886312321116,
+          "coverage68": 2,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "logU": {
+          "median_bias": 0.013431864933269644,
+          "median_absolute_bias": 0.17364194931411336,
+          "median_68pct_width": 0.5231162045048379,
+          "coverage68": 2,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "logNO": {
+          "median_bias": -0.008386138454981706,
+          "median_absolute_bias": 0.13675643076203897,
+          "median_68pct_width": 0.41718443408336603,
+          "coverage68": 4,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "ebv": {
+          "median_bias": 0.003254418735524303,
+          "median_absolute_bias": 0.015395367002763866,
+          "median_68pct_width": 0.09785513358453264,
+          "coverage68": 4,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "fDIG": {
+          "median_posterior_median": 0.09988243544688905,
+          "coverage95": 0,
+          "cases": 4
+        }
+      },
+      "DIG": {
+        "oh12": {
+          "median_bias": -0.055086954156086776,
+          "median_absolute_bias": 0.055086954156086776,
+          "median_68pct_width": 0.24779420716109346,
+          "coverage68": 3,
+          "coverage95": 4,
+          "cases": 4
+        },
+        "logU": {
+          "median_bias": -0.42332361004463137,
+          "median_absolute_bias": 0.42332361004463137,
+          "median_68pct_width": 0.4802777107331442,
+          "coverage68": 1,
+          "coverage95": 2,
+          "cases": 4
+        },
+        "logNO": {
+          "median_bias": -0.0014942814099741242,
+          "median_absolute_bias": 0.13710953156985345,
+          "median_68pct_width": 0.3051514407912984,
+          "coverage68": 2,
+          "coverage95": 3,
+          "cases": 4
+        },
+        "ebv": {
+          "median_bias": 0.01476298467878534,
+          "median_absolute_bias": 0.02635422463593458,
+          "median_68pct_width": 0.09974117323622798,
+          "coverage68": 3,
+          "coverage95": 3,
+          "cases": 4
+        },
+        "fDIG": {
+          "median_posterior_median": 0.13969661750257042,
+          "coverage95": 3,
+          "cases": 4
+        }
+      }
+    }
+  },
+  "production_authorized": false,
+  "independent_confirmation_required": true,
+  "provenance": {
+    "settings_sha256": "3ED4EF6A67DEB9A55FE37F87141D9BE1823C3AF7614D75E7ADA1C98713672681",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_v405_sha256": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+    "likelihood_v406_sha256": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+    "likelihood_v407_sha256": "14E654FB31EA2F638DEC6AFC4FD3BA2A813AC43B56CE4BD931BC160336031FFD",
+    "likelihood_v408_sha256": "C4011A2AA955DDAB8D705702A61E573A850FE54AA739B07FB8AF5027FF7E62AD",
+    "screen_v407_sha256": "48EA35E2505D80B20619D2BDF4D604193B7E5AE538B5C01E85434EDF0E52C505",
+    "screen_v408_sha256": "742B1D022AB3495038F2C418DD64843BF5FDAE2D4F12A244ACE4781B97CDCC8F",
+    "sampler_sha256": "B4730EA3547162D36B1D11CFD21FBB16D16D4D9175B3A5D3A2A14302255C5556",
+    "runner_sha256": "F72AF69E3D62AB9D7F060DF1CD96610EF6F717691510B8B324BAB7225E325DA7"
+  }
+}

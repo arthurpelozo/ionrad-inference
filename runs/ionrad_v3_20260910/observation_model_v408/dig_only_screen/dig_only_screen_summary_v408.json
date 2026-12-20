@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "scientific_role": "focused MAP ablation of DIG-only versus SII-only and DIG-plus-SII candidates",
+  "diagnostic_only": true,
+  "cases_expected": 22,
+  "cases_successful": 22,
+  "same_family_metrics": {
+    "oh12": {
+      "median_absolute_bias": 0.1209193107452915,
+      "maximum_allowed": 0.2,
+      "passed": true
+    },
+    "logU": {
+      "median_absolute_bias": 0.10351769163483548,
+      "maximum_allowed": 0.3,
+      "passed": true
+    },
+    "logNO": {
+      "median_absolute_bias": 0.1608288453915435,
+      "maximum_allowed": 0.25,
+      "passed": true
+    },
+    "lognH": {
+      "median_absolute_bias": 0.2703141883854565,
+      "maximum_allowed": 0.35,
+      "passed": true
+    },
+    "ebv": {
+      "median_absolute_bias": 0.07944367102087713,
+      "maximum_allowed": 0.12,
+      "passed": true
+    }
+  },
+  "DIG_f0p40": {
+    "cases": 8,
+    "median_logU_bias": -0.27979456172330186,
+    "maximum_absolute_allowed": 0.3,
+    "passed": true,
+    "median_recovered_fDIG": 5.320180404549945e-05,
+    "median_absolute_fDIG_error": 0.3999467981959545,
+    "cases_with_map_fDIG_above_0p20": 1,
+    "truth_fDIG": 0.4
+  },
+  "same_family_fDIG": {
+    "median": 0.007234844389674701,
+    "maximum": 0.13518649090581866
+  },
+  "screen_passed": true,
+  "decision": "eligible_for_small_exact_prospective_comparison",
+  "production_authorized": false,
+  "mixture_covariance_calibration_still_required": true,
+  "rows_sha256": "000888D01B3D785EC8E707E93845942E0A92F592A408E39CD2A6B858EEC76D44",
+  "provenance": {
+    "settings_sha256": "742B1D022AB3495038F2C418DD64843BF5FDAE2D4F12A244ACE4781B97CDCC8F",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_v405_sha256": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+    "likelihood_v408_sha256": "C4011A2AA955DDAB8D705702A61E573A850FE54AA739B07FB8AF5027FF7E62AD",
+    "expanded_summary_sha256": "BE775F49ADE3158887FDC7F11AB2C2547F3EC8CDA909328DFB03195C7EF498AA",
+    "supplemental_manifest_sha256": "2C4408931014ABCB060CFCFDC3F23D54F2804BC9EB7AA2A7462DAB2BA7771771",
+    "inference_v408_sha256": "F00A8F1B2D3CC0AA5DE4DC4B242268214B1304C18EBDEC5D7CB5E7CE57D8AEB6",
+    "runner_sha256": "3F1D1DD184CD4165A23AF6E4694E44A3F3FBF8FD36C5FF002F73DCADC6648F85"
+  }
+}

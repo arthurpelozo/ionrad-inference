@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "case_id": 1,
+  "model_id": "va00591",
+  "replicate": 1,
+  "status": "success",
+  "valid": false,
+  "truth": [
+    7.447119588870555,
+    -3.517409407533705,
+    -0.3150866515934467,
+    2.856754744425416,
+    6.74551620958373,
+    -2.788291950523853,
+    0.06945287264331403,
+    2.0
+  ],
+  "derived_truth": [
+    -0.6417632173525174,
+    -1.1819866721952348,
+    -1.597823329021102,
+    -3.3443082212290784
+  ],
+  "sampler_diagnostics": [
+    {
+      "steps": 70000,
+      "burn_in": 8981,
+      "tau": [
+        2993.4420567920574,
+        2992.185648244484,
+        1853.0140130852171,
+        1644.2840624746832,
+        521.9168091948723,
+        1291.3148109347762,
+        475.7977976994178,
+        451.4741441196642
+      ],
+      "ess": [
+        978.4428575640407,
+        978.8537023825354,
+        1580.620534608609,
+        1781.2688615323095,
+        5611.8368835796755,
+        2268.1626317596215,
+        6155.791418459489,
+        6487.441281296688
+      ],
+      "acceptance_fraction": 0.2774782738095238,
+      "iat_ess_converged": false,
+      "acceptance_passed": true,
+      "ensemble_passed": false,
+      "backend": "preallocated_vectorized_v34",
+      "backend_capacity_steps": 70000,
+      "walker_evaluation": "single_numpy_batch"
+    }
+  ],
+  "restart_max_median_difference_sigma": 0.0,
+  "restart_consistency_passed": true,
+  "provenance": {
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "sampler_amendment_sha256": "F61D7189685FFFE5C96D74B09577056AB36677CB1A7FAFF8285D8E85F421425F",
+    "sampler_manifest_sha256": "7F2FE6B4627A01B605E2939F7916E006F89F51787F8AE33E48447EB8BAFCF428",
+    "runtime_amendment_sha256": "35BA0FF57D08B5F52C2A1D843D7A8A75BEAF992502CFEA122D8BAB37D5432978",
+    "runtime_manifest_sha256": "39D236C19EEEE05253C183EBCC50C803790C0293FD7691C975562A41EAF4CCF3",
+    "vectorization_diagnostic_sha256": "CD8777850022D4E8EBEC131547481FF504DAAF6A701D53587F4DB3A1E81C3247"
+  },
+  "elapsed_seconds": 1292.104880400002
+}

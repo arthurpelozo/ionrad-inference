@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scientific_role": "pre-batch unique-target audit of the selected MPA/JHU spectrum sample",
+  "input_primary_spectra": 179858,
+  "canonical_unique_targets": 168211,
+  "removed_repeat_spectra": 11647,
+  "fraction_removed_as_repeats": 0.0647566413503986,
+  "duplicate_definition": {
+    "source": "data\\reference\\all_matches_dr7.dat",
+    "source_sha256": "CA0702AD73EEC82EB37B1C08FCBDA6F9679196CD905826D083E1DE33D933BB97",
+    "maximum_velocity_separation_km_s": 100.0,
+    "graph_rule": "connected components among selected spectra"
+  },
+  "canonical_choice": "maximum minimum raw S/N over Ha,Hb,OIII5007,NII6584; then spectrum median S/N; then source-row index",
+  "repeat_diagnostics": {
+    "candidate_selected_pairs": 14885,
+    "reciprocal_closure_pairs": 14885,
+    "reciprocal_closure_matches_direct_scan": true,
+    "rows_led_by_unselected_spectra_with_multiple_selected_members": 387,
+    "accepted_pairs_below_velocity_cut": 14864,
+    "connected_components": 168211,
+    "repeat_components": 9673,
+    "rows_in_repeat_components": 21320,
+    "largest_repeat_component": 9
+  },
+  "canonical_rows": "runs\\ionrad_v3_20260910\\prebatch_v39\\canonical_primary_spectra.csv.gz",
+  "canonical_rows_sha256": "7625A790787E8E66B649616E1ED6D928F0686E3E56CB78FFE7E66996A4988A9C",
+  "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+  "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+  "selected_catalog_sha256": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+  "population_interpretation": "unique targets with at least one spectrum satisfying the frozen four-line/BPT/EW selection"
+}

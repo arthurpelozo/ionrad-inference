@@ -1,0 +1,371 @@
+{
+  "schema_version": 2,
+  "scientific_role": "post-grid noise-aware pre-emulator support amendment",
+  "emulator_training_gate_passed": true,
+  "full_survey_authorized": false,
+  "original_noiseless_range_gate_passed": false,
+  "inherited_core_multivariate_gate_passed": true,
+  "support": {
+    "comparison_space": "linear_catalog_flux_with_inflated_line_errors_and_calibration_floor",
+    "selection_conditioning": "same immutable primary sample; no additional numerator S/N cut",
+    "selection_caveat": "The binomial bound is an operational gross-support reference, not a formal p-value after BPT/EW/line-detection selection. The frozen selection-forward simulation and posterior-predictive stage gates remain required.",
+    "extinction_bounds": [
+      0.0,
+      1.5
+    ],
+    "contrast_sigma": 3.0,
+    "per_observation_two_sided_probability_upper_bound_under_independent_gaussian_noise": 0.002699796063260186,
+    "familywise_alpha": 0.01,
+    "by_target": {
+      "Ha_Hb": {
+        "usable_observations": 179858,
+        "model_ratio_bounds": [
+          2.7449486230011786,
+          12.866564745997719
+        ],
+        "count_beyond_3sigma": 35,
+        "count_beyond_configured_sigma": 35,
+        "count_beyond_4sigma": 13,
+        "count_beyond_5sigma": 7,
+        "maximum_contrast_sigma": 5.880688859492073,
+        "binomial_upper_count_at_familywise_alpha": 557,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "Hg_Hb": {
+        "usable_observations": 179755,
+        "model_ratio_bounds": [
+          0.21392419445119323,
+          0.546708216920983
+        ],
+        "count_beyond_3sigma": 8,
+        "count_beyond_configured_sigma": 8,
+        "count_beyond_4sigma": 2,
+        "count_beyond_5sigma": 1,
+        "maximum_contrast_sigma": 5.144895056605076,
+        "binomial_upper_count_at_familywise_alpha": 557,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "Hd_Hb": {
+        "usable_observations": 179625,
+        "model_ratio_bounds": [
+          0.07987578328489467,
+          0.30260047281323876
+        ],
+        "count_beyond_3sigma": 109,
+        "count_beyond_configured_sigma": 109,
+        "count_beyond_4sigma": 27,
+        "count_beyond_5sigma": 11,
+        "maximum_contrast_sigma": 10.236575361073909,
+        "binomial_upper_count_at_familywise_alpha": 557,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "OIII5007_Hb": {
+        "usable_observations": 179858,
+        "model_ratio_bounds": [
+          0.00031163297045101106,
+          28.485298449693573
+        ],
+        "count_beyond_3sigma": 0,
+        "count_beyond_configured_sigma": 0,
+        "count_beyond_4sigma": 0,
+        "count_beyond_5sigma": 0,
+        "maximum_contrast_sigma": -2.4573978417777806,
+        "binomial_upper_count_at_familywise_alpha": 557,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "OIII4363_Hb": {
+        "usable_observations": 179759,
+        "model_ratio_bounds": [
+          5.147669247559937e-07,
+          0.24196342637151108
+        ],
+        "count_beyond_3sigma": 33,
+        "count_beyond_configured_sigma": 33,
+        "count_beyond_4sigma": 8,
+        "count_beyond_5sigma": 6,
+        "maximum_contrast_sigma": 10.751406061519042,
+        "binomial_upper_count_at_familywise_alpha": 557,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "NII6584_Hb": {
+        "usable_observations": 179858,
+        "model_ratio_bounds": [
+          0.0003732599042731098,
+          46.28360132327824
+        ],
+        "count_beyond_3sigma": 0,
+        "count_beyond_configured_sigma": 0,
+        "count_beyond_4sigma": 0,
+        "count_beyond_5sigma": 0,
+        "maximum_contrast_sigma": -2.446359142292256,
+        "binomial_upper_count_at_familywise_alpha": 557,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "OII3726_Hb": {
+        "usable_observations": 168023,
+        "model_ratio_bounds": [
+          0.0024090935693490897,
+          4.413625173927005
+        ],
+        "count_beyond_3sigma": 5,
+        "count_beyond_configured_sigma": 5,
+        "count_beyond_4sigma": 0,
+        "count_beyond_5sigma": 0,
+        "maximum_contrast_sigma": 3.9430622470143377,
+        "binomial_upper_count_at_familywise_alpha": 523,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "OII3729_Hb": {
+        "usable_observations": 168875,
+        "model_ratio_bounds": [
+          0.002612405019665984,
+          5.528788754092046
+        ],
+        "count_beyond_3sigma": 18,
+        "count_beyond_configured_sigma": 18,
+        "count_beyond_4sigma": 8,
+        "count_beyond_5sigma": 6,
+        "maximum_contrast_sigma": 12.884681763647375,
+        "binomial_upper_count_at_familywise_alpha": 525,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "SII6717_Hb": {
+        "usable_observations": 179185,
+        "model_ratio_bounds": [
+          0.0013789949988092403,
+          10.25024260850678
+        ],
+        "count_beyond_3sigma": 1,
+        "count_beyond_configured_sigma": 1,
+        "count_beyond_4sigma": 0,
+        "count_beyond_5sigma": 0,
+        "maximum_contrast_sigma": 3.7710363969892855,
+        "binomial_upper_count_at_familywise_alpha": 555,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "SII6731_Hb": {
+        "usable_observations": 179121,
+        "model_ratio_bounds": [
+          0.0012625763511019568,
+          8.484720753848272
+        ],
+        "count_beyond_3sigma": 6,
+        "count_beyond_configured_sigma": 6,
+        "count_beyond_4sigma": 6,
+        "count_beyond_5sigma": 6,
+        "maximum_contrast_sigma": 27.499062448804846,
+        "binomial_upper_count_at_familywise_alpha": 555,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "OI6300_Hb": {
+        "usable_observations": 179483,
+        "model_ratio_bounds": [
+          0.00020335487077534798,
+          3.559318021150414
+        ],
+        "count_beyond_3sigma": 5,
+        "count_beyond_configured_sigma": 5,
+        "count_beyond_4sigma": 2,
+        "count_beyond_5sigma": 1,
+        "maximum_contrast_sigma": 21.688137807580787,
+        "binomial_upper_count_at_familywise_alpha": 556,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "HeI5876_Hb": {
+        "usable_observations": 179488,
+        "model_ratio_bounds": [
+          0.03786472295456057,
+          0.3585086302549774
+        ],
+        "count_beyond_3sigma": 16,
+        "count_beyond_configured_sigma": 16,
+        "count_beyond_4sigma": 8,
+        "count_beyond_5sigma": 5,
+        "maximum_contrast_sigma": 33.02570254541882,
+        "binomial_upper_count_at_familywise_alpha": 556,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "ArIII7135_Hb": {
+        "usable_observations": 176995,
+        "model_ratio_bounds": [
+          0.0031290824261275283,
+          1.0766015672647826
+        ],
+        "count_beyond_3sigma": 167,
+        "count_beyond_configured_sigma": 167,
+        "count_beyond_4sigma": 34,
+        "count_beyond_5sigma": 9,
+        "maximum_contrast_sigma": 28.577044074636408,
+        "binomial_upper_count_at_familywise_alpha": 549,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      },
+      "NeIII3869_Hb": {
+        "usable_observations": 179385,
+        "model_ratio_bounds": [
+          2.684005684163878e-05,
+          1.4628933444722918
+        ],
+        "count_beyond_3sigma": 6,
+        "count_beyond_configured_sigma": 6,
+        "count_beyond_4sigma": 2,
+        "count_beyond_5sigma": 1,
+        "maximum_contrast_sigma": 8.70585813274043,
+        "binomial_upper_count_at_familywise_alpha": 556,
+        "unselected_gaussian_reference_pvalue_not_a_formal_selected_sample_pvalue": 1.0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "balmer_and_repeat_diagnostics": {
+    "high_snr_threshold_formal": 20.0,
+    "high_snr_spectra": 10899,
+    "model_intrinsic_Hd_Hg_maximum": 0.575197505197505,
+    "observed_Hd_Hg_median": 0.5511788788368981,
+    "observed_above_model_maximum": 2196,
+    "observed_above_model_maximum_by_3_formal_sigma": 29,
+    "high_ratio_outlier_source_rows": [
+      11661,
+      11936,
+      31595,
+      32806,
+      113226,
+      141579,
+      166060,
+      171301,
+      412222,
+      436735,
+      440487,
+      449849,
+      568397,
+      605727,
+      664958,
+      670791,
+      705120,
+      757318,
+      780220,
+      818267,
+      822077,
+      851121,
+      853544,
+      865787,
+      870644,
+      872975,
+      888315,
+      917935,
+      920079
+    ],
+    "median_Hd_fit_chisq_outlier": 5.595158100128174,
+    "median_Hd_fit_chisq_other": 2.2636609077453613,
+    "median_Hg_fit_chisq_outlier": 9.375234603881836,
+    "median_Hg_fit_chisq_other": 4.334279298782349,
+    "unique_repeat_pairs_after_velocity_cut": 18174,
+    "repeat_error_diagnostics": {
+      "Hd_Hg": {
+        "5": {
+          "pairs": 9297,
+          "normalized_mad": 1.098397341908258,
+          "fraction_above_3sigma": 0.0072066257932666454,
+          "fraction_above_4sigma": 0.0008604926320318382
+        },
+        "10": {
+          "pairs": 3465,
+          "normalized_mad": 1.1302959305219427,
+          "fraction_above_3sigma": 0.010678210678210679,
+          "fraction_above_4sigma": 0.001443001443001443
+        },
+        "20": {
+          "pairs": 760,
+          "normalized_mad": 1.184251588655213,
+          "fraction_above_3sigma": 0.014473684210526316,
+          "fraction_above_4sigma": 0.0013157894736842105
+        }
+      },
+      "ArIII_Hb": {
+        "5": {
+          "pairs": 1767,
+          "normalized_mad": 1.0800339560400565,
+          "fraction_above_3sigma": 0.015280135823429542,
+          "fraction_above_4sigma": 0.0022637238256932655
+        },
+        "10": {
+          "pairs": 635,
+          "normalized_mad": 1.275320905611012,
+          "fraction_above_3sigma": 0.03307086614173228,
+          "fraction_above_4sigma": 0.006299212598425197
+        },
+        "20": {
+          "pairs": 179,
+          "normalized_mad": 1.5400459786078002,
+          "fraction_above_3sigma": 0.061452513966480445,
+          "fraction_above_4sigma": 0.0223463687150838
+        }
+      }
+    },
+    "outlier_repeat_comparisons": [
+      {
+        "source_row": 11661,
+        "repeat_source_row": 12176,
+        "repeat_Hd_Hg": 0.5945029178574225,
+        "repeat_above_model_max": true
+      },
+      {
+        "source_row": 11936,
+        "repeat_source_row": 11428,
+        "repeat_Hd_Hg": 0.6284973117724979,
+        "repeat_above_model_max": true
+      },
+      {
+        "source_row": 171301,
+        "repeat_source_row": 170821,
+        "repeat_Hd_Hg": 0.55622186772728,
+        "repeat_above_model_max": false
+      },
+      {
+        "source_row": 917935,
+        "repeat_source_row": 315861,
+        "repeat_Hd_Hg": 0.5525252963001901,
+        "repeat_above_model_max": false
+      }
+    ],
+    "diagnostic_complete": true
+  },
+  "required_followup": {
+    "high_sigma_tail_lines": [
+      "Hd_Hb",
+      "ArIII7135_Hb"
+    ],
+    "stage_100_and_1000_specific_line_gate": [
+      "Ha_Hb",
+      "Hg_Hb",
+      "Hd_Hb",
+      "HeI5876_Hb",
+      "OIII4363_Hb",
+      "ArIII7135_Hb"
+    ],
+    "note": "The 3-sigma support gate allows emulator training only; posterior-predictive, recovery, selection, and line-specific stage gates remain mandatory before the large survey."
+  },
+  "provenance": {
+    "grid_sha256": "1744EE1C3BD36E52152AEDAC68BBCA6BD0B5635B9FECD356FE7206718E98B3EA",
+    "selected_catalog_sha256": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "amendment_manifest_sha256": "7721E8139BFF2A76C476512E8BC7194CF97B0F19F2A68B62C6525DDA28DD2C91",
+    "amendment_config_sha256": "C1E5EB93C84E6B909BE6E11EBDB427FA0C12B7B607F2AB2F092893056021C342",
+    "official_duplicate_index_sha256": "CA0702AD73EEC82EB37B1C08FCBDA6F9679196CD905826D083E1DE33D933BB97",
+    "original_domain_report_sha256": "4F0188F99ACCF0C2478A6F19EC5A8603283046F5CA09C2721D2990ECD70D9859"
+  }
+}

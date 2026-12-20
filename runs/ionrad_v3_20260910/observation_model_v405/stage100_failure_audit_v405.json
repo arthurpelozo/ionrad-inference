@@ -1,0 +1,946 @@
+{
+  "schema_version": 1,
+  "scientific_role": "read-only diagnosis of the frozen v4.0.3 real-data failures",
+  "changes_v403_verdict": false,
+  "cases": 100,
+  "sampler_valid": 89,
+  "extreme_ppc_valid": 22,
+  "stress_groups": {
+    "bpt_near_kauffmann_boundary": {
+      "cases": 8,
+      "sampler_valid": 6,
+      "extreme_ppc": 0,
+      "median_ppc_p_value_valid": 0.5155038759689923,
+      "median_Ha_EW_A": 37.676834,
+      "median_residuals_valid": {
+        "Hb": 0.43091723363246576,
+        "OII3727sum_Hb": -0.8701301933333172,
+        "Ha_Hb": 0.0013553262398647986,
+        "Hg_Hb": 0.23100929253647037,
+        "OIII5007_Hb": -0.13154500969672944,
+        "OIII4363_Hb": 0.8926490756305434,
+        "NII6584_Hb": -0.5447761659615222,
+        "SII6717_Hb": 0.6733268469242366,
+        "SII6731_Hb": 0.7923942199095877,
+        "HeI5876_Hb": -0.024775237656630145,
+        "ArIII7135_Hb": -1.084670110834439,
+        "NeIII3869_Hb": 1.0584234868674174,
+        "Hd_Hb": 0.1688484908597631,
+        "OI6300_Hb": 0.2951397271495672
+      }
+    },
+    "ew_near_14A_cut": {
+      "cases": 8,
+      "sampler_valid": 3,
+      "extreme_ppc": 0,
+      "median_ppc_p_value_valid": 0.7209302325581395,
+      "median_Ha_EW_A": 14.0006695,
+      "median_residuals_valid": {
+        "Hb": 0.7296844485166837,
+        "OII3727sum_Hb": -1.051553484577273,
+        "Ha_Hb": 0.06038307957156741,
+        "Hg_Hb": 0.31985656245965716,
+        "OIII5007_Hb": 0.35027668227448716,
+        "OIII4363_Hb": -0.1793126947900506,
+        "NII6584_Hb": 0.06055329809832605,
+        "SII6717_Hb": 0.8567238347259968,
+        "SII6731_Hb": 0.16231333946665652,
+        "HeI5876_Hb": -0.1035650124304627,
+        "ArIII7135_Hb": -0.3375732935379996,
+        "NeIII3869_Hb": 0.18875404967586962,
+        "Hd_Hb": 0.5211302692357319,
+        "OI6300_Hb": -0.697122048335175
+      }
+    },
+    "extreme_negative_weak_line_sn": {
+      "cases": 8,
+      "sampler_valid": 7,
+      "extreme_ppc": 7,
+      "median_ppc_p_value_valid": 0.007751937984496124,
+      "median_Ha_EW_A": 27.3291665,
+      "median_residuals_valid": {
+        "Hb": 2.109551655682713,
+        "OII3727sum_Hb": -1.1150501586022408,
+        "Ha_Hb": -5.881827314828197,
+        "Hg_Hb": 2.3451888137907844,
+        "OIII5007_Hb": 1.5084553847298618,
+        "OIII4363_Hb": -0.02536135240786247,
+        "NII6584_Hb": -1.323596067221503,
+        "SII6717_Hb": -2.696082057323297,
+        "SII6731_Hb": -4.669742600924726,
+        "HeI5876_Hb": -0.9930007274991386,
+        "ArIII7135_Hb": -3.7213997803303736,
+        "NeIII3869_Hb": 0.01401325812750885,
+        "Hd_Hb": 0.8413755133971059,
+        "OI6300_Hb": -4.6580618085280445
+      }
+    },
+    "high_ArIII7135_sn": {
+      "cases": 8,
+      "sampler_valid": 8,
+      "extreme_ppc": 2,
+      "median_ppc_p_value_valid": 0.07751937984496124,
+      "median_Ha_EW_A": 1628.6143499999998,
+      "median_residuals_valid": {
+        "Hb": -0.8563735736408298,
+        "OII3727sum_Hb": null,
+        "Ha_Hb": -0.2192458514900965,
+        "Hg_Hb": 0.274022256611421,
+        "OIII5007_Hb": -0.2933809016600019,
+        "OIII4363_Hb": -0.06431071802095899,
+        "NII6584_Hb": -0.07828690400906507,
+        "SII6717_Hb": 0.31461357872959433,
+        "SII6731_Hb": 0.3539058296494365,
+        "HeI5876_Hb": 1.4194591371989678,
+        "ArIII7135_Hb": 1.565936696803764,
+        "NeIII3869_Hb": -0.1313161726437539,
+        "Hd_Hb": 0.7294217560135463,
+        "OI6300_Hb": -1.2036785946109634
+      }
+    },
+    "high_HeI5876_sn": {
+      "cases": 8,
+      "sampler_valid": 8,
+      "extreme_ppc": 2,
+      "median_ppc_p_value_valid": 0.031007751937984496,
+      "median_Ha_EW_A": 608.86825,
+      "median_residuals_valid": {
+        "Hb": -1.4039729734613196,
+        "OII3727sum_Hb": -0.744887770141709,
+        "Ha_Hb": -0.33834173972811044,
+        "Hg_Hb": 0.6496635581640644,
+        "OIII5007_Hb": -0.28868231504130626,
+        "OIII4363_Hb": -0.16541459648555215,
+        "NII6584_Hb": -0.3189909619661624,
+        "SII6717_Hb": 0.4816139861157559,
+        "SII6731_Hb": 0.45432510446503815,
+        "HeI5876_Hb": 2.770982294238173,
+        "ArIII7135_Hb": 0.7183767900622633,
+        "NeIII3869_Hb": -0.02581963772781116,
+        "Hd_Hb": 1.9980013311533278,
+        "OI6300_Hb": 0.0054994021550759655
+      }
+    },
+    "high_NeIII3869_sn": {
+      "cases": 8,
+      "sampler_valid": 8,
+      "extreme_ppc": 2,
+      "median_ppc_p_value_valid": 0.06589147286821706,
+      "median_Ha_EW_A": 748.21297,
+      "median_residuals_valid": {
+        "Hb": -0.9503535360473658,
+        "OII3727sum_Hb": -0.4823796970922719,
+        "Ha_Hb": -0.3764863779620209,
+        "Hg_Hb": 0.6185116484644176,
+        "OIII5007_Hb": -0.13528011961675956,
+        "OIII4363_Hb": 0.11995277241247922,
+        "NII6584_Hb": -0.36233122915987764,
+        "SII6717_Hb": 0.9285781074068813,
+        "SII6731_Hb": 0.6489442234173594,
+        "HeI5876_Hb": 1.9556321672704002,
+        "ArIII7135_Hb": 0.8498997942006136,
+        "NeIII3869_Hb": -0.29722371274492543,
+        "Hd_Hb": 1.6283299212179105,
+        "OI6300_Hb": -0.3179948391385931
+      }
+    },
+    "high_OI6300_sn": {
+      "cases": 8,
+      "sampler_valid": 8,
+      "extreme_ppc": 2,
+      "median_ppc_p_value_valid": 0.21317829457364343,
+      "median_Ha_EW_A": 361.26286500000003,
+      "median_residuals_valid": {
+        "Hb": -0.9991688939480866,
+        "OII3727sum_Hb": -1.083841590620028,
+        "Ha_Hb": 0.03595648563066708,
+        "Hg_Hb": 0.553972213916716,
+        "OIII5007_Hb": -0.23571820279113248,
+        "OIII4363_Hb": 0.04772700750282059,
+        "NII6584_Hb": -0.0799440731123698,
+        "SII6717_Hb": 0.855633949619425,
+        "SII6731_Hb": 0.8769762772708956,
+        "HeI5876_Hb": 1.0738793697179863,
+        "ArIII7135_Hb": 0.10223636035653566,
+        "NeIII3869_Hb": -0.4813529482919154,
+        "Hd_Hb": 2.5461289088265144,
+        "OI6300_Hb": -0.8813693798637772
+      }
+    },
+    "high_OIII4363_sn": {
+      "cases": 8,
+      "sampler_valid": 8,
+      "extreme_ppc": 2,
+      "median_ppc_p_value_valid": 0.13565891472868216,
+      "median_Ha_EW_A": 1350.33755,
+      "median_residuals_valid": {
+        "Hb": -0.282847379814011,
+        "OII3727sum_Hb": -0.7516736849383856,
+        "Ha_Hb": -0.3781807418234363,
+        "Hg_Hb": 0.4780540067183501,
+        "OIII5007_Hb": 0.2895134672424046,
+        "OIII4363_Hb": 0.4173344259720595,
+        "NII6584_Hb": -0.44188766126127765,
+        "SII6717_Hb": 1.64712102767393,
+        "SII6731_Hb": 1.5355708100920085,
+        "HeI5876_Hb": 0.5293847082892837,
+        "ArIII7135_Hb": 1.3529741298401425,
+        "NeIII3869_Hb": -0.46681959860121647,
+        "Hd_Hb": 1.9457944987710012,
+        "OI6300_Hb": 1.3169814475683104
+      }
+    },
+    "high_SII_doublet_ratio": {
+      "cases": 8,
+      "sampler_valid": 7,
+      "extreme_ppc": 2,
+      "median_ppc_p_value_valid": 0.2248062015503876,
+      "median_Ha_EW_A": 58.3250235,
+      "median_residuals_valid": {
+        "Hb": 0.4186508740251568,
+        "OII3727sum_Hb": -0.7460197416193344,
+        "Ha_Hb": 0.016877120831845803,
+        "Hg_Hb": 0.2523221826846934,
+        "OIII5007_Hb": -0.12337233179906021,
+        "OIII4363_Hb": 0.6311155218916408,
+        "NII6584_Hb": -0.33261955340633415,
+        "SII6717_Hb": 2.1990865541818296,
+        "SII6731_Hb": 0.6363542143783874,
+        "HeI5876_Hb": -0.09999422944135553,
+        "ArIII7135_Hb": -1.004790191269933,
+        "NeIII3869_Hb": -0.08205363210870266,
+        "Hd_Hb": 0.12197517337154143,
+        "OI6300_Hb": -0.6021920140838224
+      }
+    },
+    "high_balmer_decrement": {
+      "cases": 8,
+      "sampler_valid": 8,
+      "extreme_ppc": 2,
+      "median_ppc_p_value_valid": 0.3565891472868217,
+      "median_Ha_EW_A": 19.7473595,
+      "median_residuals_valid": {
+        "Hb": -0.6826985869281836,
+        "OII3727sum_Hb": -0.6120670181473656,
+        "Ha_Hb": 1.393991712955929,
+        "Hg_Hb": 0.9941534654475436,
+        "OIII5007_Hb": 0.29571924027431196,
+        "OIII4363_Hb": 0.4470572719206689,
+        "NII6584_Hb": -0.041445526778307706,
+        "SII6717_Hb": 0.44139864118891725,
+        "SII6731_Hb": 0.6228416571429858,
+        "HeI5876_Hb": 0.05555436374925496,
+        "ArIII7135_Hb": -1.204111868643909,
+        "NeIII3869_Hb": 0.10708134802000469,
+        "Hd_Hb": 0.6558628836118845,
+        "OI6300_Hb": -0.7236042188971636
+      }
+    },
+    "low_SII_doublet_ratio": {
+      "cases": 8,
+      "sampler_valid": 8,
+      "extreme_ppc": 0,
+      "median_ppc_p_value_valid": 0.25193798449612403,
+      "median_Ha_EW_A": 44.473150000000004,
+      "median_residuals_valid": {
+        "Hb": 0.5371663905335129,
+        "OII3727sum_Hb": -1.1292961255359224,
+        "Ha_Hb": -0.018445615833610318,
+        "Hg_Hb": 0.29382891342863604,
+        "OIII5007_Hb": 0.22712661576456622,
+        "OIII4363_Hb": 0.3200487232064665,
+        "NII6584_Hb": -0.5924503613050631,
+        "SII6717_Hb": 0.9034781322558634,
+        "SII6731_Hb": 2.057368152243485,
+        "HeI5876_Hb": 0.3601772965862176,
+        "ArIII7135_Hb": -0.6258189105630907,
+        "NeIII3869_Hb": 0.06547063810593565,
+        "Hd_Hb": 0.2487962869872004,
+        "OI6300_Hb": 1.7479963233006806
+      }
+    },
+    "multivariate_observable_extreme": {
+      "cases": 4,
+      "sampler_valid": 4,
+      "extreme_ppc": 1,
+      "median_ppc_p_value_valid": 0.20155038759689925,
+      "median_Ha_EW_A": 1368.5409,
+      "median_residuals_valid": {
+        "Hb": 0.2675133006898034,
+        "OII3727sum_Hb": 0.7910068687996437,
+        "Ha_Hb": 0.10493905129368483,
+        "Hg_Hb": -0.19306741989347947,
+        "OIII5007_Hb": 0.15510059536926746,
+        "OIII4363_Hb": 0.7232974536259542,
+        "NII6584_Hb": -0.05173281092214937,
+        "SII6717_Hb": 1.3368987883211296,
+        "SII6731_Hb": 1.8761613230982992,
+        "HeI5876_Hb": -0.3333551794421541,
+        "ArIII7135_Hb": 0.5375606009592098,
+        "NeIII3869_Hb": -0.6097746054881137,
+        "Hd_Hb": 0.2721059025523468,
+        "OI6300_Hb": 0.9694069203821654
+      }
+    },
+    "primary_sn_near_5_cut": {
+      "cases": 8,
+      "sampler_valid": 6,
+      "extreme_ppc": 0,
+      "median_ppc_p_value_valid": 0.5658914728682171,
+      "median_Ha_EW_A": 20.717912,
+      "median_residuals_valid": {
+        "Hb": 0.8264373321549723,
+        "OII3727sum_Hb": -1.1710130308838749,
+        "Ha_Hb": -0.017308905174250662,
+        "Hg_Hb": 0.7423201224980821,
+        "OIII5007_Hb": 0.4761287751599288,
+        "OIII4363_Hb": 0.1294811456793613,
+        "NII6584_Hb": -0.30636275073460834,
+        "SII6717_Hb": 0.8798083334468565,
+        "SII6731_Hb": 0.6524408587350382,
+        "HeI5876_Hb": -0.9194092455878062,
+        "ArIII7135_Hb": -0.2003519890191598,
+        "NeIII3869_Hb": -0.15552513325856396,
+        "Hd_Hb": 0.32178856544395085,
+        "OI6300_Hb": 0.049461032842198965
+      }
+    }
+  },
+  "line_residuals": {
+    "Hb": {
+      "median_all_valid": 0.012987047127529617,
+      "median_valid_nonextreme_ppc": -0.01995166012143159,
+      "median_valid_extreme_ppc": 0.16120769187333694,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": -0.41704119850187277,
+        "log_NII_Ha": 0.29885938032005455,
+        "log_OIII_Hb": -0.43549540347293164,
+        "spectrum_median_sn": -0.5027408920667348,
+        "redshift": 0.35216207013959827,
+        "Hb_fit_chisq": -0.47587674497786864,
+        "log_SII_Ha": 0.3773109243697479,
+        "log_OII_Hb": 0.18602540834845738,
+        "SII6717_over_6731": 0.08881511746680289
+      }
+    },
+    "OII3727sum_Hb": {
+      "median_all_valid": -0.8309341414951692,
+      "median_valid_nonextreme_ppc": -0.8167800882379056,
+      "median_valid_extreme_ppc": -1.022580732119713,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": 0.132940108892922,
+        "log_NII_Ha": -0.27715841327456575,
+        "log_OIII_Hb": 0.33218822919367386,
+        "spectrum_median_sn": -0.04485351309307752,
+        "redshift": -0.025278714026445423,
+        "Hb_fit_chisq": 0.11757842883069744,
+        "log_SII_Ha": -0.15747460087082726,
+        "log_OII_Hb": 0.1872569354420534,
+        "SII6717_over_6731": 0.18278454757583615
+      }
+    },
+    "Ha_Hb": {
+      "median_all_valid": -0.026618497589367063,
+      "median_valid_nonextreme_ppc": -0.010272734077853576,
+      "median_valid_extreme_ppc": -0.43582128894465155,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": -0.2314606741573034,
+        "log_NII_Ha": 0.2269662921348315,
+        "log_OIII_Hb": -0.2924242424242425,
+        "spectrum_median_sn": -0.2311201906707525,
+        "redshift": 0.17264215185563503,
+        "Hb_fit_chisq": -0.18374191351719446,
+        "log_SII_Ha": 0.15925346882939223,
+        "log_OII_Hb": 0.05859476276899145,
+        "SII6717_over_6731": 0.06494722505958463
+      }
+    },
+    "Hg_Hb": {
+      "median_all_valid": 0.4629500223826003,
+      "median_valid_nonextreme_ppc": 0.37719858816432894,
+      "median_valid_extreme_ppc": 0.8804057253172248,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": -0.09553966632618319,
+        "log_NII_Ha": 0.07139938712972423,
+        "log_OIII_Hb": -0.007728975144705484,
+        "spectrum_median_sn": 0.09496084439904666,
+        "redshift": -0.03457609805924414,
+        "Hb_fit_chisq": -0.060708205652025886,
+        "log_SII_Ha": 0.0024232948993550907,
+        "log_OII_Hb": -0.022167487684729065,
+        "SII6717_over_6731": -0.03186925434116446
+      }
+    },
+    "OIII5007_Hb": {
+      "median_all_valid": 0.05696803033540894,
+      "median_valid_nonextreme_ppc": -0.022786047915867365,
+      "median_valid_extreme_ppc": 0.2098001752169974,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": -0.2680286006128703,
+        "log_NII_Ha": 0.17713653387810696,
+        "log_OIII_Hb": -0.30909090909090914,
+        "spectrum_median_sn": -0.35415389853592105,
+        "redshift": 0.19969356486210424,
+        "Hb_fit_chisq": -0.23537623425263882,
+        "log_SII_Ha": 0.021653312487785813,
+        "log_OII_Hb": -0.19341457091003375,
+        "SII6717_over_6731": -0.10226421518556353
+      }
+    },
+    "OIII4363_Hb": {
+      "median_all_valid": 0.204263525436505,
+      "median_valid_nonextreme_ppc": 0.3259893809687422,
+      "median_valid_extreme_ppc": 0.015620911957920461,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": -0.04439904664623766,
+        "log_NII_Ha": 0.036601974804222004,
+        "log_OIII_Hb": -0.07681307456588356,
+        "spectrum_median_sn": -0.09307116104868916,
+        "redshift": 0.050391556009533545,
+        "Hb_fit_chisq": -0.07701736465781411,
+        "log_SII_Ha": 0.02771154973617354,
+        "log_OII_Hb": 0.14395903551983408,
+        "SII6717_over_6731": 0.16138917262512772
+      }
+    },
+    "NII6584_Hb": {
+      "median_all_valid": -0.29180653637733667,
+      "median_valid_nonextreme_ppc": -0.29136839569772427,
+      "median_valid_extreme_ppc": -0.39101568069421333,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": 0.08255022131426627,
+        "log_NII_Ha": -0.169799114742935,
+        "log_OIII_Hb": 0.11743275451140621,
+        "spectrum_median_sn": 0.039376915219611855,
+        "redshift": -0.22548518896833508,
+        "Hb_fit_chisq": 0.12082056520258772,
+        "log_SII_Ha": -0.1320109439124487,
+        "log_OII_Hb": 0.1518019185895774,
+        "SII6717_over_6731": 0.12344228804902965
+      }
+    },
+    "SII6717_Hb": {
+      "median_all_valid": 0.8752484602581903,
+      "median_valid_nonextreme_ppc": 0.8623018545181345,
+      "median_valid_extreme_ppc": 1.1375355418369946,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": 0.1016172965611168,
+        "log_NII_Ha": -0.08741913517194416,
+        "log_OIII_Hb": 0.0073203949608444,
+        "spectrum_median_sn": -0.1616104868913858,
+        "redshift": 0.10800136193394622,
+        "Hb_fit_chisq": 0.036601974804222004,
+        "log_SII_Ha": -0.03627125268712136,
+        "log_OII_Hb": -0.2685377236193933,
+        "SII6717_over_6731": 0.12366360231528774
+      }
+    },
+    "SII6731_Hb": {
+      "median_all_valid": 0.700530128849508,
+      "median_valid_nonextreme_ppc": 0.700530128849508,
+      "median_valid_extreme_ppc": 0.7022305686580818,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": 0.2385086823289071,
+        "log_NII_Ha": -0.09909771876064012,
+        "log_OIII_Hb": 0.04441607082056521,
+        "spectrum_median_sn": -0.016496424923391217,
+        "redshift": 0.02890704800817161,
+        "Hb_fit_chisq": 0.14996595165134494,
+        "log_SII_Ha": -0.08110220832519055,
+        "log_OII_Hb": -0.40614467202488985,
+        "SII6717_over_6731": -0.35851208716377264
+      }
+    },
+    "HeI5876_Hb": {
+      "median_all_valid": 0.33520672160323284,
+      "median_valid_nonextreme_ppc": 0.33520672160323284,
+      "median_valid_extreme_ppc": 0.29297170263153166,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": 0.39976166155941445,
+        "log_NII_Ha": -0.3065202587674498,
+        "log_OIII_Hb": 0.5248723186925435,
+        "spectrum_median_sn": 0.5106230847803883,
+        "redshift": -0.21035069799114745,
+        "Hb_fit_chisq": 0.49239019407558743,
+        "log_SII_Ha": -0.28442446746140315,
+        "log_OII_Hb": -0.07726212081928961,
+        "SII6717_over_6731": -0.12417432754511408
+      }
+    },
+    "ArIII7135_Hb": {
+      "median_all_valid": -0.040659145310405306,
+      "median_valid_nonextreme_ppc": 0.007327357937153411,
+      "median_valid_extreme_ppc": -0.3808287402763245,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": 0.6996974557118903,
+        "log_NII_Ha": -0.6204162717795435,
+        "log_OIII_Hb": 0.6035758547787416,
+        "spectrum_median_sn": 0.37974775825617846,
+        "redshift": -0.6185390391485017,
+        "Hb_fit_chisq": 0.6594371947218779,
+        "log_SII_Ha": -0.5704210570505016,
+        "log_OII_Hb": -0.2937950937950939,
+        "SII6717_over_6731": -0.09327841364729896
+      }
+    },
+    "NeIII3869_Hb": {
+      "median_all_valid": -0.15829592853000723,
+      "median_valid_nonextreme_ppc": -0.09132791108541682,
+      "median_valid_extreme_ppc": -0.3269526023209127,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": -0.34126659856996944,
+        "log_NII_Ha": 0.36321075927817503,
+        "log_OIII_Hb": -0.3533026898195438,
+        "spectrum_median_sn": -0.19668028600612872,
+        "redshift": 0.314896152536602,
+        "Hb_fit_chisq": -0.27121212121212124,
+        "log_SII_Ha": 0.23961305452413523,
+        "log_OII_Hb": -0.06948405496499872,
+        "SII6717_over_6731": 0.04526727953694247
+      }
+    },
+    "Hd_Hb": {
+      "median_all_valid": 0.8535794627760438,
+      "median_valid_nonextreme_ppc": 0.6541185905648161,
+      "median_valid_extreme_ppc": 1.7398445372620532,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": 0.30635001702417436,
+        "log_NII_Ha": -0.26962887299965954,
+        "log_OIII_Hb": 0.23173306094654414,
+        "spectrum_median_sn": 0.4232890704800818,
+        "redshift": -0.39147088866189994,
+        "Hb_fit_chisq": 0.40221314266258096,
+        "log_SII_Ha": -0.35071330857924565,
+        "log_OII_Hb": -0.25453720508166977,
+        "SII6717_over_6731": -0.09084099421178075
+      }
+    },
+    "OI6300_Hb": {
+      "median_all_valid": -0.19400829567012556,
+      "median_valid_nonextreme_ppc": -0.06343162102849996,
+      "median_valid_extreme_ppc": -0.7973817834266843,
+      "spearman_in_stratified_stress_panel": {
+        "Ha_emission_EW_A": 0.04794007490636704,
+        "log_NII_Ha": -0.06271705822267622,
+        "log_OIII_Hb": 0.02437861763704461,
+        "spectrum_median_sn": -0.12453183520599252,
+        "redshift": 0.24581205311542395,
+        "Hb_fit_chisq": 0.0848995573714675,
+        "log_SII_Ha": -0.06986515536447137,
+        "log_OII_Hb": -0.3745138708841068,
+        "SII6717_over_6731": -0.16932243786176374
+      }
+    }
+  },
+  "extreme_ppc_cases": [
+    {
+      "analysis_order": 24,
+      "row_index": 171689,
+      "stress_reason": "high_balmer_decrement",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 16.818365,
+      "sn_OII3727sum": 98.39906613595663,
+      "sn_SII6717": 80.99322898065012,
+      "sn_SII6731": 71.31848912592095,
+      "sn_HeI5876": 33.82919599005546,
+      "sn_ArIII7135": 21.660170136131065,
+      "sn_NeIII3869": 18.761141352212412,
+      "sn_OIII4363": 2.3330657185457047,
+      "sn_OI6300": 24.707407660649157
+    },
+    {
+      "analysis_order": 25,
+      "row_index": 74936,
+      "stress_reason": "high_balmer_decrement",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 19.580122,
+      "sn_OII3727sum": 0.0,
+      "sn_SII6717": 85.3673454201187,
+      "sn_SII6731": 79.19278861954592,
+      "sn_HeI5876": 51.56823265665555,
+      "sn_ArIII7135": 21.668040019036727,
+      "sn_NeIII3869": 12.929067814428489,
+      "sn_OIII4363": 2.350602994327725,
+      "sn_OI6300": 29.559567594077617
+    },
+    {
+      "analysis_order": 32,
+      "row_index": 173798,
+      "stress_reason": "high_OIII4363_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 1353.384,
+      "sn_OII3727sum": 0.0,
+      "sn_SII6717": 96.85071928515775,
+      "sn_SII6731": 84.08751000259007,
+      "sn_HeI5876": 93.59924787394696,
+      "sn_ArIII7135": 64.02734974122598,
+      "sn_NeIII3869": 105.6196252286598,
+      "sn_OIII4363": 91.80607286813633,
+      "sn_OI6300": 31.838088623606055
+    },
+    {
+      "analysis_order": 36,
+      "row_index": 9359,
+      "stress_reason": "high_OIII4363_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 1347.2911,
+      "sn_OII3727sum": 127.10803976749483,
+      "sn_SII6717": 105.9942281447023,
+      "sn_SII6731": 96.43209911174488,
+      "sn_HeI5876": 112.16690529874764,
+      "sn_ArIII7135": 93.32857601106672,
+      "sn_NeIII3869": 106.54200425177923,
+      "sn_OIII4363": 71.42693511707759,
+      "sn_OI6300": 56.6295568737472
+    },
+    {
+      "analysis_order": 40,
+      "row_index": 186413,
+      "stress_reason": "high_HeI5876_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 514.6677,
+      "sn_OII3727sum": 0.0,
+      "sn_SII6717": 116.41457180641993,
+      "sn_SII6731": 102.30323448741943,
+      "sn_HeI5876": 115.95714307035972,
+      "sn_ArIII7135": 84.94209023890983,
+      "sn_NeIII3869": 54.69265324292255,
+      "sn_OIII4363": 10.16731581262101,
+      "sn_OI6300": 37.41790066248048
+    },
+    {
+      "analysis_order": 43,
+      "row_index": 12353,
+      "stress_reason": "high_HeI5876_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 539.9016,
+      "sn_OII3727sum": 176.78776873829267,
+      "sn_SII6717": 127.41574080177077,
+      "sn_SII6731": 106.5632269323962,
+      "sn_HeI5876": 106.36306434535699,
+      "sn_ArIII7135": 64.05755996665692,
+      "sn_NeIII3869": 112.9358744760108,
+      "sn_OIII4363": 28.076231729421746,
+      "sn_OI6300": 49.56104101484154
+    },
+    {
+      "analysis_order": 48,
+      "row_index": 123150,
+      "stress_reason": "high_ArIII7135_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 1556.0381,
+      "sn_OII3727sum": 0.0,
+      "sn_SII6717": 109.60894109166993,
+      "sn_SII6731": 108.01135877226665,
+      "sn_HeI5876": 80.64244715069135,
+      "sn_ArIII7135": 117.11400953308576,
+      "sn_NeIII3869": 93.97332164619932,
+      "sn_OIII4363": 55.122838987911635,
+      "sn_OI6300": 45.38694668817153
+    },
+    {
+      "analysis_order": 53,
+      "row_index": 154294,
+      "stress_reason": "high_ArIII7135_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 1701.1906,
+      "sn_OII3727sum": 0.0,
+      "sn_SII6717": 111.60494394759189,
+      "sn_SII6731": 109.92789899638059,
+      "sn_HeI5876": 78.1003098706569,
+      "sn_ArIII7135": 97.31787421973593,
+      "sn_NeIII3869": 83.84055160000113,
+      "sn_OIII4363": 51.18459242108067,
+      "sn_OI6300": 54.713691662216696
+    },
+    {
+      "analysis_order": 57,
+      "row_index": 1150,
+      "stress_reason": "high_NeIII3869_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 890.7492,
+      "sn_OII3727sum": 139.90023004621935,
+      "sn_SII6717": 112.50823637462294,
+      "sn_SII6731": 97.66343451764997,
+      "sn_HeI5876": 87.41795882656005,
+      "sn_ArIII7135": 77.11641715635677,
+      "sn_NeIII3869": 92.12472457646423,
+      "sn_OIII4363": 39.46261061275734,
+      "sn_OI6300": 55.36238185622016
+    },
+    {
+      "analysis_order": 58,
+      "row_index": 20974,
+      "stress_reason": "high_NeIII3869_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 1660.8315,
+      "sn_OII3727sum": 0.0,
+      "sn_SII6717": 103.18356804808913,
+      "sn_SII6731": 91.64479566788896,
+      "sn_HeI5876": 64.25868180886113,
+      "sn_ArIII7135": 89.91403943343443,
+      "sn_NeIII3869": 90.1250807453795,
+      "sn_OIII4363": 66.98880708571421,
+      "sn_OI6300": 40.71591462517492
+    },
+    {
+      "analysis_order": 64,
+      "row_index": 68130,
+      "stress_reason": "high_OI6300_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 204.70793,
+      "sn_OII3727sum": 0.0,
+      "sn_SII6717": 112.94274797483597,
+      "sn_SII6731": 103.16660008439875,
+      "sn_HeI5876": 46.78190546189105,
+      "sn_ArIII7135": 27.80816255290591,
+      "sn_NeIII3869": 12.383298116890822,
+      "sn_OIII4363": 4.736924268837433,
+      "sn_OI6300": 68.09862161471509
+    },
+    {
+      "analysis_order": 71,
+      "row_index": 24695,
+      "stress_reason": "high_OI6300_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 360.29538,
+      "sn_OII3727sum": 148.3301481860297,
+      "sn_SII6717": 114.77240857017999,
+      "sn_SII6731": 109.48275064975363,
+      "sn_HeI5876": 84.72016143544161,
+      "sn_ArIII7135": 68.8425327270302,
+      "sn_NeIII3869": 68.03042147612638,
+      "sn_OIII4363": 13.966905324089199,
+      "sn_OI6300": 54.984654655929745
+    },
+    {
+      "analysis_order": 84,
+      "row_index": 200231,
+      "stress_reason": "high_SII_doublet_ratio",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 326.39658,
+      "sn_OII3727sum": 24.31228821089856,
+      "sn_SII6717": 8.315131636137812,
+      "sn_SII6731": 5.158350499663899,
+      "sn_HeI5876": 0.3260921122407963,
+      "sn_ArIII7135": 3.573386176263225,
+      "sn_NeIII3869": 2.588238549104166,
+      "sn_OIII4363": 0.42196091239343525,
+      "sn_OI6300": 2.757034301983556
+    },
+    {
+      "analysis_order": 86,
+      "row_index": 169033,
+      "stress_reason": "high_SII_doublet_ratio",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 142.98587,
+      "sn_OII3727sum": 52.51223725624193,
+      "sn_SII6717": 32.721569994285645,
+      "sn_SII6731": 7.209584535241656,
+      "sn_HeI5876": 14.285585290711795,
+      "sn_ArIII7135": 13.193501814027364,
+      "sn_NeIII3869": 21.655119430131865,
+      "sn_OIII4363": 3.426257609185312,
+      "sn_OI6300": 9.273073708233401
+    },
+    {
+      "analysis_order": 88,
+      "row_index": 2464,
+      "stress_reason": "extreme_negative_weak_line_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 29.4333,
+      "sn_OII3727sum": 13.032847680505018,
+      "sn_SII6717": 12.722984836989534,
+      "sn_SII6731": 8.27774461682658,
+      "sn_HeI5876": -51.64126288057486,
+      "sn_ArIII7135": -0.5482506107972009,
+      "sn_NeIII3869": 1.7095945874051401,
+      "sn_OIII4363": -0.11458437282656213,
+      "sn_OI6300": 3.3299258731042425
+    },
+    {
+      "analysis_order": 89,
+      "row_index": 99886,
+      "stress_reason": "extreme_negative_weak_line_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 64.600624,
+      "sn_OII3727sum": 27.55554673183722,
+      "sn_SII6717": 23.566725022032355,
+      "sn_SII6731": -46.285743929399615,
+      "sn_HeI5876": 6.597219531608339,
+      "sn_ArIII7135": 4.493275152496238,
+      "sn_NeIII3869": 6.3759081449202215,
+      "sn_OIII4363": 0.5855369467077272,
+      "sn_OI6300": 4.441645715433604
+    },
+    {
+      "analysis_order": 90,
+      "row_index": 38898,
+      "stress_reason": "extreme_negative_weak_line_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 25.225033,
+      "sn_OII3727sum": 20.733616304507457,
+      "sn_SII6717": 19.599597777309803,
+      "sn_SII6731": -40.34578908731316,
+      "sn_HeI5876": 3.3141071551299746,
+      "sn_ArIII7135": 3.5950743519687975,
+      "sn_NeIII3869": 1.5141426827190843,
+      "sn_OIII4363": -0.5979375395634647,
+      "sn_OI6300": -0.13474256402532245
+    },
+    {
+      "analysis_order": 91,
+      "row_index": 124802,
+      "stress_reason": "extreme_negative_weak_line_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 18.792198,
+      "sn_OII3727sum": 20.412010573176037,
+      "sn_SII6717": 25.657750371608003,
+      "sn_SII6731": -34.707333697100296,
+      "sn_HeI5876": 3.2573345330133425,
+      "sn_ArIII7135": 0.7325747216691941,
+      "sn_NeIII3869": 2.352082940093162,
+      "sn_OIII4363": -0.016550740951099232,
+      "sn_OI6300": 5.796243690511272
+    },
+    {
+      "analysis_order": 93,
+      "row_index": 40794,
+      "stress_reason": "extreme_negative_weak_line_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 45.766994,
+      "sn_OII3727sum": 38.492332618194915,
+      "sn_SII6717": 32.817042245541664,
+      "sn_SII6731": 25.261786492922717,
+      "sn_HeI5876": 4.177577401034428,
+      "sn_ArIII7135": -29.664898572988633,
+      "sn_NeIII3869": 4.3504685142616655,
+      "sn_OIII4363": 0.727126469906051,
+      "sn_OI6300": 9.52935556410662
+    },
+    {
+      "analysis_order": 94,
+      "row_index": 124920,
+      "stress_reason": "extreme_negative_weak_line_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 14.3332815,
+      "sn_OII3727sum": 7.250014781093709,
+      "sn_SII6717": 11.40341315099772,
+      "sn_SII6731": -22.676736682029066,
+      "sn_HeI5876": 1.76353752010697,
+      "sn_ArIII7135": 0.6952915366079423,
+      "sn_NeIII3869": 1.0385536007543539,
+      "sn_OIII4363": 0.26766853453400674,
+      "sn_OI6300": 2.197475802840781
+    },
+    {
+      "analysis_order": 95,
+      "row_index": 188669,
+      "stress_reason": "extreme_negative_weak_line_sn",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 15.905593,
+      "sn_OII3727sum": 11.033197566865333,
+      "sn_SII6717": 14.7876151690423,
+      "sn_SII6731": 10.08786113949371,
+      "sn_HeI5876": 0.6334299274738618,
+      "sn_ArIII7135": -18.81216468382321,
+      "sn_NeIII3869": -0.9577204298036777,
+      "sn_OIII4363": -0.0647435011278991,
+      "sn_OI6300": 1.0620098394676891
+    },
+    {
+      "analysis_order": 98,
+      "row_index": 57281,
+      "stress_reason": "multivariate_observable_extreme",
+      "ppc_p_value": 0.007751937984496124,
+      "Ha_emission_EW_A": 1441.0183,
+      "sn_OII3727sum": 0.0,
+      "sn_SII6717": 29.785963466202194,
+      "sn_SII6731": 25.863638716724296,
+      "sn_HeI5876": 22.5744407014751,
+      "sn_ArIII7135": 40.1626756263742,
+      "sn_NeIII3869": 54.35008849975675,
+      "sn_OIII4363": 48.91779205950537,
+      "sn_OI6300": 9.210220109644245
+    }
+  ],
+  "repeat_observation_tail_diagnostics": {
+    "Ha_Hb": {
+      "fitted_formal_error_scale": 2.8690172952555186,
+      "fraction_beyond_3_core_sigma": 0.04608449946178687
+    },
+    "Hg_Hb": {
+      "fitted_formal_error_scale": 1.508888736634494,
+      "fraction_beyond_3_core_sigma": 0.02498653017241379
+    },
+    "Hd_Hb": {
+      "fitted_formal_error_scale": 1.352966953357616,
+      "fraction_beyond_3_core_sigma": 0.018469834850016853
+    },
+    "OIII5007_Hb": {
+      "fitted_formal_error_scale": 1.5412091306040547,
+      "fraction_beyond_3_core_sigma": 0.06276910656620022
+    },
+    "OIII4363_Hb": {
+      "fitted_formal_error_scale": 1.0687793547468947,
+      "fraction_beyond_3_core_sigma": 0.004849137931034483
+    },
+    "NII6584_Hb": {
+      "fitted_formal_error_scale": 1.5810954388380387,
+      "fraction_beyond_3_core_sigma": 0.02711248654467169
+    },
+    "OII3726_Hb": {
+      "fitted_formal_error_scale": 1.7965881047216083,
+      "fraction_beyond_3_core_sigma": 0.036501033720681544
+    },
+    "OII3729_Hb": {
+      "fitted_formal_error_scale": 1.8026331532235897,
+      "fraction_beyond_3_core_sigma": 0.040034011195351805
+    },
+    "SII6717_Hb": {
+      "fitted_formal_error_scale": 1.4206751772764008,
+      "fraction_beyond_3_core_sigma": 0.022470389170896787
+    },
+    "SII6731_Hb": {
+      "fitted_formal_error_scale": 1.2962450791863234,
+      "fraction_beyond_3_core_sigma": 0.021737658292137876
+    },
+    "OI6300_Hb": {
+      "fitted_formal_error_scale": 1.0961841178444036,
+      "fraction_beyond_3_core_sigma": 0.010406811731315043
+    },
+    "HeI5876_Hb": {
+      "fitted_formal_error_scale": 1.184641710193316,
+      "fraction_beyond_3_core_sigma": 0.010801323162087356
+    },
+    "ArIII7135_Hb": {
+      "fitted_formal_error_scale": 1.1017401924576844,
+      "fraction_beyond_3_core_sigma": 0.010564109645791618
+    },
+    "NeIII3869_Hb": {
+      "fitted_formal_error_scale": 1.201779651961649,
+      "fraction_beyond_3_core_sigma": 0.011207886030652894
+    }
+  },
+  "diagnostic_conclusions": {
+    "largest_extreme_ppc_contributor": {
+      "stress_reason": "extreme_negative_weak_line_sn",
+      "cases": 7
+    },
+    "OII_median_residual_sign": "negative_observed_minus_model",
+    "SII_median_residual_sign": "positive_observed_minus_model_for_both_components",
+    "single_wavelength_tilt_explains_both": false,
+    "formal_error_inflation_alone_is_supported": false,
+    "reason": "Repeat spectra already calibrate enlarged formal errors; coherent opposite-sign OII and SII median offsets require line-specific physics or mean discrepancy, while extreme selected weak-line outliers require a separate contamination/quality model.",
+    "residual_context_gate_warning": "The panel is deliberately stratified on line-derived observables, and several contexts contain the same flux as the tested residual. Context trends must be re-evaluated on an independent probability sample and with leave-one-line-out predictions."
+  },
+  "provenance": {
+    "exact_summary_sha256": "4365C4584A90B62E220EE1EF97C9065E06B70860F1DF92A199ACE85EF088FC5C",
+    "stage_rows_sha256": "E01D6697503B3DE3F04B3080B1B0CBAED172ECACB7243A0A138C39033FE34554",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+    "repeat_audit_sha256": "054A44B312187D23F0C35C65D2E118CD3DA8B4942487A576C1492592F9B82EA7",
+    "script_sha256": "768E6FDF663DFD1D5F23EA875D09895E9004F98C5446F9D15C3C21B0D820FA93"
+  },
+  "case_table": "runs\\ionrad_v3_20260910\\observation_model_v405\\stage100_case_residuals_v405.csv",
+  "case_table_sha256": "D6FC61A6965828FF5AC112957DBDCA440BF2FCE08CAE058268886A25410CD67E"
+}

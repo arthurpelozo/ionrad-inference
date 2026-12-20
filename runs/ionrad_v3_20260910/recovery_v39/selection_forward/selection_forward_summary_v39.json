@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "selection_forward_gate_passed": true,
+  "exact_selection_waterfall_reproduced": [
+    "four-line raw S/N>5",
+    "Kauffmann BPT",
+    "EW(Halpha)>14 A"
+  ],
+  "scenarios": [
+    {
+      "requested_latent_gaussian_correlation": -0.6,
+      "parent_spearman_oh12_logU": -0.5768173326946859,
+      "selected_spearman_oh12_logU": -0.539714763260926,
+      "parent_rows": 30000,
+      "selected_rows": 843,
+      "selected_fraction": 0.0281,
+      "noise_generation": "formal errors multiplied by MPA/JHU repeat-spectrum factors plus the configured calibration floor",
+      "scenario": "rho_m0p6",
+      "inference_cases": 64,
+      "valid_inference_cases": 63,
+      "sampler_valid_fraction": 0.984375,
+      "correlations_use_only_sampler_valid_cases": true,
+      "inference_subsample_true_spearman": -0.4703821044546851,
+      "inference_subsample_true_spearman_bootstrap95": [
+        -0.6387438921355084,
+        -0.2549603125545111
+      ],
+      "inferred_posterior_median_spearman": -0.5513632872503841,
+      "inferred_posterior_median_spearman_bootstrap95": [
+        -0.7210973598388675,
+        -0.34689298392662
+      ],
+      "passed": true
+    },
+    {
+      "requested_latent_gaussian_correlation": 0.0,
+      "parent_spearman_oh12_logU": -0.007050598777167331,
+      "selected_spearman_oh12_logU": -0.2402205264189192,
+      "parent_rows": 30000,
+      "selected_rows": 811,
+      "selected_fraction": 0.027033333333333333,
+      "noise_generation": "formal errors multiplied by MPA/JHU repeat-spectrum factors plus the configured calibration floor",
+      "scenario": "rho_p0p0",
+      "inference_cases": 64,
+      "valid_inference_cases": 58,
+      "sampler_valid_fraction": 0.90625,
+      "correlations_use_only_sampler_valid_cases": true,
+      "inference_subsample_true_spearman": -0.197329970162109,
+      "inference_subsample_true_spearman_bootstrap95": [
+        -0.4387430590206911,
+        0.057660227284005446
+      ],
+      "inferred_posterior_median_spearman": -0.3134824202528531,
+      "inferred_posterior_median_spearman_bootstrap95": [
+        -0.544046247826407,
+        -0.048410551049381675
+      ],
+      "passed": true
+    },
+    {
+      "requested_latent_gaussian_correlation": 0.6,
+      "parent_spearman_oh12_logU": 0.5828511832529457,
+      "selected_spearman_oh12_logU": 0.16009045051374585,
+      "parent_rows": 30000,
+      "selected_rows": 742,
+      "selected_fraction": 0.024733333333333333,
+      "noise_generation": "formal errors multiplied by MPA/JHU repeat-spectrum factors plus the configured calibration floor",
+      "scenario": "rho_p0p6",
+      "inference_cases": 64,
+      "valid_inference_cases": 62,
+      "sampler_valid_fraction": 0.96875,
+      "correlations_use_only_sampler_valid_cases": true,
+      "inference_subsample_true_spearman": 0.28024980483996875,
+      "inference_subsample_true_spearman_bootstrap95": [
+        0.012848417635780318,
+        0.4996769377762764
+      ],
+      "inferred_posterior_median_spearman": 0.1239706882224069,
+      "inferred_posterior_median_spearman_bootstrap95": [
+        -0.12874033495910725,
+        0.3574389284839965
+      ],
+      "passed": true
+    }
+  ],
+  "interpretation_rule": "Population O/H--U claims must be compared with the rho_parent -> rho_selected -> rho_inferred mapping and its uncertainty, not with the catalog correlation alone.",
+  "population_model_caveat": "Controlled Gaussian-copula populations with uniform physical marginals are selection stress tests, not an astrophysical population prior.",
+  "provenance": {
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "survey_amendment_sha256": "0BA60025C3C47CF12CCEF3B6751E34E610B4BC3207DD03B553C3E8AC8C54E8BB",
+    "inherited_runtime_sha256": "04D0D524576539E18F8F82D0AF8E1E4AA6F67780762F2D900C6C1606F1EAD5F5",
+    "runtime_v39_sha256": "877787A37BA14FE8F9EA4FFFF2D3241DEC8D5664356458760519975E6CC3CA1B",
+    "runtime_v39_manifest_sha256": "F8B66E15A852450B931C7CA833EB3770F5FA9ADDBC5190AEB21A358A6347967A",
+    "emulator_metrics_sha256": "68EA19FA7F8496F10DB0F7275EFA9FBA43E18069CC680E375BEC45EA88EC57EB",
+    "structural_envelope_sha256": "ABFDD1AC72CF3C474EE2442369C664BDC635B54D3285A796589A0300ED52CB96",
+    "sampler_backend": "preallocated_vectorized_extended_v35",
+    "maximum_steps": 120000,
+    "raw_line_catalog_sha256": "F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C"
+  }
+}

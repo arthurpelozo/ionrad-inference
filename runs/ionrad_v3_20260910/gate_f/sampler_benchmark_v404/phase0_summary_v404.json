@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "diagnostic_only": true,
+  "changes_v403_gate_verdict": false,
+  "minimum_phase0_weighted_ess": 500,
+  "preregistered_checks": {
+    "control_order": 72,
+    "multimodal_order": 92,
+    "control_maximum_median_shift_reference_68_widths": 0.25,
+    "control_interval_width_ratio": [
+      0.67,
+      1.5
+    ],
+    "multimodal_oh12_split": 8.6,
+    "required_mode_probability_range": [
+      0.05,
+      0.95
+    ]
+  },
+  "methods": {
+    "nautilus": {
+      "orders": {
+        "72": {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\cases\\nautilus_order_072_rep_00.json",
+          "sha256": "062F19ED12BC31E38BAFA979D38F0C05D01CAF4C91D0665E69E16A2C143C0A3C",
+          "elapsed_seconds": 130.9381343,
+          "likelihood_evaluations": 12900,
+          "weighted_ess": 3213.223050974999,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -46.299617745063955,
+          "maximum_median_shift_in_reference_68_widths": 0.04059175186998068,
+          "interval_width_ratio_range": [
+            0.9965566446172058,
+            1.0786853691597922
+          ],
+          "oh12_fraction_above_8p6": 0.5276
+        },
+        "92": {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\cases\\nautilus_order_092_rep_00.json",
+          "sha256": "8042DFC6137E7CDDD23437F2CB5388D35A4012E52F4E2930ECBCFAF844B5EFB2",
+          "elapsed_seconds": 149.6146252,
+          "likelihood_evaluations": 14700,
+          "weighted_ess": 4539.093392867126,
+          "completed_declared_stopping_rule": true,
+          "maximum_log_likelihood": -37.93161064457062,
+          "maximum_median_shift_in_reference_68_widths": 0.34129536951168504,
+          "interval_width_ratio_range": [
+            1.056901957972993,
+            4.033885227560024
+          ],
+          "oh12_fraction_above_8p6": 0.5434
+        }
+      },
+      "control_accuracy_passed": true,
+      "multimodal_discovery_passed": true,
+      "phase0_passed": true
+    },
+    "dynesty": {
+      "orders": {
+        "72": {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\cases\\dynesty_order_072_rep_00.json",
+          "sha256": "4584BDF0D20173DC0F1F2044CA7B7179AC2A1B2F7A87FA4C4B6735921EF7F877",
+          "elapsed_seconds": 145.47710890000002,
+          "likelihood_evaluations": 120326,
+          "weighted_ess": 3.9465322110798065,
+          "completed_declared_stopping_rule": false,
+          "maximum_log_likelihood": -48.29548679723831,
+          "maximum_median_shift_in_reference_68_widths": 0.6338315038020492,
+          "interval_width_ratio_range": [
+            0.18006369608398476,
+            1.1939228022633055
+          ],
+          "oh12_fraction_above_8p6": 0.4116
+        },
+        "92": {
+          "status": "complete",
+          "path": "runs\\ionrad_v3_20260910\\gate_f\\sampler_benchmark_v404\\cases\\dynesty_order_092_rep_00.json",
+          "sha256": "B4369B7460C6E3717D4387C2274DD3C1AAF43C35C055E5048C70C87FE1D4D694",
+          "elapsed_seconds": 145.018002,
+          "likelihood_evaluations": 120367,
+          "weighted_ess": 3.8043461520927817,
+          "completed_declared_stopping_rule": false,
+          "maximum_log_likelihood": -42.67783365445312,
+          "maximum_median_shift_in_reference_68_widths": 0.8319571425176259,
+          "interval_width_ratio_range": [
+            0.6352683883334529,
+            4.200902194057726
+          ],
+          "oh12_fraction_above_8p6": 0.6898
+        }
+      },
+      "control_accuracy_passed": false,
+      "multimodal_discovery_passed": false,
+      "phase0_passed": false
+    }
+  },
+  "recommended_method": "nautilus",
+  "decision": "advance_one_method_to_repeated_four_case_validation",
+  "emcee_120k_extension": {
+    "status": "stopped_before_any_case_completed",
+    "reason": "The frozen 70k tau projection predicted that 120k would not resolve most difficult cases and could not repair PPC failures."
+  },
+  "scientific_limit": "Sampler success addresses posterior exploration only; it cannot repair the frozen v4.0.3 posterior-predictive and line-residual failures.",
+  "provenance": {
+    "config_sha256": "7EA32A784141AB2B0FFDFFBE121ADB8BDBD2FB996FAA6FB4E43057E4ACFE702C",
+    "script_sha256": "28111736D752F21E1CDDDA16CD3F8F1F6939887F9486092B814DB59EDF37D093",
+    "frozen_stage_config_sha256": "8A115A5CE565BB91B269085D5C4D0C7F94B58D22776A9F30B5208A00BFDD40B8"
+  }
+}

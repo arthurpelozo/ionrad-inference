@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Prospective high-fidelity exact posterior validation on an observable-stratified auroral-line panel selected without access to the new IonRad posteriors.",
+  "cases": 72,
+  "successful": 72,
+  "valid": 72,
+  "all_cases_valid": true,
+  "population_reporting_allowed": false,
+  "full_catalog_authorized": false,
+  "rows": "runs\\ionrad_v3_20260910\\auroral_validation_v423\\exact\\auroral_exact_rows_v423.csv",
+  "rows_sha256": "0B6B48AB42A75ECD61D9E864130BB5F7EBEF8FFA2904B1213860AFD080E57624",
+  "provenance": {
+    "settings_sha256": "CB7BCDE1E93BECEABDF62ADDE87D8687396B5E3021D27055C53C487860769D26",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_v405_sha256": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+    "likelihood_v406_sha256": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+    "stage_rows_sha256": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+    "stage_metadata_sha256": "CD16B91DB6FD810AD66A76BF5B9486E17260663EE63EAAC5E2B5143879891350",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+    "scalar_likelihood_sha256": "6002EC7A68C7A6D56D7E6CC0E7BAC2F61CF5F052949BDB9D700D7240C67C46EE",
+    "vector_likelihood_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+    "core_runner_sha256": "B6998EF1DDA7BE6DCE668F03FBC584D4D726239ADD1C41B8C5BECD6580471D16",
+    "runner_sha256": "846EFBDDF5174D2CA8A0BAF89A812721C3529E307BF43838960343EF33D2FEBE",
+    "candidate": "sii_amp_sigma0p25"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scientific_role": "focused MAP screen of the prospective v4.0.7 HII-plus-DIG mixture",
+  "diagnostic_only": true,
+  "cases_expected": 22,
+  "cases_successful": 22,
+  "same_family_metrics": {
+    "oh12": {
+      "median_absolute_bias": 0.11143743584776811,
+      "maximum_allowed": 0.2,
+      "passed": true
+    },
+    "logU": {
+      "median_absolute_bias": 0.10384603562075279,
+      "maximum_allowed": 0.3,
+      "passed": true
+    },
+    "logNO": {
+      "median_absolute_bias": 0.09523351935660479,
+      "maximum_allowed": 0.25,
+      "passed": true
+    },
+    "lognH": {
+      "median_absolute_bias": 0.2631618861084425,
+      "maximum_allowed": 0.35,
+      "passed": true
+    },
+    "ebv": {
+      "median_absolute_bias": 0.05601481299568169,
+      "maximum_allowed": 0.12,
+      "passed": true
+    }
+  },
+  "DIG_f0p40": {
+    "cases": 8,
+    "median_logU_bias": -0.15609113535016483,
+    "maximum_absolute_allowed": 0.3,
+    "passed": true,
+    "median_recovered_fDIG": 0.0038385192074679936,
+    "truth_fDIG": 0.4
+  },
+  "non_DIG_selected_case_median_absolute_bias": {
+    "oh12": 0.15199286947890744,
+    "logU": 0.45903718514682756,
+    "logNO": 0.12313025889779208,
+    "lognH": 0.302782197051626,
+    "ebv": 0.06103820525496716
+  },
+  "screen_passed": true,
+  "decision": "advance_to_exact_prospective_pilot_and_independent_DIG_validation",
+  "production_authorized": false,
+  "mixture_covariance_calibration_still_required": true,
+  "rows_sha256": "DD6C8E2A274EBC869079631716FE7DD1298D46E2257410052D7DD33E77E40BFE",
+  "provenance": {
+    "settings_sha256": "48EA35E2505D80B20619D2BDF4D604193B7E5AE538B5C01E85434EDF0E52C505",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_v405_sha256": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+    "likelihood_v406_sha256": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+    "likelihood_v407_sha256": "14E654FB31EA2F638DEC6AFC4FD3BA2A813AC43B56CE4BD931BC160336031FFD",
+    "expanded_summary_sha256": "BE775F49ADE3158887FDC7F11AB2C2547F3EC8CDA909328DFB03195C7EF498AA",
+    "supplemental_manifest_sha256": "2C4408931014ABCB060CFCFDC3F23D54F2804BC9EB7AA2A7462DAB2BA7771771",
+    "inference_v407_sha256": "794CFA18373A9DBA2135A9741EF0138FD649A03CFB5F92E17A3CB258702BD6CE",
+    "runner_sha256": "68781DD2354FAA8B1C7A683B0E9863EB42894DE4CFBFC7B6404748EC94FDC5D2"
+  }
+}

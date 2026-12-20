@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": 79,
+  "model_id": "va00687",
+  "replicate": 1,
+  "status": "success",
+  "valid": false,
+  "truth": [
+    7.482029553782195,
+    -2.8503711745142937,
+    -0.0399605184793472,
+    2.083399601280689,
+    6.65052178837359,
+    -3.0903081552125515,
+    0.26661370884751295,
+    2.0
+  ],
+  "derived_truth": [
+    -0.58664999626426,
+    -1.1154885777498755,
+    -1.5031345061570285,
+    -3.245279937729223
+  ],
+  "sampler_diagnostics": [
+    {
+      "steps": 350000,
+      "burn_in": 91900,
+      "tau": [
+        30633.330063289974,
+        28453.173433208834,
+        22494.95915260816,
+        891.3993002961446,
+        557.9273290592471,
+        14944.650365184614,
+        7931.30749366354,
+        8645.389237830614
+      ],
+      "ess": [
+        404.4222412125658,
+        435.41013198691354,
+        550.7367191001807,
+        13898.148670168508,
+        22205.042403800973,
+        828.9789120032691,
+        1562.0123176282887,
+        1432.9950519508038
+      ],
+      "acceptance_fraction": 0.2755325,
+      "iat_ess_converged": false,
+      "acceptance_passed": true,
+      "ensemble_passed": false,
+      "backend": "preallocated_vectorized_extended_v35",
+      "backend_capacity_steps": 350000,
+      "walker_evaluation": "single_numpy_batch",
+      "mcmc_chunk_steps": 500,
+      "dense_autocorr_checks_until_steps": 20000,
+      "late_autocorr_check_interval_steps": 2000,
+      "autocorr_checks_performed": 203
+    }
+  ],
+  "restart_max_median_difference_sigma": 0.0,
+  "restart_consistency_passed": true,
+  "provenance": {
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "sampler_v33_amendment_sha256": "F61D7189685FFFE5C96D74B09577056AB36677CB1A7FAFF8285D8E85F421425F",
+    "sampler_v33_manifest_sha256": "7F2FE6B4627A01B605E2939F7916E006F89F51787F8AE33E48447EB8BAFCF428",
+    "runtime_v34_manifest_sha256": "39D236C19EEEE05253C183EBCC50C803790C0293FD7691C975562A41EAF4CCF3",
+    "runtime_v35_amendment_sha256": "04D0D524576539E18F8F82D0AF8E1E4AA6F67780762F2D900C6C1606F1EAD5F5",
+    "runtime_v35_manifest_sha256": "24E609A8D1254A6C81A892FF083CB77B00FBA4B692DFC87BBD5D8C5175E37A20",
+    "vectorization_diagnostic_sha256": "CD8777850022D4E8EBEC131547481FF504DAAF6A701D53587F4DB3A1E81C3247",
+    "maximum_steps": 350000
+  },
+  "elapsed_seconds": 19275.89759759995
+}

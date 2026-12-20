@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "completed": 1000,
+  "expected": 1000,
+  "exploratory_MAP_only": true,
+  "publication_catalog_authorized": false,
+  "parameter_uncertainties_reported": false,
+  "selection_forward_corrected": false,
+  "scientific_scope": {
+    "primary": [
+      "oh12",
+      "logU",
+      "logNO",
+      "ebv"
+    ],
+    "model_dependent_diagnostic": [
+      "lognH"
+    ],
+    "never_report_from_MAP": [
+      "source_logAgeYr",
+      "stellar_logZ_absolute",
+      "log_flux_scale",
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ]
+  },
+  "quality": {
+    "successful": 1000,
+    "failed": 0,
+    "median_elapsed_seconds": 61.91602769999736,
+    "median_nominal_reduced_quadratic_at_map": 0.7374253983377173,
+    "fraction_reference_tail_below_threshold_at_map": 0.073,
+    "boundary_fraction_threshold": 0.01,
+    "fraction_near_boundary_by_parameter": {
+      "oh12": 0.271,
+      "logU": 0.003,
+      "logNO": 0.001,
+      "lognH": 0.434,
+      "source_logAgeYr": 0.251,
+      "stellar_logZ_absolute": 0.333,
+      "ebv": 0.035,
+      "log_flux_scale": 0.0
+    }
+  },
+  "quality_by_panel": {
+    "certainty_stress": {
+      "successful": 100,
+      "failed": 0,
+      "median_elapsed_seconds": 71.67185959999915,
+      "median_nominal_reduced_quadratic_at_map": 1.1517275933532736,
+      "fraction_reference_tail_below_threshold_at_map": 0.22,
+      "boundary_fraction_threshold": 0.01,
+      "fraction_near_boundary_by_parameter": {
+        "oh12": 0.21,
+        "logU": 0.02,
+        "logNO": 0.0,
+        "lognH": 0.32,
+        "source_logAgeYr": 0.17,
+        "stellar_logZ_absolute": 0.25,
+        "ebv": 0.07,
+        "log_flux_scale": 0.0
+      }
+    },
+    "probability_sample": {
+      "successful": 900,
+      "failed": 0,
+      "median_elapsed_seconds": 61.375353249997715,
+      "median_nominal_reduced_quadratic_at_map": 0.7017025116943514,
+      "fraction_reference_tail_below_threshold_at_map": 0.056666666666666664,
+      "boundary_fraction_threshold": 0.01,
+      "fraction_near_boundary_by_parameter": {
+        "oh12": 0.2777777777777778,
+        "logU": 0.0011111111111111111,
+        "logNO": 0.0011111111111111111,
+        "lognH": 0.44666666666666666,
+        "source_logAgeYr": 0.26,
+        "stellar_logZ_absolute": 0.3422222222222222,
+        "ebv": 0.03111111111111111,
+        "log_flux_scale": 0.0
+      }
+    }
+  },
+  "selected_population_design_weighted_MAP_distributions": {
+    "oh12": {
+      "design_weighted_mean": 8.494058725828975,
+      "design_weighted_q16": 7.923861399765181,
+      "design_weighted_median": 8.661180223776835,
+      "design_weighted_q84": 8.999991954072192
+    },
+    "logU": {
+      "design_weighted_mean": -3.1317904717510143,
+      "design_weighted_q16": -3.64221862947863,
+      "design_weighted_median": -3.0480706769223596,
+      "design_weighted_q84": -2.707303726307362
+    },
+    "logNO": {
+      "design_weighted_mean": -0.9489738148417629,
+      "design_weighted_q16": -1.2429810344758516,
+      "design_weighted_median": -0.929795606086569,
+      "design_weighted_q84": -0.6737671387351777
+    },
+    "ebv": {
+      "design_weighted_mean": 0.3243999832940713,
+      "design_weighted_q16": 0.10898366565358969,
+      "design_weighted_median": 0.3275778958345872,
+      "design_weighted_q84": 0.527515592982959
+    }
+  },
+  "selected_population_design_weighted_MAP_associations": {
+    "oh12_logU_weighted_spearman": 0.7758210269623563,
+    "warning": "Descriptive association among MAP points in the selected sample; not selection-forward corrected and not a posterior population estimate."
+  },
+  "provenance": {
+    "settings_sha256": "40C9925B872FB6EB38CB0983408F1A4964A9F101E378C24F1B751EBACCCF31D9",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_amendment_sha256": "6B117BAB04D16AD673E7F7AFEF10EEE770A0ED77DA88E4EE11062389D383F85E",
+    "scientific_scope_sha256": "38720362B761756891DC92A3856C6B3E299ABFE812AD27A31BBBC65072C949B4",
+    "stage_rows_sha256": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+    "stage_metadata_sha256": "078D5D08F0FA89CC5DC60E7F77DF0D16FE3784384F94C4BFA936D562D22DB088",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+    "observation_metadata_sha256": "3966242C1D005D692772426E868FC1D0CAB8E2E699001F25CC611F3137C18C63",
+    "screen_implementation_sha256": "639A21E175670BC4207E1BAE1520513670BF2BDC11BB46009B00809686E881AA",
+    "runner_sha256": "21B9ADD8A26BA679F874D29736FC71DF6194F0D3EAD5DE3B4C11CF15CAE71453",
+    "candidate": "corrected_gaussian",
+    "seed": 20261002,
+    "run_fingerprint": "74AB97BB3ECD5A2B3F255DBCE491A14B18546A402F81D7D18A5B7E7502E4223C"
+  }
+}

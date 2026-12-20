@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scientific_role": "final serial runtime extension of the audited v3.7 multimodal fallback",
+  "fallback_v37_manifest_sha256": "37B309C5D4D2486A3CE71484062F1821C44FB6C4D5525C5694F259A6FDF92A12",
+  "files": {
+    "config/fallback_v38.yaml": "338512B28166A2E1CBB95A75B644E392C783A9E46009CA6E470CEEDC652168E8",
+    "src/fallback_recovery_v38.py": "549372260B86B4E2B67BA8B6C7F37CCE5C78A948DC9FF1E7A1B3F24F8054193C",
+    "tests/test_fallback_v38.py": "2D615C05ECFB5E2C1E13D005A39514E36A627D27DA558BD75909B0438DE25174",
+    "runs/ionrad_v3_20260910/recovery/fallback_v37_code_manifest.json": "37B309C5D4D2486A3CE71484062F1821C44FB6C4D5525C5694F259A6FDF92A12",
+    "runs/ionrad_v3_20260910/gate_d/recovery/fallback_cases_v37_attempt1/case_0079.json": "49D373BFE4AEFFD5E2E6E624D74CEEEE120BC656C1CCCA6C947D412B8464D063",
+    "runs/ionrad_v3_20260910/gate_d/recovery/fallback_cases_v37_attempt1/case_0216.json": "1DDB477643DC1DA713853D05AA48CDC0E9EACF49062A3DD0D356060292A20CD9"
+  }
+}

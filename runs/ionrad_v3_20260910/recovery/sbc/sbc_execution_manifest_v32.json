@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scientific_role": "superseded operational record for the four-case frozen-v3.1 SBC preflight",
+  "status": "superseded after the preflight isolated an insufficient 8000-step ceiling",
+  "preserved_case_records": "runs/ionrad_v3_20260910/recovery/sbc/cases_pre_sampler_v32",
+  "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+  "frozen_sbc_implementation": {
+    "path": "src/sbc_v31.py",
+    "sha256": "FE015BF2A9924EF31E8A4D70FA027391E6A45AFB030F9FB5B9F6598BEAE1B4CF"
+  },
+  "execution_wrapper": {
+    "path": "src/run_sbc_parallel_v32.py",
+    "sha256": "DE123B63145362C102705E247287ABB01E3081C395FB02827CEBBD0EA9899C2C"
+  },
+  "partition_rule": "case_id modulo worker_count equals worker_index",
+  "worker_count": 4,
+  "case_seed_rule_unchanged": "v31_validation.sbc.seed + case_id"
+}

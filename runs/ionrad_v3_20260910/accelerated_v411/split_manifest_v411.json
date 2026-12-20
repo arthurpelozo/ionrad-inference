@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scientific_role": "prospective validation of an amortized posterior-summary surrogate against the frozen v4.1.0 reference posteriors",
+  "status": "frozen_before_model_training",
+  "settings_sha256": "4D6A2D3AE978790B43F0E187FEA6D25FA03E2EBDE3926842AF3B23A1F376E376",
+  "stage_rows_sha256": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+  "reference_summary_sha256": "C7BD98557F176D4BF22330F4417396BEAEB2E2F0386FC318A542ADADB48F0C6D",
+  "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+  "split_sha256": "E98F95EA74B36661DA62ABD5B549DB3EC4439FA2EC44532DE6966DF72D96B396",
+  "counts": {
+    "development:certainty_stress": 80,
+    "development:probability_sample": 720,
+    "final_holdout:certainty_stress": 20,
+    "final_holdout:probability_sample": 180
+  },
+  "final_holdout_targets_read": false
+}

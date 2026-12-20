@@ -1,0 +1,8 @@
+{
+  "config": "config\\scientific_validation_v3.yaml",
+  "config_sha256": "8EE6BA2A9B73FBBAF93AF12455ABF0E3A01316F5516DE8A6CBD21B7DA1C85041",
+  "anchors": 8,
+  "variants": 20,
+  "models": 160,
+  "line_count": 15
+}

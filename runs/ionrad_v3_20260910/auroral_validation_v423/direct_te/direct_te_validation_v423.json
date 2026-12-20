@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Prospective direct-electron-temperature validation of IonRad O/H, N/O, and E(B-V) on the 72-object observable-stratified auroral panel. Selection was frozen before the new IonRad posteriors were computed.",
+  "status": "prospective_direct_te_validation_complete",
+  "implementation": "paired_array_vectorized_equivalent",
+  "panel_cases": 72,
+  "direct_valid_cases": 65,
+  "prerequisite_checks": {
+    "exact_72": true,
+    "stage_72": true,
+    "all_exact_valid": true,
+    "prospective_blind_selection": true,
+    "not_population_reporting": true,
+    "exact_rows_hash": true,
+    "stage_rows_hash": true
+  },
+  "comparisons": {
+    "oh12": {
+      "n": 65,
+      "ionrad_minus_direct_mean": 0.06646449888548651,
+      "ionrad_minus_direct_median": 0.02421281363316119,
+      "median_bias_bootstrap_95_interval": [
+        0.0016833544206207307,
+        0.031376911680765396
+      ],
+      "residual_mad": 0.040345125849208685,
+      "rmse": 0.15326808750450718,
+      "absolute_residual_le_0p2_fraction": 0.8461538461538461,
+      "direct_q50_inside_ionrad_68_fraction": 0.7538461538461538,
+      "ionrad_q50_inside_direct_68_fraction": 0.7230769230769231,
+      "spearman_rho": 0.9349213286713286,
+      "spearman_pvalue": 4.8086881318046105e-30
+    },
+    "logNO": {
+      "n": 65,
+      "ionrad_minus_direct_mean": 0.04080920854158104,
+      "ionrad_minus_direct_median": 0.054388618545349265,
+      "median_bias_bootstrap_95_interval": [
+        0.041788479392582456,
+        0.06267979351779385
+      ],
+      "residual_mad": 0.02685915310333309,
+      "rmse": 0.0697871655742716,
+      "absolute_residual_le_0p2_fraction": 1.0,
+      "direct_q50_inside_ionrad_68_fraction": 0.5230769230769231,
+      "ionrad_q50_inside_direct_68_fraction": 0.46153846153846156,
+      "spearman_rho": 0.9722465034965035,
+      "spearman_pvalue": 1.854254561660673e-41
+    },
+    "ebv": {
+      "n": 65,
+      "ionrad_minus_direct_mean": 0.012794544471706443,
+      "ionrad_minus_direct_median": 0.012713164039945851,
+      "median_bias_bootstrap_95_interval": [
+        0.0076503518432152195,
+        0.02126026365228243
+      ],
+      "residual_mad": 0.01281411120946865,
+      "rmse": 0.0283035382080522,
+      "absolute_residual_le_0p2_fraction": 1.0,
+      "direct_q50_inside_ionrad_68_fraction": 0.7692307692307693,
+      "ionrad_q50_inside_direct_68_fraction": 0.7692307692307693,
+      "spearman_rho": 0.9302854154609271,
+      "spearman_pvalue": 3.914445069530765e-29
+    }
+  },
+  "signal_to_noise_subsets": {
+    "scaled_SN_OIII4363_ge_3": {
+      "cases": 65,
+      "oh12": {
+        "n": 65,
+        "ionrad_minus_direct_mean": 0.06646449888548651,
+        "ionrad_minus_direct_median": 0.02421281363316119,
+        "median_bias_bootstrap_95_interval": [
+          0.0016833544206207307,
+          0.031376911680765396
+        ],
+        "residual_mad": 0.040345125849208685,
+        "rmse": 0.15326808750450718,
+        "absolute_residual_le_0p2_fraction": 0.8461538461538461,
+        "direct_q50_inside_ionrad_68_fraction": 0.7538461538461538,
+        "ionrad_q50_inside_direct_68_fraction": 0.7230769230769231,
+        "spearman_rho": 0.9349213286713286,
+        "spearman_pvalue": 4.8086881318046105e-30
+      },
+      "logNO": {
+        "n": 65,
+        "ionrad_minus_direct_mean": 0.04080920854158104,
+        "ionrad_minus_direct_median": 0.054388618545349265,
+        "median_bias_bootstrap_95_interval": [
+          0.041788479392582456,
+          0.06267979351779385
+        ],
+        "residual_mad": 0.02685915310333309,
+        "rmse": 0.0697871655742716,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.5230769230769231,
+        "ionrad_q50_inside_direct_68_fraction": 0.46153846153846156,
+        "spearman_rho": 0.9722465034965035,
+        "spearman_pvalue": 1.854254561660673e-41
+      }
+    },
+    "scaled_SN_OIII4363_ge_5": {
+      "cases": 28,
+      "oh12": {
+        "n": 28,
+        "ionrad_minus_direct_mean": 0.02276262990690601,
+        "ionrad_minus_direct_median": 0.01871415580626401,
+        "median_bias_bootstrap_95_interval": [
+          -0.00031568576865570463,
+          0.029514291798096615
+        ],
+        "residual_mad": 0.02243186851395329,
+        "rmse": 0.0509264730473152,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.8571428571428571,
+        "ionrad_q50_inside_direct_68_fraction": 0.7857142857142857,
+        "spearman_rho": 0.9430760810071154,
+        "spearman_pvalue": 6.067670015035478e-14
+      },
+      "logNO": {
+        "n": 28,
+        "ionrad_minus_direct_mean": 0.06386518141834908,
+        "ionrad_minus_direct_median": 0.0639174387289621,
+        "median_bias_bootstrap_95_interval": [
+          0.055980169633763344,
+          0.07652401210023285
+        ],
+        "residual_mad": 0.01507631874516785,
+        "rmse": 0.07060198677688323,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.32142857142857145,
+        "ionrad_q50_inside_direct_68_fraction": 0.2857142857142857,
+        "spearman_rho": 0.983032293377121,
+        "spearman_pvalue": 1.1157331259942932e-20
+      }
+    },
+    "scaled_SN_OIII4363_ge_7": {
+      "cases": 19,
+      "oh12": {
+        "n": 19,
+        "ionrad_minus_direct_mean": 0.027796557505505436,
+        "ionrad_minus_direct_median": 0.02421281363316119,
+        "median_bias_bootstrap_95_interval": [
+          0.007284173127404259,
+          0.030258541218991297
+        ],
+        "residual_mad": 0.01692864050575693,
+        "rmse": 0.04609473708250841,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.8421052631578947,
+        "ionrad_q50_inside_direct_68_fraction": 0.7368421052631579,
+        "spearman_rho": 0.9771929824561404,
+        "spearman_pvalue": 7.06769744556743e-13
+      },
+      "logNO": {
+        "n": 19,
+        "ionrad_minus_direct_mean": 0.06629610425317779,
+        "ionrad_minus_direct_median": 0.06663504179344071,
+        "median_bias_bootstrap_95_interval": [
+          0.055545224794210646,
+          0.07692998493913716
+        ],
+        "residual_mad": 0.012246423248091443,
+        "rmse": 0.07326760989189417,
+        "absolute_residual_le_0p2_fraction": 1.0,
+        "direct_q50_inside_ionrad_68_fraction": 0.2631578947368421,
+        "ionrad_q50_inside_direct_68_fraction": 0.2631578947368421,
+        "spearman_rho": 0.9824561403508772,
+        "spearman_pvalue": 7.735589908885873e-14
+      }
+    }
+  },
+  "gates": {
+    "minimum_direct_valid_cases": true,
+    "oh12_median_bias": true,
+    "logNO_median_bias": true,
+    "oh12_interval_overlap": true,
+    "logNO_interval_overlap": true,
+    "ebv_median_bias": true
+  },
+  "validation_passed": true,
+  "population_reporting_allowed": false,
+  "full_catalog_authorized": false,
+  "method": {
+    "monte_carlo_draws": 512,
+    "bootstrap_object_resamples": 10000,
+    "seed": 261013,
+    "initial_case_b_Ha_to_Hb": 2.86,
+    "iterate_case_b_ratio_from_pyneb": true,
+    "OIII5007_to_OIII4959_ratio": 2.98,
+    "NII6584_to_NII6548_ratio": 2.95,
+    "default_electron_density_cm3": 100.0,
+    "minimum_valid_draw_fraction": 0.5,
+    "allowed_temperature_K": [
+      5000.0,
+      30000.0
+    ],
+    "allowed_low_zone_temperature_K": [
+      4000.0,
+      30000.0
+    ],
+    "allowed_density_cm3": [
+      1.0,
+      10000.0
+    ],
+    "low_zone_temperature_relation": "Te_OII = 0.7 * Te_OIII + 3000 K",
+    "low_zone_sensitivity_offsets_K": [
+      -1000.0,
+      1000.0
+    ],
+    "nitrogen_ionization_correction": "N/O = N+/O+",
+    "atomic_solver": "PyNeb 1.1.32 default atomic data"
+  },
+  "interpretation_constraints": [
+    "Direct-Te and IonRad reuse the same observed spectrum and are not statistically independent.",
+    "OIII4959 and NII6548 are inferred from fixed branching ratios because the MPA-JHU table does not provide them here.",
+    "The two-zone temperature relation is not a direct OII temperature measurement; plus/minus 1000 K sensitivity is reported separately.",
+    "N/O approximately equals N+/O+ is an ionization-correction assumption, not an identity for every nebula.",
+    "Temperature gradients and fluctuations, unresolved mixtures, DIG, and auroral-line selection can bias direct abundances.",
+    "This coverage panel is not a probability sample and cannot estimate population prevalence."
+  ],
+  "literature_basis": {
+    "pyneb": "https://doi.org/10.1051/0004-6361/201323152",
+    "direct_temperature_scale_context": "https://arxiv.org/abs/astro-ph/0303452",
+    "t2_t3_relation_review": "https://arxiv.org/abs/astro-ph/0605695",
+    "mpa_jhu_flux_errors": "https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/SDSS_line.html"
+  },
+  "artifacts": {
+    "table": "runs\\ionrad_v3_20260910\\auroral_validation_v423\\direct_te\\direct_te_validation_v423.csv",
+    "figure": "runs\\ionrad_v3_20260910\\auroral_validation_v423\\direct_te\\direct_te_validation_v423.png"
+  },
+  "provenance": {
+    "config_sha256": "C4AB24FE8A3DAC0EE78E4BC0C05DF0179AA0CF150C8ACA060D0BD56A00E63946",
+    "script_sha256": "68294F0FF94097CB8CEE438C5DB2DC9788367DAB1E2DA45DB9F8CDB5743E4560",
+    "scalar_reference_script_sha256": "DC23F9D4C55C854FABDF1A4A46081B60B72FDE0F498B247ACFC76E2BF9D95B1F",
+    "exact_summaries_sha256": "0B6B48AB42A75ECD61D9E864130BB5F7EBEF8FFA2904B1213860AFD080E57624",
+    "stage_rows_sha256": "CE8E2DB1DEA9155E6EF762C355204E9F117C50AE9C69DF82EDEDAC2602F979F3",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "requirements_validation_sha256": "941774518DF0EF372B0C7852FAD00EAD61DDBB42A3BF6E1F2B9F3468D582204D",
+    "pyneb_version": "1.1.32"
+  }
+}

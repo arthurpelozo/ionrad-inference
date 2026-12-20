@@ -1,0 +1,1312 @@
+{
+  "schema_version": 1,
+  "ready_for_production": true,
+  "config": "config\\galaxy_v3.yaml",
+  "config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+  "production_baseline": {
+    "source": "BPASS v2.3 binary instantaneous-burst manifold",
+    "source_catalog_parameters": [
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ],
+    "source_generator_only_coordinates": [
+      "source_logAgeYr",
+      "stellar_logZ_absolute"
+    ],
+    "dust_depletion": "Jenkins2009 F*=0.5 plus ISM grains at fixed realized gas O/H and N/O",
+    "density_law": "constant_density",
+    "geometry": "open",
+    "boundedness": "ionization bounded"
+  },
+  "decisions": {
+    "source_parameterization": "latent BPASS binary-burst generator coordinates select the full SED; integrated photon ratios are derived outputs only because raw h_He and h_Oplus have demonstrated high-energy spectral collisions",
+    "literal_Teff_or_stellar_age": "not reported",
+    "stellar_to_gas_metallicity_tie": "removed; stellar metallicity is an independent generator coordinate",
+    "stellar_metallicity_pilot_shifts": "reported as in-family diagnostics but excluded from the structural envelope and out-of-family truth gates to avoid double counting modeled SED freedom",
+    "raw_flux_likelihood": "accepted; Hbeta is modeled as a measured flux with a positive nuisance normalization",
+    "intrinsic_balmer_ratios": "predicted by Cloudy",
+    "negative_weak_fluxes": "retained",
+    "posterior_predictive_checks": "integrated over 128 posterior draws per object, with replicated-discrepancy p-values and per-line median standardized residuals",
+    "sample_scope": "primary four-line/BPT sample with EW(Halpha)>14 A; full selected sample is sensitivity only",
+    "DIG": "not a per-galaxy axis; explicit DIG and multi-HII out-of-family mixture recovery is required",
+    "discrete_physics": "propagated through a declared-weight low-rank physical discrepancy envelope and checked by post-emulator out-of-family recovery",
+    "extreme_optical_depth": "excluded from the nominal envelope and retained as an adversarial stress test",
+    "global_abundance_sensitivities": "C/O, He/H, and Ar/O are tested at eight anchors; both signed directions of every family exceeding 0.05 dex enter the abundance-pattern discrepancy group"
+  },
+  "hardness_dimensionality": {
+    "sample_definition": "burst spectra with 6.0 <= logAgeYr <= 7.0",
+    "rows": 286,
+    "features": [
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ],
+    "pca_explained_variance_fraction": [
+      0.9303794919204968,
+      0.06181506279210328,
+      0.006788067123328124,
+      0.0010173781640718275
+    ],
+    "pca_interpretation": "Descriptive variance of four integrated photon ratios only; it is not a sufficiency test for the full SED or for Cloudy line predictions.",
+    "raw_hHe_hOplus_sufficiency_claim_allowed": false,
+    "spearman_logAge_h_Oplus_by_family_and_logZ": {
+      "binary_burst|-5.000000": -0.07272727272727274,
+      "binary_burst|-4.000000": -0.15454545454545454,
+      "binary_burst|-3.000000": -0.5454545454545455,
+      "binary_burst|-2.698970": -0.23636363636363636,
+      "binary_burst|-2.522879": 0.13636363636363638,
+      "binary_burst|-2.397940": -0.15454545454545454,
+      "binary_burst|-2.221849": 0.3545454545454546,
+      "binary_burst|-2.096910": 0.6636363636363638,
+      "binary_burst|-2.000000": 0.690909090909091,
+      "binary_burst|-1.853872": 0.790909090909091,
+      "binary_burst|-1.698970": 0.8454545454545455,
+      "binary_burst|-1.522879": 0.8727272727272729,
+      "binary_burst|-1.397940": 0.8727272727272729,
+      "single_burst|-5.000000": -0.990909090909091,
+      "single_burst|-4.000000": -1.0,
+      "single_burst|-3.000000": -0.9727272727272729,
+      "single_burst|-2.698970": -0.9545454545454546,
+      "single_burst|-2.522879": -0.9272727272727275,
+      "single_burst|-2.397940": -0.8727272727272729,
+      "single_burst|-2.221849": -0.6818181818181819,
+      "single_burst|-2.096910": -0.6090909090909091,
+      "single_burst|-2.000000": -0.5454545454545455,
+      "single_burst|-1.853872": -0.29090909090909095,
+      "single_burst|-1.698970": -0.14545454545454548,
+      "single_burst|-1.522879": -0.1272727272727273,
+      "single_burst|-1.397940": -0.14545454545454548
+    },
+    "nonmonotonic_family_metallicity_tracks": 25,
+    "tracks_tested": 26,
+    "one_coordinate_adequate_at_99pct_variance": false
+  },
+  "composite_source_dimensionality": {
+    "sample_definition": "all supplied composite-SFH durations",
+    "rows": 78,
+    "features": [
+      "h_He",
+      "h_Oplus",
+      "h_Neplus",
+      "h_Heplus"
+    ],
+    "pca_explained_variance_fraction": [
+      0.9507043687560465,
+      0.04613302594652144,
+      0.0030457638141393735,
+      0.00011684148329275807
+    ],
+    "pca_interpretation": "Descriptive variance of four integrated photon ratios only; it is not a sufficiency test for the full SED or for Cloudy line predictions.",
+    "raw_hHe_hOplus_sufficiency_claim_allowed": false,
+    "spearman_logAge_h_Oplus_by_family_and_logZ": {
+      "binary_constant_sfr|-5.000000": -1.0,
+      "binary_constant_sfr|-4.000000": 0.5,
+      "binary_constant_sfr|-3.000000": 1.0,
+      "binary_constant_sfr|-2.698970": 1.0,
+      "binary_constant_sfr|-2.522879": 1.0,
+      "binary_constant_sfr|-2.397940": 0.5,
+      "binary_constant_sfr|-2.221849": 0.5,
+      "binary_constant_sfr|-2.096910": 1.0,
+      "binary_constant_sfr|-2.000000": 1.0,
+      "binary_constant_sfr|-1.853872": 1.0,
+      "binary_constant_sfr|-1.698970": 1.0,
+      "binary_constant_sfr|-1.522879": 1.0,
+      "binary_constant_sfr|-1.397940": 1.0,
+      "single_constant_sfr|-5.000000": -1.0,
+      "single_constant_sfr|-4.000000": -1.0,
+      "single_constant_sfr|-3.000000": -1.0,
+      "single_constant_sfr|-2.698970": -1.0,
+      "single_constant_sfr|-2.522879": -1.0,
+      "single_constant_sfr|-2.397940": -0.5,
+      "single_constant_sfr|-2.221849": -0.5,
+      "single_constant_sfr|-2.096910": -0.5,
+      "single_constant_sfr|-2.000000": -0.5,
+      "single_constant_sfr|-1.853872": -0.5,
+      "single_constant_sfr|-1.698970": 0.5,
+      "single_constant_sfr|-1.522879": 0.5,
+      "single_constant_sfr|-1.397940": 0.5
+    },
+    "nonmonotonic_family_metallicity_tracks": 11,
+    "tracks_tested": 26,
+    "one_coordinate_adequate_at_99pct_variance": false
+  },
+  "dust_calibration": {
+    "gate_passed": true,
+    "production_configuration_matches_calibration": true,
+    "maximum_logOH_error_dex": 8.686970397819849e-05,
+    "maximum_logNO_error_dex": 7.982151135776938e-05
+  },
+  "matched_pilots": {
+    "models": 160,
+    "anchors": 8,
+    "all_successful": true,
+    "dust_F0p5_duplicate_maximum_difference_dex": 0.0,
+    "systematic_variants": [
+      {
+        "group": "ionizing_source",
+        "variant_id": "burst_single",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.002661503805073351,
+        "maximum_absolute_shift_dex": 0.6100250483339282,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0022626187160642314,
+          "Hg_Hb": 0.004708592966698358,
+          "Hd_Hb": 0.004485503926783254,
+          "OIII5007_Hb": 0.12321008606456116,
+          "OIII4363_Hb": 0.18000255437273965,
+          "NII6584_Hb": 0.022916060670352033,
+          "OII3726_Hb": 0.007610316899423361,
+          "OII3729_Hb": 0.007738484176941465,
+          "SII6717_Hb": 0.02468432054069421,
+          "SII6731_Hb": 0.021276390308343312,
+          "OI6300_Hb": 0.10589407538619816,
+          "HeI5876_Hb": 0.007950869295133948,
+          "ArIII7135_Hb": 0.03920539487914563,
+          "NeIII3869_Hb": 0.2507691685297725
+        }
+      },
+      {
+        "group": "ionizing_source",
+        "variant_id": "constant_binary_10Myr",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.008163331815991881,
+        "maximum_absolute_shift_dex": 0.4401647330428615,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.003204304544162325,
+          "Hg_Hb": 0.00717715288164924,
+          "Hd_Hb": 0.007690511944682615,
+          "OIII5007_Hb": 0.12367094707130101,
+          "OIII4363_Hb": 0.17426883148671563,
+          "NII6584_Hb": 0.04588942807353301,
+          "OII3726_Hb": 0.04127378817779125,
+          "OII3729_Hb": 0.03843453048976075,
+          "SII6717_Hb": 0.01544666423545747,
+          "SII6731_Hb": 0.01276288201273984,
+          "OI6300_Hb": 0.13467864388018672,
+          "HeI5876_Hb": 0.004082002189945202,
+          "ArIII7135_Hb": 0.02709379265573556,
+          "NeIII3869_Hb": 0.18612747885802353
+        }
+      },
+      {
+        "group": "ionizing_source",
+        "variant_id": "constant_binary_30Myr",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.008866331471867217,
+        "maximum_absolute_shift_dex": 0.36413831988327217,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.003172180133811989,
+          "Hg_Hb": 0.007068828306591768,
+          "Hd_Hb": 0.007586444341660979,
+          "OIII5007_Hb": 0.09929755456060796,
+          "OIII4363_Hb": 0.14963823241761387,
+          "NII6584_Hb": 0.0348658250938736,
+          "OII3726_Hb": 0.0325757207263221,
+          "OII3729_Hb": 0.030589603280616183,
+          "SII6717_Hb": 0.015711504746233135,
+          "SII6731_Hb": 0.013146756720608993,
+          "OI6300_Hb": 0.11099258817326463,
+          "HeI5876_Hb": 0.0056038381453734935,
+          "ArIII7135_Hb": 0.025803764689694707,
+          "NeIII3869_Hb": 0.14332296107839365
+        }
+      },
+      {
+        "group": "ionizing_source",
+        "variant_id": "constant_binary_100Myr",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.008388236404056948,
+        "maximum_absolute_shift_dex": 0.35160643413948134,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0031910350874459897,
+          "Hg_Hb": 0.007081149472951587,
+          "Hd_Hb": 0.007593798142082689,
+          "OIII5007_Hb": 0.09561834863539054,
+          "OIII4363_Hb": 0.14463998903266576,
+          "NII6584_Hb": 0.03425807490445444,
+          "OII3726_Hb": 0.03290574039097432,
+          "OII3729_Hb": 0.03098281629031468,
+          "SII6717_Hb": 0.015828426182645974,
+          "SII6731_Hb": 0.01331375736562312,
+          "OI6300_Hb": 0.1071249118305695,
+          "HeI5876_Hb": 0.005834744685881156,
+          "ArIII7135_Hb": 0.024670993339146408,
+          "NeIII3869_Hb": 0.13957270916463663
+        }
+      },
+      {
+        "group": "ionizing_source",
+        "variant_id": "constant_single_30Myr",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.01004913255763712,
+        "maximum_absolute_shift_dex": 0.5547171289512831,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.003327629941520358,
+          "Hg_Hb": 0.006958793161164533,
+          "Hd_Hb": 0.007639344128562293,
+          "OIII5007_Hb": 0.15086231612928655,
+          "OIII4363_Hb": 0.1960899918406405,
+          "NII6584_Hb": 0.05751948009703651,
+          "OII3726_Hb": 0.055591530117057655,
+          "OII3729_Hb": 0.05216897115997117,
+          "SII6717_Hb": 0.013887985594288143,
+          "SII6731_Hb": 0.011505726907765636,
+          "OI6300_Hb": 0.14861675044023454,
+          "HeI5876_Hb": 0.004365181807533949,
+          "ArIII7135_Hb": 0.026733534257334608,
+          "NeIII3869_Hb": 0.2319279872443547
+        }
+      },
+      {
+        "group": "dust_depletion",
+        "variant_id": "dust_F0",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.044495011958499364,
+        "maximum_absolute_shift_dex": 0.21243056171986407,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0004055774002389498,
+          "Hg_Hb": 0.0004792582569250508,
+          "Hd_Hb": 0.000580811562207728,
+          "OIII5007_Hb": 0.047633358227891096,
+          "OIII4363_Hb": 0.09111079137962177,
+          "NII6584_Hb": 0.035745748647266415,
+          "OII3726_Hb": 0.056044927840394436,
+          "OII3729_Hb": 0.05646115348718001,
+          "SII6717_Hb": 0.13552558709504595,
+          "SII6731_Hb": 0.1357587761007817,
+          "OI6300_Hb": 0.04758524351670238,
+          "HeI5876_Hb": 0.001626191288178325,
+          "ArIII7135_Hb": 0.12118106108820219,
+          "NeIII3869_Hb": 0.1611908354982549
+        }
+      },
+      {
+        "group": "dust_depletion",
+        "variant_id": "dust_F1",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.03821781685853289,
+        "maximum_absolute_shift_dex": 0.3262623985789581,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.00034603044791485396,
+          "Hg_Hb": 0.000538921248865803,
+          "Hd_Hb": 0.0005926812499396359,
+          "OIII5007_Hb": 0.03771479218659727,
+          "OIII4363_Hb": 0.07041262466145069,
+          "NII6584_Hb": 0.029037194967341556,
+          "OII3726_Hb": 0.041969669130567246,
+          "OII3729_Hb": 0.04220704651026364,
+          "SII6717_Hb": 0.30389704416318847,
+          "SII6731_Hb": 0.3040646542975763,
+          "OI6300_Hb": 0.035642672980228426,
+          "HeI5876_Hb": 0.0012254609508438516,
+          "ArIII7135_Hb": 0.12673111977064808,
+          "NeIII3869_Hb": 0.14797850205727628
+        }
+      },
+      {
+        "group": "density_pressure_structure",
+        "variant_id": "constant_gas_pressure",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.007719244534247521,
+        "maximum_absolute_shift_dex": 0.14577147508318022,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0004790275919657306,
+          "Hg_Hb": 0.0003186860391223685,
+          "Hd_Hb": 0.00021113848655366778,
+          "OIII5007_Hb": 0.017885596496306454,
+          "OIII4363_Hb": 0.021507892714731608,
+          "NII6584_Hb": 0.0326884458289508,
+          "OII3726_Hb": 0.030634698547780146,
+          "OII3729_Hb": 0.024939319971004348,
+          "SII6717_Hb": 0.025728072135502413,
+          "SII6731_Hb": 0.03277913236932979,
+          "OI6300_Hb": 0.07812197466438704,
+          "HeI5876_Hb": 0.0032066985453651276,
+          "ArIII7135_Hb": 0.0037086929744819235,
+          "NeIII3869_Hb": 0.013301398033612676
+        }
+      },
+      {
+        "group": "density_pressure_structure",
+        "variant_id": "constant_total_pressure",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.008294122345015226,
+        "maximum_absolute_shift_dex": 0.19152209446644486,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0005036539533449463,
+          "Hg_Hb": 0.0003447186496416455,
+          "Hd_Hb": 0.00021872137077760025,
+          "OIII5007_Hb": 0.01633298657670609,
+          "OIII4363_Hb": 0.020551845137237207,
+          "NII6584_Hb": 0.05484488545849599,
+          "OII3726_Hb": 0.0480308602280791,
+          "OII3729_Hb": 0.042574094687666805,
+          "SII6717_Hb": 0.05032209922592013,
+          "SII6731_Hb": 0.05765412165243715,
+          "OI6300_Hb": 0.11523745286294913,
+          "HeI5876_Hb": 0.0034990479619120616,
+          "ArIII7135_Hb": 0.007964388069475059,
+          "NeIII3869_Hb": 0.013649125198967198
+        }
+      },
+      {
+        "group": "geometry",
+        "variant_id": "closed_sphere",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.014695516677153575,
+        "maximum_absolute_shift_dex": 0.06561394577516388,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0005307456387635443,
+          "Hg_Hb": 0.000879546234212972,
+          "Hd_Hb": 0.001019560081304467,
+          "OIII5007_Hb": 0.014271803060417075,
+          "OIII4363_Hb": 0.026266039099749783,
+          "NII6584_Hb": 0.02101484055654902,
+          "OII3726_Hb": 0.024533013792101196,
+          "OII3729_Hb": 0.024740114794738442,
+          "SII6717_Hb": 0.023518008011217582,
+          "SII6731_Hb": 0.023152642665162315,
+          "OI6300_Hb": 0.054365550391029235,
+          "HeI5876_Hb": 0.0018556301028460574,
+          "ArIII7135_Hb": 0.011336370110151716,
+          "NeIII3869_Hb": 0.023765904909341665
+        }
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "S_over_O_minus0p15",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.005049800624168821,
+        "maximum_absolute_shift_dex": 0.14975562977876566,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.00011725524323413143,
+          "Hg_Hb": 0.00013727966203915044,
+          "Hd_Hb": 0.00015758553723112535,
+          "OIII5007_Hb": 0.016313147172225928,
+          "OIII4363_Hb": 0.0295999054605059,
+          "NII6584_Hb": 0.007145393663993898,
+          "OII3726_Hb": 0.012894251500427141,
+          "OII3729_Hb": 0.012948145171272603,
+          "SII6717_Hb": 0.14518755311450152,
+          "SII6731_Hb": 0.14521110995345274,
+          "OI6300_Hb": 0.006027062688443362,
+          "HeI5876_Hb": 0.0005219475246964276,
+          "ArIII7135_Hb": 0.009682701900243796,
+          "NeIII3869_Hb": 0.01748627367140932
+        }
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "S_over_O_plus0p15",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.007041421451723318,
+        "maximum_absolute_shift_dex": 0.1496645775409029,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.00016712820288492303,
+          "Hg_Hb": 0.0001983465768653945,
+          "Hd_Hb": 0.00023756547694852025,
+          "OIII5007_Hb": 0.023386735927868163,
+          "OIII4363_Hb": 0.042172329706133625,
+          "NII6584_Hb": 0.010225143895543616,
+          "OII3726_Hb": 0.018362540255911025,
+          "OII3729_Hb": 0.018427230323828037,
+          "SII6717_Hb": 0.14321801030754178,
+          "SII6731_Hb": 0.14324430475901825,
+          "OI6300_Hb": 0.00864723532396455,
+          "HeI5876_Hb": 0.0007209493867658019,
+          "ArIII7135_Hb": 0.013857685862363823,
+          "NeIII3869_Hb": 0.024882122240264183
+        }
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "Ne_over_O_minus0p15",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.0021742985545551985,
+        "maximum_absolute_shift_dex": 0.14967053521199536,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 5.8263819128652875e-05,
+          "Hg_Hb": 7.29446854420229e-05,
+          "Hd_Hb": 8.669712850377281e-05,
+          "OIII5007_Hb": 0.008263192655356463,
+          "OIII4363_Hb": 0.014755660268269409,
+          "NII6584_Hb": 0.0033224244497235757,
+          "OII3726_Hb": 0.005752377125827617,
+          "OII3729_Hb": 0.005784894662422014,
+          "SII6717_Hb": 0.0030579209802136186,
+          "SII6731_Hb": 0.0030118678338988923,
+          "OI6300_Hb": 0.002950738292221925,
+          "HeI5876_Hb": 0.00027878683926079237,
+          "ArIII7135_Hb": 0.004825775803483137,
+          "NeIII3869_Hb": 0.14221977865277727
+        }
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "Ne_over_O_plus0p15",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.002990332237012283,
+        "maximum_absolute_shift_dex": 0.1495411893537162,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 7.929092830058712e-05,
+          "Hg_Hb": 0.00010460024810252154,
+          "Hd_Hb": 0.0001374933340083248,
+          "OIII5007_Hb": 0.011702675485575846,
+          "OIII4363_Hb": 0.020777933464567914,
+          "NII6584_Hb": 0.004672495168031489,
+          "OII3726_Hb": 0.008064778323394035,
+          "OII3729_Hb": 0.008098870091669076,
+          "SII6717_Hb": 0.0042985674742675095,
+          "SII6731_Hb": 0.00423932180877892,
+          "OI6300_Hb": 0.004177999283881662,
+          "HeI5876_Hb": 0.0003645911114758866,
+          "ArIII7135_Hb": 0.006815841448381806,
+          "NeIII3869_Hb": 0.13917404496562472
+        }
+      },
+      {
+        "group": "stellar_metallicity_generator",
+        "variant_id": "stellarZ_minus0p3",
+        "included_in_structural_covariance": false,
+        "median_absolute_shift_dex": 0.01615959222574387,
+        "maximum_absolute_shift_dex": 0.25457948174021094,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0014165427491565235,
+          "Hg_Hb": 0.0036171424986180638,
+          "Hd_Hb": 0.00327099976720448,
+          "OIII5007_Hb": 0.06365531016722954,
+          "OIII4363_Hb": 0.09077773865438596,
+          "NII6584_Hb": 0.013799655423770622,
+          "OII3726_Hb": 0.029378794248783945,
+          "OII3729_Hb": 0.0293418992294218,
+          "SII6717_Hb": 0.020835037386924833,
+          "SII6731_Hb": 0.020792258962674816,
+          "OI6300_Hb": 0.05266206607016327,
+          "HeI5876_Hb": 0.0033183880667567193,
+          "ArIII7135_Hb": 0.017539636950939918,
+          "NeIII3869_Hb": 0.12698286797852534
+        }
+      },
+      {
+        "group": "stellar_metallicity_generator",
+        "variant_id": "stellarZ_minus0p6",
+        "included_in_structural_covariance": false,
+        "median_absolute_shift_dex": 0.030865252388468156,
+        "maximum_absolute_shift_dex": 0.3972190575799608,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0024201240687670438,
+          "Hg_Hb": 0.00691649165034994,
+          "Hd_Hb": 0.005626288270272281,
+          "OIII5007_Hb": 0.11326279395675265,
+          "OIII4363_Hb": 0.16170324889794838,
+          "NII6584_Hb": 0.01925709242451464,
+          "OII3726_Hb": 0.043494128167093235,
+          "OII3729_Hb": 0.043546747041442804,
+          "SII6717_Hb": 0.03400239096489004,
+          "SII6731_Hb": 0.03403789913453846,
+          "OI6300_Hb": 0.08955261182052923,
+          "HeI5876_Hb": 0.0064042361654812596,
+          "ArIII7135_Hb": 0.03378883770027811,
+          "NeIII3869_Hb": 0.1945335720918497
+        }
+      },
+      {
+        "group": "stellar_metallicity_generator",
+        "variant_id": "stellarZ_plus0p2",
+        "included_in_structural_covariance": false,
+        "median_absolute_shift_dex": 0.01567283637925098,
+        "maximum_absolute_shift_dex": 0.2479354000930547,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0010151639886351027,
+          "Hg_Hb": 0.002050797949878655,
+          "Hd_Hb": 0.002496470911501589,
+          "OIII5007_Hb": 0.06871114302097331,
+          "OIII4363_Hb": 0.10104161587300642,
+          "NII6584_Hb": 0.019673270992432337,
+          "OII3726_Hb": 0.037943719239543136,
+          "OII3729_Hb": 0.037967634192566095,
+          "SII6717_Hb": 0.021967208499266307,
+          "SII6731_Hb": 0.02143636144046161,
+          "OI6300_Hb": 0.052865721692764926,
+          "HeI5876_Hb": 0.0034459027023563574,
+          "ArIII7135_Hb": 0.02159259778944041,
+          "NeIII3869_Hb": 0.13482924317362893
+        }
+      },
+      {
+        "group": "extreme_boundedness",
+        "variant_id": "lyman_tau_1",
+        "included_in_structural_covariance": false,
+        "median_absolute_shift_dex": 0.10618140403636417,
+        "maximum_absolute_shift_dex": 3.819375362095462,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.00441765464266997,
+          "Hg_Hb": 0.010971033893886862,
+          "Hd_Hb": 0.013503462982531685,
+          "OIII5007_Hb": 0.14546917806607593,
+          "OIII4363_Hb": 0.1855004306090407,
+          "NII6584_Hb": 0.634871994660588,
+          "OII3726_Hb": 0.5462029210587002,
+          "OII3729_Hb": 0.5507044033457508,
+          "SII6717_Hb": 0.6116786127886921,
+          "SII6731_Hb": 0.6058184068223692,
+          "OI6300_Hb": 2.4460404482031195,
+          "HeI5876_Hb": 0.01800626284923265,
+          "ArIII7135_Hb": 0.08985273933311627,
+          "NeIII3869_Hb": 0.10934436820284213
+        }
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "C_minus",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.00398514283095985,
+        "maximum_absolute_shift_dex": 0.0378203158974488,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 8.968565648607517e-05,
+          "Hg_Hb": 4.6791657598612086e-05,
+          "Hd_Hb": 0.00029645892740482995,
+          "OIII5007_Hb": 0.009809045692266994,
+          "OIII4363_Hb": 0.018537594536081507,
+          "NII6584_Hb": 0.004175259922827734,
+          "OII3726_Hb": 0.008153330773720454,
+          "OII3729_Hb": 0.008244574449868201,
+          "SII6717_Hb": 0.003968799516003921,
+          "SII6731_Hb": 0.003888930922005785,
+          "OI6300_Hb": 0.01017833000761367,
+          "HeI5876_Hb": 0.00188234310889111,
+          "ArIII7135_Hb": 0.006589027778273639,
+          "NeIII3869_Hb": 0.012133478723492722
+        },
+        "source": "v3.1 supplemental global sensitivity"
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "C_plus",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.0072193022987181,
+        "maximum_absolute_shift_dex": 0.0604514402370309,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.00014638414032707052,
+          "Hg_Hb": 9.77760817987985e-05,
+          "Hd_Hb": 0.00043968185015034447,
+          "OIII5007_Hb": 0.016983962807638375,
+          "OIII4363_Hb": 0.032015213708865384,
+          "NII6584_Hb": 0.007920211211972965,
+          "OII3726_Hb": 0.015313533310718936,
+          "OII3729_Hb": 0.015471926093623153,
+          "SII6717_Hb": 0.0074790708460752186,
+          "SII6731_Hb": 0.007345786123491622,
+          "OI6300_Hb": 0.019491503648517566,
+          "HeI5876_Hb": 0.00390974832529909,
+          "ArIII7135_Hb": 0.012149596261703104,
+          "NeIII3869_Hb": 0.021302366569739845
+        },
+        "source": "v3.1 supplemental global sensitivity"
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "He_minus",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.0022487393093916,
+        "maximum_absolute_shift_dex": 0.0518266570694253,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.00011727560480599778,
+          "Hg_Hb": 4.664123661318584e-05,
+          "Hd_Hb": 0.00015976566832359894,
+          "OIII5007_Hb": 0.0044901899584645225,
+          "OIII4363_Hb": 0.004347065564674117,
+          "NII6584_Hb": 0.01128234523382008,
+          "OII3726_Hb": 0.0030637903108990767,
+          "OII3729_Hb": 0.0028887751376509936,
+          "SII6717_Hb": 0.005008274124919639,
+          "SII6731_Hb": 0.004985217409857812,
+          "OI6300_Hb": 0.01423416013068799,
+          "HeI5876_Hb": 0.04689843091114712,
+          "ArIII7135_Hb": 0.00790371529221124,
+          "NeIII3869_Hb": 0.007972527628855171
+        },
+        "source": "v3.1 supplemental global sensitivity"
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "He_plus",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.0028041349094803,
+        "maximum_absolute_shift_dex": 0.0519357647031564,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 0.0001278375045123383,
+          "Hg_Hb": 2.4587632235367192e-05,
+          "Hd_Hb": 0.00017471993013484555,
+          "OIII5007_Hb": 0.0056029381761857735,
+          "OIII4363_Hb": 0.005418078800358197,
+          "NII6584_Hb": 0.015068169138468939,
+          "OII3726_Hb": 0.0032969321781692014,
+          "OII3729_Hb": 0.0030864715937150324,
+          "SII6717_Hb": 0.0057514470234374835,
+          "SII6731_Hb": 0.005540675247230503,
+          "OI6300_Hb": 0.012559201813605175,
+          "HeI5876_Hb": 0.04577263458934512,
+          "ArIII7135_Hb": 0.009777828834126246,
+          "NeIII3869_Hb": 0.009361970582655942
+        },
+        "source": "v3.1 supplemental global sensitivity"
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "Ar_minus",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.0003109513791251,
+        "maximum_absolute_shift_dex": 0.1999663986643332,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 2.6081886493719588e-05,
+          "Hg_Hb": 2.7080471250450217e-05,
+          "Hd_Hb": 2.9952650246504425e-05,
+          "OIII5007_Hb": 0.0031684023028480802,
+          "OIII4363_Hb": 0.006070903801694475,
+          "NII6584_Hb": 0.0014879434565472052,
+          "OII3726_Hb": 0.00292395581470782,
+          "OII3729_Hb": 0.0029367844805276207,
+          "SII6717_Hb": 0.0012888445951472318,
+          "SII6731_Hb": 0.0012774232464241243,
+          "OI6300_Hb": 0.0014106080432946244,
+          "HeI5876_Hb": 6.0198095302120886e-05,
+          "ArIII7135_Hb": 0.1986567192675729,
+          "NeIII3869_Hb": 0.0036895141635320513
+        },
+        "source": "v3.1 supplemental global sensitivity"
+      },
+      {
+        "group": "abundance_pattern",
+        "variant_id": "Ar_plus",
+        "included_in_structural_covariance": true,
+        "median_absolute_shift_dex": 0.0005151769063401501,
+        "maximum_absolute_shift_dex": 0.1999499755931655,
+        "rms_shift_by_line_dex": {
+          "Ha_Hb": 4.288465355603333e-05,
+          "Hg_Hb": 4.536183906297582e-05,
+          "Hd_Hb": 6.107970459820331e-05,
+          "OIII5007_Hb": 0.00506290750137375,
+          "OIII4363_Hb": 0.009691232935682406,
+          "NII6584_Hb": 0.0024307185740364344,
+          "OII3726_Hb": 0.004724961430846956,
+          "OII3729_Hb": 0.004753767341491206,
+          "SII6717_Hb": 0.0020912306848334503,
+          "SII6731_Hb": 0.0020737268645226706,
+          "OI6300_Hb": 0.002292196750998574,
+          "HeI5876_Hb": 8.667520206243217e-05,
+          "ArIII7135_Hb": 0.19784422079370953,
+          "NeIII3869_Hb": 0.0059051253050523885
+        },
+        "source": "v3.1 supplemental global sensitivity"
+      }
+    ],
+    "pilot_summary_sha256": "CD19FFF71EED9B93B49FCC8291D31B7955ADDCE88C5B3248A23300FF1373F201",
+    "manifest_sha256": "7DE42D70500FC9FD686B939814D25909547E90BB327E00B907D1BD3CCA77B19D"
+  },
+  "sed_collision_validation": {
+    "schema_version": 1,
+    "scientific_role": "Cloudy collision test for information lost by raw (h_He,h_Oplus) projection",
+    "models": 24,
+    "pairs": 4,
+    "nebular_anchors": 3,
+    "all_models_successful": true,
+    "pair_selection": [
+      {
+        "pair_id": "p00",
+        "projected_distance": 0.0305217916424252,
+        "high_energy_separation_dex": 1.5680978583311536,
+        "a_source_logAgeYr": 6.9,
+        "a_stellar_logZ_absolute": -2.39794000867204,
+        "a_h_He": -0.6505494070559258,
+        "a_h_Oplus": -1.2709071434439394,
+        "a_h_Neplus": -1.7819199892360815,
+        "a_h_Heplus": -4.28864387597118,
+        "b_source_logAgeYr": 6.8,
+        "b_stellar_logZ_absolute": -2.09691001300806,
+        "b_h_He": -0.6544228252087319,
+        "b_h_Oplus": -1.2639210088041026,
+        "b_h_Neplus": -1.899924038290196,
+        "b_h_Heplus": -5.856741734302333
+      },
+      {
+        "pair_id": "p01",
+        "projected_distance": 0.0164555936063626,
+        "high_energy_separation_dex": 1.3067843457679524,
+        "a_source_logAgeYr": 6.1000000000000005,
+        "a_stellar_logZ_absolute": -2.22184874961636,
+        "a_h_He": -0.6482958294747085,
+        "a_h_Oplus": -1.3616033379736554,
+        "a_h_Neplus": -1.7789896274302517,
+        "a_h_Heplus": -4.290021137497854,
+        "b_source_logAgeYr": 6.8,
+        "b_stellar_logZ_absolute": -2.0,
+        "b_h_He": -0.650094284947093,
+        "b_h_Oplus": -1.3569335837022882,
+        "b_h_Neplus": -2.0969775846835126,
+        "b_h_Heplus": -5.596805483265807
+      },
+      {
+        "pair_id": "p02",
+        "projected_distance": 0.0161867959424153,
+        "high_energy_separation_dex": 0.9239032496134624,
+        "a_source_logAgeYr": 6.199999999999999,
+        "a_stellar_logZ_absolute": -2.39794000867204,
+        "a_h_He": -0.6375038832868983,
+        "a_h_Oplus": -1.2998638036466963,
+        "a_h_Neplus": -1.7015588128153685,
+        "a_h_Heplus": -4.25591486138771,
+        "b_source_logAgeYr": 6.8,
+        "b_stellar_logZ_absolute": -1.85387196432176,
+        "b_h_He": -0.6368653685083737,
+        "b_h_Oplus": -1.3061494465174863,
+        "b_h_Neplus": -2.00926722037105,
+        "b_h_Heplus": -5.179818111001173
+      },
+      {
+        "pair_id": "p03",
+        "projected_distance": 0.0232169606873412,
+        "high_energy_separation_dex": 0.7390286151141403,
+        "a_source_logAgeYr": 6.8,
+        "a_stellar_logZ_absolute": -2.39794000867204,
+        "a_h_He": -0.654779963814256,
+        "a_h_Oplus": -1.2881202142239658,
+        "a_h_Neplus": -1.82050845220465,
+        "a_h_Heplus": -4.457897157521455,
+        "b_source_logAgeYr": 6.6,
+        "b_stellar_logZ_absolute": -2.09691001300806,
+        "b_h_He": -0.6570132708838439,
+        "b_h_Oplus": -1.2954154519757153,
+        "b_h_Neplus": -1.874287559118953,
+        "b_h_Heplus": -5.196925772635596
+      }
+    ],
+    "maximum_absolute_line_shift_by_line_dex": {
+      "Ha_Hb": 0.01166025385001107,
+      "Hg_Hb": 0.024049528952470256,
+      "Hd_Hb": 0.026183677019481433,
+      "OIII5007_Hb": 0.11195354413399061,
+      "OIII4363_Hb": 0.15561531865004197,
+      "NII6584_Hb": 0.03928593453541385,
+      "OII3726_Hb": 0.0614144087901084,
+      "OII3729_Hb": 0.061492366577759416,
+      "SII6717_Hb": 0.030935302526186703,
+      "SII6731_Hb": 0.028448176377128487,
+      "OI6300_Hb": 0.08629682530130811,
+      "HeI5876_Hb": 0.028055356741944815,
+      "ArIII7135_Hb": 0.04847852042134537,
+      "NeIII3869_Hb": 0.2639134610689646
+    },
+    "maximum_absolute_line_shift_anywhere_dex": 0.2639134610689646,
+    "material_nebular_collision_at_0p05_dex": true,
+    "raw_two_hardness_coordinates_sufficient": false,
+    "production_parameterization": "latent source_logAgeYr and stellar_logZ_absolute select the BPASS binary-burst SED; hardness ratios are derived only",
+    "validation_gate_passed": true,
+    "interpretation": "The production generator-coordinate representation preserves the selected BPASS SED by construction. This experiment quantifies whether the discarded two-hardness projection would have changed the fitted optical lines.",
+    "source_table_sha256": "93DCDF95E4B99091FC124190F486C913155036959346E0EB7C515B254D4951F7",
+    "pairs_sha256": "F284DD387875BECFD79696243E7B562E8B8E049B36DC2F068E22489213ED3F2A",
+    "manifest_sha256": "42BFCBA14467D7BF740534F6C0A8B9BDF8C0E824E4825463C24BC195C6AA8FFE",
+    "comparison_sha256": "F31D8E8BADB28A32BFFABDADE87207D0D150507E0957978C10BEAAFDFA067873"
+  },
+  "supplemental_validation": {
+    "schema_version": 1,
+    "scientific_role": "global abundance sensitivities and explicit DIG/multi-HII out-of-family spectra",
+    "models": 120,
+    "anchors": 8,
+    "all_models_successful": true,
+    "materiality_threshold_dex": 0.05,
+    "abundance_sensitivity_decisions": {
+      "C_minus": {
+        "maximum_absolute_line_shift_dex": 0.03782031589744883,
+        "material_at_configured_threshold": false,
+        "maximum_absolute_shift_by_line_dex": {
+          "Ha_Hb": 0.00017794486490407824,
+          "Hg_Hb": 8.970611548336782e-05,
+          "Hd_Hb": 0.0008029069070107919,
+          "OIII5007_Hb": 0.020195719470864182,
+          "OIII4363_Hb": 0.03782031589744883,
+          "NII6584_Hb": 0.007485829596713511,
+          "OII3726_Hb": 0.012623954606896692,
+          "OII3729_Hb": 0.012609287041506878,
+          "SII6717_Hb": 0.007057998106454383,
+          "SII6731_Hb": 0.007052190217831322,
+          "OI6300_Hb": 0.016718332284338278,
+          "HeI5876_Hb": 0.0048924041727160805,
+          "ArIII7135_Hb": 0.010347016960848832,
+          "NeIII3869_Hb": 0.023661479346006042
+        },
+        "family": "C/O",
+        "family_material_at_configured_threshold": true
+      },
+      "C_plus": {
+        "maximum_absolute_line_shift_dex": 0.06045144023703097,
+        "material_at_configured_threshold": true,
+        "maximum_absolute_shift_by_line_dex": {
+          "Ha_Hb": 0.00024355362615036125,
+          "Hg_Hb": 0.0001934012936506968,
+          "Hd_Hb": 0.0011332653373329338,
+          "OIII5007_Hb": 0.03235980229946156,
+          "OIII4363_Hb": 0.06045144023703097,
+          "NII6584_Hb": 0.014935288751997206,
+          "OII3726_Hb": 0.02507322542327528,
+          "OII3729_Hb": 0.025058014481907587,
+          "SII6717_Hb": 0.014111906520085454,
+          "SII6731_Hb": 0.01408476976291792,
+          "OI6300_Hb": 0.03190244293201694,
+          "HeI5876_Hb": 0.010407381711030173,
+          "ArIII7135_Hb": 0.017965059885900025,
+          "NeIII3869_Hb": 0.03777779061282588
+        },
+        "family": "C/O",
+        "family_material_at_configured_threshold": true
+      },
+      "He_minus": {
+        "maximum_absolute_line_shift_dex": 0.05182665706942535,
+        "material_at_configured_threshold": true,
+        "maximum_absolute_shift_by_line_dex": {
+          "Ha_Hb": 0.00018514153534510136,
+          "Hg_Hb": 8.527180481515684e-05,
+          "Hd_Hb": 0.0003768091242787319,
+          "OIII5007_Hb": 0.007330055780523037,
+          "OIII4363_Hb": 0.009844974160967856,
+          "NII6584_Hb": 0.025830793456310397,
+          "OII3726_Hb": 0.005669715807425521,
+          "OII3729_Hb": 0.005844043286234835,
+          "SII6717_Hb": 0.009803734428426303,
+          "SII6731_Hb": 0.01036401345493454,
+          "OI6300_Hb": 0.028030386644080973,
+          "HeI5876_Hb": 0.05182665706942535,
+          "ArIII7135_Hb": 0.020233541833803548,
+          "NeIII3869_Hb": 0.01593237095013178
+        },
+        "family": "He/H",
+        "family_material_at_configured_threshold": true
+      },
+      "He_plus": {
+        "maximum_absolute_line_shift_dex": 0.05193576470315642,
+        "material_at_configured_threshold": true,
+        "maximum_absolute_shift_by_line_dex": {
+          "Ha_Hb": 0.00022590472158201536,
+          "Hg_Hb": 3.4040780893029865e-05,
+          "Hd_Hb": 0.000396436981575099,
+          "OIII5007_Hb": 0.009232914878306464,
+          "OIII4363_Hb": 0.012016535234413483,
+          "NII6584_Hb": 0.03662801641175298,
+          "OII3726_Hb": 0.00485117174483863,
+          "OII3729_Hb": 0.005003851795265898,
+          "SII6717_Hb": 0.01238096602548655,
+          "SII6731_Hb": 0.012311665112529013,
+          "OI6300_Hb": 0.019905786114500335,
+          "HeI5876_Hb": 0.05193576470315642,
+          "ArIII7135_Hb": 0.022755829001719352,
+          "NeIII3869_Hb": 0.01881573445485274
+        },
+        "family": "He/H",
+        "family_material_at_configured_threshold": true
+      },
+      "Ar_minus": {
+        "maximum_absolute_line_shift_dex": 0.1999663986643332,
+        "material_at_configured_threshold": true,
+        "maximum_absolute_shift_by_line_dex": {
+          "Ha_Hb": 4.0387361162352864e-05,
+          "Hg_Hb": 4.950860482627606e-05,
+          "Hd_Hb": 6.591082697582351e-05,
+          "OIII5007_Hb": 0.006607640455497242,
+          "OIII4363_Hb": 0.012796535595308356,
+          "NII6584_Hb": 0.002857470501652082,
+          "OII3726_Hb": 0.0061133001208453774,
+          "OII3729_Hb": 0.006141820276023738,
+          "SII6717_Hb": 0.0025301680776201874,
+          "SII6731_Hb": 0.002522182650847693,
+          "OI6300_Hb": 0.0028413103883830892,
+          "HeI5876_Hb": 0.00012007002829395041,
+          "ArIII7135_Hb": 0.1999663986643332,
+          "NeIII3869_Hb": 0.008133310473245725
+        },
+        "family": "Ar/O",
+        "family_material_at_configured_threshold": true
+      },
+      "Ar_plus": {
+        "maximum_absolute_line_shift_dex": 0.19994997559316552,
+        "material_at_configured_threshold": true,
+        "maximum_absolute_shift_by_line_dex": {
+          "Ha_Hb": 8.07707601466201e-05,
+          "Hg_Hb": 8.541109054960305e-05,
+          "Hd_Hb": 0.00012037349477755921,
+          "OIII5007_Hb": 0.010513052203183396,
+          "OIII4363_Hb": 0.020372177386819068,
+          "NII6584_Hb": 0.004597279916089575,
+          "OII3726_Hb": 0.009751828044448331,
+          "OII3729_Hb": 0.00978789536302381,
+          "SII6717_Hb": 0.0040414161566340034,
+          "SII6731_Hb": 0.0040268355821913016,
+          "OI6300_Hb": 0.004527476288159082,
+          "HeI5876_Hb": 0.00015718541529397,
+          "ArIII7135_Hb": 0.19994997559316552,
+          "NeIII3869_Hb": 0.013012694801716185
+        },
+        "family": "Ar/O",
+        "family_material_at_configured_threshold": true
+      }
+    },
+    "abundance_family_decisions": {
+      "C/O": {
+        "variants": [
+          "C_minus",
+          "C_plus"
+        ],
+        "maximum_absolute_line_shift_dex": 0.06045144023703097,
+        "material_at_configured_threshold": true
+      },
+      "He/H": {
+        "variants": [
+          "He_minus",
+          "He_plus"
+        ],
+        "maximum_absolute_line_shift_dex": 0.05193576470315642,
+        "material_at_configured_threshold": true
+      },
+      "Ar/O": {
+        "variants": [
+          "Ar_minus",
+          "Ar_plus"
+        ],
+        "maximum_absolute_line_shift_dex": 0.1999663986643332,
+        "material_at_configured_threshold": true
+      }
+    },
+    "material_abundance_variants_to_include_in_envelope": [
+      "C_minus",
+      "C_plus",
+      "He_minus",
+      "He_plus",
+      "Ar_minus",
+      "Ar_plus"
+    ],
+    "mixture_cases": 40,
+    "extended_physical_out_of_family_cases": 48,
+    "dig_cases": 24,
+    "multi_hii_cases": 16,
+    "robustness_cases_ready": true,
+    "validation_gate_passed": true,
+    "manifest_sha256": "2C4408931014ABCB060CFCFDC3F23D54F2804BC9EB7AA2A7462DAB2BA7771771",
+    "abundance_line_shifts_sha256": "505DCEC58667EA841AF16A2E5E161D1160C3F366631C3D3F99879F6CD7D36391",
+    "mixture_cases_sha256": "1EEA3BE8548EAA068101C23C9A4D324990A81AF5C522A56BD79E256A74C504F2",
+    "physical_alternative_cases_sha256": "F6969FF17B800155858A16A82877AB5C6862EB5FC2735C2A349AE61A7B904E88"
+  },
+  "dex_to_flux_mapping_validation": {
+    "schema_version": 1,
+    "scientific_role": "dex-to-linear-flux discrepancy mapping audit",
+    "mapping_used_by_likelihood": "exact_mean_one_correlated_lognormal_moments",
+    "unlike_covariance_matrices_added_numerically": false,
+    "exact_correlated_lognormal_first_two_moments_used": true,
+    "first_order_jacobian_is_not_used": true,
+    "maximum_jacobian_variance_relative_error": 0.03480210742818324,
+    "by_line": {
+      "Ha_Hb": {
+        "structural_sigma_dex": 0.0014170564261754208,
+        "lognormal_multiplier_skewness": 0.009788739800880084,
+        "jacobian_variance_relative_error": 5.3232259282776084e-06
+      },
+      "Hg_Hb": {
+        "structural_sigma_dex": 0.003020536542895566,
+        "lognormal_multiplier_skewness": 0.020865716023075215,
+        "jacobian_variance_relative_error": 2.4186112515311997e-05
+      },
+      "Hd_Hb": {
+        "structural_sigma_dex": 0.003227017239790562,
+        "lognormal_multiplier_skewness": 0.02229216333541421,
+        "jacobian_variance_relative_error": 2.7605775793526632e-05
+      },
+      "OIII5007_Hb": {
+        "structural_sigma_dex": 0.05818506234946824,
+        "lognormal_multiplier_skewness": 0.4061760017742048,
+        "jacobian_variance_relative_error": 0.008947943132185943
+      },
+      "OIII4363_Hb": {
+        "structural_sigma_dex": 0.08615811383615025,
+        "lognormal_multiplier_skewness": 0.6091060209423266,
+        "jacobian_variance_relative_error": 0.019549500750379534
+      },
+      "NII6584_Hb": {
+        "structural_sigma_dex": 0.0324683957147903,
+        "lognormal_multiplier_skewness": 0.2250171061685635,
+        "jacobian_variance_relative_error": 0.0027920184973824203
+      },
+      "OII3726_Hb": {
+        "structural_sigma_dex": 0.03511204664937157,
+        "lognormal_multiplier_skewness": 0.24347337655736945,
+        "jacobian_variance_relative_error": 0.003264677513754033
+      },
+      "OII3729_Hb": {
+        "structural_sigma_dex": 0.033570836875119726,
+        "lognormal_multiplier_skewness": 0.23270993105886167,
+        "jacobian_variance_relative_error": 0.0029846471765628824
+      },
+      "SII6717_Hb": {
+        "structural_sigma_dex": 0.11072623691447077,
+        "lognormal_multiplier_skewness": 0.7948748929554474,
+        "jacobian_variance_relative_error": 0.03214933997399405
+      },
+      "SII6731_Hb": {
+        "structural_sigma_dex": 0.11124895761391104,
+        "lognormal_multiplier_skewness": 0.7989225604818021,
+        "jacobian_variance_relative_error": 0.032450236940861465
+      },
+      "OI6300_Hb": {
+        "structural_sigma_dex": 0.07689884586650832,
+        "lognormal_multiplier_skewness": 0.5410732066653601,
+        "jacobian_variance_relative_error": 0.015594295127309477
+      },
+      "HeI5876_Hb": {
+        "structural_sigma_dex": 0.010286231679942538,
+        "lognormal_multiplier_skewness": 0.07107802960724664,
+        "jacobian_variance_relative_error": 0.0002804615815621414
+      },
+      "ArIII7135_Hb": {
+        "structural_sigma_dex": 0.07098522813488556,
+        "lognormal_multiplier_skewness": 0.49809714483319356,
+        "jacobian_variance_relative_error": 0.01329839722948245
+      },
+      "NeIII3869_Hb": {
+        "structural_sigma_dex": 0.11525663223127307,
+        "lognormal_multiplier_skewness": 0.8301026721663425,
+        "jacobian_variance_relative_error": 0.03480210742818324
+      }
+    },
+    "validation_gate_passed": true,
+    "important_limit": "The Gaussian likelihood is a moment-matched convolution, not the full Gaussian-lognormal convolution. Same-family recovery and SBC are therefore required to validate posterior calibration.",
+    "structural_envelope_sha256": "ABFDD1AC72CF3C474EE2442369C664BDC635B54D3285A796589A0300ED52CB96"
+  },
+  "structural_discrepancy_envelope": {
+    "path": "runs\\ionrad_v3_20260910\\validation\\structural_discrepancy_basis.npz",
+    "sha256": "ABFDD1AC72CF3C474EE2442369C664BDC635B54D3285A796589A0300ED52CB96",
+    "units": "dex^2 in intrinsic log10(line/Hbeta)",
+    "construction": "declared-weight rank-limited physical displacement basis plus diagonal residual and numerical ridge; generator shifts and extreme optical depth excluded",
+    "declared_group_weights": {
+      "ionizing_source": 0.2,
+      "dust_depletion": 0.2,
+      "density_pressure_structure": 0.2,
+      "geometry": 0.2,
+      "abundance_pattern": 0.2
+    },
+    "basis_directions": 4,
+    "basis_rank_before_independent_residual": 4,
+    "correlated_variance_explained": 0.961761254572703,
+    "independent_residual_variance_by_line_dex2": {
+      "Ha_Hb": 1.509769253809914e-06,
+      "Hg_Hb": 5.64772017981968e-06,
+      "Hd_Hb": 6.921365977255452e-06,
+      "OIII5007_Hb": 0.00013519225716176174,
+      "OIII4363_Hb": 0.00030635910111482536,
+      "NII6584_Hb": 6.907128071545574e-05,
+      "OII3726_Hb": 0.00018781026515568317,
+      "OII3729_Hb": 0.00021670164892346533,
+      "SII6717_Hb": 3.272613740330396e-05,
+      "SII6731_Hb": 2.357136786785391e-05,
+      "OI6300_Hb": 0.0006922210534675007,
+      "HeI5876_Hb": 0.0001050048840748656,
+      "ArIII7135_Hb": 3.869448877810764e-05,
+      "NeIII3869_Hb": 0.0005962047064271347
+    },
+    "marginal_standard_deviation_by_line_dex": {
+      "Ha_Hb": 0.0014170564261754208,
+      "Hg_Hb": 0.003020536542895566,
+      "Hd_Hb": 0.003227017239790562,
+      "OIII5007_Hb": 0.05818506234946824,
+      "OIII4363_Hb": 0.08615811383615025,
+      "NII6584_Hb": 0.0324683957147903,
+      "OII3726_Hb": 0.03511204664937157,
+      "OII3729_Hb": 0.033570836875119726,
+      "SII6717_Hb": 0.11072623691447077,
+      "SII6731_Hb": 0.11124895761391104,
+      "OI6300_Hb": 0.07689884586650832,
+      "HeI5876_Hb": 0.010286231679942538,
+      "ArIII7135_Hb": 0.07098522813488556,
+      "NeIII3869_Hb": 0.11525663223127307
+    },
+    "minimum_eigenvalue_dex2": 1.5169299357962303e-06,
+    "important_limit": "six calibration anchors define a conservative global envelope rather than an empirical population distribution; two disjoint anchors are reserved for out-of-family recovery",
+    "extreme_optical_depth_is_adversarial_only": true,
+    "calibration_anchor_ids": [
+      "a00",
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05"
+    ],
+    "reserved_out_of_family_recovery_anchor_ids": [
+      "a06",
+      "a07"
+    ]
+  },
+  "sample_context": {
+    "schema_version": 1,
+    "scientific_role": "sample-selection waterfall and Halpha-EW DIG-risk audit",
+    "source_fits": "data\\raw\\gal_line_dr7_v5_2.fit",
+    "source_fits_sha256": "F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C",
+    "selected_rows": "runs\\ionrad_v3_20260910\\gate_a\\sensitivity_selected_source_rows.csv.gz",
+    "selected_rows_sha256": "15B25D7AF0197682519976BA8752FB04910498AE3B2187421DAFDD8D93DD40B2",
+    "selection_waterfall": {
+      "input_quality": 773728,
+      "Halpha_Hbeta_SN_gt_5": 412450,
+      "plus_OIII5007_SN_gt_5": 278141,
+      "plus_NII6584_SN_gt_5": 273116,
+      "plus_Kauffmann_BPT": 200974,
+      "removed_by_OIII_after_Balmer": 134309,
+      "removed_by_NII_after_OIII": 5025
+    },
+    "formal_error_scaling_selection_sensitivity": {
+      "primary_line_scale_factors": {
+        "H_ALPHA": 2.473,
+        "H_BETA": 1.882,
+        "OIII_5007": 1.566,
+        "NII_6584": 2.039
+      },
+      "counts_if_global_repeat_spectrum_factors_are_applied_before_selection": {
+        "effective_SN_gt_3": {
+          "four_line_rows": 274613,
+          "plus_Kauffmann_BPT_rows": 205884
+        },
+        "effective_SN_gt_5": {
+          "four_line_rows": 170217,
+          "plus_Kauffmann_BPT_rows": 135886
+        }
+      },
+      "frozen_selection_definition": "S/N>5 uses raw MPA-JHU pipeline formal errors; the likelihood applies the recommended repeat-spectrum scale factors",
+      "interpretation": "The primary analysis is conditional on this explicit historical selection and must not be presented as a complete star-forming-galaxy population."
+    },
+    "selected_rows_count": 200974,
+    "emission_EW_sign_conversion": "Ha_emission_EW_A = -H_ALPHA_EQW",
+    "ew_counts": {
+      "gt_3A": 200850,
+      "gt_6A": 199968,
+      "gt_14A": 179858,
+      "le_3A": 124,
+      "between_3A_and_14A": 20992
+    },
+    "ew_quantiles_A": {
+      "0.001": 3.6686649959087374,
+      "0.01": 7.154425983428955,
+      "0.05": 11.123331117630006,
+      "0.1": 13.770579528808595,
+      "0.5": 28.88103199005127,
+      "0.9": 70.69896545410158,
+      "0.99": 240.19001449584906
+    },
+    "strata": {
+      "HII_dominated_proxy": {
+        "rows": 179858,
+        "fraction": 0.8949316827052256,
+        "line_ratios": {
+          "log_NII_Ha": {
+            "finite": 179858,
+            "median": -0.5162028320756289,
+            "q16": -0.7816129280834313,
+            "q84": -0.4128936944334134
+          },
+          "log_SII_Ha": {
+            "finite": 178424,
+            "median": -0.4987572564448814,
+            "q16": -0.6027412927305821,
+            "q84": -0.410002029826604
+          },
+          "log_OI_Ha": {
+            "finite": 178085,
+            "median": -1.5124544585194957,
+            "q16": -1.6788386781709728,
+            "q84": -1.3579894236046155
+          },
+          "log_OIII_Hb": {
+            "finite": 179858,
+            "median": -0.25808017256082905,
+            "q16": -0.546349760356138,
+            "q84": 0.1607075434621838
+          }
+        }
+      },
+      "mixed_DIG_risk": {
+        "rows": 20992,
+        "fraction": 0.1044513220615602,
+        "line_ratios": {
+          "log_NII_Ha": {
+            "finite": 20992,
+            "median": -0.4439630589186037,
+            "q16": -0.6175446351592194,
+            "q84": -0.36321573903406684
+          },
+          "log_SII_Ha": {
+            "finite": 20891,
+            "median": -0.42366579580796543,
+            "q16": -0.5738546598553868,
+            "q84": -0.31047132196337796
+          },
+          "log_OI_Ha": {
+            "finite": 20510,
+            "median": -1.4115827673592878,
+            "q16": -1.6599636744248751,
+            "q84": -1.2067299132865137
+          },
+          "log_OIII_Hb": {
+            "finite": 20992,
+            "median": -0.27229152626577047,
+            "q16": -0.46180888769529704,
+            "q84": -0.03037548897525783
+          }
+        }
+      },
+      "retired_or_nonstellar_risk": {
+        "rows": 124,
+        "fraction": 0.0006169952332142466,
+        "line_ratios": {
+          "log_NII_Ha": {
+            "finite": 124,
+            "median": -0.4675613896560954,
+            "q16": -0.5395143115015282,
+            "q84": -0.4110143982756861
+          },
+          "log_SII_Ha": {
+            "finite": 120,
+            "median": -0.2889753708498429,
+            "q16": -0.5518945676654146,
+            "q84": -0.16824589781800822
+          },
+          "log_OI_Ha": {
+            "finite": 109,
+            "median": -1.019071722944417,
+            "q16": -1.4438814133260336,
+            "q84": -0.7758086130330584
+          },
+          "log_OIII_Hb": {
+            "finite": 124,
+            "median": -0.02291728226886651,
+            "q16": -0.2011235259702162,
+            "q84": 0.11158665669907232
+          }
+        }
+      }
+    },
+    "recommended_primary_scope": "Retain the checksum-pinned four-line+BPT selected population, add EW(Halpha)>14 A as the HII-dominated primary sample, and use all 200,974 selected objects as a declared sensitivity sample.",
+    "parent_population_claims_allowed": false,
+    "context_output": "runs\\ionrad_v3_20260910\\validation\\sample_context\\selected_halpha_ew_context.csv.gz",
+    "context_output_sha256": "BFEB3C57D30A1B48754276DBCB54C3E92AB3C16B06226A078DE6C29AA33A60F9"
+  },
+  "observation_table_sha256": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+  "source_hardness_summary_sha256": "0BDBB34E6A7A91A7463A9A9F5409D0B23BC1714FC6C7A24124F01427DFA936C8",
+  "composite_hardness_summary_sha256": "495A15694256C82837C5B63C23F4775D37971ADF2E7D83940B17CD5F194E2184",
+  "remaining_gates_before_user_launch": [],
+  "remaining_gates_after_user_launch": [
+    "complete production Cloudy grid",
+    "observed-domain validation",
+    "independent emulator validation including error versus training distance",
+    "same-family synthetic recovery and SBC",
+    "out-of-family physical and mixture recovery",
+    "selection-forward recovery",
+    "100 and 1000 object prior/calibration/[O I] sensitivity",
+    "staged survey posterior-predictive gates"
+  ]
+}

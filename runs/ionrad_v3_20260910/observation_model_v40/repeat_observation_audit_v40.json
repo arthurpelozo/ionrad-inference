@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "diagnostic_only_no_likelihood_change": true,
+  "primary_repeat_pairs_below_velocity_cut": 14864,
+  "flux_repeat_error_scales": {
+    "Ha_Hb": {
+      "pairs": 14864,
+      "fitted_formal_error_scale_with_fractional_floor": 2.8690172952555186,
+      "standardized_core_mad": 0.9999999999999993,
+      "fraction_beyond_3_core_sigma": 0.04608449946178687,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 14864,
+          "fitted_scale": 2.8690172952555186
+        },
+        "10.0": {
+          "pairs": 14834,
+          "fitted_scale": 2.8710507986568032
+        },
+        "20.0": {
+          "pairs": 14671,
+          "fitted_scale": 2.890751571938509
+        }
+      }
+    },
+    "Hg_Hb": {
+      "pairs": 14848,
+      "fitted_formal_error_scale_with_fractional_floor": 1.508888736634494,
+      "standardized_core_mad": 0.9999999999997032,
+      "fraction_beyond_3_core_sigma": 0.02498653017241379,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 14446,
+          "fitted_scale": 1.4940608754797464
+        },
+        "10.0": {
+          "pairs": 8944,
+          "fitted_scale": 1.563269242401623
+        },
+        "20.0": {
+          "pairs": 3044,
+          "fitted_scale": 1.8370539300374826
+        }
+      }
+    },
+    "Hd_Hb": {
+      "pairs": 14835,
+      "fitted_formal_error_scale_with_fractional_floor": 1.352966953357616,
+      "standardized_core_mad": 0.9999999999999986,
+      "fraction_beyond_3_core_sigma": 0.018469834850016853,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 12016,
+          "fitted_scale": 1.2870440607950915
+        },
+        "10.0": {
+          "pairs": 3372,
+          "fitted_scale": 1.5018244771499305
+        },
+        "20.0": {
+          "pairs": 734,
+          "fitted_scale": 2.0330095927064398
+        }
+      }
+    },
+    "OIII5007_Hb": {
+      "pairs": 14864,
+      "fitted_formal_error_scale_with_fractional_floor": 1.5412091306040547,
+      "standardized_core_mad": 1.0,
+      "fraction_beyond_3_core_sigma": 0.06276910656620022,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 14864,
+          "fitted_scale": 1.5412091306040547
+        },
+        "10.0": {
+          "pairs": 10252,
+          "fitted_scale": 1.7968245491090937
+        },
+        "20.0": {
+          "pairs": 5851,
+          "fitted_scale": 2.2968722906435377
+        }
+      }
+    },
+    "OIII4363_Hb": {
+      "pairs": 14848,
+      "fitted_formal_error_scale_with_fractional_floor": 1.0687793547468947,
+      "standardized_core_mad": 1.0000000000000002,
+      "fraction_beyond_3_core_sigma": 0.004849137931034483,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 330,
+          "fitted_scale": 1.2302537829857494
+        },
+        "10.0": {
+          "pairs": 75,
+          "fitted_scale": null
+        },
+        "20.0": {
+          "pairs": 22,
+          "fitted_scale": null
+        }
+      }
+    },
+    "NII6584_Hb": {
+      "pairs": 14864,
+      "fitted_formal_error_scale_with_fractional_floor": 1.5810954388380387,
+      "standardized_core_mad": 0.9999999999999571,
+      "fraction_beyond_3_core_sigma": 0.02711248654467169,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 14864,
+          "fitted_scale": 1.5810954388380387
+        },
+        "10.0": {
+          "pairs": 13843,
+          "fitted_scale": 1.60893017174295
+        },
+        "20.0": {
+          "pairs": 11034,
+          "fitted_scale": 1.6693484061798998
+        }
+      }
+    },
+    "OII3726_Hb": {
+      "pairs": 14027,
+      "fitted_formal_error_scale_with_fractional_floor": 1.7965881047216083,
+      "standardized_core_mad": 0.9999999999999986,
+      "fraction_beyond_3_core_sigma": 0.036501033720681544,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 13700,
+          "fitted_scale": 1.7994472179740808
+        },
+        "10.0": {
+          "pairs": 8588,
+          "fitted_scale": 2.0249986465461767
+        },
+        "20.0": {
+          "pairs": 3268,
+          "fitted_scale": 2.685867517982671
+        }
+      }
+    },
+    "OII3729_Hb": {
+      "pairs": 14113,
+      "fitted_formal_error_scale_with_fractional_floor": 1.8026331532235897,
+      "standardized_core_mad": 0.9999999999999906,
+      "fraction_beyond_3_core_sigma": 0.040034011195351805,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 13864,
+          "fitted_scale": 1.8124756064928207
+        },
+        "10.0": {
+          "pairs": 9808,
+          "fitted_scale": 1.9853272476402388
+        },
+        "20.0": {
+          "pairs": 4131,
+          "fitted_scale": 2.558103542101242
+        }
+      }
+    },
+    "SII6717_Hb": {
+      "pairs": 14775,
+      "fitted_formal_error_scale_with_fractional_floor": 1.4206751772764008,
+      "standardized_core_mad": 1.0000000000000002,
+      "fraction_beyond_3_core_sigma": 0.022470389170896787,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 14473,
+          "fitted_scale": 1.4224528810610393
+        },
+        "10.0": {
+          "pairs": 13094,
+          "fitted_scale": 1.44098780641005
+        },
+        "20.0": {
+          "pairs": 7953,
+          "fitted_scale": 1.5083727209515179
+        }
+      }
+    },
+    "SII6731_Hb": {
+      "pairs": 14767,
+      "fitted_formal_error_scale_with_fractional_floor": 1.2962450791863234,
+      "standardized_core_mad": 0.9999999999999942,
+      "fraction_beyond_3_core_sigma": 0.021737658292137876,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 14351,
+          "fitted_scale": 1.2924895836543526
+        },
+        "10.0": {
+          "pairs": 11448,
+          "fitted_scale": 1.3054476755606221
+        },
+        "20.0": {
+          "pairs": 4972,
+          "fitted_scale": 1.4169339072525886
+        }
+      }
+    },
+    "OI6300_Hb": {
+      "pairs": 14798,
+      "fitted_formal_error_scale_with_fractional_floor": 1.0961841178444036,
+      "standardized_core_mad": 1.0,
+      "fraction_beyond_3_core_sigma": 0.010406811731315043,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 11106,
+          "fitted_scale": 1.0252374525443115
+        },
+        "10.0": {
+          "pairs": 1766,
+          "fitted_scale": 1.0463715912599925
+        },
+        "20.0": {
+          "pairs": 200,
+          "fitted_scale": 1.3500492226959944
+        }
+      }
+    },
+    "HeI5876_Hb": {
+      "pairs": 14813,
+      "fitted_formal_error_scale_with_fractional_floor": 1.184641710193316,
+      "standardized_core_mad": 1.0,
+      "fraction_beyond_3_core_sigma": 0.010801323162087356,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 9311,
+          "fitted_scale": 1.1083879858791812
+        },
+        "10.0": {
+          "pairs": 1852,
+          "fitted_scale": 1.3069908841181999
+        },
+        "20.0": {
+          "pairs": 444,
+          "fitted_scale": 1.5266590334092882
+        }
+      }
+    },
+    "ArIII7135_Hb": {
+      "pairs": 14483,
+      "fitted_formal_error_scale_with_fractional_floor": 1.1017401924576844,
+      "standardized_core_mad": 1.0,
+      "fraction_beyond_3_core_sigma": 0.010564109645791618,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 3254,
+          "fitted_scale": 1.0393726715334661
+        },
+        "10.0": {
+          "pairs": 616,
+          "fitted_scale": 1.390419081494424
+        },
+        "20.0": {
+          "pairs": 174,
+          "fitted_scale": 1.7228867531224952
+        }
+      }
+    },
+    "NeIII3869_Hb": {
+      "pairs": 14811,
+      "fitted_formal_error_scale_with_fractional_floor": 1.201779651961649,
+      "standardized_core_mad": 1.0000000000000002,
+      "fraction_beyond_3_core_sigma": 0.011207886030652894,
+      "by_minimum_raw_snr": {
+        "3.0": {
+          "pairs": 2616,
+          "fitted_scale": 1.2850964200595503
+        },
+        "10.0": {
+          "pairs": 658,
+          "fitted_scale": 1.9397473576235138
+        },
+        "20.0": {
+          "pairs": 276,
+          "fitted_scale": 2.4486581769103877
+        }
+      }
+    }
+  },
+  "line_over_Hbeta_repeat_diagnostics": {
+    "Ha_Hb": {
+      "pairs_at_raw_snr10": 14346,
+      "configured_numerator_scale": 2.473,
+      "normalized_mad_with_configured_scales": 0.7116249261083774,
+      "fitted_numerator_scale_with_Hbeta_fixed": null,
+      "fraction_beyond_3_core_sigma": 0.0053673497839118916
+    },
+    "Hg_Hb": {
+      "pairs_at_raw_snr10": 8936,
+      "configured_numerator_scale": 1.0,
+      "normalized_mad_with_configured_scales": 0.917192420193237,
+      "fitted_numerator_scale_with_Hbeta_fixed": 0.8336795974817189,
+      "fraction_beyond_3_core_sigma": 0.002909579230080573
+    },
+    "Hd_Hb": {
+      "pairs_at_raw_snr10": 3371,
+      "configured_numerator_scale": 1.0,
+      "normalized_mad_with_configured_scales": 1.1067223031055784,
+      "fitted_numerator_scale_with_Hbeta_fixed": 1.1474562614569892,
+      "fraction_beyond_3_core_sigma": 0.015129041827350934
+    },
+    "OIII5007_Hb": {
+      "pairs_at_raw_snr10": 10097,
+      "configured_numerator_scale": 1.566,
+      "normalized_mad_with_configured_scales": 0.6916787616685887,
+      "fitted_numerator_scale_with_Hbeta_fixed": 0.0724438755340483,
+      "fraction_beyond_3_core_sigma": 0.006239477072397742
+    },
+    "OIII4363_Hb": {
+      "pairs_at_raw_snr10": 75,
+      "configured_numerator_scale": 1.306,
+      "normalized_mad_with_configured_scales": 0.814431598192914,
+      "fitted_numerator_scale_with_Hbeta_fixed": 0.9566127194383999,
+      "fraction_beyond_3_core_sigma": 0.013333333333333334
+    },
+    "NII6584_Hb": {
+      "pairs_at_raw_snr10": 13646,
+      "configured_numerator_scale": 2.039,
+      "normalized_mad_with_configured_scales": 0.7004195732633688,
+      "fitted_numerator_scale_with_Hbeta_fixed": null,
+      "fraction_beyond_3_core_sigma": 0.004616737505496116
+    },
+    "OII3726_Hb": {
+      "pairs_at_raw_snr10": 8564,
+      "configured_numerator_scale": 2.199,
+      "normalized_mad_with_configured_scales": 0.8034603045601469,
+      "fitted_numerator_scale_with_Hbeta_fixed": 1.637265573185505,
+      "fraction_beyond_3_core_sigma": 0.010625875758991125
+    },
+    "OII3729_Hb": {
+      "pairs_at_raw_snr10": 9762,
+      "configured_numerator_scale": 2.199,
+      "normalized_mad_with_configured_scales": 0.785283976275039,
+      "fitted_numerator_scale_with_Hbeta_fixed": 1.5487180147088597,
+      "fraction_beyond_3_core_sigma": 0.013931571399303422
+    },
+    "SII6717_Hb": {
+      "pairs_at_raw_snr10": 12937,
+      "configured_numerator_scale": 1.621,
+      "normalized_mad_with_configured_scales": 0.7675660652632876,
+      "fitted_numerator_scale_with_Hbeta_fixed": 0.6769313683386893,
+      "fraction_beyond_3_core_sigma": 0.005410837133802272
+    },
+    "SII6731_Hb": {
+      "pairs_at_raw_snr10": 11422,
+      "configured_numerator_scale": 1.621,
+      "normalized_mad_with_configured_scales": 0.7670332261388602,
+      "fitted_numerator_scale_with_Hbeta_fixed": 0.9455456823126568,
+      "fraction_beyond_3_core_sigma": 0.005077919803887235
+    },
+    "OI6300_Hb": {
+      "pairs_at_raw_snr10": 1766,
+      "configured_numerator_scale": 1.378,
+      "normalized_mad_with_configured_scales": 0.7569452749116952,
+      "fitted_numerator_scale_with_Hbeta_fixed": 0.9846968072342579,
+      "fraction_beyond_3_core_sigma": 0.00622876557191393
+    },
+    "HeI5876_Hb": {
+      "pairs_at_raw_snr10": 1852,
+      "configured_numerator_scale": 1.501,
+      "normalized_mad_with_configured_scales": 0.76000882302382,
+      "fitted_numerator_scale_with_Hbeta_fixed": 1.071675620079796,
+      "fraction_beyond_3_core_sigma": 0.0005399568034557236
+    },
+    "ArIII7135_Hb": {
+      "pairs_at_raw_snr10": 616,
+      "configured_numerator_scale": 1.0,
+      "normalized_mad_with_configured_scales": 1.2232013003153361,
+      "fitted_numerator_scale_with_Hbeta_fixed": 1.2721602040829603,
+      "fraction_beyond_3_core_sigma": 0.024350649350649352,
+      "fitted_scale_cluster_bootstrap_95pct_interval": [
+        1.097130019906935,
+        1.4548593013022004
+      ]
+    },
+    "NeIII3869_Hb": {
+      "pairs_at_raw_snr10": 658,
+      "configured_numerator_scale": 1.731,
+      "normalized_mad_with_configured_scales": 0.9297326211538623,
+      "fitted_numerator_scale_with_Hbeta_fixed": 1.591868624704861,
+      "fraction_beyond_3_core_sigma": 0.031914893617021274
+    }
+  },
+  "ratio_repeat_residual_correlation": {
+    "targets": [
+      "Ha_Hb",
+      "Hg_Hb",
+      "Hd_Hb",
+      "OIII5007_Hb",
+      "OIII4363_Hb",
+      "NII6584_Hb",
+      "OII3726_Hb",
+      "OII3729_Hb",
+      "SII6717_Hb",
+      "SII6731_Hb",
+      "OI6300_Hb",
+      "HeI5876_Hb",
+      "ArIII7135_Hb",
+      "NeIII3869_Hb"
+    ],
+    "pearson_matrix": [
+      [
+        1.0,
+        -0.09015305111584958,
+        -0.2359510843876083,
+        0.33351723023336466,
+        NaN,
+        0.7340260657496838,
+        -0.02417306109346594,
+        -0.012818167072802278,
+        0.6732315216403242,
+        0.6372507547500401,
+        0.401325945262789,
+        0.40686684238745036,
+        0.5391350520825712,
+        -0.14136240033950162
+      ],
+      [
+        -0.09015305111584958,
+        1.0,
+        0.4187663371679251,
+        0.031030831802171987,
+        NaN,
+        -0.05671359937140467,
+        0.2246837570760808,
+        0.22849780129865171,
+        -0.052664601151100485,
+        -0.05650632356346513,
+        -0.06637982065326667,
+        -0.06942423381095492,
+        -0.16928434251445115,
+        0.4945401234011938
+      ],
+      [
+        -0.2359510843876083,
+        0.4187663371679251,
+        1.0,
+        -0.06743355609419688,
+        NaN,
+        -0.1748189342223897,
+        0.24354029155038384,
+        0.2396872031293168,
+        -0.1723854380921147,
+        -0.17099248816501184,
+        -0.08799570035064579,
+        -0.13620270733074033,
+        -0.18309684324791947,
+        0.5103711202895731
+      ],
+      [
+        0.33351723023336466,
+        0.031030831802171987,
+        -0.06743355609419688,
+        1.0,
+        NaN,
+        0.009917317018779449,
+        0.1470132321079974,
+        0.16563245336608806,
+        0.0936204861033574,
+        0.10182858056252764,
+        0.008051868588851476,
+        0.18297979377312518,
+        0.28768356100728815,
+        0.1470533417688277
+      ],
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      [
+        0.7340260657496838,
+        -0.05671359937140467,
+        -0.1748189342223897,
+        0.009917317018779449,
+        NaN,
+        1.0,
+        0.011486100021164581,
+        0.011871533153618887,
+        0.7007697320444447,
+        0.6699352996137021,
+        0.47698971911226656,
+        0.30511786842969846,
+        0.40831103455143464,
+        -0.1646990084966347
+      ],
+      [
+        -0.024173061093465942,
+        0.2246837570760808,
+        0.24354029155038381,
+        0.1470132321079974,
+        NaN,
+        0.011486100021164583,
+        0.9999999999999999,
+        0.5095497047714963,
+        0.046150844551406854,
+        0.021084322169726572,
+        0.036409400524583836,
+        -0.006864815397136796,
+        -0.0010708301404679756,
+        0.5987478922266312
+      ],
+      [
+        -0.01281816707280228,
+        0.22849780129865171,
+        0.23968720312931677,
+        0.1656324533660881,
+        NaN,
+        0.011871533153618887,
+        0.5095497047714963,
+        1.0,
+        0.04521599464996498,
+        0.05041487768699169,
+        0.026511177923519685,
+        -0.04267254468465754,
+        -0.05748414433888579,
+        0.6117377166357946
+      ],
+      [
+        0.6732315216403243,
+        -0.05266460115110049,
+        -0.1723854380921147,
+        0.0936204861033574,
+        NaN,
+        0.7007697320444447,
+        0.04615084455140685,
+        0.04521599464996499,
+        1.0,
+        0.6787112326286865,
+        0.5305538309790112,
+        0.3106963113549442,
+        0.3887972826006332,
+        -0.18203066588524697
+      ],
+      [
+        0.6372507547500402,
+        -0.05650632356346513,
+        -0.17099248816501184,
+        0.10182858056252764,
+        NaN,
+        0.6699352996137022,
+        0.021084322169726572,
+        0.05041487768699169,
+        0.6787112326286865,
+        1.0,
+        0.5029089889834822,
+        0.2973282959608997,
+        0.4390024497607767,
+        -0.1699244589344062
+      ],
+      [
+        0.401325945262789,
+        -0.06637982065326667,
+        -0.08799570035064579,
+        0.008051868588851475,
+        NaN,
+        0.4769897191122666,
+        0.03640940052458384,
+        0.026511177923519688,
+        0.5305538309790112,
+        0.5029089889834822,
+        1.0,
+        0.20016342781362984,
+        0.24126438876773001,
+        -0.11455254932183881
+      ],
+      [
+        0.4068668423874504,
+        -0.06942423381095492,
+        -0.1362027073307403,
+        0.18297979377312518,
+        NaN,
+        0.30511786842969846,
+        -0.006864815397136797,
+        -0.04267254468465753,
+        0.3106963113549442,
+        0.2973282959608997,
+        0.2001634278136298,
+        1.0,
+        0.3848255085005225,
+        -0.11155552702135128
+      ],
+      [
+        0.5391350520825713,
+        -0.16928434251445112,
+        -0.18309684324791944,
+        0.28768356100728815,
+        NaN,
+        0.40831103455143464,
+        -0.0010708301404679756,
+        -0.057484144338885795,
+        0.3887972826006331,
+        0.4390024497607767,
+        0.24126438876773001,
+        0.38482550850052244,
+        1.0,
+        -0.01347904573881572
+      ],
+      [
+        -0.14136240033950165,
+        0.4945401234011938,
+        0.5103711202895731,
+        0.1470533417688277,
+        NaN,
+        -0.1646990084966347,
+        0.5987478922266312,
+        0.6117377166357946,
+        -0.18203066588524697,
+        -0.1699244589344062,
+        -0.11455254932183882,
+        -0.11155552702135128,
+        -0.013479045738815722,
+        1.0
+      ]
+    ],
+    "interpretation": "Correlations include shared Hbeta and must not be inserted directly as a flux-space covariance."
+  },
+  "doublets": {
+    "OII": {
+      "pairs": 8162,
+      "configured_component_scale": 2.199,
+      "component_ratio_normalized_mad_assuming_independence": 0.6973597144893117,
+      "summed_flux_normalized_mad_assuming_independence": 1.094752056074401,
+      "summed_flux_effective_formal_error_scale": 2.4073597713076076,
+      "component_ratio_fraction_beyond_3sigma": 0.003430531732418525,
+      "summed_flux_fraction_beyond_3sigma": 0.06542514089683901,
+      "summed_flux_effective_scale_cluster_bootstrap_95pct_interval": [
+        2.2949783418505465,
+        2.488215672868014
+      ]
+    },
+    "SII": {
+      "pairs": 11056,
+      "configured_component_scale": 1.621,
+      "component_ratio_normalized_mad_assuming_independence": 0.6171399499561953,
+      "summed_flux_normalized_mad_assuming_independence": 1.0330222423607212,
+      "summed_flux_effective_formal_error_scale": 1.674529054866729,
+      "component_ratio_fraction_beyond_3sigma": 0.001085383502170767,
+      "summed_flux_fraction_beyond_3sigma": 0.03256150506512301,
+      "summed_flux_effective_scale_cluster_bootstrap_95pct_interval": [
+        1.628486663016525,
+        1.7204949053922232
+      ]
+    }
+  },
+  "published_Hbeta_correction_on_repeat_pairs": {
+    "coefficient_angstrom": 0.35,
+    "finite_fraction": 1.0,
+    "positive_fraction_before": 1.0,
+    "positive_fraction_after": 1.0,
+    "median_fractional_flux_change_where_positive": 0.043072020726409165,
+    "median_fractional_change_cluster_bootstrap_95pct_interval": [
+      0.04233133993930589,
+      0.0439642897444253
+    ]
+  },
+  "wavelength_correlated_calibration_tilt": {
+    "method": "repeat-pair WLS slope with free grey offset in natural-log flux",
+    "raw_snr_threshold_per_line": 10.0,
+    "minimum_lines_per_pair": 5,
+    "usable_repeat_pairs": 12904,
+    "observed_pair_slope_normalized_mad": 0.2018125978137104,
+    "median_formal_pair_slope_sigma": 0.16388166921605643,
+    "inferred_per_spectrum_log_wavelength_tilt_sigma": 0.08328001900599413,
+    "cluster_bootstrap_95pct_interval": [
+      0.07759152165361335,
+      0.09070157741675527
+    ],
+    "wavelength_coordinate": "natural_log(lambda_A/4861.33_A)"
+  },
+  "repeat_group_diagnostics": {
+    "candidate_selected_pairs": 14885,
+    "reciprocal_closure_pairs": 14885,
+    "reciprocal_closure_matches_direct_scan": true,
+    "rows_led_by_unselected_spectra_with_multiple_selected_members": 387,
+    "accepted_pairs_below_velocity_cut": 14864,
+    "connected_components": 168211,
+    "repeat_components": 9673,
+    "rows_in_repeat_components": 21320,
+    "largest_repeat_component": 9
+  },
+  "bootstrap": {
+    "resamples": 300,
+    "seed": 20260929,
+    "unit": "connected repeat-observation system",
+    "interval": "percentile 95 percent",
+    "scope": [
+      "Hbeta_median_fractional_correction",
+      "OII_summed_flux_effective_scale",
+      "ArIII_ratio_error_scale",
+      "wavelength_correlated_calibration_tilt"
+    ]
+  },
+  "stage_100_failure_snapshot": {
+    "valid_fraction": 0.81,
+    "extreme_ppc_fraction": 0.4444444444444444,
+    "line_failure_fraction": 0.7333333333333333,
+    "failed_lines": [
+      "ArIII7135_Hb",
+      "Hb",
+      "Hd_Hb",
+      "HeI5876_Hb",
+      "Hg_Hb",
+      "NII6584_Hb",
+      "OII3729_Hb",
+      "OIII4363_Hb",
+      "OIII5007_Hb",
+      "SII6717_Hb",
+      "SII6731_Hb"
+    ]
+  },
+  "provenance": {
+    "amendment": "config\\observational_model_v40.yaml",
+    "amendment_sha256": "B8B03EC1B104C6601487128ECCB46ED5D82A7F81B51F01C5758F902FC7729F04",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "domain_amendment_sha256": "C1E5EB93C84E6B909BE6E11EBDB427FA0C12B7B607F2AB2F092893056021C342",
+    "raw_line_catalog_sha256": "F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C",
+    "raw_info_catalog_sha256": "E0A6D2D1697D6B4CBD5C160EA7CB6A4EB2FDEA239D4076B6B5AA9C9FF71F90F1",
+    "selected_catalog_sha256": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+    "official_duplicate_index_sha256": "CA0702AD73EEC82EB37B1C08FCBDA6F9679196CD905826D083E1DE33D933BB97",
+    "stage_100_validation_sha256": "EEAC6C902FDB25E4B6338EB06031CCF3910062BBFDA24E905F22D07A1056A6DA"
+  }
+}

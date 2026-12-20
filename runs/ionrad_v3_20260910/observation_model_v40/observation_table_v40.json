@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "rows": 200974,
+  "row_order_unchanged": true,
+  "selection_recomputed": false,
+  "selection_columns_remain_based_on_catalog_flux": true,
+  "hbeta_correction_angstrom": 0.35,
+  "median_fractional_hbeta_change_where_catalog_flux_positive": 0.053370526776982216,
+  "input": "data\\processed\\galaxies_selected_raw_v3.csv.gz",
+  "input_sha256": "3DCD23D2F94414E29D9E908CFFEE2789B04B0517DCEF136EE0E2818FFEC2CC32",
+  "output": "data\\processed\\galaxies_selected_observation_v40.csv.gz",
+  "output_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+  "raw_line_catalog_sha256": "F839A8FC63A6CE5D684E0C0DC6696EB888DF053BCEBE819E02C73078E973490C",
+  "observation_audit_sha256": "054A44B312187D23F0C35C65D2E118CD3DA8B4942487A576C1492592F9B82EA7",
+  "failed_stage_100_validation_sha256": "EEAC6C902FDB25E4B6338EB06031CCF3910062BBFDA24E905F22D07A1056A6DA",
+  "amendment_sha256": "6B117BAB04D16AD673E7F7AFEF10EEE770A0ED77DA88E4EE11062389D383F85E"
+}

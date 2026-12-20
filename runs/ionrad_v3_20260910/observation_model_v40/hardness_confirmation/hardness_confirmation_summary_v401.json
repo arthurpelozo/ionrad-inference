@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "independent_hardness_confirmation_gate_passed": false,
+  "cases_expected": 128,
+  "cases_completed": 128,
+  "cases_successful": 128,
+  "cases_valid": 127,
+  "valid_fraction": 0.9921875,
+  "calibration_and_confirmation_model_overlap": 0,
+  "parameter_gates": {
+    "oh12": {
+      "median_bias": -0.009783516754421129,
+      "coverage68": 0.6850393700787402,
+      "coverage95": 0.952755905511811,
+      "median_width68": 0.24891644633813925,
+      "median_width95": 0.48782221847492124,
+      "maximum_absolute_median_bias": 0.1,
+      "required_for_confirmation_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "logU": {
+      "median_bias": 0.0015782418745482474,
+      "coverage68": 0.6456692913385826,
+      "coverage95": 0.9133858267716536,
+      "median_width68": 0.3293875388340515,
+      "median_width95": 0.654915595925385,
+      "maximum_absolute_median_bias": 0.15,
+      "required_for_confirmation_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "logNO": {
+      "median_bias": 0.011754074884457122,
+      "coverage68": 0.6614173228346457,
+      "coverage95": 0.8976377952755905,
+      "median_width68": 0.21013552487547926,
+      "median_width95": 0.4211259952729165,
+      "maximum_absolute_median_bias": 0.15,
+      "required_for_confirmation_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": false
+    },
+    "lognH": {
+      "median_bias": -0.05441747444535405,
+      "coverage68": 0.6535433070866141,
+      "coverage95": 0.9448818897637795,
+      "median_width68": 1.0672844110576871,
+      "median_width95": 1.7703301643253977,
+      "maximum_absolute_median_bias": 0.2,
+      "required_for_confirmation_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "source_logAgeYr": {
+      "median_bias": 0.07491333442121384,
+      "coverage68": 0.7007874015748031,
+      "coverage95": 0.9133858267716536,
+      "median_width68": 0.5578453360760003,
+      "median_width95": 0.8382606872279199,
+      "maximum_absolute_median_bias": 0.2,
+      "required_for_confirmation_gate": false,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "stellar_logZ_absolute": {
+      "median_bias": 0.01166196368103023,
+      "coverage68": 0.7086614173228346,
+      "coverage95": 0.9133858267716536,
+      "median_width68": 0.8517149169416016,
+      "median_width95": 1.5597055633889274,
+      "maximum_absolute_median_bias": 0.3,
+      "required_for_confirmation_gate": false,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "ebv": {
+      "median_bias": -0.00537177387973814,
+      "coverage68": 0.6692913385826772,
+      "coverage95": 0.889763779527559,
+      "median_width68": 0.09182248426029005,
+      "median_width95": 0.18335203702329148,
+      "maximum_absolute_median_bias": 0.08,
+      "required_for_confirmation_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": false
+    },
+    "log_flux_scale": {
+      "median_bias": -0.0035725543341087462,
+      "coverage68": 0.6377952755905512,
+      "coverage95": 0.905511811023622,
+      "median_width68": 0.13017051600258212,
+      "median_width95": 0.2599188320109027,
+      "maximum_absolute_median_bias": 0.1,
+      "required_for_confirmation_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    }
+  },
+  "hardness_gates": {
+    "h_He": {
+      "raw_intervals": {
+        "median_bias": -0.007582164110278455,
+        "coverage68": 0.6929133858267716,
+        "coverage95": 0.9212598425196851,
+        "median_width68": 0.12700529362611124,
+        "median_width95": 0.2475473725180919
+      },
+      "calibrated_intervals": {
+        "median_bias": -0.007582164110278455,
+        "coverage68": 0.7244094488188977,
+        "coverage95": 0.968503937007874,
+        "median_width68": 0.14199391498655423,
+        "median_width95": 0.28464082049583317
+      },
+      "calibrated_to_raw_median_width_ratio": {
+        "coverage68": 1.1180157214908517,
+        "coverage95": 1.1498438363551216
+      },
+      "maximum_allowed_width_ratio": 2.0,
+      "bias_passed": true,
+      "calibrated_coverage68_passed": true,
+      "calibrated_coverage95_passed": true,
+      "efficiency_passed": true
+    },
+    "h_Oplus": {
+      "raw_intervals": {
+        "median_bias": -0.004152905811483976,
+        "coverage68": 0.6850393700787402,
+        "coverage95": 0.937007874015748,
+        "median_width68": 0.28385315433612757,
+        "median_width95": 0.6042677156394607
+      },
+      "calibrated_intervals": {
+        "median_bias": -0.004152905811483976,
+        "coverage68": 0.7637795275590551,
+        "coverage95": 0.952755905511811,
+        "median_width68": 0.3469274670854692,
+        "median_width95": 0.665393550939076
+      },
+      "calibrated_to_raw_median_width_ratio": {
+        "coverage68": 1.222207545647534,
+        "coverage95": 1.101156877518981
+      },
+      "maximum_allowed_width_ratio": 2.0,
+      "bias_passed": true,
+      "calibrated_coverage68_passed": false,
+      "calibrated_coverage95_passed": true,
+      "efficiency_passed": true
+    },
+    "h_Neplus": {
+      "raw_intervals": {
+        "median_bias": -0.014560612932534411,
+        "coverage68": 0.6929133858267716,
+        "coverage95": 0.9212598425196851,
+        "median_width68": 0.42000630400245065,
+        "median_width95": 0.8720592522280981
+      },
+      "calibrated_intervals": {
+        "median_bias": -0.014560612932534411,
+        "coverage68": 0.7637795275590551,
+        "coverage95": 0.9606299212598425,
+        "median_width68": 0.5055463045874193,
+        "median_width95": 0.9821579444372754
+      },
+      "calibrated_to_raw_median_width_ratio": {
+        "coverage68": 1.20366361116444,
+        "coverage95": 1.1262513893727712
+      },
+      "maximum_allowed_width_ratio": 2.0,
+      "bias_passed": true,
+      "calibrated_coverage68_passed": false,
+      "calibrated_coverage95_passed": true,
+      "efficiency_passed": true
+    },
+    "h_Heplus": {
+      "raw_intervals": {
+        "median_bias": 0.0980334142082615,
+        "coverage68": 0.6929133858267716,
+        "coverage95": 0.9606299212598425,
+        "median_width68": 1.471683692325481,
+        "median_width95": 3.1970891789709714
+      },
+      "calibrated_intervals": {
+        "median_bias": 0.0980334142082615,
+        "coverage68": 0.7637795275590551,
+        "coverage95": 0.9606299212598425,
+        "median_width68": 1.685790495146494,
+        "median_width95": 3.1970891789709714
+      },
+      "calibrated_to_raw_median_width_ratio": {
+        "coverage68": 1.1454842531296192,
+        "coverage95": 1.0
+      },
+      "maximum_allowed_width_ratio": 2.0,
+      "bias_passed": true,
+      "calibrated_coverage68_passed": false,
+      "calibrated_coverage95_passed": true,
+      "efficiency_passed": true
+    }
+  },
+  "interval_interpretation": {
+    "raw_intervals": "Bayesian equal-tail posterior intervals",
+    "calibrated_intervals": "split-conformal marginal-coverage intervals centered on the unchanged posterior median"
+  },
+  "provenance": {
+    "settings_sha256": "5FEC575BB1C04BA9AF96A1F2F86C80406951B826DC2B328672F751DD5EEB9892",
+    "recovery_config_sha256": "826B3608BE9D0A19D305DA4FD73497F160FE74BE3B27BCD3F41CE2471A6CD967",
+    "hardness_calibration_sha256": "E5E185E3FEDEC2CD87F091543BA8E3E16C459A831CA5D53D4C2565F78520DE9A",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_amendment_sha256": "6B117BAB04D16AD673E7F7AFEF10EEE770A0ED77DA88E4EE11062389D383F85E",
+    "selection_policy_sha256": "B12534B66FA114C094098BACEE24175CAF84734E36838671269C516505F20534",
+    "production_grid_sha256": "1744EE1C3BD36E52152AEDAC68BBCA6BD0B5635B9FECD356FE7206718E98B3EA",
+    "production_manifest_sha256": "07689BCDCD4CBB58F1000F1D2EB4878566547AD07CE0212DF345142204290C7C",
+    "scalar_likelihood_sha256": "9675563AF2DF468F7CC272BDF1DF8801130CDF822DDA7DC84EB17933E7C12C6E",
+    "vector_likelihood_sha256": "76B46B8028456749DEA51F83961172E6B2C3910AC2E710CBC69B5324327C6D09",
+    "sampler_sha256": "41B1B0E685092FAD9A6CD0FA07871747C22A8E38049C71E50E2D40B1F0785169",
+    "recovery_helper_sha256": "933A243BE572536C75B9044C66CD3F81B7743703C071BB9E073EB6AA763417C7",
+    "confirmation_code_sha256": "7D970BC80104C969C79CCBF9DBA7F61CAA246773F853B48B51DE2E45F0B15135",
+    "calibration_source_recovery_sha256": "879507D1A9F1CBE1AE5859201AAF7FEB25F5AE9B1D177140DB0613A95E2E3CD5"
+  }
+}

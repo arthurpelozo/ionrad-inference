@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "same_family_recovery_gate_passed": false,
+  "numerical_bias_and_coverage_gate_passed": true,
+  "all_sampler_diagnostics_passed": false,
+  "cases": 256,
+  "valid_cases": 254,
+  "valid_fraction": 0.9921875,
+  "invalid_case_ids": [
+    79,
+    216
+  ],
+  "parameter_gates": {
+    "oh12": {
+      "median_bias": -0.003144585958255508,
+      "maximum_absolute_median_bias": 0.1,
+      "coverage68": 0.72265625,
+      "coverage95": 0.9609375,
+      "median_kl_to_prior_nats": 1.371515117917688,
+      "latent_source_generator_coordinate": false,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "logU": {
+      "median_bias": 0.00093520443960593,
+      "maximum_absolute_median_bias": 0.15,
+      "coverage68": 0.69921875,
+      "coverage95": 0.953125,
+      "median_kl_to_prior_nats": 1.5812902592786455,
+      "latent_source_generator_coordinate": false,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "logNO": {
+      "median_bias": -0.0012057325989427714,
+      "maximum_absolute_median_bias": 0.15,
+      "coverage68": 0.63671875,
+      "coverage95": 0.94140625,
+      "median_kl_to_prior_nats": 1.663339055419959,
+      "latent_source_generator_coordinate": false,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "lognH": {
+      "median_bias": -0.020266844306738863,
+      "maximum_absolute_median_bias": 0.2,
+      "coverage68": 0.64453125,
+      "coverage95": 0.9453125,
+      "median_kl_to_prior_nats": 0.34797962920028624,
+      "latent_source_generator_coordinate": false,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "source_logAgeYr": {
+      "median_bias": -0.004547564362299195,
+      "maximum_absolute_median_bias": 0.2,
+      "coverage68": 0.68359375,
+      "coverage95": 0.93359375,
+      "median_kl_to_prior_nats": 0.05466653828988739,
+      "latent_source_generator_coordinate": true,
+      "required_for_recovery_gate": false,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "stellar_logZ_absolute": {
+      "median_bias": 0.029166858023639275,
+      "maximum_absolute_median_bias": 0.3,
+      "coverage68": 0.69921875,
+      "coverage95": 0.96875,
+      "median_kl_to_prior_nats": 0.33511571251965244,
+      "latent_source_generator_coordinate": true,
+      "required_for_recovery_gate": false,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "ebv": {
+      "median_bias": -0.008719354591241,
+      "maximum_absolute_median_bias": 0.08,
+      "coverage68": 0.67578125,
+      "coverage95": 0.9296875,
+      "median_kl_to_prior_nats": 1.1491862262298667,
+      "latent_source_generator_coordinate": false,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "log_flux_scale": {
+      "median_bias": -0.01360759711120274,
+      "maximum_absolute_median_bias": 0.1,
+      "coverage68": 0.6953125,
+      "coverage95": 0.92578125,
+      "median_kl_to_prior_nats": 2.8360262551459257,
+      "latent_source_generator_coordinate": false,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    }
+  },
+  "derived_hardness_gates": {
+    "h_He": {
+      "median_bias": -0.009226961239005682,
+      "maximum_absolute_median_bias": 0.15,
+      "coverage68": 0.66796875,
+      "coverage95": 0.94140625,
+      "median_kl_to_prior_nats": 0.33267321239854963,
+      "median_variance_shrinkage": 0.8299825498944888,
+      "identifiable_for_catalog_reporting": true,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "h_Oplus": {
+      "median_bias": -0.018080830781899038,
+      "maximum_absolute_median_bias": 0.2,
+      "coverage68": 0.66796875,
+      "coverage95": 0.94140625,
+      "median_kl_to_prior_nats": 0.35757271823287534,
+      "median_variance_shrinkage": 0.8457982239059467,
+      "identifiable_for_catalog_reporting": true,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "h_Neplus": {
+      "median_bias": -0.013031674262346638,
+      "maximum_absolute_median_bias": 0.25,
+      "coverage68": 0.66796875,
+      "coverage95": 0.94140625,
+      "median_kl_to_prior_nats": 0.3917811727949233,
+      "median_variance_shrinkage": 0.7947443514780139,
+      "identifiable_for_catalog_reporting": true,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    },
+    "h_Heplus": {
+      "median_bias": -0.013197507867301894,
+      "maximum_absolute_median_bias": 0.5,
+      "coverage68": 0.65234375,
+      "coverage95": 0.9453125,
+      "median_kl_to_prior_nats": 0.29051081434369247,
+      "median_variance_shrinkage": 0.5616569396383515,
+      "identifiable_for_catalog_reporting": true,
+      "required_for_recovery_gate": true,
+      "bias_passed": true,
+      "coverage68_passed": true,
+      "coverage95_passed": true
+    }
+  },
+  "database_sha256": "2A4D329A74758663E63E133D3724A56CAA23BED697B49C46F060A72D81B2DCFF",
+  "runtime_v35_manifest_sha256": "24E609A8D1254A6C81A892FF083CB77B00FBA4B692DFC87BBD5D8C5175E37A20",
+  "summary_v36_amendment_sha256": "E05B33A62413A7D5802A59B584BA8CF984AB899B96C3574504D4B05E39BCC6C8",
+  "summary_v36_manifest_sha256": "438D38EFCEE3802EDB8493CBCF878681AF898A0C4B27096503E49601F748AA21"
+}

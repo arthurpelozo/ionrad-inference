@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "case_id": 79,
+  "model_id": "va00687",
+  "replicate": 1,
+  "status": "success",
+  "valid": false,
+  "truth": [
+    7.482029553782195,
+    -2.8503711745142937,
+    -0.0399605184793472,
+    2.083399601280689,
+    6.65052178837359,
+    -3.0903081552125515,
+    0.26661370884751295,
+    2.0
+  ],
+  "derived_truth": [
+    -0.58664999626426,
+    -1.1154885777498755,
+    -1.5031345061570285,
+    -3.245279937729223
+  ],
+  "result": {
+    "valid": false,
+    "likelihood_space": "catalog_flux",
+    "targets_used": [
+      "Hb",
+      "Hg_Hb",
+      "Hd_Hb",
+      "OIII5007_Hb",
+      "OIII4363_Hb",
+      "NII6584_Hb",
+      "OII3726_Hb",
+      "SII6717_Hb",
+      "SII6731_Hb",
+      "OI6300_Hb",
+      "HeI5876_Hb",
+      "ArIII7135_Hb"
+    ],
+    "parameter_names": [
+      "oh12",
+      "logU",
+      "logNO",
+      "lognH",
+      "source_logAgeYr",
+      "stellar_logZ_absolute",
+      "ebv",
+      "log_flux_scale"
+    ],
+    "map": [
+      8.801164076382447,
+      -1.661909778136634,
+      -0.32312428164224205,
+      1.0000000000012272,
+      6.354195619895001,
+      -1.7760912519679235,
+      0.17721150977907107,
+      1.866228500145027
+    ],
+    "map_log_probability": -18.43843571685767,
+    "q025": [
+      7.420638164144093,
+      -3.010450098138885,
+      -0.21631682087815315,
+      1.0338285643872964,
+      6.026696395811188,
+      -3.656584616778243,
+      0.14490830916944583,
+      1.818408175522919
+    ],
+    "q16": [
+      7.458900414881113,
+      -2.945664161747597,
+      -0.14717304577964613,
+      1.2137379772531578,
+      6.1754385474491835,
+      -3.4332354348941085,
+      0.19822664983719995,
+      1.901001173131402
+    ],
+    "q50": [
+      7.501211174034801,
+      -2.8675546602351187,
+      -0.08311803520341271,
+      1.670173663665433,
+      6.5169359293181675,
+      -2.9078357822969907,
+      0.2578540867239654,
+      1.992600276577893
+    ],
+    "q84": [
+      7.550236331807381,
+      -2.7657327782000425,
+      -0.03161706880830797,
+      2.2456777544308792,
+      6.781334844573681,
+      -2.2826501776989385,
+      0.32400639992623004,
+      2.0931935776261352
+    ],
+    "q975": [
+      7.611096714205476,
+      -2.6184883698945525,
+      -0.005773947598724946,
+      2.7153513451303355,
+      6.880035139342217,
+      -1.6613636481110823,
+      0.3945714890589866,
+      2.1992736455552975
+    ],
+    "diagnostics": [
+      {
+        "steps": 350000,
+        "burn_in": 40998,
+        "tau": [
+          13665.984576484787,
+          11810.836512630805,
+          6956.114362716627,
+          67.93888460421401,
+          64.04761026192688,
+          2064.5350890446916,
+          267.76405451466894,
+          324.77734607489424
+        ],
+        "ess": [
+          1085.329484823344,
+          1255.8040223601593,
+          2132.23866466271,
+          218315.27094396862,
+          231579.22581878037,
+          7184.230521779678,
+          55392.40891345053,
+          45668.50545228512
+        ],
+        "acceptance_fraction": 0.18629077380952383,
+        "iat_ess_converged": false,
+        "acceptance_passed": true,
+        "ensemble_passed": false,
+        "backend": "preallocated_vectorized_multimodal_v37",
+        "backend_capacity_steps": 350000,
+        "walker_evaluation": "single_numpy_batch",
+        "moves": [
+          {
+            "name": "DEMove",
+            "weight": 0.8
+          },
+          {
+            "name": "DESnookerMove",
+            "weight": 0.2
+          }
+        ],
+        "initialization": {
+          "local_map_walkers": 24,
+          "dispersed_prior_walkers": 24
+        },
+        "mcmc_chunk_steps": 500,
+        "dense_autocorr_checks_until_steps": 20000,
+        "late_autocorr_check_interval_steps": 2000,
+        "autocorr_checks_performed": 203
+      }
+    ],
+    "restart_max_median_difference_sigma": 0.0,
+    "restart_consistency_passed": true,
+    "posterior_predictive_draws": 128,
+    "posterior_predictive_chi2": 7.7015289942919,
+    "posterior_predictive_dof": 12,
+    "posterior_predictive_p_value": 0.7829457364341085,
+    "posterior_predictive_residual_names": [
+      "Hb",
+      "Hg_Hb",
+      "Hd_Hb",
+      "OIII5007_Hb",
+      "OIII4363_Hb",
+      "NII6584_Hb",
+      "OII3726_Hb",
+      "SII6717_Hb",
+      "SII6731_Hb",
+      "OI6300_Hb",
+      "HeI5876_Hb",
+      "ArIII7135_Hb"
+    ],
+    "posterior_predictive_standardized_residuals": [
+      0.09341995746009285,
+      -0.5871958325584916,
+      0.8286478418703176,
+      -0.04564379943274343,
+      0.11286833776102824,
+      0.05399769641071794,
+      -0.16746900199578071,
+      0.42144798600500066,
+      -0.7235383760146898,
+      1.049162070852681,
+      -0.2734588493253711,
+      0.8787019423011863
+    ],
+    "boundary_fraction": [
+      0.00011373982476920321,
+      0.0,
+      0.09447289176121837,
+      0.015714636690593156,
+      0.019528595284172917,
+      0.015104945383309278,
+      8.764776064016845e-06,
+      0.0
+    ],
+    "information": {
+      "histogram_bins": 30,
+      "marginals": [
+        {
+          "kl_to_prior_nats": 2.099290678430978,
+          "central68_fraction_of_bound_span": 0.05372700995662782,
+          "variance_shrinkage": 0.9772387326320418
+        },
+        {
+          "kl_to_prior_nats": 1.9964085149275363,
+          "central68_fraction_of_bound_span": 0.05997712784918482,
+          "variance_shrinkage": 0.9839463504206389
+        },
+        {
+          "kl_to_prior_nats": 2.213174941840256,
+          "central68_fraction_of_bound_span": 0.05777798848566908,
+          "variance_shrinkage": 0.9902525470344786
+        },
+        {
+          "kl_to_prior_nats": 0.1493816844829975,
+          "central68_fraction_of_bound_span": 0.5159698885888607,
+          "variance_shrinkage": 0.3351548465734592
+        },
+        {
+          "kl_to_prior_nats": 0.014027393783498886,
+          "central68_fraction_of_bound_span": 0.6732181079161085,
+          "variance_shrinkage": 0.012608039947689997
+        },
+        {
+          "kl_to_prior_nats": 0.14469484591625478,
+          "central68_fraction_of_bound_span": 0.5002544596500739,
+          "variance_shrinkage": 0.34285365613935137
+        },
+        {
+          "kl_to_prior_nats": 0.7397932358246182,
+          "central68_fraction_of_bound_span": 0.08385316672602006,
+          "variance_shrinkage": 0.8758736548941276
+        },
+        {
+          "kl_to_prior_nats": 2.559001696095429,
+          "central68_fraction_of_bound_span": 0.032032067415788866,
+          "variance_shrinkage": 0.9968512253607911
+        }
+      ]
+    },
+    "derived_source": {
+      "names": [
+        "h_He",
+        "h_Oplus",
+        "h_Neplus",
+        "h_Heplus"
+      ],
+      "q025": [
+        -0.7148660520886168,
+        -1.5356321658360272,
+        -2.3198235267927885,
+        -6.473238645315743
+      ],
+      "q16": [
+        -0.6521896887415046,
+        -1.2672414712927917,
+        -1.7770927648107122,
+        -4.369243267347735
+      ],
+      "q50": [
+        -0.5678397064914069,
+        -1.0948761728855558,
+        -1.4757509511548452,
+        -3.435514898908573
+      ],
+      "q84": [
+        -0.508499179645819,
+        -0.99846160158177,
+        -1.3449668137166544,
+        -2.9201127870873282
+      ],
+      "q975": [
+        -0.4680562202005323,
+        -0.9416268761343467,
+        -1.274223859561328,
+        -2.5607076173722856
+      ],
+      "information": [
+        {
+          "name": "h_He",
+          "kl_to_prior_nats": 0.1718336702233919,
+          "variance_shrinkage": 0.8278363154424015
+        },
+        {
+          "name": "h_Oplus",
+          "kl_to_prior_nats": 0.18375552853475272,
+          "variance_shrinkage": 0.870209084011835
+        },
+        {
+          "name": "h_Neplus",
+          "kl_to_prior_nats": 0.1659986795755633,
+          "variance_shrinkage": 0.7612536790883662
+        },
+        {
+          "name": "h_Heplus",
+          "kl_to_prior_nats": 0.1294519540253874,
+          "variance_shrinkage": 0.39763395775676424
+        }
+      ]
+    }
+  },
+  "primary_case_sha256": "AADA3059B5234527CDDBBF2B507C6BFB313013FC51E21981EB0931307A7474E1",
+  "provenance": {
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "runtime_v35_manifest_sha256": "24E609A8D1254A6C81A892FF083CB77B00FBA4B692DFC87BBD5D8C5175E37A20",
+    "fallback_v37_amendment_sha256": "948767A5362C599EE572517D9BCEE966584AF5D0EEE5B45B7154E3E51851F7EF",
+    "fallback_v37_manifest_sha256": "37B309C5D4D2486A3CE71484062F1821C44FB6C4D5525C5694F259A6FDF92A12"
+  },
+  "elapsed_seconds": 14146.598649699998
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "scientific_role": "diagnosis, not a validation gate",
+  "screen_result": {
+    "records": 259,
+    "failed": 1,
+    "ablation_conclusion": "Removing SII or OII is not supported: each omitted family becomes poorly predicted and primary MAP estimates shift materially."
+  },
+  "by_candidate_panel": {
+    "baseline_all_fitted:probability": {
+      "cases": 24,
+      "SII_sum_log10_observed_over_predicted": {
+        "n": 24,
+        "q10": 0.023462869775900654,
+        "q50": 0.12006647647199221,
+        "q90": 0.2293454276726614
+      },
+      "OII_sum_log10_observed_over_predicted": {
+        "n": 22,
+        "q10": -0.1321001873434388,
+        "q50": -0.09161630186940266,
+        "q90": -0.009905133841824166
+      },
+      "observed_SII6717_over_6731": {
+        "n": 24,
+        "q10": 1.1765700464929423,
+        "q50": 1.3915725364062776,
+        "q90": 1.6169924416977826
+      },
+      "predicted_SII6717_over_6731": {
+        "n": 24,
+        "q10": 1.2245648614083668,
+        "q50": 1.4082810309113238,
+        "q90": 1.4546435971011555
+      },
+      "lognH_map": {
+        "n": 24,
+        "q10": 1.0000381413273007,
+        "q50": 1.2856284351361855,
+        "q90": 2.182566920820257
+      }
+    },
+    "baseline_all_fitted:stress": {
+      "cases": 13,
+      "SII_sum_log10_observed_over_predicted": {
+        "n": 13,
+        "q10": -0.13582002846733018,
+        "q50": 0.08708689305868002,
+        "q90": 0.9117096562962406
+      },
+      "OII_sum_log10_observed_over_predicted": {
+        "n": 9,
+        "q10": -0.06170164370077946,
+        "q50": 0.0073924462105347645,
+        "q90": 0.017899699643909917
+      },
+      "observed_SII6717_over_6731": {
+        "n": 13,
+        "q10": 0.9462719966483155,
+        "q50": 1.3554417455899501,
+        "q90": 1.9007012867655662
+      },
+      "predicted_SII6717_over_6731": {
+        "n": 13,
+        "q10": 0.9535574762669227,
+        "q50": 1.3112137419669467,
+        "q90": 1.453422891004437
+      },
+      "lognH_map": {
+        "n": 13,
+        "q10": 1.0001180995070174,
+        "q50": 2.031143951118912,
+        "q90": 2.8446342477824644
+      }
+    },
+    "sii_diagnostic:probability": {
+      "cases": 24,
+      "SII_sum_log10_observed_over_predicted": {
+        "n": 24,
+        "q10": 0.13121415806624256,
+        "q50": 0.5575828190948035,
+        "q90": 1.0246767627453448
+      },
+      "OII_sum_log10_observed_over_predicted": {
+        "n": 22,
+        "q10": -0.05315721684428792,
+        "q50": -0.002517619658656246,
+        "q90": 0.022984326678552162
+      },
+      "observed_SII6717_over_6731": {
+        "n": 24,
+        "q10": 1.1765700464929423,
+        "q50": 1.3915725364062776,
+        "q90": 1.6169924416977826
+      },
+      "predicted_SII6717_over_6731": {
+        "n": 24,
+        "q10": 0.8414616678644306,
+        "q50": 1.3208517785993301,
+        "q90": 1.4574778265513735
+      },
+      "lognH_map": {
+        "n": 24,
+        "q10": 1.0000104126518945,
+        "q50": 1.9499168658569412,
+        "q90": 2.999985357307276
+      }
+    },
+    "sii_diagnostic:stress": {
+      "cases": 13,
+      "SII_sum_log10_observed_over_predicted": {
+        "n": 13,
+        "q10": 0.001796877408038182,
+        "q50": 0.3280690602350652,
+        "q90": 1.2480945082068264
+      },
+      "OII_sum_log10_observed_over_predicted": {
+        "n": 9,
+        "q10": -0.018068360170923413,
+        "q50": 0.013011851833012868,
+        "q90": 0.07274631588394738
+      },
+      "observed_SII6717_over_6731": {
+        "n": 13,
+        "q10": 0.9462719966483155,
+        "q50": 1.3554417455899501,
+        "q90": 1.9007012867655662
+      },
+      "predicted_SII6717_over_6731": {
+        "n": 13,
+        "q10": 0.8661082082586975,
+        "q50": 1.316930060329934,
+        "q90": 1.421919876413347
+      },
+      "lognH_map": {
+        "n": 13,
+        "q10": 1.383884300968124,
+        "q50": 2.027705450799692,
+        "q90": 2.9411906010315008
+      }
+    }
+  },
+  "sii_ratio_support": {
+    "cloudy_grid": {
+      "range": [
+        0.8158126948644037,
+        1.4444748886250394
+      ],
+      "quantiles": {
+        "n": 4877,
+        "q01": 0.8670304410376,
+        "q10": 0.9717301841745246,
+        "q50": 1.3182133564614047,
+        "q90": 1.4203456349297747,
+        "q99": 1.4355173281743236
+      },
+      "low_density_lognH_below_1p25": {
+        "n": 609,
+        "q01": 1.4096888935086038,
+        "q10": 1.4151059309938168,
+        "q50": 1.4244362955449796,
+        "q90": 1.4346386250478276,
+        "q99": 1.4413700506606406
+      }
+    },
+    "primary_catalog_both_components_SN_above_5": {
+      "quantiles": {
+        "n": 169700,
+        "q01": 1.0277819093886391,
+        "q10": 1.2360997873287285,
+        "q50": 1.4054791149305803,
+        "q90": 1.5950546334585571,
+        "q99": 1.9167608037624317
+      },
+      "fraction_above_cloudy_grid_maximum": 0.3700942840306423,
+      "fraction_below_cloudy_grid_minimum": 0.0010548025928108426,
+      "z_above_grid_maximum_with_calibrated_component_errors": {
+        "quantiles": {
+          "n": 169700,
+          "q01": -3.145327179998331,
+          "q10": -1.3494289042592793,
+          "q50": -0.24449928596393344,
+          "q90": 0.6899419422636105,
+          "q99": 1.5178393511857509
+        },
+        "fraction_above_1sigma": 0.045674720094284034,
+        "fraction_above_2sigma": 0.002622274602239246,
+        "fraction_above_3sigma": 0.0002592810842663524
+      }
+    }
+  },
+  "probability_panel_SII_excess_context_correlations_exploratory": {
+    "Ha_emission_EW_A": {
+      "n": 24,
+      "spearman_rho": -0.2504347826086956,
+      "two_sided_pvalue_exploratory": 0.23787902276971346
+    },
+    "log_NII_Ha": {
+      "n": 24,
+      "spearman_rho": 0.16260869565217392,
+      "two_sided_pvalue_exploratory": 0.44775415138241514
+    },
+    "log_OIII_Hb": {
+      "n": 24,
+      "spearman_rho": -0.46956521739130425,
+      "two_sided_pvalue_exploratory": 0.020609713704158844
+    }
+  },
+  "matched_cloudy_physical_directions": {
+    "S_over_O_minus0p15": {
+      "anchors": 8,
+      "median_delta_SII6717_dex": -0.14534591471012231,
+      "median_delta_SII6731_dex": -0.14530922139976776,
+      "median_delta_OII3726_dex": 0.00953318771968385,
+      "median_delta_OII3729_dex": 0.0095284452713177
+    },
+    "S_over_O_plus0p15": {
+      "anchors": 8,
+      "median_delta_SII6717_dex": 0.14341159621450333,
+      "median_delta_SII6731_dex": 0.14335676411418952,
+      "median_delta_OII3726_dex": -0.013535451128359499,
+      "median_delta_OII3729_dex": -0.01352363705412795
+    },
+    "constant_gas_pressure": {
+      "anchors": 8,
+      "median_delta_SII6717_dex": -0.0007004294557257,
+      "median_delta_SII6731_dex": -0.0005794210704665502,
+      "median_delta_OII3726_dex": -0.0169411497874728,
+      "median_delta_OII3729_dex": -0.02000549832196615
+    },
+    "constant_total_pressure": {
+      "anchors": 8,
+      "median_delta_SII6717_dex": 0.02669776942245195,
+      "median_delta_SII6731_dex": 0.0327778502688883,
+      "median_delta_OII3726_dex": 0.0021384016076720497,
+      "median_delta_OII3729_dex": 0.0009764740866467999
+    },
+    "closed_sphere": {
+      "anchors": 8,
+      "median_delta_SII6717_dex": -0.020492742481965,
+      "median_delta_SII6731_dex": -0.020350932955552598,
+      "median_delta_OII3726_dex": -0.0218534781638457,
+      "median_delta_OII3729_dex": -0.0219065255298534
+    }
+  },
+  "cloudy_mixture_directions_relative_to_emulator_baseline": {
+    "DIG_f0.10": {
+      "anchors": 8,
+      "delta_SII_sum_dex": {
+        "n": 8,
+        "q10": 0.02230885366453917,
+        "q50": 0.07815614911372454,
+        "q90": 0.11571849320178336
+      },
+      "delta_OII_sum_dex": {
+        "n": 8,
+        "q10": -0.0011954253682850626,
+        "q50": 0.031585629426101824,
+        "q90": 0.107399018632791
+      }
+    },
+    "DIG_f0.20": {
+      "anchors": 8,
+      "delta_SII_sum_dex": {
+        "n": 8,
+        "q10": 0.03904048555888485,
+        "q50": 0.12556724191209673,
+        "q90": 0.18960581624738695
+      },
+      "delta_OII_sum_dex": {
+        "n": 8,
+        "q10": -0.007237451897473304,
+        "q50": 0.027858750934391607,
+        "q90": 0.18917246394656761
+      }
+    },
+    "DIG_f0.40": {
+      "anchors": 8,
+      "delta_SII_sum_dex": {
+        "n": 8,
+        "q10": 0.07052667610004797,
+        "q50": 0.20712069461270577,
+        "q90": 0.3207595126877681
+      },
+      "delta_OII_sum_dex": {
+        "n": 8,
+        "q10": -0.02732126617959816,
+        "q50": 0.008848653552942565,
+        "q90": 0.31611213000189864
+      }
+    },
+    "multi_HII_f0.25": {
+      "anchors": 8,
+      "delta_SII_sum_dex": {
+        "n": 8,
+        "q10": -0.035257047980721726,
+        "q50": 0.00868874845504142,
+        "q90": 0.10748330177729035
+      },
+      "delta_OII_sum_dex": {
+        "n": 8,
+        "q10": -0.055555599957434046,
+        "q50": -0.012219378747461929,
+        "q90": 0.07591359385561432
+      }
+    },
+    "multi_HII_f0.50": {
+      "anchors": 8,
+      "delta_SII_sum_dex": {
+        "n": 8,
+        "q10": -0.07288195247969331,
+        "q50": 0.023623690133523015,
+        "q90": 0.10090028768380113
+      },
+      "delta_OII_sum_dex": {
+        "n": 8,
+        "q10": -0.0780580465154888,
+        "q50": -0.04671344959233298,
+        "q90": 0.12826117056498407
+      }
+    }
+  },
+  "interpretation": {
+    "low_density_bound_relevant": true,
+    "SII_common_amplitude_needed_before_line_deletion": true,
+    "candidate_mechanisms": [
+      "S/O dispersion or population mean offset",
+      "DIG or multi-zone low-ionization emission",
+      "density/pressure structure beyond a one-zone constant-density model"
+    ],
+    "next_test": "Fit a physically anchored common SII-amplitude nuisance while preserving the 6717/6731 ratio; evaluate on held-out probability cases and exact posteriors."
+  },
+  "provenance": {
+    "screen_sha256": "7C05B812C60D2DC2FA440CAC644BE4B4BA2AD0F078812E21357606D51B02A33F",
+    "amendment_sha256": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+    "grid_sha256": "1744EE1C3BD36E52152AEDAC68BBCA6BD0B5635B9FECD356FE7206718E98B3EA",
+    "matched_line_shifts_sha256": "88FA08EC9C5AC3A5F6834BA6FA70AA1F381F80D5A4FE0573E11AB48A3B3FD993",
+    "mixture_cases_sha256": "1EEA3BE8548EAA068101C23C9A4D324990A81AF5C522A56BD79E256A74C504F2",
+    "case_table": "runs\\ionrad_v3_20260910\\observation_model_v405\\sii_oii_tension_cases_v405.csv",
+    "case_table_sha256": "2B681853704A8DBEC32841D8662CB0C081E704AF1DCE5B83C913C8754E749645",
+    "script_sha256": "41DF89BBEBB06AD9B509FA220E4AFC3819AFEDCD25D7EDF1C5E0DBD69F526F27"
+  }
+}

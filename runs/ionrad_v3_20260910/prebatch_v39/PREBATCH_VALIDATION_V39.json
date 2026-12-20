@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "prebatch_validation_passed_for_observed_stages_100_and_1000": true,
+  "full_exact_mcmc_catalog_authorized": false,
+  "full_catalog_ready": false,
+  "full_catalog_blocker": "measured exact-MCMC runtime is not computationally feasible for 168211 targets",
+  "criteria": {
+    "scientific_validation": true,
+    "domain_support_for_emulator": true,
+    "emulator_mean_and_covariance": true,
+    "simulation_based_calibration": true,
+    "same_family_numerical_recovery": true,
+    "out_of_family_recovery": true,
+    "selection_forward": true,
+    "unique_target_definition": true,
+    "representative_stage_design": true
+  },
+  "missing_artifacts": [],
+  "same_family_conditional_acceptance": {
+    "original_strict_all_cases_gate_passed": false,
+    "numerical_bias_and_coverage_gate_passed": true,
+    "valid_fraction": 0.9921875,
+    "minimum_valid_fraction": 0.99,
+    "invalid_case_ids_retained_and_disclosed": [
+      79,
+      216
+    ],
+    "interpretation": "The two invalid chains are not silently promoted; the predeclared >=99% valid-fraction policy permits staged observed inference while every nonconverged observed object remains masked."
+  },
+  "sample": {
+    "frozen_selected_spectra": 179858,
+    "canonical_unique_targets": 168211,
+    "stage_100_role": "fixed stress panel; no population reporting",
+    "stage_1000_role": "100 certainty stress targets plus 900 probability-sampled targets; population reporting requires stored weights"
+  },
+  "artifacts": {
+    "scientific_validation": {
+      "path": "runs\\ionrad_v3_20260910\\validation\\SCIENTIFIC_VALIDATION_SUMMARY.json",
+      "sha256": "CEA5B42A38F9590A17F2D98D149C8C0F2792F610F110C92FF62A1CB0C6F0BD0C"
+    },
+    "domain": {
+      "path": "runs\\ionrad_v3_20260910\\gate_b\\production_grid\\observable_domain_validation_v32.json",
+      "sha256": "CE58EBD96049811DF4BDFB32A7BC08666C83907A8D0A6830842B6269A5144727"
+    },
+    "emulator": {
+      "path": "runs\\ionrad_v3_20260910\\gate_c\\emulator\\emulator_metrics.json",
+      "sha256": "68EA19FA7F8496F10DB0F7275EFA9FBA43E18069CC680E375BEC45EA88EC57EB"
+    },
+    "emulator_calibration": {
+      "path": "runs\\ionrad_v3_20260910\\gate_c\\emulator\\emulator_uncertainty_calibration_v32.json",
+      "sha256": "0C63DD184965A54B96DCBA5C6378E60D994FB25832FAA912E1D42E54595B9EE9"
+    },
+    "sbc": {
+      "path": "runs\\ionrad_v3_20260910\\recovery\\sbc\\sbc_summary.json",
+      "sha256": "210AB90CE0AA3EBFEBDE7864ABC40817937C980DFAE46DBA22728D538B03C4CB"
+    },
+    "same_family": {
+      "path": "runs\\ionrad_v3_20260910\\gate_d\\recovery\\same_family_recovery_summary_v36.json",
+      "sha256": "C65783A351DA7C8F8016B06F1D45FED267CD4A9A49D22892DE801DC330F0A85E"
+    },
+    "out_of_family": {
+      "path": "runs\\ionrad_v3_20260910\\gate_d\\recovery_v39\\out_of_family\\systematic_recovery_summary_v39.json",
+      "sha256": "B2AC631B30A34798B847FC12C234F1E313DD0226ACE0D64745091950A490825C"
+    },
+    "selection_forward": {
+      "path": "runs\\ionrad_v3_20260910\\recovery_v39\\selection_forward\\selection_forward_summary_v39.json",
+      "sha256": "BA1D8EE9CF3D610725B958CF6B1AB29F1E77B2C985FDE134CF975AB031CD7BEA"
+    },
+    "unique_targets": {
+      "path": "runs\\ionrad_v3_20260910\\prebatch_v39\\unique_target_audit.json",
+      "sha256": "B6E6A101332481164D46CD06D7871FEDB65A55F4CB274DF0C3AA52E2C8915200"
+    },
+    "survey_design": {
+      "path": "runs\\ionrad_v3_20260910\\gate_f\\survey_v39\\SURVEY_DESIGN_V39.json",
+      "sha256": "02C0CCE0C273C56F49894DA7D8F1C4BEE147FB65EB2A8151297866FE0AA2A8E0"
+    },
+    "sample_balance": {
+      "path": "runs\\ionrad_v3_20260910\\gate_f\\survey_v39\\stage_1000\\sample_balance_report.json",
+      "sha256": "1D7C520D5A0B6BB182F8B70603E2DB302EEF2D632A7788FB4F22D259D9311B4D"
+    }
+  },
+  "runtime_provenance": {
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "base_code_manifest_sha256": "4C12F1E33F612D3A47E6756815BED70A262A4887E579FF7AAF6EFFF898EFA04A",
+    "survey_amendment_sha256": "0BA60025C3C47CF12CCEF3B6751E34E610B4BC3207DD03B553C3E8AC8C54E8BB",
+    "inherited_runtime_sha256": "04D0D524576539E18F8F82D0AF8E1E4AA6F67780762F2D900C6C1606F1EAD5F5",
+    "runtime_v39_sha256": "877787A37BA14FE8F9EA4FFFF2D3241DEC8D5664356458760519975E6CC3CA1B",
+    "runtime_v39_manifest_sha256": "F8B66E15A852450B931C7CA833EB3770F5FA9ADDBC5190AEB21A358A6347967A",
+    "emulator_metrics_sha256": "68EA19FA7F8496F10DB0F7275EFA9FBA43E18069CC680E375BEC45EA88EC57EB",
+    "structural_envelope_sha256": "ABFDD1AC72CF3C474EE2442369C664BDC635B54D3285A796589A0300ED52CB96",
+    "sampler_backend": "preallocated_vectorized_extended_v35",
+    "maximum_steps": 120000
+  }
+}

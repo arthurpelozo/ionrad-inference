@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scientific_role": "high-fidelity v4.0.6 reference posteriors on the frozen representative 1000-object design",
+  "cases": 1000,
+  "successful": 1000,
+  "valid": 1000,
+  "probability_success_fraction": 1.0,
+  "probability_PPC_inside_reference_fraction": 1.0,
+  "probability_primary_boundary_exceedance_fraction": {
+    "oh12": 0.0033333333333333335,
+    "logNO": 0.0011111111111111111,
+    "ebv": 0.008888888888888889
+  },
+  "gates": {
+    "probability_success_fraction": true,
+    "all_successful_cases_valid": true,
+    "primary_boundary_fraction": true,
+    "posterior_predictive_fraction": true
+  },
+  "reference_stage_passed": true,
+  "full_catalog_authorized": false,
+  "accelerated_method_validation_next": true,
+  "rows_sha256": "B96015FEE23992B745D4C0323A1351A1DAB99E6BDBD65267F77FFEB92354F093",
+  "provenance": {
+    "settings_sha256": "F30912FF2E5EAF5F598D788E17FD538F231A9BA4F73E9F868F65B4E8DD3AFAC8",
+    "base_config_sha256": "C25B049AA09DC990E0C4EA870FDC39ABBC06D03033CC7E9705224736657B1979",
+    "likelihood_v405_sha256": "4BC4854EC0B17D6401CD45275AD8D01644DDD6E83125DB8BA74322198CF2E1C8",
+    "likelihood_v406_sha256": "F1CDCC1BE09F151A44ADE1612170539F98F49A45CA5FF0E3115D6939D59E8565",
+    "scientific_scope_sha256": "41179FB07BCCFB5C082B5A10E5EADAD9765DFF5FC7C044C3664B4678833D49AF",
+    "stage_rows_sha256": "15590CCBEE70A73F86A07D2405F4F55F071715CADD24A213E35A1BAE42EA60D1",
+    "stage_metadata_sha256": "078D5D08F0FA89CC5DC60E7F77DF0D16FE3784384F94C4BFA936D562D22DB088",
+    "observation_table_sha256": "1815FF8B6BA3337A99105B909DEE081185FAEC56C1EBF05F054C84F48DC5CA8D",
+    "scalar_likelihood_sha256": "6002EC7A68C7A6D56D7E6CC0E7BAC2F61CF5F052949BDB9D700D7240C67C46EE",
+    "vector_likelihood_sha256": "ED58B1548BD9AA89F3341F3CC95B0F53295C9020C07AA3828129E3133A646330",
+    "runner_sha256": "B6998EF1DDA7BE6DCE668F03FBC584D4D726239ADD1C41B8C5BECD6580471D16",
+    "candidate": "sii_amp_sigma0p25"
+  }
+}

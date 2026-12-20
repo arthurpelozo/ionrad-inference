@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "thresholds": {
+    "stage": 1000,
+    "maximum_absolute_standardized_mean_difference": 0.15,
+    "maximum_weighted_ks_distance": 0.08,
+    "maximum_absolute_detection_fraction_difference": 0.05,
+    "maximum_absolute_context_valid_fraction_difference": 0.05
+  },
+  "maximum_absolute_standardized_mean_difference": 0.044340092088627305,
+  "maximum_weighted_ks_distance": 0.034161865077752485,
+  "maximum_absolute_detection_fraction_difference": 0.008265095623948504,
+  "maximum_absolute_context_valid_fraction_difference": 0.0004518134961447595,
+  "continuous": {
+    "log_NII_Ha": {
+      "population_mean": -0.5849173662001891,
+      "weighted_sample_mean": -0.5796245077613836,
+      "absolute_standardized_mean_difference": 0.024242708544963614,
+      "weighted_ks_distance": 0.024109778789733027,
+      "population_valid_fraction": 1.0,
+      "weighted_sample_valid_fraction": 1.0,
+      "absolute_valid_fraction_difference": 0.0
+    },
+    "log_OIII_Hb": {
+      "population_mean": -0.21116579157630502,
+      "weighted_sample_mean": -0.22175969975516815,
+      "absolute_standardized_mean_difference": 0.03195289911776139,
+      "weighted_ks_distance": 0.02958308315151925,
+      "population_valid_fraction": 1.0,
+      "weighted_sample_valid_fraction": 1.0,
+      "absolute_valid_fraction_difference": 0.0
+    },
+    "log_Ha_EW": {
+      "population_mean": 1.5350615078803622,
+      "weighted_sample_mean": 1.5355047903335457,
+      "absolute_standardized_mean_difference": 0.0016838692555218304,
+      "weighted_ks_distance": 0.018279779562583642,
+      "population_valid_fraction": 1.0,
+      "weighted_sample_valid_fraction": 1.0,
+      "absolute_valid_fraction_difference": 0.0
+    },
+    "log_minimum_primary_SN": {
+      "population_mean": 1.1409638511635078,
+      "weighted_sample_mean": 1.1437263711406729,
+      "absolute_standardized_mean_difference": 0.009266636246761028,
+      "weighted_ks_distance": 0.020555076659671864,
+      "population_valid_fraction": 1.0,
+      "weighted_sample_valid_fraction": 1.0,
+      "absolute_valid_fraction_difference": 0.0
+    },
+    "redshift": {
+      "population_mean": 0.08469108428515973,
+      "weighted_sample_mean": 0.08401550595685475,
+      "absolute_standardized_mean_difference": 0.012090349694970647,
+      "weighted_ks_distance": 0.02710750188750996,
+      "population_valid_fraction": 1.0,
+      "weighted_sample_valid_fraction": 1.0,
+      "absolute_valid_fraction_difference": 0.0
+    },
+    "total_logMstar": {
+      "population_mean": 9.83995844074988,
+      "weighted_sample_mean": 9.868902488287437,
+      "absolute_standardized_mean_difference": 0.04081927001314114,
+      "weighted_ks_distance": 0.034161865077752485,
+      "population_valid_fraction": 0.8876827318070757,
+      "weighted_sample_valid_fraction": 0.8877969336131406,
+      "absolute_valid_fraction_difference": 0.00011420180606491748
+    },
+    "fiber_logMstar": {
+      "population_mean": 9.255182063708359,
+      "weighted_sample_mean": 9.287261003844106,
+      "absolute_standardized_mean_difference": 0.04159267678960084,
+      "weighted_ks_distance": 0.02986088144610788,
+      "population_valid_fraction": 0.8875103292888099,
+      "weighted_sample_valid_fraction": 0.8877909886987176,
+      "absolute_valid_fraction_difference": 0.0002806594099077353
+    },
+    "total_logSFR": {
+      "population_mean": 0.10163579888179405,
+      "weighted_sample_mean": 0.11582566909476298,
+      "absolute_standardized_mean_difference": 0.020231431660660656,
+      "weighted_ks_distance": 0.030624010400668422,
+      "population_valid_fraction": 0.9995481865038552,
+      "weighted_sample_valid_fraction": 1.0,
+      "absolute_valid_fraction_difference": 0.0004518134961447595
+    },
+    "spectrum_median_sn": {
+      "population_mean": 12.55648346512757,
+      "weighted_sample_mean": 12.792564896605798,
+      "absolute_standardized_mean_difference": 0.03973239834344056,
+      "weighted_ks_distance": 0.025484421351764763,
+      "population_valid_fraction": 1.0,
+      "weighted_sample_valid_fraction": 1.0,
+      "absolute_valid_fraction_difference": 0.0
+    },
+    "log_balmer_decrement": {
+      "population_mean": 0.5916882153873185,
+      "weighted_sample_mean": 0.5951688008992898,
+      "absolute_standardized_mean_difference": 0.044340092088627305,
+      "weighted_ks_distance": 0.031625993543823394,
+      "population_valid_fraction": 1.0,
+      "weighted_sample_valid_fraction": 1.0,
+      "absolute_valid_fraction_difference": 0.0
+    }
+  },
+  "line_detection_fractions": {
+    "OIII4363": {
+      "population_fraction": 0.030586584706113154,
+      "weighted_sample_fraction": 0.03137202679967422,
+      "absolute_difference": 0.0007854420935610659
+    },
+    "HeI5876": {
+      "population_fraction": 0.6738203803556247,
+      "weighted_sample_fraction": 0.6778444929285242,
+      "absolute_difference": 0.004024112572899474
+    },
+    "ArIII7135": {
+      "population_fraction": 0.2573315657121116,
+      "weighted_sample_fraction": 0.25242897313493173,
+      "absolute_difference": 0.004902592577179843
+    },
+    "NeIII3869": {
+      "population_fraction": 0.2264596251136965,
+      "weighted_sample_fraction": 0.23464987426505995,
+      "absolute_difference": 0.00819024915136346
+    },
+    "OI6300": {
+      "population_fraction": 0.8050781459000897,
+      "weighted_sample_fraction": 0.8133432415240383,
+      "absolute_difference": 0.008265095623948504
+    },
+    "SII6717": {
+      "population_fraction": 0.9845016080993514,
+      "weighted_sample_fraction": 0.9833432415240384,
+      "absolute_difference": 0.0011583665753129857
+    },
+    "SII6731": {
+      "population_fraction": 0.978491299617742,
+      "weighted_sample_fraction": 0.9833194618663466,
+      "absolute_difference": 0.004828162248604606
+    }
+  },
+  "population_rows": 168211,
+  "stage_rows": 1000,
+  "certainty_stress_rows": 100,
+  "probability_sample_rows": 900,
+  "weighted_total": 168211.0
+}

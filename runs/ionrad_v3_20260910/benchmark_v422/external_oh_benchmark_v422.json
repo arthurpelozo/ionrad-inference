@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "scientific_role": "External-scale and classical-strong-line benchmark for the exact v4.1.0 probability panel; this is a comparison of calibrations, not ground truth.",
+  "status": "external_scale_benchmark_complete",
+  "probability_panel_cases": 900,
+  "comparisons": {
+    "mpa_cl01_oh12_median": {
+      "n": 880,
+      "comparison_minus_ionrad_mean_dex": 0.9193213889041606,
+      "comparison_minus_ionrad_median_dex": 1.0683634177674546,
+      "residual_mad_dex": 0.3524577137836422,
+      "rmse_dex": 1.0782776219112056,
+      "absolute_residual_gt_0p2_fraction": 0.8795454545454545,
+      "spearman_rho": -0.8697200128133383,
+      "spearman_pvalue": 1.7051456197540728e-271
+    },
+    "pp04_o3n2_oh12": {
+      "n": 889,
+      "comparison_minus_ionrad_mean_dex": 0.676609813436866,
+      "comparison_minus_ionrad_median_dex": 0.8128638500123326,
+      "residual_mad_dex": 0.3185641025660573,
+      "rmse_dex": 0.845679897221528,
+      "absolute_residual_gt_0p2_fraction": 0.9043869516310461,
+      "spearman_rho": -0.8528236088618286,
+      "spearman_pvalue": 1.6498544947305287e-252
+    },
+    "pp04_n2_oh12": {
+      "n": 895,
+      "comparison_minus_ionrad_mean_dex": 0.6199226241925488,
+      "comparison_minus_ionrad_median_dex": 0.7558576715174521,
+      "residual_mad_dex": 0.2688073907060433,
+      "rmse_dex": 0.7734585073940204,
+      "absolute_residual_gt_0p2_fraction": 0.906145251396648,
+      "spearman_rho": -0.7591238242981942,
+      "spearman_pvalue": 1.100333116978516e-168
+    }
+  },
+  "residual_association_with_inferred_logNO": {
+    "mpa_cl01_oh12_median": {
+      "n": 880,
+      "spearman_rho": 0.9736185504090032,
+      "spearman_pvalue": 0.0
+    },
+    "pp04_o3n2_oh12": {
+      "n": 889,
+      "spearman_rho": 0.9640815794624517,
+      "spearman_pvalue": 0.0
+    },
+    "pp04_n2_oh12": {
+      "n": 895,
+      "spearman_rho": 0.9774600187737349,
+      "spearman_pvalue": 0.0
+    }
+  },
+  "interpretation_constraints": [
+    "MPA-JHU oxygen abundance is a model-dependent CL01/Tremonti scale, not truth.",
+    "PP04 N2 and O3N2 embed empirical abundance-pattern and excitation behavior.",
+    "Agreement or disagreement does not replace direct-temperature validation.",
+    "The benchmark must not authorize logU, lognH, or an O/H-N/O population relation."
+  ],
+  "provenance": {
+    "config_sha256": "F608558D54393C4660D70CA1F15500E48B6D30988FA1F874A865225F8BC231A1",
+    "mpa_jhu_oh_sha256": "44B2E025B56FA628943A9DEF4604E0086697ACCB94F2D92C2A227FF4A36B6748",
+    "mpa_jhu_documentation": "https://wwwmpa.mpa-garching.mpg.de/SDSS/DR7/oh.html"
+  },
+  "artifacts": {
+    "table": "runs\\ionrad_v3_20260910\\benchmark_v422\\external_oh_benchmark_v422.csv.gz",
+    "figure": "runs\\ionrad_v3_20260910\\benchmark_v422\\external_oh_benchmark_v422.png"
+  }
+}
