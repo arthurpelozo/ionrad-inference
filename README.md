@@ -22,7 +22,9 @@ The main quantities are the oxygen abundance (O/H), the nitrogen-to-oxygen ratio
 
 **The middle panel is a diagnosis and has no final values.** The massive galaxies gather at the upper limit of the grid (9.0). Also, a prior that ties N/O to O/H cannot be used to study the N/O–O/H relation.
 
-The full analysis is in [BRANCH_DIAGNOSIS_V424](docs/decisions/BRANCH_DIAGNOSIS_V424.md).
+**Another code does not settle it.** HII-CHI-mistry v6.3 was run on the same line fluxes. With its standard settings, O/H rises with mass, but this comes from a relation between O/H and ionization that the code assumes. Without that relation, its O/H stays near 8.2 at every mass. Where [O III] 4363 is detected, it agrees well with direct temperatures (RMSE of 0.07 dex).
+
+The full analysis is in [BRANCH_DIAGNOSIS_V424](docs/decisions/BRANCH_DIAGNOSIS_V424.md), and the comparison with HII-CHI-mistry is in [HCM_COMPARISON_V424](docs/decisions/HCM_COMPARISON_V424.md).
 
 ## What is supported so far
 
@@ -50,7 +52,7 @@ The reference fits cover 1,000 galaxies (900 drawn at random and 100 chosen to s
 ## Where to read
 
 - [docs/RESEARCH_RECORD.md](docs/RESEARCH_RECORD.md): the complete technical record, with scripts, settings, results, failures and next steps.
-- [docs/README.md](docs/README.md): index of the 24 decision notes (some are in Portuguese).
+- [docs/README.md](docs/README.md): index of the 25 decision notes (some are in Portuguese).
 - [docs/DATA_AND_ARTIFACTS.md](docs/DATA_AND_ARTIFACTS.md): input data, hashes and files kept outside git.
 
 | Folder | Content |
@@ -97,4 +99,5 @@ These files were left unchanged, because the hashes of the settings are part of 
 - BPASS v2.3: Byrne et al. 2022, MNRAS 512, 5329 ([doi](https://doi.org/10.1093/mnras/stac807))
 - Nautilus: Lange 2023, MNRAS 525, 3181 ([doi](https://doi.org/10.1093/mnras/stad2441))
 - PyNeb: Luridiana et al. 2015, A&A 573, A42 ([doi](https://doi.org/10.1051/0004-6361/201323152))
+- HII-CHI-mistry v6.3 (used only for the comparison, not included here): Pérez-Montero 2014, MNRAS 441, 2663 ([doi](https://doi.org/10.1093/mnras/stu753))
 - N/O–O/H relation used in the prior test: Nicholls et al. 2017, MNRAS 466, 4403 ([doi](https://doi.org/10.1093/mnras/stw3235))

@@ -4,7 +4,7 @@
 - [DATA_AND_ARTIFACTS.md](DATA_AND_ARTIFACTS.md): input data, hashes and files kept outside git.
 - `decisions/`: one note per decision, in the order of the versions. They were written at the time of each step and were not rewritten later, so older notes may describe plans that changed.
 
-Paths inside the notes start at the root of the repository. The last three notes are the best place to start.
+Paths inside the notes start at the root of the repository. The last four notes are the best place to start.
 
 | Version | Note | Language | Subject |
 |---|---|---|---|
@@ -32,3 +32,4 @@ Paths inside the notes start at the root of the repository. The last three notes
 | v4.2.3 | [AURORAL_VALIDATION_DECISION_V423](decisions/AURORAL_VALIDATION_DECISION_V423.md) | English | Agreement with direct temperatures, and its limits |
 | v4.2.4 | [PPC_RESCORING_V424](decisions/PPC_RESCORING_V424.md) | English | Correction of the fit-quality check |
 | v4.2.4 | [BRANCH_DIAGNOSIS_V424](decisions/BRANCH_DIAGNOSIS_V424.md) | English | Why O/H falls with stellar mass |
+| v4.2.4 | [HCM_COMPARISON_V424](decisions/HCM_COMPARISON_V424.md) | English | Comparison with HII-CHI-mistry, which does not choose between the two O/H solutions |

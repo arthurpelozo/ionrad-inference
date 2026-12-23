@@ -32,6 +32,7 @@ Both tables have 200,974 rows and are built from the files above. The scripts ex
 |---|---|
 | CLOUDY C25.00 executable (compiled on the original machine) | `9E9F06D670163F2DCF6CC573B84123DB1924EC88404694242F3D66BCFCAAED38` |
 | `BPASSv2.3_imf135_300.a+00_burst_binary.ascii` | `DE76C162907C5B3404F0D2DD40BBAFBBA712E547D1189EF828C96C69925E8F91` |
+| `HCm_v6.3.tar.gz` from the [HII-CHI-mistry page](https://home.iaa.csic.es/~epm/HII-CHI-mistry-opt.html) (only for the v4.2.4 comparison, extracted into `external/hcm_v6.3/extracted/`) | `EDB3E5402E120AC65EA0B064E7CC3BE4F02612ED06BFEF73ED37F00A44C6B874` |
 
 ## Results kept outside git
 
@@ -50,6 +51,7 @@ The folder `runs/ionrad_v3_20260910/` of the original machine has about 32,000 f
 | `gate_f/survey_v39/unique_target_analysis_order.csv.gz` | 3.0 MB | Analysis order of the unique galaxies |
 | `accelerated_v417/accelerated_narrow_v417.joblib`, `sbi_v416/sbi_oh_quantiles_v416.joblib`, `sbi_v416/simulation_bank_v416.npz` | about 18 MB | Faster methods that did not pass |
 | `conditional_hardness_v421/conditional_hardness_unmasked_audit_v421.csv.gz` | below 1 MB | Hardness values that failed the information criteria |
+| `hcm_comparison_v424/` | 14.4 MB, 108 files | Inputs, outputs, tables and summary of the HII-CHI-mistry comparison (main hashes in `HCM_COMPARISON_V424.md`). 11.5 MB are copies of the HII-CHI-mistry libraries and templates, which are not redistributed here |
 | Logs, progress files and `preflight_report.json` | small | Local operation only |
 
 Hashes of the five single tables above:

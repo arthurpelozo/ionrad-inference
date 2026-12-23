@@ -1,8 +1,8 @@
 # IonRad Inference: research record
 
-Updated on 19 December 2026. This is the technical record of IonRad v3 and v4, up to **v4.2.4**. It covers what was done, why, with which settings, and what failed. For a short overview, start with the `README.md` at the root.
+Updated on 23 December 2026. This is the technical record of IonRad v3 and v4, up to **v4.2.4**. It covers what was done, why, with which settings, and what failed. For a short overview, start with the `README.md` at the root.
 
-**Population results and the full catalogue remain on hold.** The 72 fits with direct temperatures (v4.2.3) are finished, and v4.2.4 explains why the inferred O/H falls with stellar mass.
+**Population results and the full catalogue remain on hold.** The 72 fits with direct temperatures (v4.2.3) are finished, and v4.2.4 explains why the inferred O/H falls with stellar mass. A matched comparison with HII-CHI-mistry does not choose between the two possible solutions (D15).
 
 **Sources.** The numbers come from the saved records of each version. v3 and v4 were not under version control until December 2026, so the order of events comes from file versions and dates (the older commits of this repository belong to the withdrawn v1). "Not documented" means that no file supports the statement either way.
 
@@ -16,7 +16,7 @@ The intended chain is a reproducible MPA/JHU DR7 selection and identity ledger �
 
 | Research question | Evidence and current scope |
 |---|---|
-| Can freeing nitrogen and stellar metallicity separate oxygen abundance from excitation? | Plausible physical motivation and encouraging synthetic recovery. On real galaxies the O/H ranking is reversed against three external metallicity scales. v4.2.4 traced the reversal to the choice between two O/H solutions under a free N/O (D11, D14). |
+| Can freeing nitrogen and stellar metallicity separate oxygen abundance from excitation? | Plausible physical motivation and encouraging synthetic recovery. On real galaxies the O/H ranking is reversed against three external metallicity scales. v4.2.4 traced the reversal to the choice between two O/H solutions under a free N/O (D11, D14), and HII-CHI-mistry does not settle that choice (D15). |
 | Which parameters survive plausible model error? | The v410 reference analysis retained `oh12`, `logNO` and `ebv` as candidate primary quantities. v422 suspended even the O/H marginal. v423 supports O/H only in the metal-poor range where [O III] 4363 is detected. No population release. |
 | Can density, ionization and spectral hardness be measured? | Infer `logU` and `lognH` internally. Keep them out of population claims after DIG and pressure failures. Four derived hardness ratios have conditional information masks. Source age, stellar Z, flux scale and sulphur correction remain latent or nuisance variables. |
 | Is a trend astrophysical? | Selection alone creates correlations. Within-object degeneracy also aligns with the apparent trend. A population-generating model with adequate support is needed. No intrinsic O/H–U or O/H–N/O claim. |
@@ -41,6 +41,7 @@ The chronology gives the change of direction at each step. C holds the model def
 11. **12 October, v4.2.2.** Three questions led to a reassessment: are 1,000 galaxies representative, what do existing methods already achieve, and does the added physics improve predictions? `SCIENTIFIC_SCOPE_REASSESSMENT_V422.md` reframed novelty as a question requiring comparison. Matched the random panel to MPA/JHU and two strong-line scales. Rank reversal led to `EXTERNAL_VALIDATION_DECISION_V422.md`. Five usable direct-temperature cases were inadequate. The direction recorded there includes a targeted panel, matched independent methods, a nitrogen ablation and raw spectra.
 12. **13–16 October, v4.2.3.** Froze a new auroral panel, separated the PyNeb dependency after a production requirements hash failure, ran a pilot and 71 more fits, then computed a vectorized two-zone comparison. No separate scalar result was saved. Negative [S II] error sentinels required a handling change in the vectorized implementation. Final files show 72 valid fits, 65 usable direct comparisons and six aggregate checks passed. The hold stayed in place. D8–D10 document the distinction between a finished run and a closed scientific question.
 13. **December, v4.2.4.** Follow-up on the saved results, with no new posterior fits. Audited v4.2.3 target by target, compared the two direct-temperature implementations (D12) and re-scored the predictive check (D13). Found that the inferred O/H falls with stellar mass because most massive galaxies have two O/H solutions and the free N/O favours the low one (D11, D14). The closing notes are `AURORAL_VALIDATION_DECISION_V423.md`, `PPC_RESCORING_V424.md` and `BRANCH_DIAGNOSIS_V424.md`.
+14. **22 December, matched comparison with HII-CHI-mistry.** Ran the published code, version 6.3, on the same fluxes for the 900 and the 72, with the statistics and reading rules frozen first. Its answer for the massive galaxies comes from the relation between O/H and U that it assumes (D15). Closing note `HCM_COMPARISON_V424.md`.
 
 ## C. Decisions and reasoning
 
@@ -257,6 +258,22 @@ Prior volume and the grid limit are the leading explanation. The evidence of eac
 - The auroral panel hardly changes (O/H RMSE 0.153 → 0.156 dex), so it cannot choose between the priors.
 - A prior built on the N/O–O/H relation cannot be used to study that relation.
 
+### D15. Matched comparison with HII-CHI-mistry (v4.2.4) | exploratory
+
+`src/hcm_comparison_v424.py` and `src/hcm_wrapper_v424.py` with `config/hcm_comparison_v424.yaml` (frozen before the run) → `R/hcm_comparison_v424/compare/` (outside git). HII-CHI-mistry v6.3 (HCm) ran unchanged on the fluxes and errors that IonRad fitted, corrected for attenuation. R1 uses BPASS models and the standard template of HCm, which limits U at each O/H. R2 is R1 without the template. R3 is R1 with POPSTAR models. 2,916 fits, with one galaxy left without an estimate.
+
+| | R1 | R2 | R3 |
+|---|---:|---:|---:|
+| ρ(log M★, O/H), n = 798 (IonRad −0.695) | +0.600 | −0.097 | +0.585 |
+| Median O/H for log M★ > 10 (n = 373) | 8.75 | 8.23 | 8.77 |
+| Nearer the high IonRad solution than the low one | 96.2% | 25.5% | 96.2% |
+| log U nearer that of the high solution | 3.5% | 0.3% | 3.2% |
+| RMSE against direct O/H, n = 65 (IonRad 0.153) | 0.072 | 0.072 | 0.070 |
+
+- The frozen two-way rule reads "high solution supported". The other checks fixed before the run show that this comes from the template. The massive galaxies take the low log U that it allows, and without it O/H stays near 8.2 at every mass. Do not cite R1 as support for the high solution.
+- R2 is formally inconclusive. It missed "low solution supported" by two galaxies (74.5% against 75%).
+- The N/O of HCm also changes with the template (post hoc check), so it is no independent evidence.
+
 ## E. File map
 
 ```text
@@ -289,13 +306,13 @@ Prior volume and the grid limit are the leading explanation. The evidence of eac
 | `REF/`, `AUR/` | Summaries and tables of the reference fits and of the auroral panel. Their posterior samples are outside git. |
 | `R/exact_population_v419/`, `R/exact_population_v4191/` | Withheld distributions and the selection diagnostic. |
 
-No matched HII-CHI-mistry or BOND comparison and no full-catalogue posterior product exist yet.
+No matched BOND comparison and no full-catalogue posterior product exist yet. The results of the HII-CHI-mistry comparison (D15) are outside git.
 
 ## F. Open problems
 
 | Priority | Open issue and evidence | Impact, attempts and most useful discriminator |
 |---|---|---|
-| P0 | Oxygen rank reversal of v422 against the positive direct agreement of v423 (D7–D10) | Traced to the choice between two O/H solutions and to the free N/O (D11, D14). The grid ends at 9.0, so no corrected value exists. Next: matched codes on the same objects, an extended grid and the prospective ablation. Do not average incompatible scales. |
+| P0 | Oxygen rank reversal of v422 against the positive direct agreement of v423 (D7–D10) | Traced to the choice between two O/H solutions and to the free N/O (D11, D14). HII-CHI-mistry does not settle that choice (D15). The grid ends at 9.0, so no corrected value exists. Next: BOND on the same objects, an extended grid and the prospective ablation. Do not average incompatible scales. |
 | P0 | Direct validity is strongly excitation-dependent. 7/24 unusable in e0, 0/48 elsewhere. High-S/N nitrogen containment falls below the aggregate criterion. | Audited in `AURORAL_VALIDATION_DECISION_V423.md`. The 4363-selected subset misses much cold, metal-rich gas. Validation outside that subset is still required. |
 | P0 | Two-zone T₂ and N⁺/O⁺ assumptions of the direct method | The solver comparison is resolved (D12). Alternative temperature and ionization prescriptions are still untested for N/O. |
 | P0 | Shared spectra, selection and likelihood inputs. 4363 already informs IonRad. Selection uses raw v3 Hβ, Te uses corrected v40. Independent optical line errors in the direct calculation. | A comparator can agree because noise is shared. Test held-out auroral prediction and joint error sensitivity. Do not call direct estimates independent truths. Selection was frozen before fitting. Evidence does not establish full preregistration of every solver choice before fits. |
@@ -316,10 +333,11 @@ No matched HII-CHI-mistry or BOND comparison and no full-catalogue posterior pro
 2. Comparison of the two direct solvers (D12).
 3. Predictive check at adequate resolution (D13, `PPC_RESCORING_V424.md`).
 4. Cause of the reversed O/H trend (D11 and D14, `BRANCH_DIAGNOSIS_V424.md`, exploratory).
+5. Matched comparison with HII-CHI-mistry (D15, `HCM_COMPARISON_V424.md`, exploratory).
 
 ### P1, high priority
 
-1. **Matched benchmark.** Pin versions, grids and priors of HII-CHI-mistry and, where feasible, BOND and IZI. Run them on the D7 and D8 objects, kept separate. Freeze common lines, missing and upper-limit treatment, error scales, attenuation, flux normalization and N/O assumptions. Deliver matched tables, valid fractions and residual and rank plots by excitation, metallicity support and S/N. Define direction and uncertainty checks in advance for low and high excitation. A favourable subset alone cannot reopen O/H.
+1. **Matched benchmark.** HII-CHI-mistry is done (D15). Pin versions, grids and priors of BOND and, where feasible, IZI. Run them on the D7 and D8 objects, kept separate. Freeze common lines, missing and upper-limit treatment, error scales, attenuation, flux normalization and N/O assumptions. Deliver matched tables, valid fractions and residual and rank plots by excitation, metallicity support and S/N. Define direction and uncertainty checks in advance for low and high excitation. A favourable subset alone cannot reopen O/H.
 2. **Grid above 12 + log(O/H) = 9.0.** More than half of the high solutions of massive galaxies sit at the current limit (D11). No metal-rich value can be quoted before this.
 3. **Prospective ablation.** Start with free N/O against a documented N/O–O/H prescription. Freeze an independent simulation bank, seeds, sample sizes, truth distributions, mismatch families, acceptance limits and multiplicity policy **before opening outcomes**. Include truths both near and away from the fixed relation. Then compare full BPASS with compressed hardness, correlated with diagonal discrepancy, flux with Gaussian ratios, with and without the shared [S II] δ, and the full line set with strong lines only. Record bias, RMSE, coverage, interval width, predictive residuals, failure rates and branch recovery per regime. The existing pilots and the v417 holdout cannot serve as this fresh bank.
 4. **Raw-spectrum pilot.** Obtain 200–500 SDSS spectra with verified plate/MJD/fibre, random controls and strata in S/N, excitation and abundance proxies. Fit continuum and lines jointly. Prioritize [N II] 5755 and [S III] 6312 for cooler gas, then [O II] 7320+7330, He II 4686, [Ar IV] 4711/4740 and [Cl III] 5517/5537. [S III] 9532 is outside DR7 coverage and 9069 reaches only about 2.46% of canonical targets per v422. Measure reliable detection before expanding the grid, and include nondetections.
