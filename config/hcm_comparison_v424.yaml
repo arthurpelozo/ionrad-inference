@@ -1,0 +1,304 @@
+schema_version: 1
+scientific_role: >-
+  Exploratory matched comparison of IonRad oxygen and nitrogen estimates with HII-CHI-mistry
+  (HCm), a public photoionization-model code that derives N/O from the lines instead of assuming
+  it. It asks whether a second model-based method also finds O/H falling with stellar mass in the
+  v4.1.0 probability panel, and which of the two IonRad solutions of massive galaxies it is nearer.
+status: frozen_before_run
+status_history:
+  - "draft_before_download: 2026-12-22, written from the official HCm pages before the download"
+  - "frozen_before_run: 2026-12-22, after reading HCm_v6.3.py and its README and before any HCm run, pilot included"
+created: "2026-12-22"
+motivation: >-
+  Recorded as gate 2 of EXTERNAL_VALIDATION_DECISION_V422.md and as P1.1 of the research handoff,
+  then as step 1 of the follow-up in BRANCH_DIAGNOSIS_V424.md. The statistics and the reading rules
+  below are fixed before any HCm output exists. HCm-specific options were settled from the downloaded
+  script before the first run, and every change is listed in design_history.
+
+design_history:
+  - "2026-12-22: draft written before the download, from the official HCm pages."
+  - >-
+    2026-12-22: HCm_v6.3.tar.gz downloaded with the user's approval: 9,817,176 bytes, equal to the server
+    Content-Length; SHA-256 below. Listed before extraction (79 regular files in 3 folders, no links, no
+    absolute or parent paths) and extracted with tarfile filter='data' into external/hcm_v6.3/extracted.
+    Per-file SHA-256 values are in hcm.extracted_manifest.
+  - >-
+    2026-12-22: HCm_v6.3.py (3,908 lines) and HCm_v6.3.readme read before any run; findings are under
+    hcm.code_reading. The script makes no network, subprocess or eval calls and writes only inside its
+    working folder.
+  - >-
+    2026-12-22: line map corrected before any run. HCm v6.3 reads [S II] as SII_6725 (the sum) or as SII_6716
+    plus SII_6731; the draft label SII_6717 would have been ignored without an error. The sum is now entered
+    as SII_6725, with a first-order error that counts the Hbeta and attenuation terms shared by the two lines
+    once (HCm adds separately entered [S II] errors linearly). The draft table inputs/hcm_input_rows_v424.csv
+    (SHA-256 AE4625103C7CC55D2286E653F79A87DDBDC243B623F1FB09B67539D467B29C47) is kept as a superseded record;
+    HCm reads the rev2 table.
+  - >-
+    2026-12-22: R2 implemented as HCm constraint option 6 with a user file that allows the whole grid at every
+    grid O/H (log U and log N/O limits equal to the library extremes), so HCm grids 2 and 3 equal grid 1.
+  - >-
+    2026-12-22: template finding recorded before any run. template_OH.dat allows log U in [-2.5, -2.0] at
+    12+log(O/H) <= 7.8 and in [-3.75, -3.25] at 8.9 to 9.1, so both IonRad solutions of massive galaxies,
+    (7.68, -3.59) and (8.99, -2.51), lie outside it. On HCm grid 2, R1 cannot return either IonRad solution
+    as a whole.
+  - >-
+    2026-12-22: expectations from the primary source recorded before any run (Perez-Montero 2014, MNRAS 441,
+    2663, arXiv:1404.3936). With the complete grid and no auroral line, model O/H clustered near 8.2
+    regardless of the direct value; the O/H-U limits were fitted to local objects with auroral lines
+    (correlation -0.63), the high-metallicity end was extrapolated, and the paper calls such recipes
+    arbitrary. R2 is therefore expected to compress O/H for galaxies without a temperature diagnostic.
+  - >-
+    2026-12-22: reading refinements added before any output (reading_rules.refinements). The original
+    two-way rule is kept and both outcomes will be reported, because HCm's 1/chi^2-weighted mean can land
+    between two modes, and a value just above their midpoint would count as nearer the high one.
+  - >-
+    2026-12-22: pilot widened from R1 only to R1, R2 and R3 on 10 rows (8 probability, 2 auroral, drawn with
+    the frozen seed), for runtime only; pilot outputs are never used in the comparison.
+  - >-
+    2026-12-22: provenance mismatches recorded, not resolved. The BPASS library header says "age = 2 Myr" and
+    "O/H: 6.9 - 9.4", while the README and the file name say 1 Myr and the grid stops at 9.1.
+  - >-
+    2026-12-22, before any HCm run: runner (src/hcm_comparison_v424.py), wrapper (src/hcm_wrapper_v424.py) and
+    27 tests written. Rev2 input table built, SHA-256 F49CE07E1E61B47712CB4ED03B67CE31BB98C8288EF46A195DF066A748CFB71B;
+    its 65 columns shared with the superseded draft are identical and only the [S II] sum columns are new. Values
+    already fixed in words were written as numbers (statistics.valid_mass_min onward, reading_rules.thresholds).
+    Choices that are new in that step, all made before any output: right-closed mass bins, edge margins of half a
+    grid step, tertiles from the corrected [O III]5007/Hbeta, HCm N/O = -10 dropped from N/O statistics, and a
+    rank correlation reported as undefined when one side is constant. The compare step follows setup_check as
+    written: a suspect setup puts a warning on the probability results and does not change the reading.
+
+hcm:
+  official_page: https://home.iaa.csic.es/~epm/HII-CHI-mistry-opt.html
+  file_url: https://home.iaa.csic.es/~epm/HCm-opt/HCm_v6.3.tar.gz
+  version: "6.3"
+  release: "2026/11 (server Last-Modified Fri, 11 Dec 2026 09:11:32 GMT)"
+  expected_size_bytes: 9817176
+  downloaded: "2026-12-22, 9817176 bytes"
+  archive: external/hcm_v6.3/archive/HCm_v6.3.tar.gz
+  archive_sha256: edb3e5402e120ac65ea0b064e7cc3be4f02612ed06bfef73ed37f00a44c6b874
+  extracted_root: external/hcm_v6.3/extracted/HCm_v6.3
+  extracted_manifest: runs/ionrad_v3_20260910/hcm_comparison_v424/provenance/hcm_v6.3_extracted_manifest.json
+  script: external/hcm_v6.3/extracted/HCm_v6.3/HCm_v6.3.py
+  script_sha256: 7d4fa085d12ba29c64a29cbb6820d872679817b58b18b2a3f5c8a8ad630543aa
+  readme_sha256: 02131197f12cbaca5486a8ff43ac03c7bc88a5044a5ce2d13c3c9841e81d107f
+  interpreter: "project .venv, Python 3.14.2, numpy 2.4.0"
+  public_repository: https://github.com/Estallidos/HII-CHI-Mistry (MIT license, also lists v6.3)
+  local_folder: external/hcm_v6.3
+  redistribution: never committed to the project repository; cite the papers below instead
+  citations:
+    - Pérez-Montero 2014, MNRAS 441, 2663 (doi 10.1093/mnras/stu753, arXiv:1404.3936; checked in OpenAlex)
+    - Pérez-Montero et al. 2019, MNRAS 489, 2652
+    - Pérez-Montero et al. 2021, MNRAS 504, 1237
+  citations_note: volume and page of the 2019 and 2021 papers are from the HCm page; verify in OpenAlex before quoting
+  code_reading:
+    estimator: >-
+      N/O first, then O/H and log U on the grid limited to |log N/O - N/O_HCm| <= eN/O + N/O step. Each
+      estimate is the 1/chi^2-weighted mean of the grid values (Perez-Montero 2014, eqs. 18-22), where chi
+      sums relative squared differences (model - observed)^2/model of line ratios, without the observed errors.
+      The errors enter only through Monte Carlo draws of each line, normal with sd max(e, 0.01 F) and redrawn
+      until positive. The reported value is the mean over draws and the error is sqrt(sd^2 + mean width^2).
+      With interpolation, the second pass averages a 10 times finer grid in a window around the first estimate.
+    grid_index: >-
+      1 (full grid) if [O III]4363 with [O III]5007, [N II]5755, [S III]6312, [O II]7325, or [Ne III]3868 with
+      [O III]5007 (O3Ne3) is present; 2 (log U limited by the template) if [N II]6584 and another strong line
+      are present; 3 (log U and N/O limited) otherwise.
+    observables_without_temperature: N2, [O II]/[O III], R23 and O3N2 (O3S2 only without O3N2), plus S2Ar3 when [Ar III] is entered
+    observables_with_temperature: the temperature ratio (or O3Ne3) plus [N II]/Hbeta, [O II]/Hbeta and [O III]/Hbeta
+    helium: He I lines enter only in ratios to He II 4686, which is not entered, so He I 5876 does not change the estimates
+    sii: SII_6725 is the sum; separately entered SII_6716 and SII_6731 are summed with errors added linearly
+    missing_lines: a value <= 0 means missing; no signal-to-noise cut is applied by HCm (README section 4)
+    output: value columns are written with two decimals; a failed row gets 9999 and a traceback in error_log.txt
+    files_written: >-
+      rewrites Libraries_opt/<library> in sorted order, writes two temporary constrained grids there and deletes
+      them after a successful run, writes the output next to the input file and error_log.txt in the working folder
+    randomness: numpy's legacy global generator (np.random.normal), so np.random.seed in a wrapper fixes the draws
+    warnings: HCm silences all Python warnings
+    grid_ranges: "12+log(O/H) 6.9-9.1 in 0.1 dex, log N/O -2.0-0.0, log U -4.0 to -1.5 in 0.25 dex; BPASS 3360 models, POPSTAR 4301 models"
+    oh_scale: >-
+      Perez-Montero 2014 describes the model O/H as the total oxygen abundance, with default grains and Cloudy
+      default depletion factors for the other elements; the v6.3 files say nothing more. Whether HCm O/H is
+      gas-phase like IonRad's is ambiguous in the sources, so medians are judged against the direct method on
+      the auroral panel and ranks are preferred.
+
+panels:
+  reference_settings: config/reference_stage1000_v410.yaml
+  auroral_settings: config/auroral_exact_v423.yaml
+  auroral_design_rows: runs/ionrad_v3_20260910/auroral_validation_v423/design/auroral_stage72_rows_v423.csv
+  probability_comparison_rows: runs/ionrad_v3_20260910/branch_diagnosis_v424/branch_diagnosis_rows_v424.csv
+  auroral_comparison_rows: runs/ionrad_v3_20260910/auroral_audit_v424/auroral_case_audit_v424.csv
+  reporting: the probability panel (900) and the auroral panel (72) are reported separately, never pooled
+
+observation:
+  source: >-
+    the same observed fluxes and variances that IonRad fitted, rebuilt with build_flux_observation_v40
+    and the reference configuration (scaled DR7 errors, 1% floor, v4 Hbeta correction, [O II] doublet sum)
+  corrected_lines:
+    OII_3727: OII3727sum_Hb
+    NeIII_3868: NeIII3869_Hb
+    OIII_4363: OIII4363_Hb
+    OIII_5007: OIII5007_Hb
+    HeI_5876: HeI5876_Hb
+    NII_6584: NII6584_Hb
+    SII_6717: SII6717_Hb
+    SII_6731: SII6731_Hb
+    ArIII_7135: ArIII7135_Hb
+  hcm_columns: [OII_3727, NeIII_3868, OIII_4363, OIII_5007, HeI_5876, NII_6584, SII_6725, ArIII_7135]
+  hcm_column_sources:
+    SII_6725: sum of the corrected SII_6717 and SII_6731, entered only when both lines entered
+    others: the corrected line of the same label
+  label_check: "done 2026-12-22 against HCm_v6.3.py lines 1536-1614"
+  input_rows_file: inputs/hcm_input_rows_v424_rev2.csv
+  input_summary_file: inputs/hcm_inputs_summary_v424_rev2.json
+  superseded_input_rows_file: inputs/hcm_input_rows_v424.csv
+  ionrad_lines_without_hcm_input: [Hg_Hb, Hd_Hb, OI6300_Hb]
+  balmer_lines_for_attenuation: [Ha_Hb, Hb]
+  minimum_signal_to_noise: 3.0
+  signal_to_noise_definition: observed flux over the IonRad observation error of the same line
+  below_threshold_or_nonpositive: entered as 0, which HCm reads as a missing line (HCm takes no upper limits)
+  sii_rule: the [S II] sum is entered only when both lines pass; otherwise it is 0
+  attenuation:
+    law: CCM89 with R_V = 3.1, through IonRad's extinction_k so the curve is identical
+    intrinsic_Ha_Hb: 2.86
+    intrinsic_Ha_Hb_basis: case B, T = 10^4 K, n_e = 100 cm^-3 (Osterbrock & Ferland 2006)
+    ebv_bounds: [0.0, 1.5]
+    ebv_bounds_source: config/galaxy_v3.yaml inference.ebv_bounds
+  error_propagation: >-
+    first order, independent fluxes: sigma(ln R_X)^2 = (s_X/F_X)^2 + a_X^2 (s_Ha/F_Ha)^2 + (1 + a_X)^2 (s_Hb/F_Hb)^2
+    with a_X = (k_X - k_Hb)/(k_Hb - k_Ha); when E(B-V) is clipped at a bound the a_X terms are dropped. For the
+    [S II] sum S, var(S) = sum_i (R_i s_i/F_i)^2 + (sum_i a_i R_i)^2 (s_Ha/F_Ha)^2 + (sum_i (1 + a_i) R_i)^2 (s_Hb/F_Hb)^2.
+  known_limit: HCm draws each line independently, while all ratios share Hbeta and the attenuation
+
+runs:
+  common:
+    interpolation_answer: "1"
+    monte_carlo_iterations: 25
+    random_seed: 20261222
+    seed_rule: seed = random_seed + chunk index, the same in every run, so R1, R2 and R3 use the same draws row by row
+    seed_mechanism: np.random.seed in src/hcm_wrapper_v424.py before HCm runs; the HCm script stays byte-identical
+    answers_mechanism: the wrapper answers HCm's input() prompts from the task file and stops if a prompt differs
+    chunks: 3
+    chunk_rule: rows in table order (probability by analysis_order, then auroral); row i goes to chunk i mod 3
+  R1_primary:
+    grid: BPASS v2.1 binaries, 1 Myr, grain scaling 1
+    constraints: HCm default template for star-forming galaxies (template_OH.dat)
+    libraries: [C17_BPASS_IMF135_mup300_1myr.dat, C17_BPASS_IMF135_mup300_1myr_SO_var.dat]
+    constraint_files: [template_OH.dat]
+    answers:
+      - ["Choose SED of the models", "2"]
+      - ["Choose grains abundance for the BPASS models", "1"]
+      - ["Choose models: [0] No interpolated [1] Interpolated", "1"]
+      - ["Choose constraint for the grids", "1"]
+    role: HCm as it is normally used, with the model family closest to IonRad's BPASS v2.3
+  R2_no_constraint:
+    grid: same as R1
+    constraints: full grid at every O/H, through constraint option 6 and template_full_grid_v424.dat
+    libraries: [C17_BPASS_IMF135_mup300_1myr.dat, C17_BPASS_IMF135_mup300_1myr_SO_var.dat]
+    constraint_files: [template_OH.dat]
+    full_grid_template: template_full_grid_v424.dat
+    full_grid_template_note: template_OH.dat is still copied because HCm reads its header to check a user file
+    answers:
+      - ["Choose SED of the models", "2"]
+      - ["Choose grains abundance for the BPASS models", "1"]
+      - ["Choose models: [0] No interpolated [1] Interpolated", "1"]
+      - ["Choose constraint for the grids", "6"]
+      - ["Name of file", "template_full_grid_v424.dat"]
+    role: tests whether HCm's answer for massive galaxies comes from its own O/H-U template
+  R3_popstar:
+    grid: POPSTAR, Chabrier IMF, 1 Myr
+    constraints: same as R1
+    libraries: [C17_POPSTAR_1myr.dat, C17_POPSTAR_1myr_SO_var.dat]
+    constraint_files: [template_OH.dat]
+    answers:
+      - ["Choose SED of the models", "1"]
+      - ["Choose models: [0] No interpolated [1] Interpolated", "1"]
+      - ["Choose constraint for the grids", "1"]
+    role: grid sensitivity with HCm's most used family
+  order: [R1_primary, R2_no_constraint, R3_popstar]
+  settings_check: "done 2026-12-22 against HCm_v6.3.py lines 166-381 and 1193-1458"
+  pilot:
+    rows: {probability: 8, auroral: 2}
+    seed: 20261222
+    use: runtime only, through R1, R2 and R3; never part of the comparison
+
+statistics:
+  probability_panel:
+    - valid fraction, HCm constraint index counts and the fraction at the edges of the HCm grid
+    - Spearman of HCm O/H with total stellar mass on the galaxies with a mass, with a 95% bootstrap interval, next to IonRad on the same galaxies
+    - HCm minus IonRad median, RMSE, fraction with |difference| > 0.2 dex and Spearman, for O/H, N/O and log U
+    - the same O/H statistics against MPA/JHU CL01-Tremonti, PP04 O3N2 and PP04 N2
+    - for log M* > 10, the median HCm O/H and the fraction of galaxies whose HCm O/H is nearer the IonRad high solution than the low one
+    - descriptive strata by mass (below 9, 9 to 10, above 10) and by tertile of log([O III]/Hbeta)
+  auroral_panel:
+    - HCm minus direct-temperature O/H and N/O (65 usable targets) median, RMSE and Spearman
+    - HCm minus IonRad on all 72, keeping the seven direct failures visible
+  bootstrap_resamples: 2000
+  bootstrap_seed: 20261222
+  bootstrap_method: galaxies resampled with replacement, the same resamples for HCm and IonRad, percentile 95% interval
+  massive_log_mstar: 10.0
+  valid_mass_min: 6.0
+  valid_mass_rule: total_logMstar > 6, as in diagnose_branch_v424.py (missing masses are stored as -1)
+  mass_strata_edges: [9.0, 10.0]
+  mass_strata_note: right-closed bins, so the top stratum is the same log M* > 10 cut as the massive galaxies
+  o3hb_tertiles: edges from log10 of the corrected [O III]5007/Hbeta of the 900 probability rows
+  hcm_valid_rule: HCm O/H neither 9999 nor 0; N/O statistics also drop HCm N/O = -10
+  hcm_grid_limits:
+    oh12: [6.9, 9.1]
+    logU: [-4.0, -1.5]
+    logNO: [-2.0, 0.0]
+  edge_margins:
+    oh12: 0.05
+    logU: 0.125
+    logNO: 0.0625
+  edge_note: an estimate within half a grid step of a library limit counts as at the edge
+  solution_reference: per galaxy, low_map_* and high_map_* of branch_diagnosis_rows_v424.csv (boxes low <= 8.2, high >= 8.4)
+
+reading_rules:
+  setup_check: >-
+    if HCm minus direct O/H on the auroral panel has |median| > 0.2 dex or Spearman < 0.5, the HCm
+    setup is called suspect and every probability-panel result carries that warning
+  high_solution_supported: >-
+    R1 Spearman with mass above 0 with the 95% interval above 0, and HCm nearer the IonRad high
+    solution in at least 75% of galaxies with log M* > 10
+  low_solution_supported: >-
+    R1 Spearman with mass below 0 with the 95% interval below 0, and HCm nearer the low solution in
+    at least 75% of galaxies with log M* > 10
+  otherwise: inconclusive
+  prior_dependence: if R2 gives the opposite reading to R1, HCm's own constraints decide and the comparison cannot choose between the IonRad solutions
+  thresholds_note: 0.2 dex, 0.5 and 75% are chosen here before the run; they are not literature values
+  thresholds:
+    setup_abs_median_dex: 0.2
+    setup_min_spearman: 0.5
+    nearer_fraction: 0.75
+    near_dex: 0.2
+  refinements:
+    added: 2026-12-22, after reading the code and before any output
+    three_way_massive: >-
+      for log M* > 10, each galaxy's HCm O/H is also classed as within 0.2 dex of its own IonRad high MAP
+      O/H, within 0.2 dex of its low MAP O/H, or neither; reported next to the two-way rule
+    log_u_check: >-
+      for the same galaxies, the fraction whose HCm log U is nearer the high MAP log U than the low one; an R1
+      high-O/H reading with low log U is reported as the template's O/H-U relation, not as support for the
+      IonRad high solution as a whole
+    grid_index_split: R1 results are also shown separately for HCm grid index 1 (no template) and 2
+    r2_expectation: >-
+      if R2 compresses O/H for galaxies without a temperature diagnostic, as in Perez-Montero 2014, R2 carries
+      no branch information for them and is reported as such
+
+execution:
+  workers: 3
+  blas_threads_per_process: 1
+  wrapper: src/hcm_wrapper_v424.py, run as python -I -X utf8 -u
+  working_copies: >-
+    one working folder per task, holding only the libraries and constraint files that run needs, copied from the
+    extracted archive and checked against the manifest; the HCm script itself is read from the extraction
+  task_layout: "<output_root>/pilot/<run>/ and <output_root>/runs/<run>/chunk<k>/"
+  plan_file: plan/hcm_plan_v424.json
+  no_overwrite: a task with a completed status is skipped; a task with partial outputs stops the run for a decision
+  output_root: runs/ionrad_v3_20260910/hcm_comparison_v424
+
+interpretation_constraints:
+  - Exploratory. HCm and IonRad share the spectra, so agreement is not independent confirmation of either.
+  - HCm without auroral lines uses empirical constraints; its answer is a model-based estimate, not truth.
+  - The HCm O/H scale (total or gas-phase after depletion) is ambiguous in the sources; ranks do not depend on it.
+  - No v4.1.0, v4.2.3 or v4.2.4 product is modified. Population reporting and the full catalogue stay on hold.
+  - BOND and IZI are not part of this run.
